@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "234734326464",
+    "project_id": "mdtv-2a8d9",
+    "storage_bucket": "mdtv-2a8d9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:234734326464:android:0c005cf6bde28c45491325",
+        "android_client_info": {
+          "package_name": "com.microdrama.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "234734326464-9smnec0ct6dulfgvemo6r03b4rthfcnn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.microdrama.app",
+            "certificate_hash": "d2e2d2f0f93d970e1507cf763b0555e11d6b4432"
+          }
+        },
+        {
+          "client_id": "234734326464-t9rkcjhmf41t4jhi791qc57t8boqdiiv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.microdrama.app",
+            "certificate_hash": "9f77796f2f34aa3e77ba3f81d67f4e3ad1f74cc1"
+          }
+        },
+        {
+          "client_id": "234734326464-ike3g5at1rp7qdpgmh15s2687kpq8nai.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDrJ3L2K0c42TggyyHlRr6obElct8f1Nb0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "234734326464-9crvv0u92k54nflunco01umerva6kjkd.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

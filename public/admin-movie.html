@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Movie - MD TV</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/logo-512.png" />
+    <link rel="apple-touch-icon" href="/logo-512.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: #0b0b0f;
+        color: #ffffff;
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0b0b0f;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #3f3f46;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #52525b;
+      }
+      .sidebar-link.active {
+        background: linear-gradient(
+          to right,
+          rgba(219, 39, 119, 0.2),
+          transparent
+        );
+        border-left: 3px solid #db2777;
+        color: white;
+      }
+      .sidebar-link.active i {
+        color: #ec4899;
+      }
+      .modal-backdrop {
+        background-color: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(4px);
+      }
+    </style>
+  </head>
+
+  <body class="flex h-screen overflow-hidden bg-black text-zinc-300">
+    <div
+      id="toast"
+      class="fixed top-4 left-1/2 -translate-x-1/2 bg-zinc-900/95 border border-pink-500/30 text-white px-4 py-2.5 rounded-full text-xs font-semibold shadow-lg z-50 flex items-center gap-2 transition-all duration-300 transform scale-0 opacity-0 hidden"
+    >
+      <span id="toast-icon"></span>
+      <span id="toast-text">Notifikasi</span>
+    </div>
+
+    <aside
+      class="w-64 bg-zinc-950 border-r border-zinc-800 flex flex-col transition-all duration-300 relative z-20 hidden md:flex"
+    >
+      <div class="h-16 flex items-center px-6 border-b border-zinc-800">
+        <div class="flex items-center gap-2.5">
+          <img
+            src="/logo-mdtv.png"
+            alt="MDTV Logo"
+            class="w-9 h-9 rounded-lg object-cover"
+          />
+          <span
+            class="text-xl font-black tracking-wide bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent"
+            >MD TV Admin</span
+          >
+        </div>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto py-4 space-y-1">
+        <div class="px-6 py-2 mt-4">
+          <p class="text-xs font-bold text-zinc-500 uppercase tracking-wider">
+            Navigasi Utama
+          </p>
+        </div>
+        <a
+          href="admin.html"
+          class="sidebar-link flex items-center gap-3 px-6 py-3 text-sm font-medium hover:text-white transition-colors text-zinc-400"
+        >
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          Kembali ke Admin Utama
+        </a>
+
+        <div class="px-6 py-2 mt-4">
+          <p class="text-xs font-bold text-zinc-500 uppercase tracking-wider">
+            Manajemen Movie
+          </p>
+        </div>
+        <a
+          href="#"
+          onclick="switchTab('movie')"
+          id="nav-movie"
+          class="sidebar-link active flex items-center gap-3 px-6 py-3 text-sm font-medium hover:text-white transition-colors text-zinc-400"
+        >
+          <i data-lucide="clapperboard" class="w-5 h-5"></i>
+          Daftar Movie
+        </a>
+        <a
+          href="#"
+          onclick="switchTab('ads')"
+          id="nav-ads"
+          class="sidebar-link flex items-center gap-3 px-6 py-3 text-sm font-medium hover:text-white transition-colors text-zinc-400"
+        >
+          <i data-lucide="monitor-play" class="w-5 h-5"></i>
+          Iklan Movie (VAST)
+        </a>
+      </nav>
+    </aside>
+
+    <main
+      class="flex-1 flex flex-col h-screen overflow-hidden bg-[#0b0b0f] relative"
+    >
+      <header
+        class="h-16 bg-zinc-950/50 backdrop-blur border-b border-zinc-800 flex items-center justify-between px-6 sticky top-0 z-10"
+      >
+        <h1
+          class="text-lg font-bold text-white tracking-wide"
+          id="header-title"
+        >
+          Daftar Movie
+        </h1>
+      </header>
+
+      <div class="flex-1 overflow-y-auto p-6" id="main-content">
+        <!-- MOVIE VIEW -->
+        <div id="view-movie" class="view-section">
+          <div class="flex justify-between items-center mb-6">
+            <div>
+              <h2 class="text-2xl font-black text-white">Manajemen Movie</h2>
+              <p class="text-sm text-zinc-400 mt-1">
+                Kelola film panjang dan seri, didukung Cloudflare R2.
+              </p>
+            </div>
+            <button
+              onclick="openMovieModal()"
+              class="bg-pink-600 hover:bg-pink-500 text-white px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition active:scale-95"
+            >
+              <i data-lucide="plus" class="w-4 h-4"></i> Tambah Movie
+            </button>
+          </div>
+
+          <div
+            class="bg-zinc-950 rounded-2xl border border-zinc-800 overflow-hidden"
+          >
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr
+                  class="bg-zinc-900/50 border-b border-zinc-800 text-zinc-400 text-xs uppercase tracking-wider"
+                >
+                  <th class="p-4 font-bold">Judul Movie</th>
+                  <th class="p-4 font-bold">Genre</th>
+                  <th class="p-4 font-bold text-center">Total Eps</th>
+                  <th class="p-4 font-bold text-center">Ditonton</th>
+                  <th class="p-4 font-bold text-center">Status</th>
+                  <th class="p-4 font-bold text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody
+                id="movie-table-body"
+                class="divide-y divide-zinc-800/50 text-sm"
+              >
+                <!-- Movie Rows Here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ADS VIEW -->
+        <div id="view-ads" class="view-section hidden">
+          <h2 class="text-2xl font-black text-white mb-6">
+            Pengaturan Iklan Movie (VAST)
+          </h2>
+
+          <div
+            class="bg-zinc-950 rounded-2xl border border-zinc-800 p-6 space-y-6"
+          >
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                  >URL VAST Iklan (Utama)</label
+                >
+                <input
+                  type="text"
+                  id="ads-movie-vast-url"
+                  class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm focus:border-pink-500 focus:ring-1 focus:ring-pink-500 outline-none transition"
+                  placeholder="URL VAST 1 (misal ExoClick)"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                  >URL VAST Iklan 2 (Opsional - Bergantian)</label
+                >
+                <input
+                  type="text"
+                  id="ads-movie-vast-url2"
+                  class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm focus:border-pink-500 focus:ring-1 focus:ring-pink-500 outline-none transition"
+                  placeholder="URL VAST 2 (misal HilltopAds)"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                  >URL VAST Iklan 3 (Opsional - Bergantian)</label
+                >
+                <input
+                  type="text"
+                  id="ads-movie-vast-url3"
+                  class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm focus:border-pink-500 focus:ring-1 focus:ring-pink-500 outline-none transition"
+                  placeholder="URL VAST 3"
+                />
+              </div>
+            </div>
+            <div class="pt-4 border-t border-zinc-800 space-y-4">
+              <div>
+                <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                  >Android Ad Unit ID (AdMob Interstitial)</label
+                >
+                <input
+                  type="text"
+                  id="ads-android-interstitial-unit"
+                  class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm font-mono focus:border-pink-500 focus:ring-1 focus:ring-pink-500 outline-none transition"
+                  placeholder="ca-app-pub-..."
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                  >iOS Ad Unit ID (AdMob Interstitial)</label
+                >
+                <input
+                  type="text"
+                  id="ads-ios-interstitial-unit"
+                  class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm font-mono focus:border-pink-500 focus:ring-1 focus:ring-pink-500 outline-none transition"
+                  placeholder="ca-app-pub-..."
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                >Interval Iklan (Menit)</label
+              >
+              <input
+                type="number"
+                id="ads-movie-vast-interval"
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm focus:border-pink-500 focus:ring-1 focus:ring-pink-500 outline-none transition"
+                placeholder="3"
+                value="3"
+              />
+              <p class="text-xs text-zinc-500 mt-1">
+                Iklan akan muncul setiap X menit saat film diputar.
+              </p>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                >Native Poster Ad HTML (Beranda)</label
+              >
+              <textarea
+                id="ads-movie-native-html"
+                rows="4"
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm font-mono focus:border-pink-500 focus:ring-1 focus:ring-pink-500 outline-none transition"
+                placeholder="<script>...</script>"
+              ></textarea>
+              <p class="text-xs text-zinc-500 mt-1">
+                Kode HTML/Script iklan banner yang akan menyamar jadi poster
+                movie di halaman depan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-zinc-950 rounded-2xl border border-zinc-800 p-6 mb-8 mt-6"
+        >
+          <div
+            class="flex items-center gap-3 mb-6 pb-4 border-b border-zinc-800/50"
+          >
+            <div
+              class="w-10 h-10 bg-pink-500/10 rounded-xl flex items-center justify-center"
+            >
+              <i data-lucide="layout-grid" class="w-5 h-5 text-pink-500"></i>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold text-white">
+                Grid Banners (Menonton)
+              </h2>
+              <p class="text-xs text-zinc-500 mt-1">
+                6 slot iklan banner (300x50) di sekitar pemutar video
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                >Banner Kiri 1</label
+              >
+              <textarea
+                id="ads-movie-banner-1"
+                rows="2"
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2 text-white text-xs font-mono"
+              ></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                >Banner Kanan 1</label
+              >
+              <textarea
+                id="ads-movie-banner-2"
+                rows="2"
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2 text-white text-xs font-mono"
+              ></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                >Banner Kiri 2</label
+              >
+              <textarea
+                id="ads-movie-banner-3"
+                rows="2"
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2 text-white text-xs font-mono"
+              ></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                >Banner Kanan 2</label
+              >
+              <textarea
+                id="ads-movie-banner-4"
+                rows="2"
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2 text-white text-xs font-mono"
+              ></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                >Banner Kiri 3</label
+              >
+              <textarea
+                id="ads-movie-banner-5"
+                rows="2"
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2 text-white text-xs font-mono"
+              ></textarea>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                >Banner Kanan 3</label
+              >
+              <textarea
+                id="ads-movie-banner-6"
+                rows="2"
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2 text-white text-xs font-mono"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="mt-6 flex justify-end">
+            <button
+              onclick="saveAdSettings()"
+              class="bg-pink-600 hover:bg-pink-500 text-white px-6 py-2.5 rounded-xl text-sm font-bold transition"
+            >
+              Simpan Semua Pengaturan Iklan
+            </button>
+          </div>
+        </div>
+
+        <!-- R2 Settings -->
+        <div class="bg-zinc-950 rounded-2xl border border-zinc-800 p-6 mb-8">
+          <div
+            class="flex items-center gap-3 mb-6 pb-4 border-b border-zinc-800/50"
+          >
+            <div
+              class="w-10 h-10 bg-pink-500/10 rounded-xl flex items-center justify-center"
+            >
+              <i data-lucide="cloud" class="w-5 h-5 text-pink-500"></i>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold text-white">
+                Cloudflare R2 (Video Storage)
+              </h2>
+              <p class="text-xs text-zinc-500 mt-1">
+                Konfigurasi penyimpanan Cloudflare R2 untuk upload video
+                langsung dari dashboard.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                  >Access Key ID</label
+                >
+                <input
+                  type="text"
+                  id="r2-access-key"
+                  class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm focus:border-pink-500 focus:ring-1 focus:ring-pink-500 outline-none transition"
+                  placeholder="misal: a1b2c3d4..."
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                  >Secret Access Key</label
+                >
+                <input
+                  type="password"
+                  id="r2-secret-key"
+                  class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm focus:border-pink-500 focus:ring-1 focus:ring-pink-500 outline-none transition"
+                  placeholder="****************"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                  >S3 API Endpoint</label
+                >
+                <input
+                  type="text"
+                  id="r2-endpoint"
+                  class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm focus:border-pink-500 focus:ring-1 focus:ring-pink-500 outline-none transition"
+                  placeholder="https://<ACCOUNT_ID>.r2.cloudflarestorage.com"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                  >Nama Bucket</label
+                >
+                <input
+                  type="text"
+                  id="r2-bucket"
+                  class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm focus:border-pink-500 focus:ring-1 focus:ring-pink-500 outline-none transition"
+                  placeholder="mdtv-videos"
+                />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                  >Public Custom Domain (Opsional tapi disarankan)</label
+                >
+                <input
+                  type="text"
+                  id="r2-public-domain"
+                  class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm focus:border-pink-500 focus:ring-1 focus:ring-pink-500 outline-none transition"
+                  placeholder="https://video.domain-anda.com atau https://pub-xxxx.r2.dev"
+                />
+                <p class="text-xs text-zinc-500 mt-1">
+                  Domain publik untuk mengakses video Anda.
+                </p>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button
+                onclick="saveAdSettings()"
+                class="bg-pink-600 hover:bg-pink-500 text-white px-6 py-2.5 rounded-xl text-sm font-bold transition"
+              >
+                Simpan Kredensial R2
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- MOVIE MODAL -->
+    <div
+      id="movie-modal"
+      class="fixed inset-0 modal-backdrop z-50 flex items-center justify-center p-4 hidden"
+    >
+      <div
+        class="bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]"
+      >
+        <div
+          class="p-4 border-b border-zinc-800 flex justify-between items-center bg-zinc-900/50"
+        >
+          <h3 class="text-lg font-bold text-white" id="movie-modal-title">
+            Tambah Movie Baru
+          </h3>
+          <button
+            onclick="closeMovieModal()"
+            class="text-zinc-500 hover:text-white transition"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <div class="p-6 overflow-y-auto space-y-4">
+          <input type="hidden" id="movie-id" />
+          <div>
+            <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+              >Judul Movie</label
+            >
+            <input
+              type="text"
+              id="movie-title"
+              class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm outline-none"
+              required
+            />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+              >Genre (Pisahkan dengan koma)</label
+            >
+            <input
+              type="text"
+              id="movie-genre"
+              class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm outline-none"
+              placeholder="Action, Adventure, Thriller"
+            />
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                >Tipe</label
+              >
+              <select
+                id="movie-type"
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm outline-none"
+              >
+                <option value="MOVIE">Movie (Sekali Tayang)</option>
+                <option value="SERIES">Series (Berseri)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                >Region</label
+              >
+              <select
+                id="movie-region"
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm outline-none"
+              >
+                <option value="BARAT">Barat</option>
+                <option value="INDONESIA">Indonesia</option>
+                <option value="KOREA">Korea</option>
+                <option value="CHINA">China</option>
+                <option value="THAILAND">Thailand</option>
+                <option value="FILIPINA">Filipina</option>
+                <option value="ASIA">Asia Lainnya</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+              >URL Cover (Potrait Disarankan)</label
+            >
+            <input
+              type="text"
+              id="movie-cover"
+              class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm outline-none"
+            />
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                >Rating</label
+              >
+              <input
+                type="number"
+                step="0.1"
+                id="movie-rating"
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm outline-none"
+                placeholder="6.7"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                >Kualitas</label
+              >
+              <select
+                id="movie-quality"
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm outline-none"
+              >
+                <option value="HD">HD</option>
+                <option value="CAM">CAM</option>
+                <option value="SD">SD</option>
+                <option value="WEBDL">WEBDL</option>
+                <option value="BLURAY">BLURAY</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                >Durasi (Teks)</label
+              >
+              <input
+                type="text"
+                id="movie-duration"
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm outline-none"
+                placeholder="02:05"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                >Tahun Rilis</label
+              >
+              <input
+                type="number"
+                id="movie-year"
+                class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm outline-none"
+                placeholder="2026"
+              />
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+              >Sinopsis</label
+            >
+            <textarea
+              id="movie-synopsis"
+              rows="3"
+              class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm outline-none"
+            ></textarea>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+              >Status</label
+            >
+            <select
+              id="movie-status"
+              class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm outline-none"
+            >
+              <option value="DRAFT">DRAFT (Sembunyikan)</option>
+              <option value="PUBLISHED">PUBLISHED (Tampilkan)</option>
+            </select>
+          </div>
+        </div>
+        <div
+          class="p-4 border-t border-zinc-800 bg-zinc-900/50 flex justify-end gap-3"
+        >
+          <button
+            onclick="closeMovieModal()"
+            class="px-4 py-2 rounded-xl text-sm font-bold text-zinc-400 hover:text-white transition"
+          >
+            Batal
+          </button>
+          <button
+            onclick="saveMovie()"
+            class="bg-pink-600 hover:bg-pink-500 text-white px-6 py-2 rounded-xl text-sm font-bold transition"
+          >
+            Simpan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EPISODES MODAL -->
+    <div
+      id="episodes-modal"
+      class="fixed inset-0 modal-backdrop z-50 flex items-center justify-center p-4 hidden"
+    >
+      <div
+        class="bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[90vh]"
+      >
+        <div
+          class="p-4 border-b border-zinc-800 flex justify-between items-center bg-zinc-900/50"
+        >
+          <h3 class="text-lg font-bold text-white">
+            Kelola Episode / Bagian:
+            <span id="eps-movie-title" class="text-pink-500"></span>
+          </h3>
+          <button
+            onclick="closeEpisodesModal()"
+            class="text-zinc-500 hover:text-white transition"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="flex-1 overflow-hidden flex flex-col md:flex-row">
+          <!-- List Episodes -->
+          <div class="w-full md:w-1/2 border-r border-zinc-800 flex flex-col">
+            <div
+              class="p-4 bg-zinc-900/30 border-b border-zinc-800 flex justify-between items-center"
+            >
+              <h4 class="text-sm font-bold text-zinc-300">Daftar Episode</h4>
+            </div>
+            <div
+              class="flex-1 overflow-y-auto p-4 space-y-2"
+              id="episodes-list"
+            >
+              <!-- Eps items here -->
+            </div>
+          </div>
+
+          <!-- Add/Edit Form -->
+          <div class="w-full md:w-1/2 flex flex-col bg-zinc-900/10">
+            <div class="p-4 border-b border-zinc-800 bg-zinc-900/30">
+              <h4 class="text-sm font-bold text-zinc-300">
+                Tambah Episode Baru
+              </h4>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4">
+              <input type="hidden" id="active-movie-id" />
+              <input type="hidden" id="ep-id" />
+              <div>
+                <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                  >No. Episode</label
+                >
+                <input
+                  type="number"
+                  id="ep-number"
+                  class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm outline-none"
+                  value="1"
+                  required
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                  >Judul (Opsional)</label
+                >
+                <input
+                  type="text"
+                  id="ep-title"
+                  class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm outline-none"
+                  placeholder="Bagian 1"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                  >URL Video (Cloudflare R2 / GDrive MP4)</label
+                >
+                <div class="flex gap-2">
+                  <input
+                    type="text"
+                    id="ep-video-url"
+                    class="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm outline-none"
+                    placeholder="https://pub-xxxx.r2.dev/movie.mp4"
+                    required
+                  />
+                  <button
+                    type="button"
+                    onclick="document.getElementById('video-upload').click()"
+                    class="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center"
+                    title="Upload ke Cloudflare R2"
+                  >
+                    <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                  </button>
+                  <input
+                    type="file"
+                    id="video-upload"
+                    class="hidden"
+                    accept="video/mp4"
+                    onchange="uploadToCloudflareR2()"
+                  />
+                </div>
+                <!-- Progress Bar (Hidden default) -->
+                <div
+                  id="upload-progress-container"
+                  class="hidden space-y-1 mt-2"
+                >
+                  <div class="flex justify-between text-[10px]">
+                    <span class="text-pink-400" id="upload-status"
+                      >Mengunggah...</span
+                    >
+                    <span class="text-zinc-400" id="upload-percent">0%</span>
+                  </div>
+                  <div class="w-full bg-zinc-800 rounded-full h-1.5">
+                    <div
+                      id="upload-bar"
+                      class="bg-pink-600 h-1.5 rounded-full"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+                <p class="text-[10px] text-zinc-500 mt-1">
+                  Masukkan link video langsung (Direct Link MP4) atau klik ikon
+                  awan untuk upload ke R2.
+                </p>
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-zinc-300 mb-1.5"
+                  >Durasi (Detik) - Opsional</label
+                >
+                <input
+                  type="number"
+                  id="ep-duration"
+                  class="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-white text-sm outline-none"
+                  value="0"
+                />
+              </div>
+
+              <!-- Subtitle Section -->
+              <div class="border-t border-zinc-800 pt-4 mt-4">
+                <div class="flex justify-between items-center mb-2">
+                  <label class="block text-sm font-bold text-zinc-300"
+                    >Subtitles (Opsional)</label
+                  >
+                  <button
+                    onclick="addSubtitleRow()"
+                    class="text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-300 px-2 py-1 rounded transition"
+                  >
+                    + Tambah Bahasa
+                  </button>
+                </div>
+                <div id="subtitles-container" class="space-y-2">
+                  <!-- Subtitle rows will be injected here -->
+                </div>
+                <p class="text-xs text-zinc-500 mt-1">
+                  Masukkan URL file .vtt atau .srt (Contoh:
+                  https://web.com/indo.vtt)
+                </p>
+              </div>
+
+              <div class="pt-4 border-t border-zinc-800 flex justify-end">
+                <button
+                  onclick="saveEpisode()"
+                  class="bg-pink-600 hover:bg-pink-500 text-white px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition"
+                >
+                  <i data-lucide="upload" class="w-4 h-4"></i> Simpan Episode
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/admin-movie.js?v=5"></script>
+    <script>
+      async function uploadToCloudflareR2() {
+        const fileInput = document.getElementById("video-upload");
+        if (!fileInput.files.length) return;
+
+        const file = fileInput.files[0];
+        if (
+          !file.name.toLowerCase().endsWith(".mp4") &&
+          file.type !== "video/mp4"
+        ) {
+          showToast("Hanya file MP4 yang diperbolehkan!", "error");
+          return;
+        }
+
+        const pContainer = document.getElementById("upload-progress-container");
+        const pBar = document.getElementById("upload-bar");
+        const pText = document.getElementById("upload-percent");
+        const pStatus = document.getElementById("upload-status");
+        const btn = document.getElementById("btn-save-ep");
+
+        pContainer.classList.remove("hidden");
+        if (btn) btn.disabled = true;
+        pStatus.innerText = "Menyiapkan Upload (Meminta Presigned URL)...";
+
+        try {
+          // 1. Dapatkan Presigned URL dari backend
+          const presignRes = await fetch("/api/admin/r2/presign", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              filename: file.name,
+              contentType: file.type || "video/mp4",
+            }),
+          });
+
+          if (!presignRes.ok) {
+            const errText = await presignRes.text();
+            throw new Error(errText || "Gagal mendapatkan izin upload");
+          }
+
+          const { uploadUrl, publicUrl } = await presignRes.json();
+          pStatus.innerText = "Mengunggah ke Cloudflare R2...";
+
+          // 2. Upload file menggunakan PUT ke R2 dengan XHR untuk progres
+          const xhr = new XMLHttpRequest();
+          xhr.open("PUT", uploadUrl, true);
+          xhr.setRequestHeader("Content-Type", file.type || "video/mp4");
+
+          xhr.upload.onprogress = function (e) {
+            if (e.lengthComputable) {
+              const percentComplete = Math.round((e.loaded / e.total) * 100);
+              pBar.style.width = percentComplete + "%";
+              pText.innerText = percentComplete + "%";
+            }
+          };
+
+          xhr.onload = function () {
+            if (xhr.status >= 200 && xhr.status < 300) {
+              document.getElementById("ep-video-url").value = publicUrl;
+              pStatus.innerText = "Video siap!";
+              pStatus.classList.replace("text-pink-400", "text-emerald-400");
+              if (btn) {
+                btn.disabled = false;
+                btn.classList.remove("opacity-50", "cursor-not-allowed");
+              }
+            } else {
+              throw new Error("Upload R2 gagal: HTTP " + xhr.status);
+            }
+          };
+
+          xhr.onerror = function () {
+            pStatus.innerText = "Gagal mengunggah!";
+            showToast("Terjadi kesalahan jaringan", "error");
+            if (btn) {
+              btn.disabled = false;
+              btn.classList.remove("opacity-50", "cursor-not-allowed");
+            }
+          };
+
+          xhr.send(file);
+        } catch (e) {
+          pStatus.innerText = "Gagal: " + e.message;
+          showToast(e.message, "error");
+          if (btn) {
+            btn.disabled = false;
+            btn.classList.remove("opacity-50", "cursor-not-allowed");
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

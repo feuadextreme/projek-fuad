@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: transparent;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const slot = params.get("slot");
+        if (window.parent && window.parent.getAdSetting) {
+          const adHtml = window.parent.getAdSetting(slot);
+          if (adHtml) {
+            document.write(adHtml);
+          }
+        }
+      } catch (e) {
+        console.error("Ad frame error:", e);
+      }
+    </script>
+  </body>
+</html>

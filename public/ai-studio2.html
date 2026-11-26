@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuad Drama AI Engine</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-bg': '#050B14', /* Deeper MDTV Blue-Black */
+                        'brand-surface': '#0F172A', 
+                        'brand-border': '#1E293B', 
+                        'brand-primary': '#2563EB', /* MDTV Blue */
+                        'brand-text': '#F8FAFC',
+                        'brand-muted': '#94A3B8',
+                        'mdtv-accent': '#EAB308' /* Yellow Accent typical of some MD brands */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome / Lucide for icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        // Konfigurasi marked agar menghormati single newline (breaks: true)
+        marked.use({
+            breaks: true,
+            gfm: true
+        });
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0B0F19; color: #F3F4F6; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0B0F19; }
+        ::-webkit-scrollbar-thumb { background: #1F2937; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #374151; }
+        
+        .genre-pill.active {
+            background-color: rgba(59, 130, 246, 0.2);
+            border-color: #3B82F6;
+            color: #60A5FA;
+        }
+
+        /* Markdown Styles for Output */
+        .prose h1, .prose h2, .prose h3 { color: white; font-weight: bold; margin-top: 1rem; margin-bottom: 0.5rem; }
+        .prose p { margin-bottom: 1rem; color: #D1D5DB; line-height: 1.6; }
+        .prose strong { color: white; font-weight: 600; }
+        .prose table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+        .prose th, .prose td { border: 1px solid #374151; padding: 0.75rem; text-align: left; }
+        .prose th { background-color: #1F2937; color: white; }
+        .prose ul, .prose ol { margin-left: 1.5rem; margin-bottom: 1rem; color: #D1D5DB; }
+        .prose li { margin-bottom: 0.25rem; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden antialiased">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-brand-surface border-r border-brand-border flex flex-col hidden md:flex shrink-0 shadow-2xl z-10 relative">
+        <div class="p-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brand-primary flex items-center justify-center shadow-[0_0_15px_rgba(59,130,246,0.5)]">
+                    <i data-lucide="clapperboard" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-white font-bold text-lg leading-tight tracking-tight">Fuad Drama <span class="text-brand-primary">AI</span></h1>
+                    <p class="text-[9px] text-brand-muted uppercase tracking-widest font-semibold mt-0.5">Engine Suite</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
+            <a href="admin.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-brand-muted hover:text-white hover:bg-white/5 transition-colors group">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span class="text-sm font-medium">Kembali ke Admin</span>
+            </a>
+            <hr class="border-brand-border my-2">
+            <a href="#" id="nav-buat-cerita" onclick="setActiveMenu('nav-buat-cerita'); toggleMainMenu();" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white bg-white/10 transition-colors shadow-sm relative nav-menu-item">
+                <div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-brand-primary rounded-r-full"></div>
+                <i data-lucide="sparkles" class="w-4 h-4 text-brand-primary"></i>
+                <span class="text-sm font-semibold">Buat Cerita</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-brand-muted hover:text-white hover:bg-white/5 transition-colors group">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                <span class="text-sm font-medium">Studio Karakter</span></a><a href="#" id="nav-studio-storyboard" onclick="setActiveMenu('nav-studio-storyboard'); openPippitStudio(3);" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-brand-muted hover:text-white hover:bg-brand-primary/10 transition-colors group nav-menu-item"><i data-lucide="clapperboard" class="w-4 h-4 text-brand-primary"></i><span class="text-sm font-bold text-brand-primary">Studio Storyboard</span></a>
+            <a href="#" id="nav-manajer-episode" onclick="openEpisodeManager();" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-brand-muted hover:text-white hover:bg-white/5 transition-colors group nav-menu-item">
+                <i data-lucide="list-video" class="w-4 h-4"></i>
+                <span class="text-sm font-medium">Manajer Episode</span>
+            </a>
+            <a href="#" onclick="openHistoryModal()" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-brand-muted hover:text-white hover:bg-white/5 transition-colors group">
+                <i data-lucide="history" class="w-4 h-4"></i>
+                <span class="text-sm font-medium">Riwayat Proyek</span>
+            </a>
+            <hr class="border-brand-border my-2">
+            <a href="#" onclick="startNewProject()" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-amber-500 hover:text-amber-400 hover:bg-amber-500/10 transition-colors group">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                <span class="text-sm font-bold">Mulai Baru (Reset)</span>
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-brand-border">
+            <label class="block text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-2">Agnes API Key</label>
+            <input type="password" id="agnesApiKey" placeholder="AIzaSy..." 
+                class="w-full bg-brand-bg border border-brand-border rounded-lg px-3 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-brand-primary mb-2">
+            <p class="text-[9px] text-zinc-500">Dapatkan di <a href="https://aistudio.google.com" target="_blank" class="text-brand-primary hover:underline">aistudio.google.com</a></p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex overflow-hidden relative bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-900/20 via-brand-bg to-brand-bg">
+        
+        <header class="md:hidden absolute top-0 w-full h-16 bg-brand-surface border-b border-brand-border flex items-center px-4 justify-between z-20">
+            <div class="flex items-center gap-2">
+                <i data-lucide="clapperboard" class="w-5 h-5 text-brand-primary"></i>
+                <h1 class="text-white font-bold">Fuad Drama AI</h1>
+            </div>
+            <a href="admin.html" class="text-brand-muted"><i data-lucide="x"></i></a>
+        </header>
+
+        <div id="mainStudioView" class="flex-1 flex flex-col md:flex-row h-full overflow-hidden pt-16 md:pt-0">
+            
+            <!-- LEFT COLUMN: Setup Story Parameters -->
+            <div class="w-full md:w-[450px] lg:w-[500px] xl:w-[550px] h-full overflow-y-auto border-r border-brand-border p-6 xl:p-8 custom-scrollbar">
+                
+                <div class="flex items-center gap-3 mb-8">
+                    <i data-lucide="sliders-horizontal" class="w-5 h-5 text-brand-primary"></i>
+                    <h2 class="text-xl font-bold text-white tracking-tight">Pengaturan Cerita</h2>
+                </div>
+
+                <form id="storyForm" class="space-y-6">
+                    <!-- Judul -->
+                    <div>
+                        <label class="block text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-2">Judul Cerita (Opsional)</label>
+                        <input type="text" id="judulInput" placeholder="Biarkan AI menentukan judul yang memikat..." 
+                            class="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-all">
+                    </div>
+
+                    <!-- Format Konten -->
+                    <div class="mb-6">
+                        <label class="block text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-2">Format Konten (Pacing)</label>
+                        <select id="formatKonten" class="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-primary appearance-none cursor-pointer">
+                            <option value="panjang">Drama Multi-Episode (Bertahap & Slow Burn)</option>
+                            <option value="pendek">Video Pendek/TikTok (Langsung Klimaks/Hook)</option>
+                        </select>
+                    </div>
+
+                    <!-- Genre Toggles -->
+                    <div class="mb-8">
+                        <label class="block text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-2">Genre (Bisa Pilih Beberapa)</label>
+                        <div class="bg-brand-bg border border-brand-border p-4 rounded-xl max-h-48 overflow-y-auto custom-scrollbar">
+                            <div class="flex flex-wrap gap-2" id="genreContainer"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tokoh Dropdowns -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-2">Tokoh Wanita</label>
+                            <select id="tokohWanita" class="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-primary appearance-none cursor-pointer">
+                                <option value="Istri yang Diselingkuhi/Terbuang">Istri yang Diselingkuhi/Terbuang</option>
+                                <option value="Gadis Kampung Polos/Pekerja Keras">Gadis Kampung Polos/Pekerja Keras</option>
+                                <option value="CEO Wanita Konglomerat">CEO Wanita Konglomerat</option>
+                                <option value="Anak Tiri yang Disiksa">Anak Tiri yang Disiksa</option>
+                                <option value="Nyonya Besar Balas Dendam">Nyonya Besar Balas Dendam</option>
+                                <option value="Pembantu yang Dinikahi Tuan Muda">Pembantu yang Dinikahi Tuan Muda</option>
+                                <option value="Pewaris Asli yang Ditukar">Pewaris Asli yang Ditukar</option>
+                                <option value="Istri Kontrak Penurut">Istri Kontrak Penurut</option>
+                                <option value="Ibu Tunggal Teraniaya">Ibu Tunggal Teraniaya</option>
+                                <option value="Mahasiswi Miskin Berprestasi">Mahasiswi Miskin Berprestasi</option>
+                                <option value="Artis Papan Atas Sombong">Artis Papan Atas Sombong</option>
+                                <option value="Dokter Cantik Berhati Dingin">Dokter Cantik Berhati Dingin</option>
+                                <option value="Wanita Karir Independen">Wanita Karir Independen</option>
+                                <option value="Sekretaris yang Menyimpan Rahasia">Sekretaris yang Menyimpan Rahasia</option>
+                                <option value="Janda Kaya Raya (Sugar Mommy)">Janda Kaya Raya (Sugar Mommy)</option>
+                                <option value="Gadis Bisu/Buta yang Disiksa">Gadis Bisu/Buta yang Disiksa</option>
+                                <option value="Pelakor Licik Berwajah Polos">Pelakor Licik Berwajah Polos</option>
+                                <option value="Menantu Kesayangan yang Difitnah">Menantu Kesayangan yang Difitnah</option>
+                                <option value="Istri Sah Menyamar Jadi Pembantu">Istri Sah Menyamar Jadi Pembantu</option>
+                                <option value="Kembang Desa Rebutan Warga">Kembang Desa Rebutan Warga</option>
+                                <option value="Putri Mahkota Kerajaan (Wuxia)">Putri Mahkota Kerajaan (Wuxia)</option>
+                                <option value="Siluman Rubah Putih (Xianxia)">Siluman Rubah Putih (Xianxia)</option>
+                                <option value="Pendekar Wanita Misterius">Pendekar Wanita Misterius</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-2">Tokoh Pria</label>
+                            <select id="tokohPria" class="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-primary appearance-none cursor-pointer">
+                                <option value="Tuan Muda Sombong (CEO)">Tuan Muda Sombong (CEO)</option>
+                                <option value="Mantan Suami Menyesal">Mantan Suami Menyesal</option>
+                                <option value="Anak Konglomerat Menyamar Miskin">Anak Konglomerat Menyamar Miskin</option>
+                                <option value="Bodyguard Rahasia Sang Nyonya">Bodyguard Rahasia Sang Nyonya</option>
+                                <option value="Bos Mafia Tampan">Bos Mafia Tampan</option>
+                                <option value="Pria Dingin Tapi Bucin">Pria Dingin Tapi Bucin</option>
+                                <option value="Dokter Spesialis Tampan">Dokter Spesialis Tampan</option>
+                                <option value="Suami Kontrak yang Kejam">Suami Kontrak yang Kejam</option>
+                                <option value="Dosen Killer Tampan">Dosen Killer Tampan</option>
+                                <option value="Pria Alim/Ustaz">Pria Alim/Ustaz</option>
+                                <option value="Pengusaha Kaya Penyelamat">Pengusaha Kaya Penyelamat</option>
+                                <option value="Sahabat Masa Kecil yang Setia">Sahabat Masa Kecil yang Setia</option>
+                                <option value="Sopir Pribadi yang Ternyata Miliarder">Sopir Pribadi yang Ternyata Miliarder</option>
+                                <option value="Aktor Terkenal yang Sombong">Aktor Terkenal yang Sombong</option>
+                                <option value="Suami Pengangguran (Ternyata Bos Besar)">Suami Pengangguran (Ternyata Bos Besar)</option>
+                                <option value="Kakak Kelas/Ketua BEM Tampan">Kakak Kelas/Ketua BEM Tampan</option>
+                                <option value="Kaisar Tiongkok Kuno yang Kejam">Kaisar Tiongkok Kuno yang Kejam</option>
+                                <option value="Pendekar Pedang Legendaris">Pendekar Pedang Legendaris</option>
+                                <option value="Dewa Perang Jatuh ke Bumi">Dewa Perang Jatuh ke Bumi</option>
+                                <option value="Bapak-Bapak Sugar Daddy">Bapak-Bapak Sugar Daddy</option>
+                                <option value="Pemuda Desa Pekerja Keras">Pemuda Desa Pekerja Keras</option>
+                                <option value="Rentenir Kejam yang Jatuh Cinta">Rentenir Kejam yang Jatuh Cinta</option>
+                                <option value="Pria Posesif (Red Flag)">Pria Posesif (Red Flag)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Konflik Utama -->
+                    <div>
+                        <label class="block text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-2">Konflik Utama</label>
+                        <select id="konflikUtama" class="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-primary appearance-none cursor-pointer">
+                            <option value="Pelakor Merebut Suami & Harta">Pelakor Merebut Suami & Harta</option>
+                            <option value="Rahasia Identitas Anak Terbongkar">Rahasia Identitas Anak Terbongkar</option>
+                            <option value="Fitnah Keji & Diusir Mertua">Fitnah Keji & Diusir Mertua</option>
+                            <option value="Sengketa Harta Warisan Konglomerat">Sengketa Harta Warisan Konglomerat</option>
+                            <option value="Perjodohan Paksa Berujung Cinta">Perjodohan Paksa Berujung Cinta</option>
+                            <option value="Balas Dendam Istri yang Bangkit Kembali">Balas Dendam Istri yang Bangkit Kembali</option>
+                            <option value="Amnesia Setelah Kecelakaan Tragis">Amnesia Setelah Kecelakaan Tragis</option>
+                            <option value="Siasat Pelakor Hamil Palsu">Siasat Pelakor Hamil Palsu</option>
+                            <option value="Mertua Kejam & Adik Ipar Licik">Mertua Kejam & Adik Ipar Licik</option>
+                            <option value="Tes DNA Palsu">Tes DNA Palsu</option>
+                            <option value="Rahasia Perselingkuhan di Hari Pernikahan">Rahasia Perselingkuhan di Hari Pernikahan</option>
+                            <option value="Istri Sah Melabrak Pelakor di Pesta">Istri Sah Melabrak Pelakor di Pesta</option>
+                            <option value="Suami Ketahuan Punya Anak dari Wanita Lain">Suami Ketahuan Punya Anak dari Wanita Lain</option>
+                            <option value="Pembunuhan Berencana yang Disamarkan">Pembunuhan Berencana yang Disamarkan</option>
+                            <option value="Hamil Diluar Nikah & Disembunyikan">Hamil Diluar Nikah & Disembunyikan</option>
+                            <option value="Cinta Terhalang Restu Orang Tua">Cinta Terhalang Restu Orang Tua</option>
+                            <option value="Menikah Demi Membayar Hutang Keluarga">Menikah Demi Membayar Hutang Keluarga</option>
+                            <option value="Terjebak Skandal Video/Foto Palsu">Terjebak Skandal Video/Foto Palsu</option>
+                            <option value="Istri Meninggal (Palsu) Balik Menjadi Orang Lain">Istri Meninggal (Palsu) Balik Menjadi Orang Lain</option>
+                            <option value="Persaingan Dua Perusahaan Konglomerat">Persaingan Dua Perusahaan Konglomerat</option>
+                        </select>
+                    </div>
+
+                    <!-- Ending & Episode -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-2">Ending</label>
+                            <select id="endingStyle" class="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-primary appearance-none cursor-pointer">
+                                <option value="Happy Ending">Berakhir Bahagia (Happy Ending)</option>
+                                <option value="Sad Ending">Berakhir Tragis (Sad Ending)</option>
+                                <option value="Gantung / Misteri">Gantung / Misteri (Sinetron)</option>
+                            </select>
+                        </div>
+                        <div id="jumlahEpisodeContainer">
+                            <label class="block text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-2">Jumlah Episode</label>
+                            <select id="jumlahEpisode" class="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-primary appearance-none cursor-pointer">
+                                <option value="5">5 Episode (Demo)</option>
+                                <option value="10">10 Episode</option>
+                                <option value="20">20 Episode</option>
+                                <option value="50">50 Episode</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Gaya Cerita & Plot Twist -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-2">Gaya Cerita</label>
+                            <select id="gayaCerita" class="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-primary appearance-none cursor-pointer">
+                                <option value="Drama Emosional (Sinetron)">Drama Emosional (Sinetron)</option>
+                                <option value="Alur Cepat (Viral)">Alur Cepat (Viral)</option>
+                                <option value="Penuh Intrik & Tipu Daya">Penuh Intrik & Tipu Daya</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-2">Tingkat Plot Twist</label>
+                            <select id="plotTwist" class="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-primary appearance-none cursor-pointer">
+                                <option value="Tinggi (Mengejutkan)">Tinggi (Mengejutkan)</option>
+                                <option value="Ekstrem (Sangat Menguras Emosi)">Ekstrem (Sangat Menguras Emosi)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Bahasa -->
+                    <div>
+                        <label class="block text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-2">Bahasa Output Script</label>
+                            <select id="bahasaOutput" class="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-primary appearance-none cursor-pointer">
+                            <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                            <option value="English">English</option>
+                        </select>
+                    </div>
+                </form>
+
+                <!-- Action Buttons -->
+                <div class="mt-8 pt-6 border-t border-brand-border flex items-center justify-between gap-2 sticky bottom-0 bg-brand-surface/90 backdrop-blur pb-2">
+                    <button type="button" onclick="resetForm()" class="text-brand-muted hover:text-white text-sm font-medium flex items-center gap-2 transition-colors">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Ulangi
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="btnFallback" onclick="generatePromptOnly()" class="bg-brand-surface border border-brand-border hover:border-zinc-500 text-white px-4 py-3 rounded-xl font-bold text-xs transition-all flex items-center gap-2 active:scale-95">
+                            <i data-lucide="terminal" class="w-4 h-4"></i> Salin Prompt Manual
+                        </button>
+                        <button type="button" id="btnGenerate" onclick="generateStoryDirectly()" class="bg-brand-primary hover:bg-mdtv-accent text-white px-6 py-3 rounded-xl font-bold text-sm shadow-[0_0_20px_rgba(59,130,246,0.3)] transition-all flex items-center gap-2 active:scale-95">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i> Buat Cerita AI
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN: Output Result -->
+            <div class="flex-1 h-full overflow-y-auto p-6 xl:p-8 bg-brand-bg/50 custom-scrollbar relative">
+                
+                <!-- Initial State -->
+                <div id="emptyState" class="h-full flex flex-col items-center justify-center text-center max-w-md mx-auto">
+                    <div class="w-20 h-20 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center mb-6 shadow-2xl relative overflow-hidden">
+                        <div class="absolute inset-0 bg-brand-primary/10 blur-xl"></div>
+                        <i data-lucide="cpu" class="w-8 h-8 text-brand-primary/50"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Sistem Siap</h3>
+                    <p class="text-sm text-brand-muted leading-relaxed">Masukkan Agnes API Key Anda di panel kiri, pilih parameter cerita, lalu klik Generate untuk otomatis membuat naskah dan storyboard.</p>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="hidden h-full flex-col items-center justify-center text-center max-w-md mx-auto">
+                    <div class="animate-spin mb-4">
+                        <i data-lucide="loader-2" class="w-12 h-12 text-brand-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">AI Sedang Menulis...</h3>
+                    <p class="text-sm text-brand-muted">Sedang meracik alur cerita, karakter, dan instruksi video untuk Kling/Hailuo. Mohon tunggu beberapa detik.</p>
+                </div>
+
+                <!-- Result State -->
+                <div id="resultState" class="hidden h-full flex-col">
+                    
+                    <div class="flex items-center justify-between mb-8 bg-brand-surface/50 border border-brand-border p-4 rounded-2xl backdrop-blur">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 text-[10px] font-black uppercase tracking-wider border border-emerald-500/30">Naskah Siap</span>
+                            <span id="outputTitleDisplay" class="text-sm font-bold text-white">Hasil Cerita</span>
+                        </div>
+                        
+                        <div class="flex items-center bg-brand-bg rounded-lg p-1 border border-brand-border">
+                            <button onclick="toggleViewMode('text')" id="btnViewText" class="px-3 py-1.5 text-xs font-semibold rounded-md bg-brand-primary text-white transition-all">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5 inline mr-1"></i>Naskah
+                            </button>
+                            <button onclick="activateStoryboardTab()" id="btnViewStoryboard" class="px-3 py-1.5 text-xs font-semibold rounded-md text-brand-muted hover:text-white transition-all">
+                                <i data-lucide="layout-grid" class="w-3.5 h-3.5 inline mr-1"></i>Storyboard
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="copyResult()" class="w-9 h-9 flex items-center justify-center rounded-lg bg-brand-bg border border-brand-border text-brand-muted hover:text-white hover:border-zinc-500 transition-colors" title="Copy Hasil">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 bg-brand-surface border border-brand-border rounded-2xl p-6 overflow-y-auto custom-scrollbar relative">
+                        <div id="aiContentOutput" class="prose max-w-none text-sm">
+                            <!-- Markdown AI result goes here -->
+                        </div>
+                        
+                        <div id="storyboardContainer" class="hidden">
+                            <!-- Storyboard cards injected via JS -->
+                        </div>
+                        
+                        <!-- Action Generator Module UI -->
+                        <div id="actionGeneratorModule" class="mt-8 border-t border-brand-border pt-6 hidden">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i data-lucide="zap" class="w-5 h-5 text-brand-primary"></i>
+                                <h3 class="text-white font-bold text-sm tracking-wide">Modul Generator Lanjutan</h3>
+                            </div>
+                            <p class="text-[11px] text-brand-muted mb-4">Kembangkan naskah yang ada dengan generator kontekstual cerdas di bawah ini. AI akan secara otomatis mengingat seluruh plot yang dikembangkan.</p>
+                            
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-6">
+                                <button onclick="executeActionAI('next_episode')" class="flex items-center gap-3 p-3 rounded-xl bg-brand-bg border border-brand-border hover:border-brand-primary hover:bg-brand-primary/10 transition-all text-left group">
+                                    <i data-lucide="step-forward" class="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-xs font-semibold text-zinc-300 group-hover:text-white">Episode Berikutnya</span>
+                                </button>
+                                <button onclick="executeActionAI('character_detail')" class="flex items-center gap-3 p-3 rounded-xl bg-brand-bg border border-brand-border hover:border-brand-primary hover:bg-brand-primary/10 transition-all text-left group">
+                                    <i data-lucide="user" class="w-4 h-4 text-purple-400 group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-xs font-semibold text-zinc-300 group-hover:text-white">Detail Karakter</span>
+                                </button>
+                                <button onclick="executeActionAI('plot_twist')" class="flex items-center gap-3 p-3 rounded-xl bg-brand-bg border border-brand-border hover:border-brand-primary hover:bg-brand-primary/10 transition-all text-left group">
+                                    <i data-lucide="shuffle" class="w-4 h-4 text-orange-400 group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-xs font-semibold text-zinc-300 group-hover:text-white">Buat Plot Twist</span>
+                                </button>
+                                <button onclick="executeActionAI('alternate_ending')" class="flex items-center gap-3 p-3 rounded-xl bg-brand-bg border border-brand-border hover:border-brand-primary hover:bg-brand-primary/10 transition-all text-left group">
+                                    <i data-lucide="split" class="w-4 h-4 text-pink-400 group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-xs font-semibold text-zinc-300 group-hover:text-white">Ending Alternatif</span>
+                                </button>
+                                <button onclick="executeActionAI('poster')" class="flex items-center gap-3 p-3 rounded-xl bg-brand-bg border border-brand-border hover:border-brand-primary hover:bg-brand-primary/10 transition-all text-left group">
+                                    <i data-lucide="image" class="w-4 h-4 text-brand-primary group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-xs font-semibold text-zinc-300 group-hover:text-white">Prompt Gambar Poster</span>
+                                </button>
+                                <button onclick="executeActionAI('voice')" class="flex items-center gap-3 p-3 rounded-xl bg-brand-bg border border-brand-border hover:border-brand-primary hover:bg-brand-primary/10 transition-all text-left group">
+                                    <i data-lucide="mic" class="w-4 h-4 text-rose-400 group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-xs font-semibold text-zinc-300 group-hover:text-white">Prompt Pengisi Suara</span>
+                                </button>
+                                <button onclick="executeActionAI('music')" class="flex items-center gap-3 p-3 rounded-xl bg-brand-bg border border-brand-border hover:border-brand-primary hover:bg-brand-primary/10 transition-all text-left group">
+                                    <i data-lucide="music" class="w-4 h-4 text-cyan-400 group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-xs font-semibold text-zinc-300 group-hover:text-white">Prompt Musik & Efek</span>
+                                </button>
+                                <button onclick="executeActionAI('seo')" class="flex items-center gap-3 p-3 rounded-xl bg-brand-bg border border-brand-border hover:border-brand-primary hover:bg-brand-primary/10 transition-all text-left group">
+                                    <i data-lucide="globe" class="w-4 h-4 text-green-400 group-hover:scale-110 transition-transform"></i>
+                                    <span class="text-xs font-semibold text-zinc-300 group-hover:text-white">SEO & Meta YouTube</span>
+                                </button>
+                            </div>
+                            
+                            <!-- Area Prompt Khusus -->
+                            <div id="actionPromptArea" class="hidden mt-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span id="actionPromptTitle" class="text-xs font-bold text-brand-primary uppercase tracking-wider">Prompt Lanjutan</span>
+                                </div>
+                                <textarea id="actionPromptText" class="w-full h-32 bg-brand-bg border border-brand-border rounded-xl p-3 text-xs text-zinc-300 font-mono resize-none focus:outline-none custom-scrollbar" readonly></textarea>
+                                <button onclick="copyActionPrompt()" class="mt-2 w-full bg-brand-surface border border-brand-border hover:border-zinc-500 text-white px-4 py-2 rounded-lg font-bold text-xs transition-all flex items-center justify-center gap-2">
+                                    <i data-lucide="copy" class="w-4 h-4"></i> Salin Prompt Ini ke ChatGPT
+                                </button>
+                                
+                                <div class="mt-6 border-t border-brand-border pt-4">
+                                    <p class="text-[11px] text-brand-muted mb-2 font-medium">Paste naskah balasan ChatGPT di bawah ini agar aplikasi bisa mensinkronisasi progres cerita:</p>
+                                    <textarea id="manualResponseInput" class="w-full h-24 bg-brand-bg border border-brand-border rounded-xl p-3 text-xs text-zinc-300 resize-none focus:outline-none focus:border-emerald-500/50 mb-2" placeholder="Paste balasan ChatGPT di sini..."></textarea>
+                                    <button onclick="syncManualResponse()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg font-bold text-xs transition-all flex items-center justify-center gap-2">
+                                        <i data-lucide="refresh-cw" class="w-4 h-4"></i> Simpan & Sinkronisasi Progres
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <!-- Toast Copy -->
+                    <div id="copyToast" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-brand-primary text-white px-6 py-3 rounded-full text-sm font-bold shadow-2xl transition-all transform translate-y-10 opacity-0 pointer-events-none z-50">
+                        Naskah Berhasil Dicopy!
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    
+        <!-- PIPPIT 4-STEP PIPELINE -->
+        <div id="pippitPipelineScreen" class="hidden flex-1 flex flex-col min-h-0 bg-brand-bg overflow-hidden relative">
+            <!-- Top Navigation Tabs (Pippit Style) -->
+            <div class="h-16 border-b border-brand-border bg-brand-surface flex items-center justify-center px-6 shrink-0 z-10 relative">
+                
+                <!-- Back button to main menu -->
+                <button onclick="toggleMainMenu()" class="absolute left-6 text-zinc-400 hover:text-white transition-colors flex items-center gap-2 text-sm font-bold">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali
+                </button>
+                <div class="flex items-center gap-8">
+                    <div id="tab-1" onclick="pippitGoToStep(1)" class="flex items-center gap-2 text-white font-bold text-sm border-b-2 border-brand-primary pb-5 pt-5 cursor-pointer">
+                        <span class="w-5 h-5 rounded-full bg-brand-primary text-black flex items-center justify-center text-[10px]">1</span> Naskah
+                    </div>
+                    <div id="tab-2" onclick="pippitGoToStep(2)" class="flex items-center gap-2 text-zinc-500 font-bold text-sm pb-5 pt-5 cursor-pointer">
+                        <span class="w-5 h-5 rounded-full bg-zinc-800 flex items-center justify-center text-[10px]">2</span> Aset produksi
+                    </div>
+                    <div id="tab-3" onclick="pippitGoToStep(3)" class="flex items-center gap-2 text-zinc-500 font-bold text-sm pb-5 pt-5 cursor-pointer">
+                        <span class="w-5 h-5 rounded-full bg-zinc-800 flex items-center justify-center text-[10px]">3</span> Episode
+                    </div>
+                    <div id="tab-4" onclick="pippitGoToStep(4)" class="flex items-center gap-2 text-zinc-500 font-bold text-sm pb-5 pt-5 cursor-pointer">
+                        <span class="w-5 h-5 rounded-full bg-zinc-800 flex items-center justify-center text-[10px]">4</span> Kanvas
+                    </div>
+                </div>
+                <!-- Action Buttons (Right) -->
+                <div id="pipelineActionButtons" class="absolute right-6 flex items-center gap-3 hidden">
+                    <button onclick="saveEpisodeAndGoToManager()" class="bg-brand-primary/10 hover:bg-brand-primary/20 text-brand-primary text-sm font-bold px-4 py-2 rounded-lg transition-colors border border-brand-primary/30 flex items-center gap-2 shadow-sm"><i data-lucide="save" class="w-4 h-4"></i> <span id="saveEpisodeBtnText">Simpan Episode</span></button>
+                    <button onclick="createNewEpisode()" class="bg-brand-surface hover:bg-zinc-700 text-white text-sm font-bold px-4 py-2 rounded-lg transition-colors border border-brand-border flex items-center gap-2 shadow-sm"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Episode</button>
+                </div>
+    
+            </div>
+
+            <!-- STEP 1: NASKAH -->
+            <div id="step1-naskah" class="flex-1 flex flex-col p-6 overflow-hidden">
+                <div class="flex-1 bg-brand-surface border border-brand-border rounded-xl p-6 flex flex-col">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="file-text" class="w-5 h-5 text-brand-primary"></i>
+                        <h3 class="text-white font-bold">Unggah Naskah Cerita</h3>
+                    </div>
+                    <textarea id="pippitScriptInput" class="flex-1 bg-brand-bg border border-brand-border rounded-xl p-4 text-sm text-zinc-300 resize-none focus:border-brand-primary outline-none custom-scrollbar" placeholder="Paste naskah cerita lengkap Anda di sini... (Minimal berisi deskripsi karakter, lokasi, dan adegan)"></textarea>
+                    
+                    <div class="mt-6 flex justify-between items-center">
+                        <p class="text-xs text-zinc-500">Sistem akan mengekstrak karakter & lokasi secara otomatis menggunakan Agnes AI.</p>
+                        <button onclick="pippitAnalyzeScript()" id="btnAnalyzeScript" class="bg-brand-primary hover:bg-brand-primary/80 text-black px-8 py-3 rounded-xl font-bold transition-all flex items-center gap-2 shadow-lg shadow-brand-primary/20">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i> Analisis Naskah
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: ASET PRODUKSI -->
+            <div id="step2-aset" class="hidden flex-1 flex flex-col p-6 overflow-hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-1">Aset Produksi Terdeteksi</h3>
+                        <p class="text-sm text-zinc-400">Hasilkan tampilan visual untuk aset sebelum membuat klip adegan.</p>
+                    </div>
+                    <button onclick="pippitGoToStep(3)" class="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2.5 rounded-xl font-bold transition-all shadow-lg flex items-center gap-2">
+                        Lanjutkan ke Episode <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="flex-1 overflow-y-auto custom-scrollbar pr-2 pb-10 space-y-8">
+                    <div>
+                        <h4 class="text-brand-primary font-bold flex items-center gap-2 mb-4 border-b border-brand-border pb-2"><i data-lucide="users" class="w-4 h-4"></i> Karakter Utama</h4>
+                        <div id="pippitCharacterGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+                    </div>
+                    <div>
+                        <h4 class="text-brand-primary font-bold flex items-center gap-2 mb-4 border-b border-brand-border pb-2"><i data-lucide="map-pin" class="w-4 h-4"></i> Lokasi Utama</h4>
+                        <div id="pippitLocationGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: EPISODE (SHOOTING SCRIPT) -->
+            <div id="step3-episode" class="hidden flex-1 flex flex-col p-6 overflow-hidden items-center justify-center">
+                <div class="w-full max-w-2xl bg-brand-surface border border-brand-border rounded-2xl p-8 text-center flex flex-col items-center">
+                    <div class="w-20 h-20 bg-emerald-500/10 rounded-full flex items-center justify-center mb-6 border border-emerald-500/20">
+                        <i data-lucide="check-circle-2" class="w-10 h-10 text-emerald-400"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white mb-2">Aset Produksi Siap!</h2>
+                    <p class="text-zinc-400 mb-8" id="pippitAnalysisSummary">Kami telah menyimpan Karakter dan Lokasi untuk konsistensi visual.</p>
+                    
+                    <div class="bg-brand-bg border border-brand-border p-6 rounded-xl w-full text-left mb-8 shadow-inner">
+                        <h4 class="text-brand-primary font-bold text-sm mb-2"><i data-lucide="info" class="w-4 h-4 inline mr-1"></i> Langkah Selanjutnya</h4>
+                        <p class="text-sm text-zinc-300 leading-relaxed">Sistem sekarang akan memecah naskah Anda menjadi <strong class="text-white">Naskah Pengambilan Gambar (Shooting Script)</strong> per-adegan secara otomatis. Durasi per klip akan disesuaikan maksimal 10 detik.</p>
+                    </div>
+
+                    <button onclick="pippitGenerateShootingScript()" id="btnGenerateShootingScript" class="bg-brand-primary hover:bg-brand-primary/80 text-black px-8 py-4 rounded-xl font-bold text-lg transition-all flex items-center gap-3 shadow-[0_0_30px_rgba(var(--brand-primary-rgb),0.3)]">
+                        <i data-lucide="clapperboard" class="w-6 h-6"></i> Hasilkan Naskah Pengambilan Gambar
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 4: KANVAS (STORYBOARD EDITOR) -->
+            <div id="step4-kanvas" class="hidden flex-1 flex flex-col min-h-0 bg-brand-bg relative">
+                <!-- Injected via renderKanvasPippit -->
+            </div>
+        </div>
+
+    
+    <!-- EPISODE MANAGER DASHBOARD -->
+    <div id="episodeManagerView" class="hidden w-full h-full bg-brand-bg flex-col relative z-20 overflow-y-auto">
+        <div class="p-8 pb-0 max-w-7xl mx-auto w-full">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h1 class="text-3xl font-black text-white mb-2">Manajer Episode</h1>
+                    <p class="text-zinc-400">Kelola dan edit seluruh episode untuk proyek ini.</p>
+                </div>
+                <button onclick="createNewEpisode()" class="bg-brand-primary hover:bg-brand-primary/80 text-black font-bold px-6 py-3 rounded-xl flex items-center gap-2 shadow-lg shadow-brand-primary/20 transition-all">
+                    <i data-lucide="plus" class="w-5 h-5"></i> Tambah Episode Baru
+                </button>
+            </div>
+            
+            <div id="episodeGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-20">
+                <!-- Cards injected via JS -->
+            </div>
+        </div>
+    </div>
+    
+</main>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="fixed inset-0 z-50 hidden flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeHistoryModal()"></div>
+        <div class="relative w-full max-w-2xl bg-brand-surface border border-brand-border rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
+            <div class="p-6 border-b border-brand-border flex items-center justify-between bg-brand-bg">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-primary/20 flex items-center justify-center">
+                        <i data-lucide="history" class="w-5 h-5 text-brand-primary"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-white font-bold text-lg">Riwayat Drama AI</h2>
+                        <p class="text-xs text-brand-muted">Lanjutkan proyek drama yang pernah Anda buat</p>
+                    </div>
+                </div>
+                <button onclick="closeHistoryModal()" class="text-brand-muted hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto custom-scrollbar flex-1 bg-brand-surface">
+                <div id="historyList" class="space-y-3">
+                    <!-- History items will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        const fetchWithTimeout = async (url, options = {}) => {
+            const timeout = 180000;
+            const controller = new AbortController();
+            const id = setTimeout(() => controller.abort(), timeout);
+            try {
+                const response = await fetch(url, { ...options, signal: controller.signal });
+                clearTimeout(id);
+                return response;
+            } catch (err) {
+                clearTimeout(id);
+                if (err.name === 'AbortError') {
+                    throw new Error('Koneksi ke API terputus (Timeout 3 menit). Server API mungkin sedang sibuk atau mati.');
+                }
+                throw err;
+            }
+        };
+
+        lucide.createIcons();
+        
+        let chatHistory = [];
+        let currentEpisode = 1;
+        let cDramaCurrentId = null;
+
+        // --- Persistence Logic ---
+        function getProjects() {
+            return JSON.parse(localStorage.getItem('cDramaProjects') || '[]');
+        }
+
+        function saveCurrentProject() {
+            if (!cDramaCurrentId) return;
+            const projects = getProjects();
+            const existingIndex = projects.findIndex(p => p.id === cDramaCurrentId);
+            
+            const judul = document.getElementById('outputTitleDisplay').innerText;
+            const htmlContent = document.getElementById('aiContentOutput').innerHTML;
+            
+            const projectData = {
+                id: cDramaCurrentId,
+                title: judul !== "Hasil Cerita" ? judul : `Drama ${new Date().toLocaleDateString()}`,
+                date: new Date().toISOString(),
+                currentEpisode: currentEpisode,
+                chatHistory: chatHistory,
+                htmlContent: htmlContent
+            };
+
+            if (existingIndex >= 0) {
+                projects[existingIndex] = projectData;
+            } else {
+                projects.unshift(projectData); // Add to top
+            }
+            
+            localStorage.setItem('cDramaProjects', JSON.stringify(projects));
+            localStorage.setItem('cDramaLastActiveId', cDramaCurrentId);
+        }
+
+        function loadProject(id) {
+            const projects = getProjects();
+            const project = projects.find(p => p.id === id);
+            if (!project) return;
+            
+            cDramaCurrentId = project.id;
+            currentEpisode = project.currentEpisode;
+            chatHistory = project.chatHistory;
+            
+            localStorage.setItem('cDramaLastActiveId', cDramaCurrentId);
+            
+            document.getElementById('outputTitleDisplay').innerText = project.title;
+            document.getElementById('aiContentOutput').innerHTML = project.htmlContent;
+            
+            // Switch UI state
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('resultState').classList.remove('hidden');
+            document.getElementById('resultState').classList.add('flex');
+            toggleViewMode('text');
+            document.getElementById('actionGeneratorModule').classList.remove('hidden');
+            document.getElementById('actionPromptArea').classList.add('hidden');
+            
+            closeHistoryModal();
+            
+            // Restore scroll position
+            const outputDiv = document.getElementById('aiContentOutput');
+            setTimeout(() => {
+                outputDiv.parentElement.scrollTop = outputDiv.parentElement.scrollHeight;
+            }, 100);
+        }
+
+        function deleteProject(id, event) {
+            event.stopPropagation();
+            if(!confirm("Yakin ingin menghapus riwayat drama ini?")) return;
+            let projects = getProjects();
+            projects = projects.filter(p => p.id !== id);
+            localStorage.setItem('cDramaProjects', JSON.stringify(projects));
+            if (cDramaCurrentId === id) {
+                localStorage.removeItem('cDramaLastActiveId');
+                window.location.reload();
+            } else {
+                openHistoryModal(); 
+            }
+        }
+
+        function openHistoryModal() {
+            const projects = getProjects();
+            const list = document.getElementById('historyList');
+            list.innerHTML = '';
+            
+            if (projects.length === 0) {
+                list.innerHTML = `<div class="text-center py-10 text-brand-muted"><i data-lucide="inbox" class="w-12 h-12 mx-auto mb-3 opacity-50"></i><p>Belum ada riwayat drama.</p></div>`;
+            } else {
+                projects.forEach(p => {
+                    const dateObj = new Date(p.date);
+                    const isCurrent = p.id === cDramaCurrentId;
+                    list.innerHTML += `
+                        <div onclick="loadProject('${p.id}')" class="group flex items-center justify-between p-4 rounded-xl border border-brand-border bg-brand-bg hover:border-brand-primary hover:bg-brand-primary/10 transition-all cursor-pointer mb-2">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-brand-surface flex items-center justify-center border border-brand-border">
+                                    <i data-lucide="film" class="w-5 h-5 text-zinc-400 group-hover:text-brand-primary"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-white font-bold text-sm flex items-center gap-2">
+                                        ${p.title} 
+                                        ${isCurrent ? '<span class="bg-brand-primary text-white text-[9px] px-2 py-0.5 rounded-full uppercase tracking-wider">Aktif</span>' : ''}
+                                    </h3>
+                                    <p class="text-xs text-brand-muted mt-0.5">${dateObj.toLocaleString()} &bull; Sampai Ep ${p.currentEpisode}</p>
+                                </div>
+                            </div>
+                            <button onclick="deleteProject('${p.id}', event)" class="w-8 h-8 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white flex items-center justify-center transition-colors">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+            }
+            lucide.createIcons();
+            document.getElementById('historyModal').classList.remove('hidden');
+        }
+
+        function closeHistoryModal() {
+            document.getElementById('historyModal').classList.add('hidden');
+        }
+
+        function startNewProject() {
+            if(!confirm("Yakin ingin mereset semuanya? Ini akan menghapus semua episode dan karakter!")) return;
+            localStorage.removeItem('pippitAssets');
+            localStorage.removeItem('pippitEpisodes');
+            localStorage.removeItem('currentEpisodeId');
+            location.reload();
+            return; // Exit original function
+            
+            cDramaCurrentId = null;
+            chatHistory = [];
+            currentEpisode = 1;
+            localStorage.removeItem('cDramaLastActiveId');
+            
+            // Switch UI state
+            document.getElementById('resultState').classList.add('hidden');
+            document.getElementById('resultState').classList.remove('flex');
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('emptyState').classList.remove('hidden');
+            document.getElementById('emptyState').classList.add('flex');
+            
+            // Reset right panel content
+            document.getElementById('aiContentOutput').innerHTML = '';
+            document.getElementById('outputTitleDisplay').innerText = 'Hasil Cerita';
+            document.getElementById('actionGeneratorModule').classList.add('hidden');
+            document.getElementById('actionPromptArea').classList.add('hidden');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const projects = getProjects();
+            if (projects.length > 0) {
+                const lastActiveId = localStorage.getItem('cDramaLastActiveId');
+                const projectToLoad = projects.find(p => p.id === lastActiveId) || projects[0];
+                loadProject(projectToLoad.id);
+            }
+        });
+        const genres = [
+            "Romansa", "CEO", "Balas Dendam", "Pelakor", "Perselingkuhan", 
+            "Penderitaan (Angst)", "Keluarga Kaya", "Pernikahan Kontrak", "Konflik Mertua", 
+            "Perebutan Harta", "Anak Rahasia", "Benci Jadi Cinta", "Sahabat Jadi Cinta",
+            "Cinta Beda Kasta", "Cinta Beda Agama", "Religi/Islami", "Mafia/Gangster", 
+            "Anak Sekolah/Teen Fiction", "Komedi Romantis", "Medis/Dokter", 
+            "Industri Hiburan/Artis", "Psikopat/Thriller", "Horor/Misteri", 
+            "Reinkarnasi/Isekai", "Pertukaran Identitas", "Identitas Tersembunyi", "Menyamar Jadi Miskin",
+            "Amnesia", "Cinta Rahasia", "Kawin Lari", "Suami KDRT", "Sugar Daddy", "Perjodohan",
+            "Wuxia/Kerajaan Kuno", "Xianxia/Dewa-Dewi", "Aksi/Pertarungan", "Sihir/Fantasi Epik"
+        ];
+        let selectedGenres = new Set(["Romansa", "CEO", "Balas Dendam", "Pelakor"]);
+
+        function renderGenres() {
+            const container = document.getElementById('genreContainer');
+            container.innerHTML = '';
+            genres.forEach(genre => {
+                const isActive = selectedGenres.has(genre);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `genre-pill text-xs px-3 py-1.5 rounded-lg border transition-all duration-200 ${
+                    isActive ? 'bg-brand-primary/20 border-brand-primary text-brand-primary font-medium' : 'bg-brand-surface border-brand-border text-brand-muted hover:border-zinc-500'
+                }`;
+                btn.innerText = genre;
+                btn.onclick = () => {
+                    isActive ? selectedGenres.delete(genre) : selectedGenres.add(genre);
+                    renderGenres();
+                };
+                container.appendChild(btn);
+            });
+        }
+        renderGenres();
+
+        // Toggle UI based on Format Konten
+        document.getElementById('formatKonten').addEventListener('change', function(e) {
+            const epsContainer = document.getElementById('jumlahEpisodeContainer');
+            if (e.target.value === 'pendek') {
+                epsContainer.style.display = 'none';
+            } else {
+                epsContainer.style.display = 'block';
+            }
+        });
+
+        // Load saved API key or use pre-filled one
+        const userProvidedKey = "sk-TuiYHIHwdLzC0fwJf0a8TfVzWzWjr2tebkuCclKRcc2aI3E2";
+        if(localStorage.getItem('agnesApiKey')) {
+            document.getElementById('agnesApiKey').value = localStorage.getItem('agnesApiKey');
+        } else {
+            document.getElementById('agnesApiKey').value = userProvidedKey;
+        }
+
+        async function generateStoryDirectly() {
+            const apiKey = document.getElementById('agnesApiKey').value.trim();
+            if(!apiKey) {
+                alert("Harap masukkan Agnes API Key terlebih dahulu di panel kiri bawah!");
+                document.getElementById('agnesApiKey').focus();
+                return;
+            }
+            const judul = document.getElementById('judulInput').value.trim();
+            const formatKonten = document.getElementById('formatKonten').value;
+            const tokohW = document.getElementById('tokohWanita').value;
+            const tokohP = document.getElementById('tokohPria').value;
+            const konflik = document.getElementById('konflikUtama').value;
+            const ending = document.getElementById('endingStyle').value;
+            const eps = formatKonten === 'pendek' ? '1' : document.getElementById('jumlahEpisode').value;
+            const style = document.getElementById('gayaCerita').value;
+            const twist = document.getElementById('plotTwist').value;
+            const bahasa = document.getElementById('bahasaOutput').value;
+            const genreStr = Array.from(selectedGenres).join(", ");
+            
+            // Save API key
+            localStorage.setItem('agnesApiKey', apiKey);
+
+            document.getElementById('outputTitleDisplay').innerText = judul || "Hasil Cerita";
+
+            // Switch UI to loading
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('resultState').classList.add('hidden');
+            document.getElementById('loadingState').classList.remove('hidden');
+            document.getElementById('loadingState').classList.add('flex');
+            
+            const btnGenerate = document.getElementById('btnGenerate');
+            btnGenerate.disabled = true;
+            btnGenerate.classList.add('opacity-50');
+
+            let pacingInstruction = "";
+            if(formatKonten === 'pendek') {
+                pacingInstruction = `PENTING SANGAT: Ini adalah KONTEN VIDEO PENDEK (Durasi 1 Menitan). 
+TIDAK ADA waktu untuk perkenalan atau basa-basi. ADEGAN 1 HARUS LANGSUNG MASUK KE KLIMAKS ATAU KONFLIK UTAMA YANG PALING TEGANG. 
+Naskah harus sangat padat, cepat, dan penuh emosi. Jadikan ini sebagai 1 Episode utuh yang tuntas atau gantung (cliffhanger) yang luar biasa epik.`;
+            } else {
+                pacingInstruction = `PENTING: Bangun cerita ini secara bertahap (Slow Burn) namun tetap menarik.`;
+            }
+
+            const systemPrompt = `Anda adalah seorang Penulis Naskah dan Sutradara Ahli untuk Micro-Drama Vertikal Tiongkok (C-Drama) yang sangat viral di Douyin/TikTok.
+Tugas Anda adalah membuat naskah, draf karakter, outline, dan FULL SCRIPT untuk Video AI (Kling/Sora/Hailuo) sebanyak ${eps} episode secara berurutan.
+
+PARAMETER CERITA:
+- Judul: ${judul || 'Pilih otomatis judul yang dramatis'}
+- Genre: ${genreStr}
+- Tokoh Wanita: ${tokohW}
+- Tokoh Pria: ${tokohP}
+- Konflik: ${konflik}
+- Gaya Cerita: ${style}
+- Plot Twist: ${twist}
+
+${pacingInstruction}
+
+FORMAT KELUARAN YANG WAJIB ANDA BERIKAN DALAM BAHASA ${bahasa.toUpperCase()}:
+
+📖 JUDUL CERITA
+${judul || '(Tuliskan judul dramatis)'}
+
+🪝 HOOK PEMBUKA
+(Tuliskan 1-2 kalimat pengantar atau narasi pembuka yang menggugah rasa penasaran penonton di detik-detik pertama)
+
+📖 SINOPSIS CERITA
+(Jelaskan sinopsis cerita secara mendetail, ceritakan latar belakang tokoh utama, masalah utamanya, dan juga Plot Twist yang ada di akhir cerita)
+
+💡 TEMA CERITA
+(Sebutkan 3-5 tema utama dari cerita ini dan jelaskan singkat, misal: "Balas Dendam: Menjelaskan bagaimana karakter...")
+
+👥 DRAF KARAKTER UTAMA
+(Untuk setiap karakter penting, gunakan format satu paragraf panjang seperti ini):
+Nama: [Nama] Latar Belakang: [Latar Belakang Karakter] Deskripsi Fisik: [Wajah, rambut, dan gaya berpakaian khasnya]
+
+⚔️ KONFLIK & DINAMIKA HUBUNGAN
+Konflik Utama: (Jelaskan secara mendetail apa konflik yang terjadi)
+(Jelaskan juga dinamika antar karakter dalam daftar panjang)
+
+🎨 PROMPT GENERATOR GAMBAR (MANUAL)
+(Buatkan daftar prompt teks siap pakai dalam bahasa Inggris yang SANGAT DETAIL untuk digunakan pengguna pada Midjourney/DALL-E/Dola AI guna membuat gambar aset secara manual. 
+SANGAT PENTING: Anda WAJIB membuatkan prompt untuk SEMUA karakter, SETIAP LOKASI UNIK (gabungkan jika lokasinya sama, namun pastikan semua latar tempat yang berbeda terdata!), dan SEMUA ASET PENTING UNIK. Jangan ada yang terlewat!).
+- Prompt Karakter 1: "Character design reference sheet of [Name], a [Age]-year-old Asian... wearing [clothes]. Showing 3 views side-by-side of EXACTLY THE SAME PERSON wearing EXACTLY THE SAME CLOTHING in all views: close-up face portrait, full body front view, and full body back view. 100% highly consistent clothing. Plain white studio background, 8k resolution, photorealistic."
+- (Lanjutkan membuat Prompt Karakter 2, 3, 4, dst SESUAI JUMLAH KARAKTER)
+- Prompt Lokasi 1 (Nama Lokasi - Siang/Malam): "A wide establishing shot of [Location Name] during [DAY/NIGHT/SUNSET]... There is a floating text overlay in the corner of the screen that reads '[LOCATION NAME]'. Cinematic lighting, 8k."
+- (Lanjutkan membuat Prompt Lokasi 2, 3, 4, 5, dst UNTUK SETIAP LOKASI UNIK YANG MUNCUL DI NASKAH, WAJIB TULISKAN SIANG/MALAM-NYA)
+- Prompt Aset Penting 1 (Nama Aset): "Close up macro shot of a [Asset Name]... There is a floating text overlay in the corner that reads '[NAME]'. Highly detailed."
+- (Lanjutkan membuat Prompt Aset Penting lainnya untuk SETIAP BARANG PENTING)
+
+📋 OUTLINE EPISODE UTAMA
+Jumlah Episode: ${eps}
+Episode 1: [Judul Episode 1]
+(Tulis 2-3 baris poin ringkasan adegan di episode ini)
+Episode 2: [Judul Episode 2]
+(Tulis 2-3 baris poin ringkasan adegan di episode ini)
+*(Lanjutkan list outline ini sampai episode ${eps} secara urut)*
+
+[START SCRIPT]
+
+(Tuliskan profil karakter sebagai aksi di baris teratas Naskah agar AI gambar mengenali karakter dengan latar bersih. WAJIB tambahkan instruksi tulisan teks nama mereka)
+NAMA TOKOH 1 (Usia), wajah [deskripsi wajah], rambut [deskripsi rambut], memakai [pakaian khas]. Berdiri tegak menghadap kamera dengan LATAR BELAKANG STUDIO PUTIH POLOS (Plain white studio background). Terdapat teks tulisan tebal "[NAMA TOKOH 1]" melayang di sebelahnya.
+NAMA TOKOH 2 (Usia), wajah [deskripsi wajah], memakai [pakaian khas]. Berdiri tegak menghadap kamera dengan LATAR BELAKANG STUDIO PUTIH POLOS (Plain white studio background). Terdapat teks tulisan tebal "[NAMA TOKOH 2]" melayang di sebelahnya.
+
+INT. NAMA LOKASI - WAKTU
+(ATURAN EMAS: 1 Klip/Scene HANYA BOLEH berisi maksimal 2-3 dialog pendek. Setelah itu WAJIB ganti shot/kamera dengan membuat judul scene baru INT/EXT. Jangan panjang-panjang di satu scene!)
+
+Karakter di adegan: (Sebutkan karakter yang muncul, misal: Su Lin, Lu Chen. Jelaskan di detik ke berapa mereka muncul jika tidak bersamaan)
+Visual adegan: (Tuliskan prompt AI Video yang SANGAT DETAIL. WAJIB sisipkan instruksi agar ada TEKS NAMA di dalam videonya. Misal: "0:00 Su Lin memakai name tag bertuliskan 'SU LIN' mengambil gelas kaca. 0:03 Lu Chen masuk dari pintu kanan, terdapat plang bertuliskan 'RUANG TAMU' di dinding.")
+
+Tulis paragraf aksi murni di sini. Deskripsikan suasana ruangan dan apa yang dilakukan karakter secara natural.
+
+NAMA TOKOH 1
+(Keterangan emosi/nada)
+Tulis dialog di sini tanpa tanda kutip.
+
+NAMA TOKOH 2
+(Keterangan emosi)
+Tulis balasan di sini.
+
+Tulis paragraf aksi reaksi atau transisi di sini. Jangan gunakan kode apapun.
+
+INT. NAMA LOKASI 2 - WAKTU
+
+Tulis paragraf aksi adegan kedua di sini. Terus gunakan format Fountain murni tanpa kode apapun.
+
+NAMA TOKOH 1
+(Emosi)
+Dialog selanjutnya...
+
+(ATURAN SANGAT PENTING: Karena ini adalah naskah untuk Video AI, SETIAP KLIP/SHOT HANYA BOLEH BERDURASI MAKSIMAL 5-10 DETIK! Oleh karena itu, Anda WAJIB memecah naskah menjadi BANYAK SCENE (INT/EXT). Setiap kali kamera pindah angle, karakter berganti pose dominan, atau scene butuh nuansa baru, BUATLAH HEADING SCENE BARU (INT/EXT) meskipun lokasinya sama. ATURAN MUTLAK: SETIAP 2-3 KALI DIALOG BERBALASAN, ANDA WAJIB MEMBUAT HEADING SCENE BARU (INT/EXT)! Jangan biarkan satu klip berlangsung lama tanpa pergantian shot kamera. Pecah 1 episode panjang menjadi 10 hingga 20 klip/scene pendek-pendek agar video sangat dinamis. Teruskan format FOUNTAIN MURNI ini secara berurutan. INGAT: Judul scene HANYA boleh diawali dengan kata INT. atau EXT. JANGAN BUAT EPISODE 2 DULU, berhenti di cliffhanger Episode 1.)
+
+Langsung mulai hasilkan Outline dan Naskah Episode 1 sekarang dengan kualitas setara produksi studio profesional!`;
+
+            currentEpisode = 1;
+            cDramaCurrentId = Date.now().toString(); // Create New Project ID
+            chatHistory = [
+                { role: "user", parts: [{ text: systemPrompt }] }
+            ];
+
+            try {
+                
+                let resultText = "";
+                if (apiKey.startsWith('AIzaSy')) {
+                    const response = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: systemPrompt }] }],
+                            generationConfig: { temperature: 0.7 }
+                        })
+                    });
+                    const data = await response.json();
+                    if (!response.ok) throw new Error(data.error?.message || 'Gemini API Error');
+                    resultText = data.candidates[0].content.parts[0].text;
+                } else {
+                    const response = await fetchWithTimeout('https://apihub.agnes-ai.com/v1/chat/completions', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+                        body: JSON.stringify({
+                            model: 'agnes-3.0-flash',
+                            messages: [{role: 'user', content: systemPrompt}],
+                            temperature: 0.7
+                        })
+                    });
+                    const data = await response.json();
+                    if (!response.ok) throw new Error(data.error?.message || 'Agnes API Error');
+                    resultText = data.choices[0].message.content;
+                }
+    
+                
+                // Add model response to history
+                chatHistory.push({ role: "model", parts: [{ text: resultText }] });
+                
+                // Parse markdown to HTML
+                document.getElementById('aiContentOutput').innerHTML = marked.parse(resultText);
+                
+                // Show result
+                document.getElementById('loadingState').classList.add('hidden');
+                document.getElementById('emptyState').classList.add('hidden');
+                document.getElementById('resultState').classList.remove('hidden');
+                document.getElementById('resultState').classList.add('flex');
+                toggleViewMode('text');
+                
+                // Tampilkan Action Module
+                document.getElementById('actionGeneratorModule').classList.remove('hidden');
+                document.getElementById('actionPromptArea').classList.add('hidden');
+                
+                // Simpan Proyek ke History
+                saveCurrentProject();
+
+            } catch (error) {
+                console.error(error);
+                alert("Gagal membuat naskah otomatis. Alasan: " + error.message + "\n\nBeralih ke mode manual...");
+                pendingManualAction = { type: 'main_story', title: judul || 'Hasil Cerita', prompt: systemPrompt };
+                
+                document.getElementById('outputTitleDisplay').innerText = "Mega Prompt (Manual Fallback)";
+                document.getElementById('loadingState').classList.add('hidden');
+                document.getElementById('emptyState').classList.add('hidden');
+                document.getElementById('resultState').classList.remove('hidden');
+                document.getElementById('resultState').classList.add('flex');
+                toggleViewMode('text');
+                
+                document.getElementById('aiContentOutput').innerHTML = `
+                    <div class="mb-4 text-emerald-400 font-bold text-sm"><i data-lucide="info" class="inline w-4 h-4 mr-1"></i> Mode Manual (Fallback) Aktif.</div>
+                    <p class="text-xs text-zinc-400">Silakan copy prompt di bawah ini, paste ke ChatGPT/Claude, lalu masukkan balasannya ke kotak sinkronisasi untuk melanjutkan & mengaktifkan Storyboard.</p>
+                `;
+                
+                document.getElementById('actionGeneratorModule').classList.remove('hidden');
+                document.getElementById('actionPromptArea').classList.remove('hidden');
+                
+                document.getElementById('actionPromptTitle').innerText = "Mega Prompt (Konteks & Episode 1)";
+                document.getElementById('actionPromptText').value = systemPrompt;
+                document.getElementById('actionPromptText').classList.remove('h-32');
+                document.getElementById('actionPromptText').classList.add('h-64');
+                lucide.createIcons();
+                
+                alert("Gagal membuat cerita: " + err.message + "\n\nJangan khawatir, Mega Prompt telah disiapkan untuk di-copy manual ke ChatGPT!");
+            } finally {
+                btnGenerate.disabled = false;
+                btnGenerate.classList.remove('opacity-50');
+            }
+        }
+
+        function generatePromptOnly() {
+            const judul = document.getElementById('judulInput').value.trim();
+            const tokohW = document.getElementById('tokohWanita').value;
+            const tokohP = document.getElementById('tokohPria').value;
+            const konflik = document.getElementById('konflikUtama').value;
+            const ending = document.getElementById('endingStyle').value;
+            const eps = document.getElementById('jumlahEpisode').value;
+            const style = document.getElementById('gayaCerita').value;
+            const twist = document.getElementById('plotTwist').value;
+            const bahasa = document.getElementById('bahasaOutput').value;
+            const genreStr = Array.from(selectedGenres).join(", ");
+
+            const systemPrompt = `Anda adalah seorang Penulis Naskah dan Sutradara Ahli untuk Micro-Drama Vertikal Tiongkok (C-Drama) yang sangat viral di Douyin/TikTok.
+Tugas Anda adalah membuat naskah, draf karakter, outline, dan FULL SCRIPT untuk Video AI (Kling/Sora/Hailuo) sebanyak ${eps} episode secara berurutan.
+
+PARAMETER CERITA:
+- Judul: ${judul || 'Pilih otomatis judul yang dramatis'}
+- Genre: ${genreStr}
+- Tokoh Wanita: ${tokohW}
+- Tokoh Pria: ${tokohP}
+- Konflik: ${konflik}
+- Gaya Cerita: ${style}
+- Plot Twist: ${twist}
+
+FORMAT KELUARAN YANG WAJIB ANDA BERIKAN DALAM BAHASA ${bahasa.toUpperCase()}:
+
+# [Judul Cerita]
+
+## Sinopsis Inti
+(1 paragraf penjelasan cerita yang sangat menarik dengan cliffhanger kuat)
+
+## Draf Karakter Utama
+1. [Nama Karakter] (Sertakan Nama Mandarin)
+- **Umur**: ...
+- **Penampilan**: (Deskripsi fisik sangat spesifik. WAJIB sertakan terjemahan bahasa Inggris di dalam kurung untuk Prompt AI Video)
+- **Kepribadian**: ...
+- **Latar Belakang**: ...
+- **Motivasi**: ...
+- **Kelebihan**: ...
+- **Kekurangan**: ...
+
+## Konflik & Dinamika Hubungan
+- **Konflik Utama**: (Jelaskan konflik utamanya)
+- **Internal [Nama Tokoh 1]**: (Konflik batin)
+- **Internal [Nama Tokoh 2]**: (Konflik batin)
+- **Bagan Hubungan Antar Karakter**: (Gunakan format teks panah, misal: A --> |Cinta| B)
+
+## Outline Episode Utama
+Jumlah Episode: ${eps} Episode
+**Episode [Nomor]: [Judul]**
+(Deskripsikan poin plot per adegan, konflik, dan cliffhanger per episode secara singkat)
+DILARANG KERAS MENGGABUNGKAN EPISODE (misal: "Episode 4-10"). Anda WAJIB menjabarkan outline SATU PER SATU secara terpisah dari Episode 1 hingga ${eps}!
+
+## Aturan Visual & Konsistensi (KHUSUS AI VIDEO PIPPIT/KLING)
+1. **Konsistensi Karakter & Pakaian**: Wajah dan rambut HARUS selalu persis sama di setiap prompt dari Episode 1 sampai tamat (misal: "sharp jawline, fox eyes, long straight black hair"). Pakaian BOLEH berganti menyesuaikan hari/adegan (misal baju tidur vs baju kantor), TAPI dalam satu adegan yang sama pakaiannya tidak boleh berubah-ubah. Sebutkan pakaian secara persis di dalam prompt bahasa Inggris.
+2. **Detail Kamera & Aksi**: Tuliskan sudut kamera dan pencahayaan (misal: Close-up, low angle, warm cinematic lighting).
+3. **Format Prompt Video**: Setiap kali ada adegan baru atau aksi penting, Anda WAJIB memberikan satu blok Prompt Video dalam bahasa Inggris di dalam kurung siku untuk saya copy-paste ke Pippit AI/Kling. Format: [AI VIDEO PROMPT: "highly detailed cinematic shot, subject description, exact clothing, lighting, camera movement, 8k resolution, hyperrealistic"].
+4. **Adegan Aksi, Wuxia, & Efek Visual (VFX)**: Khusus adegan pertarungan, sihir, pertarungan pedang/bela diri, atau kemunculan makhluk fantasi (Naga/Monster), Anda WAJIB mendeskripsikan KOREOGRAFI PERTARUNGAN dan EFEK VISUAL secara ekstrem di prompt bahasa Inggris (Gunakan istilah teknis seperti: "epic martial arts combat choreography, slow motion dodging, glowing blue magic aura, glowing particle effects, giant golden dragon roaring, dynamic motion blur, hyper-detailed VFX").
+5. **Panduan Audio (BGM & SFX)**: Berikan instruksi musik (BGM) dan efek suara (SFX) HANYA saat ada perubahan emosi adegan atau suara benda penting (misal: tamparan, dering telepon, bantingan pintu). Gunakan format: [AUDIO CUE: BGM Musik Tegang/Sedih] atau [AUDIO CUE: SFX Suara dering telepon]. Letakkan secara strategis dan proporsional.
+
+## Naskah Lengkap & Visual (HANYA UNTUK EPISODE 1)
+
+**Episode 1: [Judul Episode Pertama]**
+
+**Ringkasan:** (1-2 kalimat ringkasan episode ini)
+
+**[ADEGAN 1]**
+**INT/EXT. NAMA LOKASI - WAKTU**
+[AI VIDEO PROMPT: "Tulis prompt bahasa Inggris di sini. WAJIB mendeskripsikan secara spesifik wajah, gaya rambut, pakaian spesifik, background, dan pergerakan kamera. Contoh: (Female lead: 25yo beautiful asian woman, long black hair, wearing a red evening gown), standing in a luxurious living room, cinematic lighting, slow pan shot, highly detailed"]
+
+(Deskripsi AKSI & KOREOGRAFI: Jelaskan secara detail cara karakter berjalan, postur tubuh, gerakan tangan, tatapan mata, dan gestur sekecil apapun yang memperkuat emosi)
+[AUDIO CUE: Sisipkan BGM/SFX di sini HANYA JIKA relevan dengan aksi/emosi adegan]
+
+NAMA KARAKTER
+> [Nada Suara & Ekspresi: Tulis instruksi SANGAT DETAIL! Misal: Suara bergetar menahan marah, tempo cepat. Mata berkaca-kaca, rahang mengeras]
+> "Dialog karakter. WAJIB SANGAT NATURAL dan PENUH EMOSI! Jangan kaku seperti robot. Gunakan jeda (...), tanda seru (!), atau huruf kapital untuk penekanan emosi (marah/nangis)."
+
+(Deskripsi aksi lanjutan...)
+[AI VIDEO PROMPT: "Tulis prompt spesifik bahasa Inggris berikutnya HANYA jika ada perubahan shot/aksi yang signifikan"]
+
+NAMA KARAKTER 2
+> Dialog balasan.
+
+(Lanjutkan format di atas hingga akhir Episode 1. Pastikan setiap pergantian scene atau transisi shot penting selalu disertai [AI VIDEO PROMPT: "..."] bahasa Inggris agar visualnya konsisten dan tidak cacat. JANGAN BUAT EPISODE 2 DULU, berhenti di cliffhanger Episode 1.)
+
+Langsung mulai hasilkan Outline dan Naskah Episode 1 sekarang dengan kualitas setara produksi studio profesional!`;
+
+            // Inisialisasi state agar bisa disync
+            cDramaCurrentId = Date.now().toString();
+            currentEpisode = 1;
+            chatHistory = [];
+            pendingManualAction = { type: 'main_story', title: judul || 'Hasil Cerita', prompt: systemPrompt };
+
+            // Tampilkan ke layar dalam textarea untuk dicopy
+            document.getElementById('outputTitleDisplay').innerText = "Mega Prompt (Manual)";
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('emptyState').classList.add('hidden');
+            document.getElementById('resultState').classList.remove('hidden');
+            document.getElementById('resultState').classList.add('flex');
+            toggleViewMode('text');
+            
+            document.getElementById('aiContentOutput').innerHTML = `
+                <div class="mb-4 text-emerald-400 font-bold text-sm"><i data-lucide="info" class="inline w-4 h-4 mr-1"></i> Mode Manual Aktif.</div>
+                <p class="text-xs text-zinc-400">Silakan copy prompt di bawah ini, paste ke ChatGPT/Claude, lalu masukkan balasannya ke kotak sinkronisasi untuk melanjutkan & mengaktifkan Storyboard.</p>
+            `;
+            
+            // Tampilkan Action Module & Prompt Area
+            document.getElementById('actionGeneratorModule').classList.remove('hidden');
+            document.getElementById('actionPromptArea').classList.remove('hidden');
+            
+            const titleEl = document.getElementById('actionPromptTitle');
+            const textEl = document.getElementById('actionPromptText');
+            
+            titleEl.innerText = "Mega Prompt (Konteks & Episode 1)";
+            textEl.value = systemPrompt;
+            textEl.classList.remove('h-32');
+            textEl.classList.add('h-64');
+            lucide.createIcons();
+            
+            // Auto copy
+            textEl.select();
+            document.execCommand('copy');
+            
+            const toast = document.getElementById('copyToast');
+            toast.innerText = "Mega Prompt Berhasil Dicopy!";
+            toast.classList.remove('translate-y-10', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+            }, 2500);
+        }
+
+        let pendingManualAction = null;
+
+        function copyActionPrompt() {
+            const text = document.getElementById('actionPromptText');
+            text.select();
+            document.execCommand('copy');
+            const toast = document.getElementById('copyToast');
+            toast.innerText = "Action Prompt Berhasil Dicopy!";
+            toast.classList.remove('translate-y-10', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+            }, 2500);
+        }
+
+        function syncManualResponse() {
+            const responseText = document.getElementById('manualResponseInput').value.trim();
+            if(!responseText) return alert("Harap paste hasil naskah dari ChatGPT terlebih dahulu!");
+            if(!pendingManualAction) return;
+
+            if (pendingManualAction.type === 'next_episode') {
+                currentEpisode++; // Restore the increment
+            }
+
+            // Restore the history flow
+            chatHistory.push({ role: "user", parts: [{ text: pendingManualAction.prompt }] });
+            chatHistory.push({ role: "model", parts: [{ text: responseText }] });
+
+            const outputDiv = document.getElementById('aiContentOutput');
+            
+            if (pendingManualAction.type === 'main_story') {
+                outputDiv.innerHTML = marked.parse(responseText);
+                document.getElementById('outputTitleDisplay').innerText = pendingManualAction.title;
+            } else {
+                outputDiv.innerHTML += `
+                    <div class="mt-8 pt-8 border-t border-brand-border/50">
+                        <div class="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full inline-block mb-4">
+                            Action Result: ${pendingManualAction.title.toUpperCase()} (MANUAL SYNC)
+                        </div>
+                        ${marked.parse(responseText)}
+                    </div>
+                `;
+            }
+            
+            outputDiv.parentElement.scrollTop = outputDiv.parentElement.scrollHeight;
+            
+            saveCurrentProject();
+
+            // Reset
+            document.getElementById('actionPromptArea').classList.add('hidden');
+            document.getElementById('manualResponseInput').value = "";
+            pendingManualAction = null;
+            
+            alert("Sinkronisasi berhasil tersimpan! Sekarang kamu bisa lanjut klik 'Episode Berikutnya' di panel kanan.");
+        }
+
+        async function executeActionAI(type) {
+            if (chatHistory.length === 0) {
+                alert("Silakan 'Auto Generate AI' terlebih dahulu untuk membuat naskah awal, atau server Google mungkin sedang memutus riwayat.");
+                return;
+            }
+
+            let promptText = "";
+            let title = "";
+            
+            switch(type) {
+                case 'next_episode':
+                    currentEpisode++;
+                    title = `Episode ${currentEpisode}`;
+                    promptText = `Bagus sekali. Berdasarkan "Outline Episode Utama" yang telah kamu susun di awal, sekarang kembangkan kerangka untuk **Episode ${currentEpisode}** menjadi Naskah Lengkap & Visual.
+
+Pastikan adegan berlanjut dengan mulus dan patuh pada outline Episode ${currentEpisode} milikmu.
+
+WAJIB gunakan struktur persis seperti ini:
+
+**Episode ${currentEpisode}: [Tulis Judul Episode dari Outline]**
+
+**Ringkasan:** (1-2 kalimat ringkasan episode ini)
+**Lokasi Adegan:** (Daftar lokasi)
+**Visual Sinematik:** (Daftar shot penting, misal: establishing shot, close-up, slow motion. Beri italic pada istilah kamera)
+
+**[ADEGAN 1]**
+**INT/EXT. NAMA LOKASI - WAKTU**
+(Deskripsi latar dan aksi karakter dengan sangat detail, dramatis, dan visual. Ingat, harus detail!)
+
+NAMA KARAKTER
+> (Emosi/Cara bicara) > Dialog karakter.
+
+(Deskripsi aksi/ekspresi lanjutan)
+
+NAMA KARAKTER 2
+> Dialog balasan.
+
+Tulis dengan kualitas setara produksi studio profesional! Jangan membuat episode ${currentEpisode + 1} dulu.`;
+                    break;
+                case 'character_detail':
+                    title = "Detail Karakter";
+                    promptText = "Buatkan profil psikologis dan background story yang jauh lebih mendalam untuk tokoh antagonis utama di cerita ini. Sertakan motivasi tersembunyi mereka dan bagaimana masa lalu mereka berhubungan dengan tokoh utama kita.";
+                    break;
+                case 'plot_twist':
+                    title = "Plot Twist";
+                    promptText = "Berikan 3 ide plot twist ekstrem di pertengahan cerita (Mid-point) yang akan membuat penonton sangat terkejut, namun tetap masuk akal berdasarkan petunjuk-petunjuk kecil di awal episode.";
+                    break;
+                case 'alternate_ending':
+                    title = "Ending Alternatif";
+                    promptText = "Buatkan skenario naskah lengkap untuk 'Bad Ending' atau 'Tragic Ending' dari cerita ini, di mana konflik mencapai puncaknya namun karakter utama gagal mencapai tujuannya, menghasilkan emosi penonton yang hancur (Angst/Tearjerker).";
+                    break;
+                case 'poster':
+                    title = "Prompt Poster";
+                    promptText = "Buatkan 3 Prompt Bahasa Inggris yang sangat detail (fotorealistik, sinematik, 8k, Unreal Engine 5 render) untuk digenerate di Midjourney/Kling. Prompt ini ditujukan untuk membuat Poster Utama drama ini. Fokus pada estetika kemewahan, ketegangan, dan fitur wajah karakter sesuai profil.";
+                    break;
+                case 'voice':
+                    title = "Voice Over Narrator";
+                    promptText = "Tuliskan naskah Voice Over (Narasi Monolog) pembuka sepanjang 1 menit. Narasi ini harus terdengar puitis, penuh penderitaan, namun menunjukkan kebangkitan karakter utama. Beri arahan emosi untuk AI Voice Generator.";
+                    break;
+                case 'music':
+                    title = "BGM & SFX Prompt";
+                    promptText = "Buatkan 3 prompt spesifik (Bahasa Inggris) untuk di-generate di AI Music (seperti Suno atau Udio). Saya butuh 1 lagu tema pembuka, 1 BGM untuk adegan sedih, dan 1 BGM untuk momen balas dendam.";
+                    break;
+                case 'seo':
+                    title = "YouTube SEO";
+                    promptText = "Buatkan 5 alternatif Judul YouTube yang sangat clickbait (menyertakan emoji), Deskripsi Video yang mengandung kata kunci pencarian drama china (Dracin), serta 30 tags koma-separated yang paling relevan agar video ini viral.";
+                    break;
+            }
+            
+            const apiKey = document.getElementById('agnesApiKey').value.trim();
+            const outputDiv = document.getElementById('aiContentOutput');
+            const loadingId = 'loading-' + Date.now();
+            
+            // Show loading UI inline
+            outputDiv.innerHTML += `
+                <div id="${loadingId}" class="mt-8 pt-8 border-t border-brand-border/50 animate-pulse flex flex-col items-center justify-center text-brand-muted">
+                    <i data-lucide="loader-2" class="w-8 h-8 animate-spin mb-4 text-brand-primary"></i>
+                    <p class="text-sm font-medium">AI sedang memproses ${title}...</p>
+                </div>
+            `;
+            lucide.createIcons();
+            
+            // Scroll to bottom
+            outputDiv.parentElement.scrollTop = outputDiv.parentElement.scrollHeight;
+
+            // Push user prompt to history
+            chatHistory.push({ role: "user", parts: [{ text: promptText }] });
+
+            try {
+                
+                let resultText = "";
+                if (apiKey.startsWith('AIzaSy')) {
+                    const response = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: promptText }] }],
+                            generationConfig: { temperature: 0.7 }
+                        })
+                    });
+                    const data = await response.json();
+                    if (!response.ok) throw new Error(data.error?.message || 'Gemini API Error');
+                    resultText = data.candidates[0].content.parts[0].text;
+                } else {
+                    const response = await fetchWithTimeout('https://apihub.agnes-ai.com/v1/chat/completions', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+                        body: JSON.stringify({
+                            model: 'agnes-3.0-flash',
+                            messages: [{role: 'user', content: promptText}],
+                            temperature: 0.7
+                        })
+                    });
+                    const data = await response.json();
+                    if (!response.ok) throw new Error(data.error?.message || 'Agnes API Error');
+                    resultText = data.choices[0].message.content;
+                }
+    
+                chatHistory.push({ role: "model", parts: [{ text: resultText }] });
+
+                if (type === 'main_story' || type === 'next_episode') {
+                    // Coba ekstrak hanya bagian script murni
+                    let scriptOnly = resultText;
+                    // Ambil teks setelah marker [START SCRIPT]
+                    const scriptMatch = resultText.match(/\[START SCRIPT\]([\s\S]*)/i);
+                    if (scriptMatch && scriptMatch[1]) {
+                        scriptOnly = scriptMatch[1].trim();
+                        // BERSIHKAN SEMUA TAG AGAR GOOGLE FLOW TIDAK ERROR (PENTING!)
+                        scriptOnly = scriptOnly
+                            .replace(/^\*\*\[SCENE.*?\n/gm, '')
+                            .replace(/^\[SCENE.*?\n/gm, '')
+                            .replace(/^\*\*KARAKTER.*?\n/gim, '')
+                            .replace(/^KARAKTER.*?\n/gim, '')
+                            .replace(/^\[AUDIO CUE.*?\n/gim, '')
+                            .replace(/^\[VISUAL PROMPT.*?\n/gim, '')
+                            .replace(/^\[ACTION\]:\s*/gim, '')
+                            .trim();
+                    }
+                    
+                    const copyBtnId = 'copy-btn-' + Date.now();
+                    outputDiv.innerHTML += `
+                        <div class="mt-8 pt-8 border-t border-brand-border/50">
+                            <div class="bg-brand-primary/10 text-brand-primary text-xs font-bold px-3 py-1 rounded-full inline-block mb-4">
+                                Action Result: ${title.toUpperCase()}
+                            </div>
+                            <div class="mb-4 flex justify-end">
+                                <button id="${copyBtnId}" class="bg-brand-primary text-brand-bg px-4 py-2 rounded-lg font-bold flex items-center gap-2 hover:bg-brand-primary/80 transition-colors shadow-lg shadow-brand-primary/25">
+                                    <i data-lucide="copy" class="w-4 h-4"></i> Salin Khusus Naskah Saja
+                                </button>
+                            </div>
+                            ${marked.parse(resultText)}
+                        </div>
+                    `;
+                    
+                    // Setup copy event
+                    setTimeout(() => {
+                        const btn = document.getElementById(copyBtnId);
+                        if (btn) {
+                            btn.addEventListener('click', async () => {
+                                try {
+                                    await navigator.clipboard.writeText(scriptOnly);
+                                    const originalHtml = btn.innerHTML;
+                                    btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i> Tersalin!`;
+                                    btn.classList.replace('bg-brand-primary', 'bg-emerald-500');
+                                    btn.classList.replace('shadow-brand-primary/25', 'shadow-emerald-500/25');
+                                    lucide.createIcons();
+                                    
+                                    alert("Naskah murni berhasil disalin!\nSilakan langsung PASTE ke tab '1. Script' di Google Flow.");
+                                    
+                                    setTimeout(() => {
+                                        btn.innerHTML = originalHtml;
+                                        btn.classList.replace('bg-emerald-500', 'bg-brand-primary');
+                                        btn.classList.replace('shadow-emerald-500/25', 'shadow-brand-primary/25');
+                                        lucide.createIcons();
+                                    }, 3000);
+                                } catch (err) {
+                                    alert("Gagal menyalin: " + err);
+                                }
+                            });
+                        }
+                    }, 100);
+                } else {
+                    // Append new result
+                    outputDiv.innerHTML += `
+                        <div class="mt-8 pt-8 border-t border-brand-border/50">
+                            <div class="bg-brand-primary/10 text-brand-primary text-xs font-bold px-3 py-1 rounded-full inline-block mb-4">
+                                Action Result: ${title.toUpperCase()}
+                            </div>
+                            ${marked.parse(resultText)}
+                        </div>
+                    `;
+                }
+                
+                outputDiv.parentElement.scrollTop = outputDiv.parentElement.scrollHeight;
+                
+                // Simpan Progres ke History
+                saveCurrentProject();
+
+            } catch (error) {
+                if (type === 'next_episode') currentEpisode--;
+                
+                const loader = document.getElementById(loadingId);
+                if(loader) loader.remove();
+                
+                chatHistory.pop(); // Remove the user prompt since it failed
+                
+                pendingManualAction = { type: type, title: title, prompt: promptText };
+                
+                // FALLBACK: Show Manual Prompt
+                document.getElementById('actionPromptArea').classList.remove('hidden');
+                document.getElementById('actionPromptTitle').innerText = title + " (API Sibuk, Copy Manual)";
+                document.getElementById('actionPromptText').value = promptText;
+                copyActionPrompt();
+                
+                alert("API Google sedang penuh (High Demand) atau koneksi terputus. Jangan khawatir, Follow-Up Prompt khusus telah disiapkan di bawah untuk Anda copy secara manual ke ChatGPT!");
+                
+                // Scroll to ensure the fallback area is visible
+                const scrollContainer = document.getElementById('aiContentOutput').parentElement;
+                scrollContainer.scrollTop = scrollContainer.scrollHeight;
+            }
+        }
+        
+        function copyActionPrompt() {
+            const content = document.getElementById('actionPromptText').value;
+            navigator.clipboard.writeText(content).then(() => {
+                const toast = document.getElementById('copyToast');
+                toast.innerText = "Action Prompt Berhasil Dicopy!";
+                toast.classList.remove('translate-y-10', 'opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('translate-y-10', 'opacity-0');
+                }, 2500);
+            });
+        }
+
+        function toggleMainMenu() { document.getElementById('mainStudioView').classList.remove('hidden'); document.getElementById('pippitPipelineScreen').classList.add('hidden'); } function openPippitStudio() { document.getElementById('mainStudioView').classList.add('hidden'); document.getElementById('pippitPipelineScreen').classList.remove('hidden'); document.getElementById('pippitPipelineScreen').classList.add('flex'); document.getElementById('step1-naskah').classList.remove('hidden'); document.getElementById('step2-aset').classList.add('hidden'); document.getElementById('step3-episode').classList.add('hidden'); document.getElementById('step4-kanvas').classList.add('hidden'); } function toggleViewMode(mode) {
+            const btnText = document.getElementById('btnViewText');
+            const btnStoryboard = document.getElementById('btnViewStoryboard');
+            const textContainer = document.getElementById('aiContentOutput');
+            const storyboardContainer = document.getElementById('storyboardContainer');
+            const actionModule = document.getElementById('actionGeneratorModule');
+
+            if (mode === 'text') {
+                btnText.classList.replace('text-brand-muted', 'text-white');
+                btnText.classList.replace('hover:text-white', 'bg-brand-primary');
+                if(!btnText.classList.contains('bg-brand-primary')) btnText.classList.add('bg-brand-primary', 'text-white');
+                
+                btnStoryboard.classList.remove('bg-brand-primary', 'text-white');
+                btnStoryboard.classList.add('text-brand-muted', 'hover:text-white');
+
+                textContainer.classList.remove('hidden');
+                storyboardContainer.classList.add('hidden');
+                
+                // Show action module only in text mode
+                if (chatHistory.length > 0) {
+                    actionModule.classList.remove('hidden');
+                }
+            } else {
+                btnStoryboard.classList.replace('text-brand-muted', 'text-white');
+                btnStoryboard.classList.replace('hover:text-white', 'bg-brand-primary');
+                if(!btnStoryboard.classList.contains('bg-brand-primary')) btnStoryboard.classList.add('bg-brand-primary', 'text-white');
+                
+                btnText.classList.remove('bg-brand-primary', 'text-white');
+                btnText.classList.add('text-brand-muted', 'hover:text-white');
+
+                textContainer.classList.add('hidden');
+                actionModule.classList.add('hidden');
+                storyboardContainer.classList.remove('hidden');
+
+                // Generate Storyboard if empty
+                buildStoryboardUI();
+            }
+        }
+
+        
+        // --- PIPPIT 4-STEP PIPELINE LOGIC ---
+        let pippitEpisodes = JSON.parse(localStorage.getItem('pippitEpisodes') || '[]');
+        let currentEpisodeId = parseInt(localStorage.getItem('currentEpisodeId') || '1');
+        let pippitAssets = JSON.parse(localStorage.getItem('pippitAssets') || '{"characters":[],"locations":[],"rawContent":""}');
+        window.pippitClips = []; let pippitClips = window.pippitClips;
+        
+        if (pippitEpisodes.length > 0) {
+            const currentEp = pippitEpisodes.find(ep => ep.id === currentEpisodeId) || pippitEpisodes[0];
+            if (currentEp) {
+                currentEpisodeId = currentEp.id;
+                window.pippitClips = currentEp.clips || [];
+                pippitClips = window.pippitClips;
+                pippitAssets.rawContent = currentEp.content;
+            }
+        }
+        let activePippitClipIndex = 0;
+
+        function toggleMainMenu() {
+            document.getElementById('pippitPipelineScreen').classList.add('hidden');
+            document.getElementById('mainStudioView').classList.remove('hidden');
+        }
+
+        function activateStoryboardTab() {
+            // Transfer text from AI output to Pippit Input if empty
+            if (pippitAssets.rawContent === "") {
+                const outputEl = document.getElementById('aiContentOutput');
+                if (outputEl && outputEl.innerText.trim() !== "") {
+                    pippitAssets.rawContent = outputEl.innerText.trim();
+                    const inputEl = document.getElementById('pippitScriptInput');
+                    if (inputEl) inputEl.value = pippitAssets.rawContent;
+                }
+            }
+
+            // HIDE the entire main view containing the form and chat
+            document.getElementById('mainStudioView').classList.add('hidden');
+            
+            // SHOW the new pipeline
+            document.getElementById('pippitPipelineScreen').classList.remove('hidden');
+            document.getElementById('pippitPipelineScreen').classList.add('flex');
+            
+            // Reset to Step 1 if no script
+            if(pippitAssets.rawContent === "") {
+                pippitGoToStep(1);
+            } else if (pippitAssets.characters.length === 0 && pippitAssets.locations.length === 0) {
+                pippitGoToStep(1); // User needs to click analyze
+            } else if (pippitClips.length === 0) {
+                pippitGoToStep(3); // Go to generate episodes
+            } else {
+                pippitGoToStep(4); // Go to canvas
+            }
+        }
+
+        function updatePippitTabs(activeStep) {
+            for(let i=1; i<=4; i++) {
+                const tab = document.getElementById('tab-'+i);
+                if (!tab) continue;
+                
+                if (i === activeStep) {
+                    tab.className = "flex items-center gap-2 text-brand-primary font-bold text-sm border-b-2 border-brand-primary pb-5 pt-5 cursor-pointer";
+                    tab.querySelector('span').className = "w-5 h-5 rounded-full bg-brand-primary text-black flex items-center justify-center text-[10px]";
+                    tab.querySelector('span').innerHTML = i;
+                } else if (i < activeStep) {
+                    tab.className = "flex items-center gap-2 text-zinc-300 font-bold text-sm pb-5 pt-5 cursor-pointer hover:text-white transition-colors";
+                    tab.querySelector('span').className = "w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] shadow-[0_0_10px_rgba(16,185,129,0.5)]";
+                    tab.querySelector('span').innerHTML = '<i data-lucide="check" class="w-3 h-3"></i>';
+                } else {
+                    tab.className = "flex items-center gap-2 text-zinc-600 font-bold text-sm pb-5 pt-5 cursor-pointer hover:text-zinc-400 transition-colors";
+                    tab.querySelector('span').className = "w-5 h-5 rounded-full bg-zinc-800 text-zinc-500 flex items-center justify-center text-[10px]";
+                    tab.querySelector('span').innerHTML = i;
+                }
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function pippitGoToStep(step) {
+            const inputVal = document.getElementById('pippitScriptInput').value.trim();
+            if (step > 1 && inputVal === "") {
+                alert("Harap masukkan naskah terlebih dahulu.");
+                return;
+            }
+            if (step > 2 && pippitAssets.characters.length === 0 && pippitAssets.locations.length === 0) {
+                alert("Harap analisis naskah terlebih dahulu.");
+                return;
+            }
+            if (step > 3 && pippitClips.length === 0) {
+                  console.warn("No clips generated yet, but proceeding to Kanvas anyway to show empty state / dropdown.");
+              }
+
+            if(step === 1 && inputVal !== "") {
+                pippitAssets.rawContent = inputVal;
+            }
+
+            document.getElementById('step1-naskah').classList.add('hidden');
+            document.getElementById('step2-aset').classList.add('hidden');
+            document.getElementById('step3-episode').classList.add('hidden');
+            document.getElementById('step4-kanvas').classList.add('hidden');
+            
+            if (step === 1) document.getElementById('step1-naskah').classList.remove('hidden');
+            if (step === 2) document.getElementById('step2-aset').classList.remove('hidden');
+            if (step === 3) document.getElementById('step3-episode').classList.remove('hidden');
+            if (step === 4) document.getElementById('step4-kanvas').classList.remove('hidden');
+            if(typeof setActiveMenu === 'function') {
+                if(step == 1) setActiveMenu('nav-studio-storyboard');
+                if(step == 2) setActiveMenu('nav-studio-karakter');
+                if(step == 3) setActiveMenu('nav-studio-storyboard');
+                if(step == 4) setActiveMenu('nav-manajer-episode');
+            }
+
+            updatePippitTabs(step);
+        }
+
+        
+        window.generateAgnesImage = async function(prompt, imageElementId, buttonElement) {
+            const apiKey = localStorage.getItem('agnesApiKey') || document.getElementById('agnesApiKey').value;
+            if(!apiKey) return alert("API Key Agnes belum diatur!");
+            
+            const originalBtnText = buttonElement.innerHTML;
+            buttonElement.innerHTML = `<i data-lucide="loader-2" class="w-3 h-3 animate-spin"></i> Loading`;
+            buttonElement.disabled = true;
+            
+            try {
+                const response = await fetchWithTimeout(`https://apihub.agnes-ai.com/v1/images/generations`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${apiKey}`
+                    },
+                    body: JSON.stringify({
+                        model: "agnes-image-2.5-flash",
+                        
+                          prompt: (() => {
+                              let p = prompt + ", cinematic, 8k resolution, photorealistic, highly detailed.";
+                              if (p.toLowerCase().includes("character portrait of") || p.toLowerCase().includes("character design reference sheet")) {
+                                  p += " Character design reference sheet showing 3 views side-by-side of EXACTLY THE SAME PERSON wearing EXACTLY THE SAME CLOTHING in all views: close-up face portrait, full body front view, and full body back view. 100% highly consistent clothing and outfit details across all 3 views. The person is isolated on a completely plain, solid white background. Studio lighting, strictly no environment, completely empty white background.";
+                              } else {
+                                  p += " This is a purely architectural/environmental shot. Completely empty location, NO PEOPLE, nobody around, no characters, zero humans, empty environment.";
+                              }
+                              return p;
+                          })(),
+
+                        n: 1,
+                        size: "1024x1024"
+                    })
+                });
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error?.message || 'Gagal memanggil Agnes Image API');
+                
+                const imageUrl = data.data[0].url;
+                const imgEl = document.getElementById(imageElementId);
+                imgEl.src = imageUrl;
+                imgEl.classList.remove('hidden');
+                // hide the icon
+                imgEl.previousElementSibling.classList.add('hidden');
+                  if (imageElementId.startsWith('char-img-')) {
+                      pippitAssets.characters[parseInt(imageElementId.replace('char-img-', ''))].imgUrl = imageUrl;
+                  } else if (imageElementId.startsWith('loc-img-')) {
+                      pippitAssets.locations[parseInt(imageElementId.replace('loc-img-', ''))].imgUrl = imageUrl;
+                  }
+                
+                buttonElement.innerHTML = `<i data-lucide="refresh-cw" class="w-3 h-3"></i> Buat Ulang`; buttonElement.disabled = false;
+            } catch (err) {
+                console.error(err);
+                alert("Gagal: " + err.message);
+                buttonElement.innerHTML = originalBtnText;
+                buttonElement.disabled = false;
+            }
+        };
+
+        window.generateKanvasMedia = async function(clipIndex) {
+            const apiKey = localStorage.getItem('agnesApiKey') || document.getElementById('agnesApiKey').value;
+            if(!apiKey) return alert("API Key Agnes belum diatur!");
+            
+            const clip = window.pippitClips[clipIndex];
+            const prompt = clip.videoPrompt || document.getElementById(`prompt-clip-${clipIndex}`)?.innerText || "Cinematic shot, 4k, highly detailed";
+            
+            // Update UI to loading
+            const container = document.getElementById(`kanvas-preview-${clipIndex}`);
+            container.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-full">
+                    <i data-lucide="loader-2" class="w-8 h-8 text-brand-primary animate-spin mb-4"></i>
+                    <p class="text-sm font-bold text-white">Agnes AI memproses video...</p>
+                    <p class="text-xs text-zinc-500 mt-2">Mohon tunggu, ini butuh waktu beberapa saat.</p>
+                </div>
+            `;
+            lucide.createIcons();
+            
+            try {
+                const response = await fetchWithTimeout(`https://apihub.agnes-ai.com/v1/videos`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${apiKey}`
+                    },
+                    body: JSON.stringify({ model: "agnes-video-2.5-flash", prompt: prompt, mode: "text" })
+                });
+                const data = await response.json();
+                if (!response.ok) throw new Error("API Error: " + response.status + " - " + JSON.stringify(data));
+                
+                const videoId = data.id || data.video_id || data.task_id;
+                pollAgnesVideo(videoId, clipIndex, apiKey);
+            } catch (err) {
+                console.error(err);
+                alert("Gagal: " + err.message);
+                renderKanvasPippit(); // Reset UI
+            }
+        };
+
+        window.pollAgnesVideo = async function(videoId, clipIndex, apiKey) {
+            try {
+                const response = await fetchWithTimeout(`https://apihub.agnes-ai.com/v1/agnesapi?video_id=${videoId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${apiKey}`
+                    }
+                    });
+                const data = await response.json();
+                
+                // Usually video generation APIs return status
+                const status = data.status || data.state;
+                if (status === 'completed' || status === 'success' || data.video_url || data.result?.url) {
+                    const videoUrl = data.video_url || data.url || data.result?.url;
+                    const container = document.getElementById(`kanvas-preview-${clipIndex}`);
+                    container.innerHTML = `
+                        <div class="relative w-full h-full group">
+                          <video src="${videoUrl}" controls autoplay loop class="w-full h-full object-cover rounded-xl"></video>
+                          <button onclick="window.generateKanvasMedia(${clipIndex})" class="absolute top-4 right-4 bg-black/70 hover:bg-brand-primary text-white hover:text-black rounded px-3 py-2 text-xs font-bold shadow-lg transition-colors z-50 flex items-center gap-2 opacity-0 group-hover:opacity-100">
+                              <i data-lucide="refresh-cw" class="w-4 h-4"></i> Buat Ulang
+                          </button>
+                      </div>
+                    `;
+                    window.pippitClips[clipIndex].videoUrl = videoUrl;
+                } else if (status === 'failed' || status === 'error') {
+                    throw new Error(data.error || "Gagal membuat video");
+                } else {
+                    // still processing
+                    setTimeout(() => pollAgnesVideo(videoId, clipIndex, apiKey), 5000);
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Video Gagal: " + err.message);
+                renderKanvasPippit(); // Reset UI
+            }
+        };
+
+        async function pippitAnalyzeScript() {
+
+            const rawText = document.getElementById('pippitScriptInput').value.trim();
+            if(!rawText) return alert("Naskah kosong!");
+            
+            const apiKey = localStorage.getItem('agnesApiKey') || document.getElementById('agnesApiKey').value;
+            if(!apiKey) return alert("API Key Agnes belum diatur di menu kiri bawah!");
+
+            const btn = document.getElementById('btnAnalyzeScript');
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Menganalisis...`;
+            btn.disabled = true;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            try {
+                const prompt = `Saya memiliki naskah drama. Tolong baca naskah berikut dan ekstrak SATU persatu Karakter Utama dan Lokasi Utama.
+Format output WAJIB JSON murni tanpa awalan markdown \`\`\`json. Output harus bisa di JSON.parse().
+Contoh output yang valid:
+{
+  "characters": [ {"name": "Su Nian", "desc": "Pelayan rendahan..."} ],
+  "locations": [ {"name": "Ruang Tamu Mansion Lu", "desc": "Sangat mewah..."} ]
+}
+
+Naskah:
+${rawText.substring(0, 5000)}`;
+
+                
+                let jsonStr = "";
+                if (apiKey.startsWith('AIzaSy')) {
+                    const response = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }],
+                            generationConfig: { temperature: 0.2, responseMimeType: "application/json" }
+                        })
+                    });
+                    const data = await response.json();
+                    if (!response.ok) throw new Error(data.error?.message || 'Gemini API Error');
+                    jsonStr = data.candidates[0].content.parts[0].text;
+                } else {
+                    const response = await fetchWithTimeout('https://apihub.agnes-ai.com/v1/chat/completions', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+                        body: JSON.stringify({
+                            model: 'agnes-3.0-flash',
+                            messages: [{role: 'user', content: prompt}],
+                            temperature: 0.2,
+                            response_format: { type: "json_object" }
+                        })
+                    });
+                    const data = await response.json();
+                    if (!response.ok) throw new Error((data && data.error && data.error.message) || 'Agnes API Error');
+                    jsonStr = data.choices[0].message.content;
+                }
+    
+                jsonStr = jsonStr.replace(/```json/g, '').replace(/```/g, '').trim();
+                const parsed = JSON.parse(jsonStr);
+                
+                (parsed.characters || []).forEach(newC => {
+                    const exists = pippitAssets.characters.find(c => c.name.toLowerCase() === newC.name.toLowerCase());
+                    if (!exists) pippitAssets.characters.push(newC);
+                });
+                (parsed.locations || []).forEach(newL => {
+                    const exists = pippitAssets.locations.find(l => l.name.toLowerCase() === newL.name.toLowerCase());
+                    if (!exists) pippitAssets.locations.push(newL);
+                });
+                pippitAssets.rawContent = rawText;
+                localStorage.setItem('pippitAssets', JSON.stringify(pippitAssets));
+
+                renderPippitAssetCards();
+                pippitGoToStep(2);
+            } catch (err) {
+                alert("Gagal menganalisis naskah: " + err.message);
+                console.error(err);
+            } finally {
+                btn.innerHTML = originalHtml;
+                btn.disabled = false;
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }
+        }
+
+        function renderPippitAssetCards() {
+            const charGrid = document.getElementById('pippitCharacterGrid');
+            const locGrid = document.getElementById('pippitLocationGrid');
+            
+            if(pippitAssets.characters.length === 0) {
+                charGrid.innerHTML = `<p class="text-zinc-500 text-sm col-span-full">Tidak ada karakter ditemukan.</p>`;
+            } else {
+                charGrid.innerHTML = pippitAssets.characters.map((c, i) => `
+                    <div class="bg-brand-surface border border-brand-border rounded-xl p-4 flex flex-col group hover:border-brand-primary transition-colors">
+                        <div class="w-full aspect-square bg-zinc-800 rounded-lg mb-4 flex items-center justify-center relative overflow-hidden border border-zinc-700">
+                            <i data-lucide="user" class="w-8 h-8 text-zinc-600 absolute"></i>
+                            <img id="char-img-${i}" src="" class="w-full h-full object-cover hidden relative z-10" />
+                            <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                                <button onclick="generateAgnesImage('Character portrait of ' + this.dataset.name + ': ' + this.dataset.desc, 'char-img-' + this.dataset.idx, this)" data-name="${c.name.replace(/\"/g, '&quot;')}" data-desc="${c.desc.replace(/\"/g, '&quot;')}" data-idx="${i}" class="bg-brand-primary hover:bg-brand-primary/80 text-black text-xs font-bold px-3 py-1.5 rounded flex items-center gap-1 shadow-lg shadow-brand-primary/20"><i data-lucide="zap" class="w-3 h-3"></i> Hasilkan</button>
+                            </div>
+                        </div>
+                        <h5 class="font-bold text-white text-sm mb-1 truncate">${c.name}</h5>
+                        <p class="text-[10px] text-zinc-400 line-clamp-3 leading-relaxed" title="${c.desc}">${c.desc}</p>
+                    </div>
+                `).join('');
+            }
+
+            if(pippitAssets.locations.length === 0) {
+                locGrid.innerHTML = `<p class="text-zinc-500 text-sm col-span-full">Tidak ada lokasi ditemukan.</p>`;
+            } else {
+                locGrid.innerHTML = pippitAssets.locations.map((l, i) => `
+                    <div class="bg-brand-surface border border-brand-border rounded-xl p-4 flex flex-col group hover:border-emerald-500 transition-colors">
+                        <div class="w-full aspect-[16/9] bg-zinc-800 rounded-lg mb-4 flex items-center justify-center relative overflow-hidden border border-zinc-700">
+                            <i data-lucide="image" class="w-8 h-8 text-zinc-600 absolute"></i>
+                            <img id="loc-img-${i}" src="" class="w-full h-full object-cover hidden relative z-10" />
+                            <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                                <button onclick="generateAgnesImage('Cinematic establishing shot of ' + this.dataset.name + ': ' + this.dataset.desc, 'loc-img-' + this.dataset.idx, this)" data-name="${l.name.replace(/\"/g, '&quot;')}" data-desc="${l.desc.replace(/\"/g, '&quot;')}" data-idx="${i}" class="bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold px-3 py-1.5 rounded flex items-center gap-1 shadow-lg shadow-emerald-500/20"><i data-lucide="zap" class="w-3 h-3"></i> Hasilkan</button>
+                            </div>
+                        </div>
+                        <h5 class="font-bold text-white text-sm mb-1 truncate">${l.name}</h5>
+                        <p class="text-[10px] text-zinc-400 line-clamp-3 leading-relaxed" title="${l.desc}">${l.desc}</p>
+                    </div>
+                `).join('');
+            }
+            
+            document.getElementById('pippitAnalysisSummary').innerText = `Kami telah menyimpan ${pippitAssets.characters.length} Karakter dan ${pippitAssets.locations.length} Lokasi untuk konsistensi visual.`;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        // Custom parser to break script into clips based on scenes (INT./EXT.)
+        function parsePippitClips(markdown) {
+            const clips = [];
+            
+            // IGNORE METADATA BEFORE [START SCRIPT]
+            const startMarker = '[START SCRIPT]';
+            if (markdown.includes(startMarker)) {
+                markdown = markdown.substring(markdown.indexOf(startMarker) + startMarker.length).trim();
+            }
+
+            // Tambahkan delimiter spesial sebelum setiap INT./EXT. agar mudah displit menjadi per klip/scene
+            let temp = markdown.replace(/^(INT\.|EXT\.|INT\/EXT\.|I\/E\.)/gmi, '|||SPLIT|||$1');
+            let scenes = temp.split('|||SPLIT|||');
+            
+            // Hapus elemen kosong atau bagian awal yang tidak diawali dengan INT/EXT (misal teks sebelum scene pertama)
+            scenes = scenes.filter(s => /^(INT\.|EXT\.|INT\/EXT\.|I\/E\.)/i.test(s.trim()));
+            
+            for (let i = 0; i < scenes.length; i++) {
+                let content = scenes[i].trim();
+                if (!content) continue;
+                
+                // Durasi patokan standar untuk satu scene penuh adalah sekitar 10 detik (karena menggunakan AI Video yang limitnya 10 detik)
+                let wordCount = content.split(/\s+/).length;
+                let estimatedDuration = Math.ceil(wordCount / 2.5);
+                
+                // Set maksimal 10 detik per klip/scene sesuai permintaan pengguna
+                let finalDuration = Math.min(Math.max(estimatedDuration, 5), 10);
+                
+                // Extact video prompt if it exists (e.g., [AI VIDEO PROMPT: ...])
+                let videoPrompt = "Cinematic shot, 4k, masterpiece, highly detailed.";
+                let promptMatch = content.match(/\[AI VIDEO PROMPT:\s*(.*?)\]/i);
+                if (promptMatch) {
+                    videoPrompt = promptMatch[1].replace(/['"]/g, '');
+                    content = content.replace(promptMatch[0], '').trim();
+                }
+
+                clips.push({
+                    number: clips.length + 1,
+                    duration: finalDuration, 
+                    content: content,
+                    videoPrompt: videoPrompt
+                });
+            }
+            return clips;
+        }
+
+        async function pippitGenerateShootingScript() {
+            const btn = document.getElementById('btnGenerateShootingScript');
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-6 h-6 animate-spin"></i> Menyusun Adegan...`;
+            btn.disabled = true;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            try {
+                await new Promise(r => setTimeout(r, 800)); 
+                window.pippitClips = pippitClips = parsePippitClips(pippitAssets.rawContent);
+                let epIndex = pippitEpisodes.findIndex(ep => ep.id === currentEpisodeId);
+                if(epIndex >= 0) {
+                    pippitEpisodes[epIndex].clips = pippitClips;
+                    pippitEpisodes[epIndex].content = pippitAssets.rawContent;
+                } else {
+                    pippitEpisodes.push({
+                        id: currentEpisodeId,
+                        title: "Episode " + currentEpisodeId,
+                        content: pippitAssets.rawContent,
+                        clips: pippitClips
+                    });
+                }
+                localStorage.setItem('pippitEpisodes', JSON.stringify(pippitEpisodes));
+                
+                renderKanvasPippit();
+                pippitGoToStep(4);
+            } catch (err) {
+                alert("Error: " + err);
+            } finally {
+                btn.innerHTML = originalHtml;
+                btn.disabled = false;
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }
+        }
+
+        function renderKanvasPippit() {
+            const container = document.getElementById('step4-kanvas');
+            const clips = pippitClips;
+            const activeIndex = activePippitClipIndex;
+            
+            if (!clips[activeIndex]) return; // Fallback
+            const activeClip = clips[activeIndex];
+            
+            let markedContent = typeof marked !== 'undefined' ? marked.parse(activeClip.content) : activeClip.content;
+            
+            // Highlight Characters
+            pippitAssets.characters.forEach(char => {
+                if(!char.name) return;
+                const regex = new RegExp(char.name, 'gi');
+                markedContent = markedContent.replace(regex, `<span class="bg-brand-primary/20 text-brand-primary font-bold px-1 rounded"><i data-lucide="user" class="inline w-3 h-3 mr-0.5"></i>${char.name}</span>`);
+            });
+            // Highlight Locations
+            pippitAssets.locations.forEach(loc => {
+                if(!loc.name) return;
+                const regex = new RegExp(loc.name, 'gi');
+                markedContent = markedContent.replace(regex, `<span class="bg-emerald-500/20 text-emerald-500 font-bold px-1 rounded"><i data-lucide="map-pin" class="inline w-3 h-3 mr-0.5"></i>${loc.name}</span>`);
+            });
+            
+            let totalSeconds = clips.reduce((acc, curr) => acc + curr.duration, 0);
+            let totalMinutes = Math.floor(totalSeconds / 60);
+            let remSeconds = totalSeconds % 60;
+            let timeString = totalMinutes > 0 ? `${totalMinutes}m ${remSeconds}s` : `${remSeconds}s`;
+            
+            let html = `
+                <div class="flex flex-1 overflow-hidden h-full relative">
+                    <!-- LEFT SIDEBAR: Aset Produksi -->
+                    <div class="w-72 bg-brand-surface border-r border-brand-border flex flex-col overflow-y-auto custom-scrollbar shrink-0">
+                        <div class="p-4 border-b border-brand-border flex items-center justify-between sticky top-0 bg-brand-surface z-10">
+                            <h3 class="font-bold text-sm text-white flex items-center gap-2"><i data-lucide="box" class="w-4 h-4 text-brand-primary"></i> Aset Produksi</h3>
+                        </div>
+                        <div class="p-4 space-y-6">
+                            <div>
+                                <div class="flex items-center gap-2 text-xs font-bold text-zinc-400 mb-3 uppercase tracking-wider">
+                                    <i data-lucide="users" class="w-3.5 h-3.5"></i> Karakter (${pippitAssets.characters.length})
+                                </div>
+                                <div class="space-y-3">
+                                    ${pippitAssets.characters.map((c, i) => {
+                                        return `<div class="flex items-center gap-3 p-2 rounded-xl bg-brand-bg border border-brand-border"><div class="w-10 h-10 rounded-lg bg-zinc-800 flex items-center justify-center overflow-hidden">` + (c.imgUrl ? `<img src="${c.imgUrl}" class="w-full h-full object-cover">` : `<i data-lucide="user" class="w-4 h-4 text-zinc-500"></i>`) + `</div><div class="min-w-0 flex-1"><p class="text-xs font-bold text-zinc-200 truncate">${c.name}</p></div></div>`
+                                    }).join('')}
+                                </div>
+                            </div>
+                            
+                            <div class="pt-4 border-t border-brand-border">
+                                <div class="flex items-center gap-2 text-xs font-bold text-brand-primary mb-3 uppercase tracking-wider">
+                                    <i data-lucide="clock" class="w-3.5 h-3.5"></i> Estimasi Durasi
+                                </div>
+                                <div class="bg-brand-bg border border-brand-border rounded-xl p-4">
+                                    <div class="text-2xl font-black text-white mb-1">${timeString}</div>
+                                    <div class="text-xs text-zinc-400">${clips.length} Klip Terdeteksi (Max 10s/klip)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- CENTER MAIN: Clip Editor -->
+                    <div class="flex-1 bg-brand-bg p-4 lg:p-8 flex flex-col overflow-y-auto custom-scrollbar relative">
+                        <div class="bg-brand-surface rounded-2xl shadow-2xl border border-brand-border p-8 flex flex-col min-h-[600px] max-w-4xl mx-auto w-full">
+                            <div class="flex items-center justify-between mb-8 pb-4 border-b border-brand-border">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-brand-primary/10 border border-brand-primary/30 flex items-center justify-center text-brand-primary shadow-sm"><i data-lucide="clapperboard" class="w-6 h-6"></i></div>
+                                    <div><h2 class="text-3xl font-bold text-white tracking-tight">Klip 0${activeClip.number}</h2></div>
+                                </div>
+                                <div class="flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-lg text-sm font-bold">
+                                    <i data-lucide="timer" class="w-4 h-4"></i> ${activeClip.duration} Detik
+                                </div>
+                            </div>
+                            <div class="prose prose-invert prose-sm max-w-none text-zinc-300 leading-relaxed flex-1 break-words whitespace-pre-wrap text-base">${markedContent}</div>
+                            
+                            <div class="mt-8 pt-6 border-t border-brand-border">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <i data-lucide="image" class="w-4 h-4 text-brand-muted"></i>
+                                    <h4 class="text-sm font-bold text-zinc-300">AI Video Prompt (Kling/Hailuo)</h4>
+                                </div>
+                                <div class="relative">
+                                    <textarea readonly class="w-full bg-black/50 border border-brand-border rounded-xl p-4 text-xs font-mono text-brand-primary resize-none h-24 focus:outline-none">${activeClip.videoPrompt}</textarea>
+                                    <button onclick="navigator.clipboard.writeText(this.previousElementSibling.value); alert('Prompt disalin!');" class="absolute bottom-3 right-3 bg-brand-surface border border-brand-border hover:border-zinc-500 text-white px-3 py-1.5 rounded-lg font-bold text-xs transition-all flex items-center gap-2">
+                                        <i data-lucide="copy" class="w-3 h-3"></i> Salin
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- RIGHT SIDEBAR: Media Preview -->
+                    <div class="w-[320px] xl:w-[400px] bg-brand-bg p-4 lg:p-8 pl-0 flex flex-col shrink-0">
+                        <div id="kanvas-preview-${activeIndex}" class="bg-zinc-900 rounded-2xl border border-zinc-800 flex-1 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden group">
+                            <div class="w-20 h-20 rounded-full bg-black flex items-center justify-center mb-6 cursor-pointer hover:scale-105 transition-transform" onclick="generateKanvasMedia(${activeIndex})">
+                                <i data-lucide="video" class="w-8 h-8 text-zinc-600"></i>
+                            </div>
+                            <p class="text-sm text-zinc-500 cursor-pointer hover:text-brand-primary transition-colors" onclick="generateKanvasMedia(${activeIndex})">Hasilkan Sekarang</p>
+                        </div>
+                        
+                        <!-- Download Buttons -->
+                        <div class="mt-4 flex flex-col gap-2">
+                            <button onclick="downloadClip(${activeIndex})" class="w-full py-2.5 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-colors">
+                                <i data-lucide="download" class="w-4 h-4"></i> Unduh Klip 0${activeClip.number}
+                            </button>
+                            <button onclick="downloadAllClips()" class="w-full py-2.5 bg-brand-primary/10 hover:bg-brand-primary/20 border border-brand-primary/30 text-brand-primary rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-colors">
+                                <i data-lucide="film" class="w-4 h-4"></i> Unduh Semua (Gabung Video)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- BOTTOM TIMELINE -->
+                <div class="h-40 bg-brand-surface border-t border-brand-border p-6 flex flex-col shrink-0">
+                    <div class="flex gap-4 overflow-x-auto custom-scrollbar pb-2 flex-1 items-end pl-2">
+                        ${clips.map((clip, idx) => `
+                            <div onclick="setActiveKanvasClip(${idx})" class="shrink-0 w-[160px] h-[80px] rounded-xl border-2 ${idx === activeIndex ? 'border-brand-primary bg-brand-primary/10' : 'border-zinc-800 bg-brand-bg hover:border-zinc-600'} flex flex-col items-center justify-center cursor-pointer relative transition-all">
+                                <span class="text-xs ${idx === activeIndex ? 'text-white font-bold' : 'text-zinc-500'}">Klip 0${clip.number}</span>
+                                <span class="absolute bottom-1 right-2 text-[9px] ${idx === activeIndex ? 'text-brand-primary' : 'text-zinc-600'}">${clip.duration}s</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function setActiveKanvasClip(index) {
+            activePippitClipIndex = index;
+            renderKanvasPippit();
+        }
+    
+</script>
+
+    <!-- API Settings Modal -->
+    <div id="apiSettingsModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeApiSettingsModal()"></div>
+        <div class="bg-brand-surface border border-brand-border rounded-2xl w-full max-w-md relative z-10 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="p-6 border-b border-brand-border flex justify-between items-center bg-brand-bg">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i data-lucide="settings" class="w-5 h-5 text-amber-500"></i> API Config (BYOT)
+                </h3>
+                <button onclick="closeApiSettingsModal()" class="text-zinc-500 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 overflow-y-auto custom-scrollbar space-y-6 flex-1">
+                <div class="bg-amber-500/10 border border-amber-500/20 text-amber-500 p-4 rounded-xl text-xs leading-relaxed">
+                    <strong>Bring Your Own Token (BYOT)</strong><br/>
+                    Data Anda aman dan hanya disimpan di browser lokal (LocalStorage). Kami tidak menyimpan kunci API Anda di server.
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 mb-2 uppercase tracking-wider">Agnes API Key</label>
+                    <input type="password" id="modalAgnesKey" class="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:border-brand-primary outline-none" placeholder="AIzaSy..." />
+                    <p class="text-[10px] text-zinc-500 mt-1">Untuk Analisis Naskah (Pippit Step 1)</p>
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 mb-2 uppercase tracking-wider">Agnes AI Token / Key</label>
+                    <input type="password" id="modalAgnesKey" class="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:border-emerald-500 outline-none" placeholder="Bearer token..." />
+                    <p class="text-[10px] text-zinc-500 mt-1">Untuk Generate Karakter & Lokasi</p>
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-bold text-zinc-400 mb-2 uppercase tracking-wider">Kling / Hailuo API Key</label>
+                    <input type="password" id="modalKlingKey" class="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 text-sm text-white focus:border-brand-primary outline-none" placeholder="Token video AI..." />
+                    <p class="text-[10px] text-zinc-500 mt-1">Untuk Generate Klip Video</p>
+                </div>
+            </div>
+            
+            <div class="p-6 border-t border-brand-border bg-brand-bg flex justify-end gap-3">
+                <button onclick="closeApiSettingsModal()" class="px-6 py-2.5 rounded-xl font-bold text-sm text-zinc-400 hover:text-white transition-colors">Batal</button>
+                <button onclick="saveApiSettings()" class="bg-amber-500 hover:bg-amber-400 text-black px-6 py-2.5 rounded-xl font-bold text-sm transition-all shadow-[0_0_15px_rgba(245,158,11,0.3)]">Simpan Pengaturan</button>
+            </div>
+        </div>
+    </div>
+
+
+<script>
+// Redefine globally just to be 100% safe
+window.generateKanvasMedia = async function(clipIndex) {
+    try {
+        console.log("generateKanvasMedia triggered for index:", clipIndex);
+        const apiKey = localStorage.getItem('agnesApiKey') || document.getElementById('agnesApiKey').value;
+        if(!apiKey) return alert("API Key Agnes belum diatur!");
+        
+        const clip = window.pippitClips[clipIndex];
+        let prompt = clip.videoPrompt;
+        if (!prompt) {
+            const el = document.getElementById('prompt-clip-' + clipIndex);
+            if (el) prompt = el.innerText;
+        }
+        if (!prompt) prompt = "Cinematic shot, 4k, highly detailed";
+        
+        // Update UI to loading
+        const container = document.getElementById('kanvas-preview-' + clipIndex);
+        if(!container) return alert("Container tidak ditemukan!");
+        
+        container.innerHTML = `
+            <div class="flex flex-col items-center justify-center h-full">
+                <i data-lucide="loader-2" class="w-8 h-8 text-brand-primary animate-spin mb-4"></i>
+                <p class="text-sm font-bold text-white">Agnes AI memproses video...</p>
+                <p class="text-xs text-zinc-500 mt-2">Mohon tunggu, ini butuh waktu beberapa saat.</p>
+            </div>
+        `;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        
+        const response = await fetchWithTimeout(`https://apihub.agnes-ai.com/v1/videos`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${apiKey}`
+            },
+            body: JSON.stringify({ model: "agnes-video-2.5-flash", prompt: prompt, mode: "text" })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error("API Error: " + response.status + " - " + JSON.stringify(data));
+        
+        const videoId = data.id || data.video_id || data.task_id;
+        if (window.pollAgnesVideo) {
+            window.pollAgnesVideo(videoId, clipIndex, apiKey);
+        } else {
+            alert("Berhasil dikirim, tapi sistem polling belum siap.");
+        }
+    } catch (err) {
+        console.error(err);
+        alert("Gagal memproses video: " + err.message);
+        if (typeof renderKanvasPippit === 'function') renderKanvasPippit();
+    }
+};
+</script>
+<script>
+        function setActiveMenu(activeId) {
+            const items = document.querySelectorAll('.nav-menu-item');
+            items.forEach(item => {
+                item.className = 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-brand-muted hover:text-white hover:bg-white/5 transition-colors group nav-menu-item';
+                const indicator = item.querySelector('.bg-brand-primary.rounded-r-full');
+                if (indicator) indicator.remove();
+                
+                // reset icon color
+                const icon = item.querySelector('i');
+                if(icon && !item.id.includes(activeId)) icon.className = icon.className.replace('text-brand-primary', '');
+                
+                // reset text color
+                const text = item.querySelector('span');
+                if(text) {
+                    text.className = text.className.replace('text-brand-primary', '');
+                    text.className = text.className.replace('font-semibold', 'font-medium');
+                    text.className = text.className.replace('font-bold', 'font-medium');
+                }
+            });
+            
+            const activeItem = document.getElementById(activeId);
+            if (activeItem) {
+                activeItem.className = 'flex items-center gap-3 px-3 py-2.5 rounded-lg text-white bg-white/10 transition-colors shadow-sm relative nav-menu-item';
+                if(!activeItem.innerHTML.includes('bg-brand-primary rounded-r-full')) {
+                    activeItem.innerHTML = '<div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-brand-primary rounded-r-full"></div>' + activeItem.innerHTML;
+                }
+                
+                const icon = activeItem.querySelector('i');
+                if(icon && !icon.className.includes('text-brand-primary')) icon.className += ' text-brand-primary';
+                
+                const text = activeItem.querySelector('span');
+                if(text) {
+                    text.className = text.className.replace('font-medium', 'font-semibold');
+                    text.className = text.className.replace('text-brand-muted', 'text-white');
+                }
+            }
+        }
+        
+        // overwrite openPippitStudio to take step param
+        window.originalOpenPippitStudio = window.openPippitStudio || function(){};
+        window.openPippitStudio = function(step = 3) {
+            document.getElementById('mainStudioView').classList.add('hidden'); 
+            document.getElementById('pippitPipelineScreen').classList.remove('hidden'); 
+            document.getElementById('pippitPipelineScreen').classList.add('flex'); 
+            if(window.pippitGoToStep) window.pippitGoToStep(step);
+            
+            if(step == 2) setActiveMenu('nav-studio-karakter');
+            if(step == 3) setActiveMenu('nav-studio-storyboard');
+            if(step == 4) setActiveMenu('nav-manajer-episode');
+        };
+        
+        window.originalToggleMainMenu = window.toggleMainMenu || function(){};
+        window.toggleMainMenu = function() {
+            document.getElementById('mainStudioView').classList.remove('hidden'); 
+            document.getElementById('pippitPipelineScreen').classList.add('hidden');
+            setActiveMenu('nav-buat-cerita');
+        };
+    
+        
+            
+
+        
+        // Call initial render on load
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(renderEpisodeDropdown, 500);
+            
+            // Sync initial value of textarea on load
+            const inputEl = document.getElementById('pippitScriptInput');
+            if(inputEl && pippitAssets.rawContent) inputEl.value = pippitAssets.rawContent;
+        });
+        
+
+    function openEpisodeManager() {
+        setActiveMenu('nav-manajer-episode');
+        
+        if(document.getElementById('mainStudioView')) document.getElementById('mainStudioView').classList.add('hidden');
+        if(document.getElementById('pippitPipelineScreen')) document.getElementById('pippitPipelineScreen').classList.add('hidden');
+        if(document.getElementById('heroView')) document.getElementById('heroView').classList.add('hidden');
+        
+        const manager = document.getElementById('episodeManagerView');
+        if(manager) manager.classList.remove('hidden');
+        
+        renderEpisodeManagerList();
+    }
+
+    function renderEpisodeManagerList() {
+        const grid = document.getElementById('episodeGrid');
+        if(!grid) return;
+        
+        if(pippitEpisodes.length === 0) {
+            grid.innerHTML = `
+                <div class="col-span-full py-12 flex flex-col items-center justify-center border-2 border-dashed border-brand-border rounded-2xl bg-brand-surface text-center">
+                    <div class="w-16 h-16 rounded-full bg-brand-bg flex items-center justify-center mb-4">
+                        <i data-lucide="film" class="w-8 h-8 text-zinc-600"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Belum ada episode</h3>
+                    <p class="text-zinc-500 mb-6 max-w-sm">Anda belum menyimpan episode apa pun. Mulai buat episode pertama Anda sekarang!</p>
+                    <button onclick="createNewEpisode()" class="bg-zinc-800 hover:bg-zinc-700 text-white font-bold px-6 py-2.5 rounded-xl transition-all">
+                        Buat Episode 1
+                    </button>
+                </div>
+            `;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            return;
+        }
+        
+        grid.innerHTML = pippitEpisodes.map(ep => {
+            const words = (ep.content || "").split(' ').length;
+            const clips = ep.clips ? ep.clips.length : 0;
+            return `
+            <div class="bg-brand-surface border border-brand-border rounded-2xl p-6 flex flex-col group hover:border-brand-primary transition-all relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-brand-primary/5 rounded-bl-full -mr-16 -mt-16 group-hover:bg-brand-primary/10 transition-colors"></div>
+                
+                <div class="flex items-start justify-between mb-4 relative">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-brand-bg border border-brand-border flex items-center justify-center text-brand-primary shadow-sm">
+                            <i data-lucide="clapperboard" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-white">${ep.title}</h3>
+                            <p class="text-xs text-zinc-500">Episode ${ep.id}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-4 mb-6 relative">
+                    <div class="bg-brand-bg px-3 py-1.5 rounded-lg flex items-center gap-2 border border-brand-border text-xs text-zinc-300">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5 text-zinc-500"></i> ${words} Kata
+                    </div>
+                    <div class="bg-brand-bg px-3 py-1.5 rounded-lg flex items-center gap-2 border border-brand-border text-xs text-zinc-300">
+                        <i data-lucide="film" class="w-3.5 h-3.5 text-zinc-500"></i> ${clips} Klip
+                    </div>
+                </div>
+                
+                <div class="mt-auto flex gap-3 relative">
+                    <button onclick="editEpisode(${ep.id})" class="flex-1 bg-brand-primary/10 hover:bg-brand-primary text-brand-primary hover:text-black font-bold py-2.5 rounded-xl transition-all text-sm flex items-center justify-center gap-2">
+                        <i data-lucide="edit-3" class="w-4 h-4"></i> Edit / Buka
+                    </button>
+                    <button onclick="deleteEpisode(${ep.id})" class="w-12 bg-red-500/10 hover:bg-red-500 text-red-500 hover:text-white font-bold py-2.5 rounded-xl transition-all flex items-center justify-center" title="Hapus Episode">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+            `;
+        }).join('');
+        
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function createNewEpisode() {
+        const nextId = pippitEpisodes.length > 0 ? Math.max(...pippitEpisodes.map(e => e.id)) + 1 : 1;
+        currentEpisodeId = nextId;
+        pippitAssets.rawContent = "";
+        window.pippitClips = [];
+        pippitClips = [];
+        
+        const inputEl = document.getElementById('pippitScriptInput');
+        if(inputEl) inputEl.value = "";
+        
+        localStorage.setItem('currentEpisodeId', currentEpisodeId);
+        
+        const manager = document.getElementById('episodeManagerView');
+        if(manager) manager.classList.add('hidden');
+        const main = document.getElementById('mainStudioView');
+        if(main) main.classList.add('hidden');
+        const pipeline = document.getElementById('pippitPipelineScreen');
+        if(pipeline) pipeline.classList.remove('hidden');
+        
+        pippitGoToStep(1);
+    }
+
+    function editEpisode(id) {
+        currentEpisodeId = parseInt(id);
+        localStorage.setItem('currentEpisodeId', currentEpisodeId);
+        
+        const ep = pippitEpisodes.find(e => e.id === id);
+        if(ep) {
+            pippitAssets.rawContent = ep.content || "";
+            window.pippitClips = ep.clips || [];
+            pippitClips = window.pippitClips;
+        }
+        
+        const inputEl = document.getElementById('pippitScriptInput');
+        if(inputEl) inputEl.value = pippitAssets.rawContent;
+        
+        activePippitClipIndex = 0;
+        
+        const manager = document.getElementById('episodeManagerView');
+        if(manager) manager.classList.add('hidden');
+        const main = document.getElementById('mainStudioView');
+        if(main) main.classList.add('hidden');
+        const pipeline = document.getElementById('pippitPipelineScreen');
+        if(pipeline) pipeline.classList.remove('hidden');
+        
+        pippitGoToStep(1);
+    }
+    
+
+    function saveEpisodeAndGoToManager() {
+        if(!pippitAssets.rawContent && (!pippitClips || pippitClips.length === 0)) {
+            alert('Tidak ada naskah atau klip untuk disimpan.');
+            return;
+        }
+        
+        let ep = pippitEpisodes.find(e => e.id === currentEpisodeId);
+        if(!ep) {
+            ep = {
+                id: currentEpisodeId,
+                title: "Episode " + currentEpisodeId,
+                content: pippitAssets.rawContent || "",
+                clips: [...(pippitClips || [])]
+            };
+            pippitEpisodes.push(ep);
+        } else {
+            ep.content = pippitAssets.rawContent || "";
+            ep.clips = [...(pippitClips || [])];
+        }
+        
+        localStorage.setItem('pippitEpisodes', JSON.stringify(pippitEpisodes));
+        
+        openEpisodeManager();
+    }
+    
+
+    function deleteEpisode(id) {
+        if(confirm('Apakah Anda yakin ingin menghapus Episode ' + id + '? Tindakan ini tidak dapat dibatalkan.')) {
+            pippitEpisodes = pippitEpisodes.filter(e => e.id !== id);
+            localStorage.setItem('pippitEpisodes', JSON.stringify(pippitEpisodes));
+            renderEpisodeManagerList();
+        }
+    }
+    
+</script>
+</body>
+
+</html>
+
+

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MicroDrama TV - MVP Prototype</title>
+    <title>Drama Lokal TV (DL TV) - Streaming Drama Pendek</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans for premium feel -->
@@ -70,7 +70,7 @@
                         <i data-lucide="play" class="w-12 h-12 text-white fill-white ml-1"></i>
                     </div>
                     <h1 class="text-3xl font-extrabold tracking-wider bg-gradient-to-r from-pink-500 via-purple-500 to-fuchsia-500 bg-clip-text text-transparent">
-                        MICRODRAMA
+                        DRAMA LOKAL TV
                     </h1>
                     <span class="text-xs tracking-[0.25em] text-zinc-400 uppercase font-bold">Tontonan Masa Kini</span>
                 </div>
@@ -100,7 +100,7 @@
                                     <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-pink-600 to-fuchsia-600 flex items-center justify-center">
                                         <i data-lucide="play" class="w-3.5 h-3.5 text-white fill-white ml-0.5"></i>
                                     </div>
-                                    <span class="text-lg font-black tracking-wide bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">MD TV</span>
+                                    <span class="text-lg font-black tracking-wide bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">DL TV</span>
                                 </div>
                                 <button onclick="openVipModal()" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-pink-600 to-fuchsia-600 text-[10px] font-bold tracking-wider uppercase flex items-center gap-1 glow-magenta transition-transform active:scale-95">
                                     <i data-lucide="crown" class="w-3 h-3 fill-yellow-400 text-yellow-400"></i>
@@ -536,7 +536,7 @@
                     <!-- BOTTOM USER & ACTOR DESCRIPTION LAYER -->
                     <div class="absolute left-4 right-16 bottom-6 z-20 pointer-events-none">
                         <div class="space-y-1 bg-black/30 p-2.5 rounded-xl backdrop-blur-xs max-w-xs">
-                            <h3 class="text-xs font-bold text-pink-400">@MicroDramaTV_Official</h3>
+                            <h3 class="text-xs font-bold text-pink-400">@DramaLokalTV_Official</h3>
                             <p id="player-scene-desc" class="text-[11px] text-zinc-100 font-medium leading-relaxed">"Tunggulah, ketika aku kembali aku akan membuatmu menyesali hari pernikahanmu ini!"</p>
                         </div>
                     </div>
@@ -640,7 +640,7 @@
                             <div class="w-6 h-6 rounded bg-gradient-to-tr from-pink-600 to-fuchsia-600 flex items-center justify-center text-white">
                                 <i data-lucide="play" class="w-3 h-3 fill-white ml-0.5"></i>
                             </div>
-                            <span class="text-xs font-black">MicroDrama TV</span>
+                            <span class="text-xs font-black">Drama Lokal TV</span>
                         </div>
                         <button onclick="closeAuthModal()" class="text-zinc-500 hover:text-white">
                             <i data-lucide="x" class="w-5 h-5"></i>
@@ -664,7 +664,7 @@
                     </button>
 
                     <p class="text-[10px] text-zinc-600 text-center leading-relaxed">
-                        Dengan melanjutkan, Anda menyetujui Ketentuan Layanan & Kebijakan Privasi dari MicroDrama TV.
+                        Dengan melanjutkan, Anda menyetujui Ketentuan Layanan & Kebijakan Privasi dari Drama Lokal TV.
                     </p>
                 </div>
             </div>
@@ -1570,8 +1570,8 @@
         function shareDrama() {
             if (navigator.share) {
                 navigator.share({
-                    title: state.currentSelectedDrama ? state.currentSelectedDrama.title : 'MicroDrama TV',
-                    text: 'Nonton drama seru ini di MicroDrama TV!',
+                    title: state.currentSelectedDrama ? state.currentSelectedDrama.title : 'Drama Lokal TV',
+                    text: 'Nonton drama seru ini di Drama Lokal TV!',
                     url: window.location.href,
                 }).catch((error) => console.log('Error sharing', error));
             } else {
@@ -2107,8 +2107,8 @@ function openVipModal() {
         function shareDrama() {
             if (navigator.share) {
                 navigator.share({
-                    title: state.currentSelectedDrama ? state.currentSelectedDrama.title : 'MicroDrama TV',
-                    text: 'Nonton drama seru ini di MicroDrama TV!',
+                    title: state.currentSelectedDrama ? state.currentSelectedDrama.title : 'Drama Lokal TV',
+                    text: 'Nonton drama seru ini di Drama Lokal TV!',
                     url: window.location.href,
                 }).catch((error) => console.log('Error sharing', error));
             } else {

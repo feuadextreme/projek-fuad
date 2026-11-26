@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="6a97888e-site-verification"
+      content="49682271374940908eb2dd5e6b71eea8"
+    />
+    <meta
+      name="0bddb4b976f48f0b24fbb6e0f45d7cd93f415a6a"
+      content="0bddb4b976f48f0b24fbb6e0f45d7cd93f415a6a"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>DL TV Movies</title>
+    <script>
+      // SECURITY GUARD: Cegah akses dari domain utama (AdMob Safe Zone)
+      const currentDomain = window.location.hostname;
+      // Jika diakses dari domain utama, tendang kembali ke halaman utama
+      if (
+        currentDomain.includes("microdramatv.cloud") ||
+        currentDomain.includes("vercel.app")
+      ) {
+        window.location.replace("/");
+      }
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/logo-512.png" />
+    <link rel="apple-touch-icon" href="/logo-512.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: #000;
+        color: #fff;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      ::-webkit-scrollbar {
+        display: none;
+      }
+
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      .hero-gradient {
+        background: linear-gradient(to top, #000 0%, transparent 100%);
+      }
+
+      .card-hover {
+        transition: transform 0.3s ease;
+        cursor: pointer;
+      }
+
+      .card-hover:hover {
+        transform: scale(1.05);
+        z-index: 10;
+      }
+
+      /* Video Player Specific Styles */
+      .video-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #000;
+      }
+
+      /* Native Fullscreen Fixes */
+      .video-container:-webkit-full-screen {
+        width: 100vw !important;
+        height: 100vh !important;
+        border-radius: 0 !important;
+        border: none !important;
+        max-width: none !important;
+        margin: 0 !important;
+      }
+
+      .video-container:fullscreen {
+        width: 100vw !important;
+        height: 100vh !important;
+        border-radius: 0 !important;
+        border: none !important;
+        max-width: none !important;
+        margin: 0 !important;
+      }
+
+      video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      video::cue {
+        background-color: rgba(0, 0, 0, 0.6);
+        color: #ffffff;
+        font-size: 16px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        text-shadow: 1px 1px 2px #000000;
+      }
+
+      .video-controls {
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+      }
+
+      /* VAST Ad Container */
+      #vast-ad-container {
+        position: absolute;
+        inset: 0;
+        z-index: 50;
+        display: none;
+        background: #000;
+      }
+
+      #vast-ad-container video {
+        object-fit: contain;
+      }
+
+      .skip-button {
+        position: absolute;
+        bottom: 100px;
+        right: 20px;
+        background: rgba(0, 0, 0, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 8px 16px;
+        border-radius: 4px;
+        font-weight: bold;
+        font-size: 14px;
+        cursor: pointer;
+        z-index: 60;
+        display: none;
+      }
+
+      .skip-button:hover {
+        background: rgba(219, 39, 119, 0.8);
+        border-color: #db2777;
+      }
+
+      .landscape-only-msg {
+        display: none;
+      }
+
+      @media screen and (orientation: portrait) {
+        .landscape-only-msg.active {
+          display: flex;
+          position: fixed;
+          inset: 0;
+          background: #000;
+          z-index: 100;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          padding: 20px;
+        }
+
+        .force-landscape {
+          position: fixed !important;
+          top: 50% !important;
+          left: 50% !important;
+          width: var(--vh, 100vh) !important;
+          height: var(--vw, 100vw) !important;
+          transform: translate(-50%, -50%) rotate(90deg) !important;
+          transform-origin: center center !important;
+          margin-left: 0 !important;
+          z-index: 99999 !important;
+          background-color: black !important;
+          border-radius: 0 !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-black text-white h-screen overflow-y-auto overflow-x-hidden relative"
+    id="page-content"
+  >
+    <!-- NAVBAR -->
+    <nav
+      class="fixed top-0 left-0 right-0 z-40 bg-gradient-to-b from-black/80 to-transparent p-4 flex items-center justify-between transition-all duration-300"
+      id="navbar"
+    >
+      <div class="flex items-center gap-3">
+        <button
+          onclick="window.location.href = 'app.html'"
+          class="w-10 h-10 rounded-full bg-black/50 backdrop-blur border border-white/10 flex items-center justify-center hover:bg-pink-600 transition"
+        >
+          <i data-lucide="arrow-left" class="w-5 h-5 text-white"></i>
+        </button>
+        <img src="/logo-mdtv.png" alt="MDTV" class="h-8 rounded" />
+        <span class="font-black tracking-wider text-lg hidden sm:block"
+          >MOVIES</span
+        >
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          id="btn-search"
+          onclick="openSearchModal()"
+          class="w-10 h-10 rounded-full bg-black/50 backdrop-blur flex items-center justify-center hover:bg-white/10 transition"
+        >
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <div id="home-section">
+      <!-- HERO SECTION -->
+      <section
+        id="hero-section"
+        class="relative w-full h-[45vh] sm:h-[60vh] flex items-end"
+      >
+        <style>
+          #movie-hero-carousel::-webkit-scrollbar {
+            display: none;
+          }
+
+          #movie-hero-carousel {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+          }
+        </style>
+        <div
+          class="flex overflow-x-auto snap-x snap-mandatory w-full h-full"
+          id="movie-hero-carousel"
+          style="scroll-behavior: smooth"
+        >
+          <!-- Slides injected by JS -->
+          <div
+            class="w-full h-full flex-shrink-0 relative flex items-end pb-12 sm:pb-24 animate-pulse bg-zinc-900"
+          >
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black to-transparent"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTENT GRID -->
+      <main
+        class="px-3 sm:px-6 py-4 pb-20 relative z-20 -mt-8 sm:-mt-12"
+        style="background: linear-gradient(to bottom, transparent, #000 15%)"
+      >
+        <div class="flex items-center justify-between mb-4 mt-2">
+          <h2 class="text-xl font-bold text-white">Film & Series</h2>
+        </div>
+
+        <!-- Multi-Dimensional Filters -->
+        <div class="space-y-3 mb-6">
+          <!-- Year Filter -->
+          <div class="flex pb-1 gap-2 items-center relative z-50 mb-2">
+            <span
+              class="text-xs text-zinc-500 font-medium mr-1 uppercase tracking-wider"
+              >TAHUN</span
+            >
+            <!-- DROPDOWN TAHUN -->
+            <div
+              class="relative inline-block text-left"
+              id="movie-year-dropdown-container"
+            >
+              <button
+                onclick="toggleMovieYearDropdown(event)"
+                id="movie-year-dropdown-btn"
+                class="px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition flex items-center gap-1"
+              >
+                Semua Tahun <i data-lucide="chevron-down" class="w-3 h-3"></i>
+              </button>
+              <div
+                id="movie-year-dropdown-menu"
+                class="hidden absolute top-full left-0 mt-2 w-32 rounded-md shadow-lg bg-zinc-800 ring-1 ring-black ring-opacity-5 overflow-y-auto z-[100]"
+                style="max-height: 200px; scrollbar-width: thin"
+              >
+                <div
+                  class="py-1"
+                  role="menu"
+                  aria-orientation="vertical"
+                  id="movie-years-list"
+                >
+                  <!-- Populated dynamically from movie.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tipe Filter -->
+          <div
+            class="flex overflow-x-auto pb-1 gap-2 hide-scrollbar items-center"
+            id="type-filters"
+          >
+            <span
+              class="text-xs text-zinc-500 font-medium mr-1 uppercase tracking-wider"
+              >TIPE</span
+            >
+            <button
+              class="type-btn active px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-pink-600 text-white transition"
+              data-type="all"
+            >
+              Semua Tipe
+            </button>
+            <button
+              class="type-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-type="MOVIE"
+            >
+              Film
+            </button>
+            <button
+              class="type-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-type="SERIES"
+            >
+              Series
+            </button>
+          </div>
+
+          <!-- Region Filter -->
+          <div
+            class="flex overflow-x-auto pb-1 gap-2 hide-scrollbar items-center"
+            id="region-filters"
+          >
+            <span
+              class="text-xs text-zinc-500 font-medium mr-1 uppercase tracking-wider"
+              >ASAL</span
+            >
+            <button
+              class="region-btn active px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-pink-600 text-white transition"
+              data-region="all"
+            >
+              Semua Negara
+            </button>
+            <button
+              class="region-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-region="BARAT"
+            >
+              Barat
+            </button>
+            <button
+              class="region-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-region="INDONESIA"
+            >
+              Indonesia
+            </button>
+            <button
+              class="region-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-region="KOREA"
+            >
+              Korea
+            </button>
+            <button
+              class="region-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-region="CHINA"
+            >
+              China
+            </button>
+            <button
+              class="region-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-region="THAILAND"
+            >
+              Thailand
+            </button>
+            <button
+              class="region-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-region="FILIPINA"
+            >
+              Filipina
+            </button>
+            <button
+              class="region-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-region="ASIA"
+            >
+              Asia Lainnya
+            </button>
+          </div>
+
+          <!-- Genre Filter -->
+          <div
+            class="flex overflow-x-auto pb-1 gap-2 hide-scrollbar items-center"
+            id="genre-filters"
+          >
+            <span
+              class="text-xs text-zinc-500 font-medium mr-1 uppercase tracking-wider"
+              >GENRE</span
+            >
+            <button
+              class="genre-btn active px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-pink-600 text-white transition"
+              data-genre="all"
+            >
+              Semua
+            </button>
+            <button
+              class="genre-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-genre="Terbaru"
+            >
+              Terbaru
+            </button>
+            <button
+              class="genre-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-genre="Action"
+            >
+              Action
+            </button>
+            <button
+              class="genre-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-genre="Thriller"
+            >
+              Thriller
+            </button>
+            <button
+              class="genre-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-genre="Fantasi"
+            >
+              Fantasi
+            </button>
+            <button
+              class="genre-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-genre="Horor"
+            >
+              Horor
+            </button>
+            <button
+              class="genre-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-genre="Komedi"
+            >
+              Komedi
+            </button>
+            <button
+              class="genre-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-genre="Romantis"
+            >
+              Romantis
+            </button>
+            <button
+              class="genre-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-genre="Drama"
+            >
+              Drama
+            </button>
+            <button
+              class="genre-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-genre="Sci-Fi"
+            >
+              Sci-Fi
+            </button>
+            <button
+              class="genre-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-genre="War"
+            >
+              War
+            </button>
+            <button
+              class="genre-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-genre="Survival"
+            >
+              Survival
+            </button>
+            <button
+              class="genre-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-genre="Adventure"
+            >
+              Adventure
+            </button>
+            <button
+              class="genre-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-genre="Animasi"
+            >
+              Animasi
+            </button>
+            <button
+              class="genre-btn px-2 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold whitespace-nowrap bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition"
+              data-genre="Dokumenter"
+            >
+              Dokumenter
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="movies-grid"
+          class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-3"
+        >
+          <!-- Loading Skeleton -->
+          <div class="aspect-[2/3] bg-zinc-900 rounded-lg animate-pulse"></div>
+          <div class="aspect-[2/3] bg-zinc-900 rounded-lg animate-pulse"></div>
+          <div class="aspect-[2/3] bg-zinc-900 rounded-lg animate-pulse"></div>
+        </div>
+
+        <!-- Pagination Container -->
+        <div
+          id="pagination-container"
+          class="mt-8 flex justify-center items-center gap-2 pb-8"
+        >
+          <!-- Pagination buttons will be injected here -->
+        </div>
+      </main>
+    </div>
+    <!-- SEARCH MODAL -->
+    <div
+      id="movie-search-modal"
+      class="fixed inset-0 bg-black/95 z-[100] hidden flex-col"
+    >
+      <div class="p-4 flex items-center gap-3 border-b border-zinc-800">
+        <button
+          onclick="closeSearchModal()"
+          class="p-2 text-zinc-400 hover:text-white"
+        >
+          <i data-lucide="arrow-left" class="w-6 h-6"></i>
+        </button>
+        <div class="flex-1 relative">
+          <i
+            data-lucide="search"
+            class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"
+          ></i>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Cari film atau genre..."
+            class="w-full bg-zinc-900 text-white rounded-full py-2.5 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-pink-500/50 text-sm"
+          />
+        </div>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 pb-20">
+        <div
+          id="search-results-grid"
+          class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"
+        >
+          <div class="col-span-full text-center py-10 text-zinc-500 text-sm">
+            Ketik judul untuk mencari film
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WATCH SECTION -->
+    <section
+      id="watch-section"
+      class="hidden w-full max-w-[1400px] mx-auto py-6 px-4 flex-col lg:flex-row gap-6"
+    >
+      <!-- Main Content -->
+      <div class="flex-1">
+        <div class="flex justify-between items-center mb-4">
+          <button
+            onclick="closeWatchSection()"
+            class="flex items-center gap-2 text-zinc-400 hover:text-white transition font-medium text-xs sm:text-sm bg-zinc-900/50 hover:bg-zinc-800 px-3 py-1.5 rounded-lg border border-zinc-800/50 backdrop-blur w-max"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali
+          </button>
+        </div>
+
+        <!-- 6 Banners Top -->
+        <div
+          id="player-banners-top"
+          class="grid grid-cols-1 sm:grid-cols-2 gap-2 pb-4 hidden"
+        ></div>
+
+        <!-- VIDEO CONTAINER -->
+        <div
+          class="video-container group w-full aspect-video bg-black rounded-xl overflow-hidden relative shadow-2xl border border-zinc-800 !block !h-auto"
+          id="video-container"
+        >
+          <!-- THUMBNAIL STATE -->
+          <div
+            id="player-thumbnail-container"
+            class="absolute inset-0 z-50 flex items-center justify-center"
+          >
+            <!-- Background Blur -->
+            <div
+              id="player-thumbnail-bg"
+              class="absolute inset-0 bg-cover bg-center opacity-30 blur-xl"
+            ></div>
+            <!-- Poster Image -->
+            <img
+              id="player-thumbnail-img"
+              src=""
+              class="absolute inset-0 w-full h-full object-contain z-10"
+              alt="Thumbnail"
+            />
+            <!-- Overlay Darken -->
+            <div class="absolute inset-0 bg-black/40 z-20"></div>
+            <!-- Big Play Button -->
+            <button
+              onclick="playEpisode(0)"
+              class="relative z-30 w-16 h-16 bg-pink-600 hover:bg-pink-500 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(219,39,119,0.6)] hover:scale-110 transition duration-300"
+            >
+              <i data-lucide="play" class="w-8 h-8 fill-white ml-1"></i>
+            </button>
+          </div>
+
+          <video
+            id="main-video"
+            crossorigin="anonymous"
+            poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            autoplay
+            playsinline
+            class="absolute inset-0 w-full h-full object-contain"
+          ></video>
+
+          <!-- CUSTOM SUBTITLE LAYER -->
+          <div
+            id="custom-subtitle-layer"
+            class="absolute bottom-[100px] sm:bottom-[120px] inset-x-4 pointer-events-none flex flex-col items-center justify-end z-30 transition-all duration-300"
+          >
+            <div
+              id="custom-subtitle-text"
+              class="text-center transition-all duration-100 ease-in-out font-['Plus_Jakarta_Sans'] text-white text-[15px] sm:text-[18px] md:text-[22px] lg:text-[24px] font-bold"
+              style="
+                text-shadow:
+                  1px 1px 0 #000,
+                  -1px -1px 0 #000,
+                  1px -1px 0 #000,
+                  -1px 1px 0 #000,
+                  0px 2px 4px rgba(0, 0, 0, 0.8);
+                background-color: rgba(0, 0, 0, 0.4);
+                padding: 4px 12px;
+                border-radius: 8px;
+              "
+            ></div>
+          </div>
+
+          <!-- Video Loading Indicator -->
+          <div
+            id="video-loading-indicator"
+            class="absolute inset-0 flex items-center justify-center z-30 hidden pointer-events-none bg-black/20"
+          >
+            <i
+              data-lucide="loader-2"
+              class="w-12 h-12 text-pink-500 animate-spin"
+            ></i>
+          </div>
+
+          <!-- VAST Ad Container -->
+          <div
+            id="vast-ad-container"
+            class="absolute inset-0 z-40 bg-black hidden"
+          >
+            <video
+              id="ad-video"
+              poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              autoplay
+              playsinline
+              class="w-full h-full object-contain"
+            ></video>
+            <div
+              class="absolute top-4 left-4 bg-black/60 px-3 py-1 rounded text-xs font-bold text-white border border-white/20"
+            >
+              Iklan <span id="ad-countdown"></span>
+            </div>
+            <button id="skip-ad-btn" class="skip-button">Lewati Iklan</button>
+          </div>
+
+          <!-- Controls Overlay -->
+          <div
+            id="video-controls"
+            class="absolute inset-0 flex flex-col justify-end opacity-0 transition-opacity duration-300 bg-black/20 z-40"
+          >
+            <!-- Top Bar: Title -->
+            <div
+              class="absolute top-0 left-0 w-full p-4 bg-gradient-to-b from-black/80 to-transparent flex items-center z-50"
+            >
+              <span
+                id="player-episode-title"
+                class="text-white font-bold text-sm sm:text-base drop-shadow-md truncate"
+                >Memuat...</span
+              >
+            </div>
+
+            <!-- Center Play/Pause -->
+            <div
+              class="absolute inset-0 flex items-center justify-center z-40 pointer-events-none"
+            >
+              <button
+                id="center-play-btn"
+                class="w-12 h-12 bg-black/50 backdrop-blur rounded-full flex items-center justify-center pointer-events-auto hover:bg-pink-600 transition scale-90 opacity-0 transform"
+              >
+                <i
+                  data-lucide="play"
+                  id="center-play-icon"
+                  class="w-6 h-6 fill-white ml-1"
+                ></i>
+              </button>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div
+              class="p-4 pt-12 bg-gradient-to-t from-black/80 to-transparent flex flex-col"
+            >
+              <div class="flex items-center gap-3 mb-2">
+                <span
+                  id="time-current"
+                  class="text-xs font-medium w-12 text-right"
+                  >00:00</span
+                >
+                <div
+                  class="flex-1 h-1.5 bg-zinc-600/50 rounded-full cursor-pointer relative"
+                  id="progress-container"
+                >
+                  <div
+                    id="progress-bar"
+                    class="absolute top-0 left-0 h-full bg-pink-600 rounded-full w-0"
+                  ></div>
+                  <div
+                    id="progress-thumb"
+                    class="absolute top-1/2 -translate-y-1/2 -ml-2 w-4 h-4 bg-white rounded-full shadow scale-0 group-hover:scale-100 transition-transform"
+                  ></div>
+                </div>
+                <span id="time-total" class="text-xs font-medium w-12 text-left"
+                  >00:00</span
+                >
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                  <button
+                    id="btn-play-pause"
+                    class="hover:text-pink-400 transition"
+                  >
+                    <i
+                      data-lucide="play"
+                      id="bottom-play-icon"
+                      class="w-6 h-6 fill-pink-500 text-pink-500"
+                    ></i>
+                  </button>
+                  <button
+                    id="btn-rewind"
+                    class="hover:text-pink-400 text-pink-500 transition"
+                  >
+                    <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                  </button>
+                  <button
+                    id="btn-forward"
+                    class="hover:text-pink-400 text-pink-500 transition"
+                  >
+                    <i data-lucide="rotate-cw" class="w-5 h-5"></i>
+                  </button>
+                </div>
+                <div class="flex items-center gap-4">
+                  <!-- CC Button -->
+                  <div class="relative">
+                    <button
+                      id="player-cc-btn"
+                      class="hover:text-pink-400 text-white font-bold transition flex items-center gap-1"
+                    >
+                      <i data-lucide="subtitles" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- CC Menu -->
+                    <div
+                      id="subtitle-menu"
+                      class="absolute bottom-full right-0 mb-2 w-40 bg-zinc-900/95 backdrop-blur border border-zinc-800 rounded-lg shadow-xl overflow-hidden hidden flex-col z-50"
+                    >
+                      <div
+                        class="px-3 py-2 border-b border-zinc-800 text-xs font-bold text-zinc-400"
+                      >
+                        Subtitle
+                      </div>
+                      <div id="subtitle-list" class="flex flex-col py-1">
+                        <!-- Options will be injected here -->
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    id="btn-fullscreen"
+                    class="hover:text-pink-400 text-pink-500 transition"
+                  >
+                    <i data-lucide="maximize" class="w-5 h-5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DETAILS SECTION -->
+        <div
+          class="mt-6 bg-zinc-900/50 p-4 sm:p-6 rounded-xl border border-zinc-800"
+        >
+          <div class="flex items-start justify-between gap-4 mb-2">
+            <h1
+              id="watch-title"
+              class="text-2xl sm:text-3xl font-black text-white leading-tight"
+            >
+              Judul Movie
+            </h1>
+            <button
+              onclick="openShareModal()"
+              class="flex-shrink-0 flex items-center gap-2 text-pink-500 hover:text-pink-400 bg-pink-500/10 px-3 py-1.5 rounded-lg transition font-medium"
+            >
+              <i data-lucide="share-2" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Bagikan</span>
+            </button>
+          </div>
+          <div
+            class="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-semibold text-zinc-400 mb-4"
+          >
+            <span
+              id="watch-quality"
+              class="text-pink-500 font-bold border border-pink-500/50 px-2 py-0.5 rounded text-[10px] sm:text-xs uppercase tracking-wider bg-pink-500/10"
+              >HD</span
+            >
+            <span
+              id="watch-rating"
+              class="flex items-center gap-1 text-yellow-400"
+              ><i data-lucide="star" class="w-3 h-3 fill-yellow-400"></i>
+              0.0</span
+            >
+            <span id="watch-year">2024</span>
+            <span id="watch-duration" class="flex items-center gap-1"
+              ><i data-lucide="clock" class="w-3 h-3"></i> 00:00</span
+            >
+            <span id="watch-views" class="hidden items-center gap-1"
+              ><i data-lucide="eye" class="w-3 h-3"></i> 0 x Ditonton</span
+            >
+          </div>
+
+          <div id="watch-genres" class="flex flex-wrap gap-2 mb-4">
+            <!-- Genres -->
+          </div>
+
+          <h3 class="text-white font-bold mb-2">Sinopsis</h3>
+          <p
+            id="watch-synopsis"
+            class="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-4xl"
+          ></p>
+
+          <!-- EPISODE LIST (Hidden if <= 1) -->
+          <div
+            id="watch-episodes-section"
+            class="mt-8 pt-6 border-t border-zinc-800 hidden"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-bold text-white">Daftar Episode</h3>
+            </div>
+            <div
+              id="watch-season-tabs"
+              class="flex overflow-x-auto gap-4 border-b border-zinc-800 mb-4 hidden hide-scrollbar pb-1"
+            >
+              <!-- Tabs -->
+            </div>
+            <div
+              id="watch-episodes-list"
+              class="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-3"
+            >
+              <!-- Eps Items -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div
+        class="lg:w-80 flex-shrink-0 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto pr-2"
+        style="scrollbar-width: thin"
+      >
+        <h3
+          class="text-lg font-bold text-white mb-4 border-b border-zinc-800 pb-2"
+        >
+          MOVIE TERKAIT
+        </h3>
+        <div id="watch-related-movies" class="flex flex-col gap-3">
+          <!-- Related Movies -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SHARE MODAL -->
+    <div
+      id="share-modal"
+      class="fixed inset-0 bg-black/80 z-[100000] hidden items-end sm:items-center justify-center p-4 transition-opacity opacity-0"
+      style="transition: opacity 0.3s ease"
+    >
+      <div
+        class="bg-zinc-900 border border-zinc-800 rounded-t-2xl sm:rounded-2xl w-full max-w-md p-6 transform translate-y-full sm:translate-y-8 transition-transform"
+        id="share-modal-content"
+        style="transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
+      >
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-lg font-bold text-white">Bagikan Film</h3>
+          <button
+            onclick="closeShareModal()"
+            class="text-zinc-400 hover:text-white bg-zinc-800 hover:bg-zinc-700 rounded-full p-1.5 transition"
+          >
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4 mb-6">
+          <button
+            onclick="shareTo('whatsapp')"
+            class="flex flex-col items-center gap-2 group"
+          >
+            <div
+              class="w-12 h-12 rounded-full bg-[#25D366]/20 flex items-center justify-center group-hover:bg-[#25D366]/30 transition"
+            >
+              <i
+                data-lucide="message-circle"
+                class="w-6 h-6 text-[#25D366]"
+              ></i>
+            </div>
+            <span class="text-xs font-medium text-zinc-300">WhatsApp</span>
+          </button>
+          <button
+            onclick="shareTo('facebook')"
+            class="flex flex-col items-center gap-2 group"
+          >
+            <div
+              class="w-12 h-12 rounded-full bg-[#1877F2]/20 flex items-center justify-center group-hover:bg-[#1877F2]/30 transition"
+            >
+              <i data-lucide="facebook" class="w-6 h-6 text-[#1877F2]"></i>
+            </div>
+            <span class="text-xs font-medium text-zinc-300">Facebook</span>
+          </button>
+          <button
+            onclick="shareTo('instagram')"
+            class="flex flex-col items-center gap-2 group"
+          >
+            <div
+              class="w-12 h-12 rounded-full bg-[#E1306C]/20 flex items-center justify-center group-hover:bg-[#E1306C]/30 transition"
+            >
+              <i data-lucide="instagram" class="w-6 h-6 text-[#E1306C]"></i>
+            </div>
+            <span class="text-xs font-medium text-zinc-300">Instagram</span>
+          </button>
+          <button
+            onclick="shareTo('copy')"
+            class="flex flex-col items-center gap-2 group relative"
+          >
+            <div
+              class="w-12 h-12 rounded-full bg-zinc-700/50 flex items-center justify-center group-hover:bg-zinc-700 transition"
+            >
+              <i data-lucide="link" class="w-6 h-6 text-zinc-300"></i>
+            </div>
+            <span class="text-xs font-medium text-zinc-300">Salin Link</span>
+            <div
+              id="copy-tooltip"
+              class="absolute -top-8 bg-pink-600 text-white text-[10px] py-1 px-2 rounded opacity-0 transition-opacity whitespace-nowrap"
+            >
+              Disalin!
+            </div>
+          </button>
+        </div>
+
+        <div class="bg-zinc-800/50 rounded-lg p-3 flex items-center gap-3">
+          <img
+            id="share-thumb"
+            src=""
+            onerror="this.style.display = 'none'"
+            onload="this.style.display = 'block'"
+            class="w-10 h-14 object-cover rounded shadow"
+          />
+          <div class="flex-1 min-w-0">
+            <p
+              id="share-title"
+              class="text-sm font-bold text-white truncate"
+            ></p>
+            <p class="text-xs text-zinc-400 truncate">DL TV Movies</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MINI PLAYER POPUP -->
+    <div
+      id="movie-mini-player"
+      class="fixed hidden z-[90] bg-zinc-900 border border-zinc-800 shadow-2xl rounded-xl overflow-hidden cursor-pointer hover:scale-105 transition-transform"
+      style="bottom: 80px; right: 20px; width: 160px; touch-action: none"
+    >
+      <button
+        onclick="closeMiniPlayerPopup(event)"
+        class="absolute top-1 right-1 z-10 bg-black/50 hover:bg-black text-white rounded-full p-1"
+      >
+        <i data-lucide="x" class="w-3 h-3"></i>
+      </button>
+      <div
+        onclick="resumeFromMiniPlayer()"
+        class="relative w-full aspect-video"
+      >
+        <img id="mini-player-thumb" src="" class="w-full h-full object-cover" />
+        <div
+          class="absolute inset-0 bg-black/40 flex items-center justify-center"
+        >
+          <i
+            data-lucide="play"
+            class="w-8 h-8 text-white fill-white shadow-lg"
+          ></i>
+        </div>
+        <div class="absolute bottom-0 inset-x-0 h-1 bg-zinc-800">
+          <div id="mini-player-progress" class="h-full bg-pink-500 w-0"></div>
+        </div>
+      </div>
+      <div onclick="resumeFromMiniPlayer()" class="p-2 text-center bg-zinc-900">
+        <p
+          class="text-[10px] font-bold text-pink-500 uppercase tracking-wider mb-0.5"
+        >
+          Lanjutkan
+        </p>
+        <p
+          id="mini-player-title"
+          class="text-xs font-medium text-zinc-300 truncate"
+        ></p>
+      </div>
+    </div>
+
+    <script src="/js/movie.js?v=2.4"></script>
+    <script>
+        // Active User Tracker Heartbeat & Ad Tracking
+        (function initTracker() {
+            // Helper to track ads
+            window.trackAdView = function(type) {
+                const today = new Date().toISOString().split('T')[0];
+                const stats = JSON.parse(localStorage.getItem('mdtv_daily_stats') || '{}');
+                if (!stats[today]) stats[today] = { reward: 0, interstitial: 0, banner: 0, dramas: '' };
+                stats[today][type] = (stats[today][type] || 0) + 1;
+                localStorage.setItem('mdtv_daily_stats', JSON.stringify(stats));
+            };
+
+            // Heartbeat
+            setInterval(async () => {
+                try {
+                    let userId = null, userName = null, userAvatar = null;
+                    const localUserStr = localStorage.getItem('mdtv_user');
+                    if (localUserStr) {
+                        const userObj = JSON.parse(localUserStr);
+                        userId = userObj.id;
+                        userName = userObj.name;
+                        userAvatar = userObj.avatar;
+                    } else if (typeof state !== 'undefined' && state.currentUser) {
+                        userId = state.currentUser.id;
+                        userName = state.currentUser.name;
+                        userAvatar = state.currentUser.avatar;
+                    }
+                    
+                    if (!userId) {
+                        // Fallback to guest ID
+                        userId = localStorage.getItem('mdtv_guest_id');
+                        if (!userId && typeof getUserId === 'function') userId = getUserId();
+                        if (!userId) {
+                            userId = 'guest_' + Math.random().toString(36).substring(2, 10);
+                            localStorage.setItem('mdtv_guest_id', userId);
+                        }
+                        userName = 'Guest';
+                    }
+
+                    const isNative = !!window.Capacitor || (navigator.userAgent.indexOf('wv') > -1);
+                    const platform = isNative ? 'app' : 'web';
+                    
+                    let currentActivity = document.title;
+                    if (typeof state !== 'undefined' && state.currentTab) {
+                        currentActivity = 'Tab: ' + state.currentTab;
+                    }
+
+                    const today = new Date().toISOString().split('T')[0];
+                    const stats = JSON.parse(localStorage.getItem('mdtv_daily_stats') || '{}');
+                    const adsReward = stats[today] ? (stats[today].reward || 0) : 0;
+                    const adsInterstitial = stats[today] ? (stats[today].interstitial || 0) : 0;
+                    const adsBanner = stats[today] ? (stats[today].banner || 0) : 0;
+
+                    await fetch('/api/user/heartbeat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            userId, userName, userAvatar, platform, currentActivity, adsReward, adsInterstitial, adsBanner
+                        })
+                    }).catch(()=>'');
+                } catch(e) {}
+            }, 30000);
+        })();
+    </script>
+
+    <!-- POPUP PROMO MDTV -->
+    <div id="movie-promo-popup" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[99999] flex items-center justify-center p-4 transition-opacity duration-300">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 max-w-sm w-full text-center space-y-4 shadow-2xl relative">
+            <!-- Close Button -->
+            <button onclick="document.getElementById('movie-promo-popup').style.display='none'" class="absolute top-3 right-3 text-zinc-400 hover:text-white bg-black/50 rounded-full w-8 h-8 flex items-center justify-center transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            
+            <!-- LOGO MDTV -->
+            <img src="/logo-mdtv.png" alt="MDTV" class="w-16 h-16 rounded-2xl mx-auto shadow-lg object-cover">
+            
+            <div>
+                <h3 class="text-base font-extrabold text-white">Aplikasi DL TV</h3>
+                <p class="text-xs text-zinc-300 mt-1.5 leading-relaxed">
+                    Nikmati akses menonton ribuan episode drama secara gratis dan dapatkan hadiah mingguan hingga Rp 15.000 hanya dengan menonton! Unduh aplikasi DL TV sekarang juga.
+                </p>
+            </div>
+            
+            <div class="flex flex-col gap-2 pt-2">
+                <a href="https://play.google.com/store/apps/details?id=com.microdrama.app" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-xs font-bold text-white shadow-lg flex items-center justify-center gap-2.5 transition-all" onclick="document.getElementById('movie-promo-popup').style.display='none'">
+                    <img src="/playstore-icon.png" alt="Google Play Store" class="w-5 h-5 object-contain">
+                    <span>Download Sekarang</span>
+                </a>
+            </div>
+        </div>
+    </div>
+  </body>
+</html>

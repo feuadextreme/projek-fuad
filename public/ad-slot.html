@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: transparent;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      const slot = new URLSearchParams(window.location.search).get("slot");
+      if (slot && window.parent && window.parent.adSettings) {
+        const adHtml = window.parent.adSettings[slot];
+        if (adHtml) {
+          document.open();
+          document.write(adHtml);
+          document.close();
+        }
+      }
+    </script>
+  </body>
+</html>

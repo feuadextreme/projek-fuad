@@ -9,10 +9,14 @@ android {
 
 apply from: "../capacitor-cordova-android-plugins/cordova.variables.gradle"
 dependencies {
-    implementation project(':codetrix-studio-capacitor-google-auth')
-
+    implementation project(':capacitor-community-admob')
+    implementation project(':capacitor-app')
+    implementation project(':capacitor-push-notifications')
+    implementation project(':capacitor-share')
+    implementation project(':capgo-capacitor-social-login')
+    implementation "com.android.installreferrer:installreferrer:2.1"
 }
-
+apply from: "../../node_modules/cordova-plugin-installreferrer/src/android/build.gradle"
 
 if (hasProperty('postBuildExtras')) {
   postBuildExtras()

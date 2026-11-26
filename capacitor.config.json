@@ -1,15 +1,25 @@
 {
   "appId": "com.microdrama.app",
-  "appName": "MicroDrama TV",
+  "appName": "Drama Lokal TV",
   "webDir": "public",
   "server": {
-    "url": "http://10.0.2.2:3000",
-    "cleartext": true
+    "cleartext": false,
+    "url": "https://microdramatv.cloud",
+    "androidScheme": "https",
+    "hostname": "microdramatv.cloud"
   },
   "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0,
+      "launchAutoHide": true,
+      "showSpinner": false
+    },
     "GoogleAuth": {
-      "scopes": ["profile", "email"],
-      "serverClientId": "536680955856-hds921fi50cv9do9ur2cs803mjtvo9np.apps.googleusercontent.com",
+      "scopes": [
+        "profile",
+        "email"
+      ],
+      "serverClientId": "234734326464-ike3g5at1rp7qdpgmh15s2687kpq8.apps.googleusercontent.com",
       "forceCodeForRefreshToken": true
     }
   }

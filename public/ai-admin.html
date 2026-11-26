@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Fuad Drama AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#0a0a0b',
+                            surface: '#121214',
+                            border: '#27272a',
+                            primary: '#3b82f6',
+                            muted: '#a1a1aa'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-brand-bg text-white font-sans min-h-screen">
+
+    <!-- Admin Login Overlay -->
+    <div id="aiAdminLoginOverlay" class="fixed inset-0 bg-[#0a0a0b] z-[9999] flex items-center justify-center">
+        <div class="bg-brand-surface border border-brand-border p-8 rounded-2xl shadow-2xl max-w-sm w-full text-center">
+            <h2 class="text-2xl font-bold text-white mb-2">Admin Login</h2>
+            <p class="text-zinc-400 mb-6 text-sm">Masuk untuk mengelola Fuad Drama AI</p>
+
+            <div class="space-y-4">
+                <input type="text" id="adminAuthEmail" placeholder="Username / ID Admin"
+                    class="w-full bg-black/50 border border-brand-border text-white px-4 py-3 rounded-lg outline-none focus:border-brand-primary transition-colors text-sm">
+                <input type="password" id="adminAuthPassword" placeholder="Kata Sandi"
+                    class="w-full bg-black/50 border border-brand-border text-white px-4 py-3 rounded-lg outline-none focus:border-brand-primary transition-colors text-sm">
+                <button onclick="handleAdminLogin()"
+                    class="w-full bg-brand-primary hover:bg-brand-primary/90 text-black font-bold py-3 rounded-lg transition-colors text-sm">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="h-screen overflow-hidden" id="adminMainContainer" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-brand-surface border-r border-brand-border flex flex-col">
+            <div class="p-6">
+                <h1 class="text-xl font-bold flex items-center gap-2">
+                    <i data-lucide="shield" class="text-brand-primary w-6 h-6"></i> AI Admin
+                </h1>
+            </div>
+            <nav class="flex-1 px-4 py-4 space-y-2">
+                <a href="#"
+                    class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white bg-white/10 transition-colors shadow-sm relative">
+                    <div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-brand-primary rounded-r-full"></div>
+                    <i data-lucide="users" class="w-5 h-5"></i>
+                    <span class="text-sm font-medium">Pengguna Langganan</span>
+                </a>
+                <a href="ai-studio.html"
+                    class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-brand-muted hover:text-white hover:bg-white/5 transition-colors group">
+                    <i data-lucide="external-link" class="w-5 h-5 group-hover:text-brand-primary transition-colors"></i>
+                    <span class="text-sm font-medium group-hover:text-white transition-colors">Buka AI Studio</span>
+                </a>
+            </nav>
+
+            <!-- API Keys Settings (Bottom Left) -->
+            <div class="p-4 border-t border-brand-border mt-auto">
+                <div class="mb-3">
+                    <label class="block text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-2">Minimax
+                        API Key</label>
+                    <input type="password" id="adminMinimaxApiKey" placeholder="sk-api-..."
+                        class="w-full bg-brand-bg border border-brand-border rounded-lg px-3 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-brand-primary mb-1">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-brand-muted uppercase tracking-wider mb-2">Agnes API
+                        Key</label>
+                    <input type="password" id="adminAgnesApiKey" placeholder="AIzaSy..."
+                        class="w-full bg-brand-bg border border-brand-border rounded-lg px-3 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-brand-primary mb-2">
+                    <button onclick="saveAdminApiKeys()"
+                        class="w-full mt-3 bg-brand-primary hover:bg-brand-primary/90 text-black rounded py-2 text-xs font-bold transition-colors">Simpan
+                        Kunci</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <header
+                class="h-16 border-b border-brand-border bg-brand-surface/50 backdrop-blur-md flex items-center justify-between px-6 shrink-0 z-10">
+                <h2 class="text-lg font-bold">Manajemen Pengguna</h2>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2">
+                        <div
+                            class="w-8 h-8 rounded-full bg-brand-primary/20 flex items-center justify-center border border-brand-primary/30 text-brand-primary">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                        </div>
+                        <span class="text-sm font-medium">Super Admin</span>
+                        <button onclick="handleAdminLogout()" class="ml-4 flex items-center gap-1.5 text-red-500 hover:text-red-400 text-sm transition-colors border border-red-500/30 rounded-lg px-3 py-1.5 hover:bg-red-500/10">
+                            <i data-lucide="log-out" class="w-4 h-4"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-8 space-y-8">
+                <!-- Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-brand-surface border border-brand-border rounded-xl p-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-green-500/10 flex items-center justify-center">
+                                <i data-lucide="wallet" class="w-6 h-6 text-green-500"></i>
+                            </div>
+                            <div>
+                                <p class="text-brand-muted text-sm font-medium">Total Penghasilan</p>
+                                <h3 class="text-2xl font-bold" id="statRevenue">Rp 0</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-brand-surface border border-brand-border rounded-xl p-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-blue-500/10 flex items-center justify-center">
+                                <i data-lucide="users" class="w-6 h-6 text-blue-500"></i>
+                            </div>
+                            <div>
+                                <p class="text-brand-muted text-sm font-medium">Total Pelanggan</p>
+                                <h3 class="text-2xl font-bold" id="statUsers">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-brand-surface border border-brand-border rounded-xl p-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 rounded-lg bg-red-500/10 flex items-center justify-center">
+                                <i data-lucide="alert-triangle" class="w-6 h-6 text-red-500"></i>
+                            </div>
+                            <div>
+                                <p class="text-brand-muted text-sm font-medium">Hampir Habis Masa Aktif</p>
+                                <h3 class="text-2xl font-bold" id="statExpiring">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="bg-brand-surface border border-brand-border rounded-xl overflow-hidden flex flex-col">
+                    <div class="p-6 border-b border-brand-border flex items-center justify-between">
+                        <h3 class="font-bold text-lg">Daftar Pengguna Aktif</h3>
+                        <button onclick="fetchData()"
+                            class="bg-brand-border hover:bg-zinc-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-brand-bg text-brand-muted uppercase text-xs">
+                                <tr>
+                                    <th class="px-6 py-4 font-medium">Nama / Email</th>
+                                    <th class="px-6 py-4 font-medium">Paket Langganan</th>
+                                    <th class="px-6 py-4 font-medium">Masa Aktif</th>
+                                    <th class="px-6 py-4 font-medium">Status</th>
+                                    <th class="px-6 py-4 font-medium text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-brand-border" id="usersTableBody">
+                                <tr>
+                                    <td colspan="5" class="px-6 py-8 text-center text-zinc-500">Memuat data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+        }
+
+        async function sendReminder(userId) {
+            if (!confirm("Kirim email peringatan masa langganan?")) return;
+
+            try {
+                const res = await fetch('/api/ai-studio/admin/users', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'send_reminder', userId })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert(data.message);
+                } else {
+                    alert("Gagal kirim email");
+                }
+            } catch (e) {
+                alert("Error");
+            }
+        }
+
+        async function fetchData() {
+            try {
+                const res = await fetch('/api/ai-studio/admin/users');
+                const data = await res.json();
+
+                if (data.success) {
+                    document.getElementById('statRevenue').innerText = formatRupiah(data.totalRevenue);
+                    document.getElementById('statUsers').innerText = data.users.length;
+
+                    let expiringCount = 0;
+                    const now = new Date();
+
+                    const tbody = document.getElementById('usersTableBody');
+                    tbody.innerHTML = '';
+
+                    if (data.users.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="5" class="px-6 py-8 text-center text-zinc-500">Belum ada pelanggan.</td></tr>';
+                    }
+
+                    data.users.forEach(u => {
+                        let isExpiringSoon = false;
+                        let isExpired = u.aiPlan === 'expired';
+                        let expiryText = '-';
+
+                        if (u.aiExpiryDate) {
+                            const expiry = new Date(u.aiExpiryDate);
+                            const diffTime = expiry - now;
+                            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                            expiryText = expiry.toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+
+                            if (diffDays <= 0) {
+                                isExpired = true;
+                                expiryText = "Sudah Habis (" + expiryText + ")";
+                            } else if (diffDays <= 5) {
+                                isExpiringSoon = true;
+                                expiringCount++;
+                                expiryText += ` (Sisa ${diffDays} hari)`;
+                            }
+                        }
+
+                        const badgeClass = u.aiPlan === 'lifetime'
+                            ? 'bg-purple-500/10 text-purple-400 border-purple-500/20'
+                            : (isExpired ? 'bg-red-500/10 text-red-400 border-red-500/20' : 'bg-brand-primary/10 text-brand-primary border-brand-primary/20');
+
+                        const planText = u.aiPlan === 'lifetime' ? 'Sekali Bayar (Lifetime)' : (u.aiPlan === 'monthly' ? 'Bulanan' : 'Kadaluarsa');
+
+                        const actionBtn = (isExpiringSoon || isExpired) && u.aiPlan !== 'lifetime'
+                            ? `<button onclick="sendReminder('${u.id}')" class="bg-red-500 hover:bg-red-600 text-white text-xs px-3 py-1.5 rounded inline-flex items-center gap-1 shadow-lg"><i data-lucide="mail" class="w-3 h-3"></i> Kirim Peringatan</button>`
+                            : `<span class="text-zinc-500 text-xs">Aman</span>`;
+
+                        const tr = document.createElement('tr');
+                        tr.className = 'hover:bg-white/5 transition-colors';
+                        tr.innerHTML = `
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                ${u.avatar ? `<img src="${u.avatar}" class="w-8 h-8 rounded-full">` : `<div class="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center"><i data-lucide="user" class="w-4 h-4 text-zinc-400"></i></div>`}
+                                <div>
+                                    <div class="font-bold text-white">${u.name}</div>
+                                    <div class="text-xs text-brand-muted">${u.email}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="px-2 py-1 rounded-full text-xs font-medium border ${badgeClass}">${planText}</span>
+                        </td>
+                        <td class="px-6 py-4 text-zinc-300">${u.aiPlan === 'lifetime' ? 'Selamanya' : expiryText}</td>
+                        <td class="px-6 py-4">
+                            ${isExpired ? '<span class="text-red-500 font-medium text-xs">Akses Terblokir</span>' : '<span class="text-emerald-500 font-medium text-xs">Aktif</span>'}
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            ${actionBtn}
+                        </td>
+                    `;
+                        tbody.appendChild(tr);
+                    });
+
+                    document.getElementById('statExpiring').innerText = expiringCount;
+                    lucide.createIcons();
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function loadAdminApiKeys() {
+            const miniMax = localStorage.getItem('minimaxApiKey');
+            const agnes = localStorage.getItem('agnesApiKey');
+            if (miniMax) document.getElementById('adminMinimaxApiKey').value = miniMax;
+            if (agnes) document.getElementById('adminAgnesApiKey').value = agnes;
+        }
+
+        function saveAdminApiKeys() {
+            const miniMax = document.getElementById('adminMinimaxApiKey').value.trim();
+            const agnes = document.getElementById('adminAgnesApiKey').value.trim();
+            if (miniMax) localStorage.setItem('minimaxApiKey', miniMax);
+            if (agnes) localStorage.setItem('agnesApiKey', agnes);
+            alert("API Keys berhasil disimpan!");
+        }
+
+        async function handleAdminLogin() {
+            const username = document.getElementById('adminAuthEmail').value;
+            const password = document.getElementById('adminAuthPassword').value;
+            
+            try {
+                const res = await fetch('/api/admin/auth', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    sessionStorage.setItem('aiAdminLogged', 'true');
+                    document.getElementById('aiAdminLoginOverlay').classList.add('hidden');
+                    document.getElementById('adminMainContainer').classList.add('flex');
+                    document.getElementById('adminMainContainer').style.display = '';
+                } else {
+                    alert(data.message || 'Akses Ditolak');
+                }
+            } catch (err) {
+                alert('Terjadi kesalahan koneksi ke server.');
+            }
+        }
+
+        function handleAdminLogout() {
+            sessionStorage.removeItem('aiAdminLogged');
+            window.location.reload();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (sessionStorage.getItem('aiAdminLogged') === 'true') {
+                document.getElementById('aiAdminLoginOverlay').classList.add('hidden');
+                document.getElementById('adminMainContainer').classList.add('flex');
+                document.getElementById('adminMainContainer').style.display = '';
+            }
+            fetchData();
+            loadAdminApiKeys();
+        });
+
+
+        let paymentPoller = null;
+
+        function pantauPembayaranOtomatis(orderId) {
+            if (paymentPoller) clearInterval(paymentPoller);
+
+            console.log("Mulai memantau status pembayaran untuk:", orderId);
+
+            paymentPoller = setInterval(async () => {
+                try {
+                    const res = await fetch(`/api/ai-studio/verify?orderId=${orderId}`);
+                    const data = await res.json();
+
+                    // Jika backend membalas pembayaran sudah beres
+                    if (data.success || data.status === 'completed') {
+                        clearInterval(paymentPoller);
+                        // Langsung reload halaman agar studio terbuka
+                        window.location.reload();
+                    }
+                } catch (err) {
+                    console.log("Masih menunggu konfirmasi pembayaran...");
+                }
+            }, 4000); // Mengecek setiap 4 detik sekali
+        }
+    </script>
+</body>
+
+</html>

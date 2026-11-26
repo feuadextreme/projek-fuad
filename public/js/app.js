@@ -5,7 +5,7 @@ let currentEpisodeIndex = 0;
 function showView(viewId) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById(viewId).classList.add('active');
-  
+
   // Toggle bottom nav visibility
   const mainTabs = ['home-view', 'hadiah-view', 'daftarsaya-view', 'profil-view'];
   const bottomNav = document.getElementById('main-bottom-nav');
@@ -35,10 +35,10 @@ document.addEventListener('DOMContentLoaded', () => {
 function renderHome() {
   const trendingContainer = document.getElementById('trending-dramas');
   const forYouContainer = document.getElementById('foryou-dramas');
-  
+
   const renderDramaCard = (drama) => `
     <div class="drama-card" onclick="openDramaDetail('${drama.id}')">
-      <img src="${drama.cover}" class="drama-cover" alt="${drama.title}">
+      <img src="${drama.cover}" class="drama-cover" alt="${drama.title}" loading="lazy">
       <div class="drama-title">${drama.title}</div>
     </div>
   `;
@@ -60,6 +60,7 @@ function openDramaDetail(dramaId) {
 
   renderEpisodesGrid();
   showView('detail-view');
+  pushScreenState('drama-detail');
 }
 
 function renderEpisodesGrid() {
@@ -84,10 +85,10 @@ function playEpisode(index) {
   currentEpisodeIndex = index;
   document.getElementById('player-title').innerText = currentDrama.title;
   document.getElementById('player-ep-title').innerText = `Episode ${ep.epNumber}`;
-  
+
   // Set dummy video cover
   document.getElementById('dummy-video').src = currentDrama.cover;
-  
+
   showView('player-view');
 }
 
@@ -109,9 +110,9 @@ function switchTab(viewId, element) {
     nav.classList.remove('active');
   });
   element.classList.add('active');
-  
+
   showView(viewId);
-  
+
   if (viewId === 'daftarsaya-view') {
     renderHistory();
   }
@@ -123,20 +124,20 @@ function filterCategory(categoryName, element) {
     chip.classList.remove('active');
   });
   element.classList.add('active');
-  
+
   const trendingContainer = document.getElementById('trending-dramas');
   const forYouContainer = document.getElementById('foryou-dramas');
-  
+
   let filteredDramas = mockDramas;
   if (categoryName !== 'Untuk Anda') {
-    filteredDramas = mockDramas.filter(d => 
+    filteredDramas = mockDramas.filter(d =>
       d.genre.includes(categoryName) || d.tags.includes(categoryName) || categoryName === 'Terbaru'
     );
   }
-  
+
   const renderDramaCard = (drama) => `
     <div class="drama-card" onclick="openDramaDetail('${drama.id}')">
-      <img src="${drama.cover}" class="drama-cover" alt="${drama.title}">
+      <img src="${drama.cover}" class="drama-cover" alt="${drama.title}" loading="lazy">
       <div class="drama-title">${drama.title}</div>
     </div>
   `;
@@ -153,7 +154,7 @@ function filterCategory(categoryName, element) {
 function renderHistory() {
   const container = document.getElementById('history-dramas');
   if (!container) return;
-  
+
   const renderDramaCard = (drama) => `
     <div class="drama-card" onclick="openDramaDetail('${drama.id}')">
       <img src="${drama.cover}" class="drama-cover" alt="${drama.title}">
@@ -174,15 +175,15 @@ function watchAd() {
   const btn = document.getElementById('ad-btn');
   btn.innerText = "Memutar Iklan...";
   btn.disabled = true;
-  
+
   setTimeout(() => {
     const ep = currentDrama.episodes[currentEpisodeIndex];
     userState.unlockedEpisodes.add(`${currentDrama.id}_${ep.id}`);
     document.getElementById('paywall-modal').classList.remove('active');
-    
+
     btn.innerText = "Tonton 1 Iklan Video";
     btn.disabled = false;
-    
+
     // Auto play after ad
     playEpisode(currentEpisodeIndex);
     // update grid in background
@@ -206,7 +207,7 @@ function purchaseVIP() {
     userState.isVIP = true;
     document.getElementById('vip-modal').classList.remove('active');
     alert("Pembayaran Berhasil! Status VIP aktif.");
-    
+
     // Auto play intended episode
     playEpisode(currentEpisodeIndex);
     renderEpisodesGrid();
@@ -242,3 +243,66 @@ function setupModals() {
     });
   });
 }
+
+
+// --- KODE TANGKAP DEEP LINK & DEFERRED DEEP LINK ---
+function initDeepLinkListeners() {
+  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+    const App = window.Capacitor.Plugins.App;
+    
+    // Fungsi pembantu untuk routing ke drama
+    const routeToDrama = (dramaId, episode) => {
+      const currentParams = new URLSearchParams(window.location.search);
+      // Jika belum berada di URL yang sama, pindah ke app.html dengan parameter tersebut
+      if (currentParams.get('dramaId') !== dramaId || currentParams.get('ep') !== episode) {
+        window.location.replace(`app.html?dramaId=${dramaId}&ep=${episode}`);
+      }
+    };
+
+    // 1. Tangkap Deep Link saat Cold Start (Aplikasi Baru Dibuka)
+    App.getLaunchUrl().then((ret) => {
+      if (ret && ret.url) {
+        const url = new URL(ret.url);
+        const dramaId = url.searchParams.get('dramaId') || url.searchParams.get('id');
+        const episode = url.searchParams.get('ep') || url.searchParams.get('episode') || '1';
+        if (dramaId) routeToDrama(dramaId, episode);
+      }
+    });
+
+    // 2. Tangkap Deep Link saat Aplikasi Berjalan di Background (appUrlOpen)
+    App.addListener('appUrlOpen', (data) => {
+      if (data && data.url) {
+        const url = new URL(data.url);
+        const dramaId = url.searchParams.get('dramaId') || url.searchParams.get('id');
+        const episode = url.searchParams.get('ep') || url.searchParams.get('episode') || '1';
+        if (dramaId) routeToDrama(dramaId, episode);
+      }
+    });
+  }
+
+  // 3. Tangkap Referrer Play Store saat First Launch (Setelah Install)
+  if (window.installReferrer) {
+    window.installReferrer.getReferrer(
+      (result) => {
+        if (result && result.referrer && result.referrer.includes('dramaId=')) {
+          const decoded = decodeURIComponent(result.referrer);
+          const params = new URLSearchParams(decoded);
+
+          const dramaId = params.get('dramaId');
+          const episode = params.get('ep') || '1';
+
+          const currentParams = new URLSearchParams(window.location.search);
+          if (currentParams.get('dramaId') !== dramaId || currentParams.get('ep') !== episode) {
+            window.location.replace(`app.html?dramaId=${dramaId}&ep=${episode}`);
+          }
+        }
+      },
+      (error) => {
+        console.log('Gagal mengambil referrer:', error);
+      }
+    );
+  }
+}
+
+// Jalankan saat perangkat siap (DOMContentLoaded untuk Web/Capacitor)
+document.addEventListener('DOMContentLoaded', initDeepLinkListeners);

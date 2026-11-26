@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Seamless Full-Bleed Pink-Fuchsia-Purple Gradient -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E11D48" />
+      <stop offset="50%" stop-color="#DB2777" />
+      <stop offset="100%" stop-color="#9333EA" />
+    </linearGradient>
+
+    <!-- Subtle Premium Shadow for Play Button -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="20" stdDeviation="30" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- 100% Full-Bleed Background (No Transparent Margins or Borders!) -->
+  <rect x="0" y="0" width="1024" height="1024" fill="url(#bgGradient)" />
+
+  <!-- Centered Clean White Play Triangle (Proportionally Sized for Android Adaptive Safe Zone) -->
+  <g filter="url(#shadow)">
+    <path d="M 390 310 L 390 714 L 740 512 Z" fill="#FFFFFF" />
+  </g>
+</svg>

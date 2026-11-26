@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DramaTalk - DL TV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <style>
+        body {
+            background-color: #09090B; /* Zinc-950 */
+            color: #FFFFFF;
+            font-family: sans-serif;
+        }
+        .bg-card { background-color: #18181B; } /* Zinc-900 */
+        .text-primary { color: #FF2A5F; }
+        .bg-primary { background-color: #FF2A5F; }
+        .pulse-ring {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 42, 95, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 42, 95, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 42, 95, 0); }
+        }
+    </style>
+</head>
+<body class="h-screen w-full flex flex-col justify-between">
+    
+    <!-- HEADER -->
+    <header class="p-4 border-b border-zinc-800 flex items-center justify-between">
+        <button onclick="window.history.back()" class="text-zinc-400 hover:text-white">
+            <i data-lucide="arrow-left"></i>
+        </button>
+        <h1 class="text-lg font-bold">🎙️ DramaTalk</h1>
+        <div class="w-6"></div> <!-- Spacer for centering -->
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 flex flex-col w-full overflow-hidden relative">
+        
+        <!-- INITIAL VIEW -->
+        <div id="view-initial" class="flex flex-col items-center justify-center h-full p-6 text-center max-w-md w-full mx-auto">
+            <div class="w-24 h-24 rounded-full bg-card flex items-center justify-center mb-6">
+                <i data-lucide="mic" class="w-10 h-10 text-primary"></i>
+            </div>
+            <h2 class="text-xl font-bold mb-3">Nobar Bareng Teman Baru!</h2>
+            <p class="text-zinc-400 text-sm mb-8">
+                Cari teman sefrekuensi secara acak! Obrolin drama kesukaanmu via suara, atau ajak nonton bareng secara real-time.
+            </p>
+            <button onclick="startMatching()" class="w-full bg-primary text-white font-bold py-4 rounded-xl shadow-lg shadow-pink-500/30 hover:opacity-90 transition active:scale-95">
+                Cari Teman Sefrekuensi
+            </button>
+        </div>
+
+        <!-- SEARCHING VIEW -->
+        <div id="view-searching" class="hidden flex-col items-center justify-center h-full p-6 text-center w-full">
+            <div class="w-32 h-32 rounded-full border-2 border-pink-500 pulse-ring flex items-center justify-center mb-6 relative">
+                <i data-lucide="radar" class="w-12 h-12 text-primary animate-spin" style="animation-duration: 3s;"></i>
+            </div>
+            <h2 class="text-lg font-semibold animate-pulse">Mencari teman...</h2>
+            <p class="text-zinc-500 text-sm mt-2">Menghubungkan ke server acak</p>
+            <button onclick="cancelMatching()" class="mt-8 text-zinc-400 border border-zinc-700 px-6 py-2 rounded-full hover:bg-zinc-800">
+                Batal
+            </button>
+        </div>
+
+        <!-- CONNECTED VIEW -->
+        <div id="view-connected" class="hidden flex-col items-center justify-center h-full p-6 text-center w-full max-w-md mx-auto">
+            <div class="flex gap-4 items-center mb-8">
+                <div class="w-16 h-16 rounded-full bg-card border-2 border-zinc-700 flex items-center justify-center">
+                    <i data-lucide="user" class="text-zinc-500"></i>
+                </div>
+                <div class="w-8 border-b-2 border-dashed border-pink-500"></div>
+                <div class="w-16 h-16 rounded-full bg-card border-2 border-pink-500 flex items-center justify-center">
+                    <i data-lucide="user-check" class="text-primary"></i>
+                </div>
+            </div>
+            <h2 class="text-xl font-bold text-white mb-2">Terhubung!</h2>
+            <p class="text-zinc-400 text-sm mb-8">Silakan mulai mengobrol.</p>
+            
+            <div class="flex flex-col gap-4 w-full">
+                <button onclick="startTalkOnly()" class="w-full bg-zinc-800 text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2 hover:bg-zinc-700 transition">
+                    <i data-lucide="mic" class="w-4 h-4"></i> Cuma Ngobrol Saja
+                </button>
+                <button onclick="startChat()" class="w-full bg-primary text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-pink-500/20 hover:opacity-90 transition">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> Kirim Pesan (Chat)
+                </button>
+            </div>
+            
+            <button onclick="endCall()" class="mt-12 bg-red-600/20 text-red-500 border border-red-900/50 p-4 rounded-full hover:bg-red-600/30">
+                <i data-lucide="phone-off"></i>
+            </button>
+        </div>
+
+        <!-- TALK ONLY VIEW -->
+        <div id="view-talk-only" class="hidden flex-col items-center justify-center h-full p-6 text-center w-full max-w-md mx-auto">
+            <div class="w-32 h-32 rounded-full border-4 border-pink-500 pulse-ring flex items-center justify-center mb-6 relative overflow-hidden bg-card">
+                <i data-lucide="user" class="w-16 h-16 text-zinc-500"></i>
+            </div>
+            <h2 class="text-xl font-bold text-white mb-2">Teman Sefrekuensi</h2>
+            <div id="talk-timer" class="text-4xl font-mono text-primary font-bold mb-12">00:00</div>
+            
+            <div class="flex gap-6 mb-12">
+                <button id="btn-mic-main" onclick="toggleMic()" class="bg-zinc-800 text-white p-4 rounded-full hover:bg-zinc-700 transition-colors">
+                    <i data-lucide="mic" class="w-6 h-6"></i>
+                </button>
+                <button onclick="endCall()" class="bg-red-600 text-white p-4 rounded-full hover:bg-red-700 shadow-lg shadow-red-600/30">
+                    <i data-lucide="phone-off" class="w-6 h-6"></i>
+                </button>
+                <button id="btn-speaker-main" onclick="toggleSpeaker()" class="bg-zinc-800 text-white p-4 rounded-full hover:bg-zinc-700 transition-colors">
+                    <i data-lucide="volume-2" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <button onclick="startChat()" class="w-full bg-zinc-800 text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2 hover:bg-zinc-700 transition">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> Beralih ke Pesan Teks
+            </button>
+        </div>
+
+        <!-- CHAT VIEW -->
+        <div id="view-chat" class="hidden flex-col w-full h-full bg-zinc-950 relative">
+            <div class="p-4 border-b border-zinc-800 flex items-center justify-between bg-zinc-900">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-zinc-800 border-2 border-primary flex items-center justify-center pulse-ring">
+                        <i data-lucide="user" class="w-5 h-5 text-zinc-400"></i>
+                    </div>
+                    <div class="flex flex-col text-left">
+                        <span class="text-sm font-bold text-white">Teman Sefrekuensi</span>
+                        <span id="chat-timer" class="text-[10px] text-primary font-mono font-semibold">00:00</span>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <button id="btn-mic-chat" onclick="toggleMic()" class="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center hover:bg-zinc-700 text-white transition-colors">
+                        <i data-lucide="mic" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="startTalkOnly()" class="bg-zinc-800 hover:bg-zinc-700 px-3 py-2 rounded-lg text-white text-[10px] font-bold">
+                        Ngobrol Saja
+                    </button>
+                    <button onclick="endCall()" class="w-10 h-10 rounded-full bg-red-600/20 text-red-500 border border-red-900/50 flex items-center justify-center hover:bg-red-600/40">
+                        <i data-lucide="phone-off" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Chat Messages -->
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 flex flex-col gap-4 text-sm pb-8">
+                <!-- System Message -->
+                <div class="text-center text-zinc-500 text-xs">Pesan disandikan dan tidak disimpan.</div>
+            </div>
+            
+            <!-- Chat Input -->
+            <div class="p-4 border-t border-zinc-800 bg-zinc-900 flex gap-2">
+                <input type="text" id="chat-input" placeholder="Ketik pesan..." class="flex-1 bg-zinc-950 border border-zinc-700 rounded-full px-4 py-2 text-sm text-white focus:outline-none focus:border-pink-500" onkeypress="if(event.key === 'Enter') sendChatMessage()">
+                <button onclick="sendChatMessage()" class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white hover:opacity-90">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- AD MOB OVERLAY (SIMULATION) -->
+        <div id="ad-overlay" class="hidden absolute inset-0 z-[100] bg-black/95 flex-col items-center justify-center p-6 text-center">
+            <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden shadow-2xl relative">
+                <!-- Ad tag -->
+                <div class="absolute top-2 left-2 bg-yellow-500 text-black text-[9px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">Ad</div>
+                <!-- Close Button (countdown) -->
+                <button id="ad-close-btn" class="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center text-xs font-bold disabled:opacity-50" disabled>
+                    5
+                </button>
+                
+                <div class="aspect-video bg-zinc-800 flex items-center justify-center">
+                    <i data-lucide="monitor-play" class="w-12 h-12 text-zinc-600"></i>
+                </div>
+                <div class="p-4 text-left">
+                    <h3 class="font-bold text-lg text-white mb-1">Iklan Sponsor</h3>
+                    <p class="text-xs text-zinc-400 mb-4">Terima kasih telah menonton iklan ini untuk mendukung layanan MDTV.</p>
+                    <button class="w-full bg-blue-600 text-white font-bold py-2 rounded-lg text-sm">Kunjungi Situs</button>
+                </div>
+            </div>
+            <p class="text-zinc-500 text-[10px] mt-4 max-w-xs mx-auto">AdMob ID: <span id="admob-id-display">Memuat...</span></p>
+        </div>
+
+    </main>
+
+    <audio id="remote-audio" autoplay></audio>
+
+    <script>
+        lucide.createIcons();
+
+        // UI State Management
+        function showView(viewId) {
+            const views = ['view-initial', 'view-searching', 'view-connected', 'view-talk-only', 'view-chat'];
+            views.forEach(v => {
+                document.getElementById(v).classList.add('hidden');
+                document.getElementById(v).classList.remove('flex');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+            document.getElementById(viewId).classList.add('flex');
+            lucide.createIcons();
+        }
+
+        let socket = null;
+        let peerConnection = null;
+        let localStream = null;
+        let partnerId = null;
+        let callTimerInterval = null;
+        let callSeconds = 0;
+        let isMuted = false;
+        let isSpeakerOff = false;
+
+        function toggleMic() {
+            if (localStream) {
+                isMuted = !isMuted;
+                localStream.getAudioTracks().forEach(track => track.enabled = !isMuted);
+                
+                // Update UI for both views
+                const btnMain = document.getElementById('btn-mic-main');
+                const btnChat = document.getElementById('btn-mic-chat');
+                
+                if (isMuted) {
+                    if(btnMain) btnMain.classList.replace('bg-zinc-800', 'bg-red-600');
+                    if(btnChat) btnChat.classList.replace('bg-zinc-800', 'bg-red-600');
+                } else {
+                    if(btnMain) btnMain.classList.replace('bg-red-600', 'bg-zinc-800');
+                    if(btnChat) btnChat.classList.replace('bg-red-600', 'bg-zinc-800');
+                }
+            }
+        }
+
+        function toggleSpeaker() {
+            const remoteAudio = document.getElementById('remote-audio');
+            isSpeakerOff = !isSpeakerOff;
+            remoteAudio.muted = isSpeakerOff;
+            
+            const btnSpeaker = document.getElementById('btn-speaker-main');
+            if (isSpeakerOff) {
+                btnSpeaker.classList.replace('bg-zinc-800', 'bg-red-600');
+            } else {
+                btnSpeaker.classList.replace('bg-red-600', 'bg-zinc-800');
+            }
+        }
+
+        function updateTimers() {
+            callSeconds++;
+            const mins = String(Math.floor(callSeconds / 60)).padStart(2, '0');
+            const secs = String(callSeconds % 60).padStart(2, '0');
+            const timeStr = `${mins}:${secs}`;
+            document.getElementById('talk-timer').innerText = timeStr;
+            document.getElementById('chat-timer').innerText = timeStr;
+        }
+
+        function startTimer() {
+            if(callTimerInterval) clearInterval(callTimerInterval);
+            callSeconds = 0;
+            updateTimers();
+            callTimerInterval = setInterval(updateTimers, 1000);
+        }
+
+        function stopTimer() {
+            if(callTimerInterval) clearInterval(callTimerInterval);
+            callTimerInterval = null;
+        }
+
+        const ICE_SERVERS = {
+            iceServers: [
+                { urls: 'stun:stun.l.google.com:19302' }
+            ]
+        };
+
+        async function initMedia() {
+            try {
+                localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+                return true;
+            } catch (err) {
+                console.error("Gagal akses mic:", err);
+                alert("Izinkan akses mikrofon untuk fitur ini!");
+                return false;
+            }
+        }
+
+        let searchCount = parseInt(localStorage.getItem('dramatalk_search_count') || '0');
+        const admobId = localStorage.getItem('dramatalk_admob_id') || 'ca-app-pub-3940256099942544/1033173712'; // Test Interstitial ID
+
+        function showAdOverlay(onComplete) {
+            document.getElementById('ad-overlay').classList.remove('hidden');
+            document.getElementById('ad-overlay').classList.add('flex');
+            document.getElementById('admob-id-display').innerText = admobId;
+            
+            const closeBtn = document.getElementById('ad-close-btn');
+            let timeLeft = 5;
+            closeBtn.disabled = true;
+            closeBtn.innerHTML = timeLeft;
+
+            const timer = setInterval(() => {
+                timeLeft--;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    closeBtn.disabled = false;
+                    closeBtn.innerHTML = '<i data-lucide="x" class="w-4 h-4"></i>';
+                    lucide.createIcons();
+                    closeBtn.onclick = () => {
+                        document.getElementById('ad-overlay').classList.add('hidden');
+                        document.getElementById('ad-overlay').classList.remove('flex');
+                        onComplete();
+                    };
+                } else {
+                    closeBtn.innerHTML = timeLeft;
+                }
+            }, 1000);
+        }
+
+        let adMobInterstitialInitialized = false;
+        async function showNativeAdMobInterstitial(callback) {
+            try {
+                if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
+                    const { AdMob } = window.Capacitor.Plugins;
+                    if (!adMobInterstitialInitialized) {
+                        await AdMob.initialize({});
+                        AdMob.addListener('interstitialAdDismissed', () => {
+                            if (callback) callback();
+                        });
+                        AdMob.addListener('onInterstitialAdDismissed', () => {
+                            if (callback) callback();
+                        });
+                        adMobInterstitialInitialized = true;
+                    }
+
+                    await AdMob.prepareInterstitial({
+                        adId: admobId,
+                        isTesting: false
+                    });
+                    await AdMob.showInterstitial();
+                } else {
+                    // Fallback to overlay simulation if not on app
+                    showAdOverlay(callback);
+                }
+            } catch (err) {
+                console.error("Admob interstitial error", err);
+                showAdOverlay(callback); // Fallback on error
+            }
+        }
+
+        async function startMatching() {
+            searchCount++;
+            localStorage.setItem('dramatalk_search_count', searchCount);
+
+            if (searchCount % 5 === 0) {
+                showNativeAdMobInterstitial(() => {
+                    executeMatching();
+                });
+            } else {
+                executeMatching();
+            }
+        }
+
+        async function executeMatching() {
+            const hasMic = await initMedia();
+            if (!hasMic) return;
+
+            showView('view-searching');
+
+            // Connect to our standalone signaling server
+            socket = io('http://localhost:3001');
+
+            socket.on('connect', () => {
+                socket.emit('find_match');
+            });
+
+            socket.on('matched', async (data) => {
+                partnerId = data.partnerId;
+                showView('view-connected');
+                startTimer();
+                setupWebRTC(data.initiator);
+            });
+
+            socket.on('webrtc_offer', async (data) => {
+                if(!peerConnection) setupWebRTC(false);
+                await peerConnection.setRemoteDescription(new RTCSessionDescription(data.sdp));
+                const answer = await peerConnection.createAnswer();
+                await peerConnection.setLocalDescription(answer);
+                socket.emit('webrtc_answer', { target: partnerId, sdp: peerConnection.localDescription });
+            });
+
+            socket.on('webrtc_answer', async (data) => {
+                await peerConnection.setRemoteDescription(new RTCSessionDescription(data.sdp));
+            });
+
+            socket.on('webrtc_ice_candidate', async (data) => {
+                try {
+                    await peerConnection.addIceCandidate(new RTCIceCandidate(data.candidate));
+                } catch(e) {
+                    console.error('Error adding ice candidate', e);
+                }
+            });
+
+            socket.on('call_ended', () => {
+                alert("Teman bicara telah mengakhiri panggilan.");
+                cleanup();
+            });
+
+            socket.on('chat_message', (data) => {
+                appendMessage(data.message, false);
+            });
+        }
+
+        function setupWebRTC(isInitiator) {
+            peerConnection = new RTCPeerConnection(ICE_SERVERS);
+            
+            // Add local stream tracks to the connection
+            localStream.getTracks().forEach(track => {
+                peerConnection.addTrack(track, localStream);
+            });
+
+            // Handle incoming tracks
+            peerConnection.ontrack = (event) => {
+                document.getElementById('remote-audio').srcObject = event.streams[0];
+            };
+
+            // Handle ICE candidates
+            peerConnection.onicecandidate = (event) => {
+                if (event.candidate) {
+                    socket.emit('webrtc_ice_candidate', {
+                        target: partnerId,
+                        candidate: event.candidate
+                    });
+                }
+            };
+
+            if (isInitiator) {
+                peerConnection.createOffer()
+                    .then(offer => peerConnection.setLocalDescription(offer))
+                    .then(() => {
+                        socket.emit('webrtc_offer', {
+                            target: partnerId,
+                            sdp: peerConnection.localDescription
+                        });
+                    })
+                    .catch(e => console.error("Error creating offer:", e));
+            }
+        }
+
+        function cancelMatching() {
+            cleanup();
+        }
+
+        function endCall() {
+            if(socket && partnerId) {
+                socket.emit('end_call', { target: partnerId });
+            }
+            cleanup();
+        }
+
+        function startTalkOnly() {
+            showView('view-talk-only');
+        }
+
+        function startChat() {
+            showView('view-chat');
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if(!msg || !socket || !partnerId) return;
+            
+            socket.emit('chat_message', { target: partnerId, message: msg });
+            appendMessage(msg, true);
+            input.value = '';
+        }
+
+        function appendMessage(text, isSelf) {
+            const container = document.getElementById('chat-messages');
+            const alignClass = isSelf ? 'self-end bg-primary text-white rounded-l-2xl rounded-tr-2xl' : 'self-start bg-zinc-800 text-white rounded-r-2xl rounded-tl-2xl';
+            
+            const msgEl = document.createElement('div');
+            msgEl.className = `max-w-[75%] px-4 py-2 shadow-md ${alignClass}`;
+            msgEl.textContent = text;
+            
+            container.appendChild(msgEl);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function cleanup() {
+            stopTimer();
+            if (peerConnection) {
+                peerConnection.close();
+                peerConnection = null;
+            }
+            if (localStream) {
+                localStream.getTracks().forEach(track => track.stop());
+                localStream = null;
+            }
+            if (socket) {
+                socket.disconnect();
+                socket = null;
+            }
+            partnerId = null;
+            showView('view-initial');
+        }
+    </script>
+</body>
+</html>

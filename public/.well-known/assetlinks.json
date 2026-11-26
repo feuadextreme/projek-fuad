@@ -1,0 +1,14 @@
+[
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.microdrama.app",
+            "sha256_cert_fingerprints": [
+                "93:70:8E:63:8E:86:FF:32:9B:D2:AB:52:2D:AB:98:47:69:83:35:A5:E4:F1:53:43:B7:2B:9D:CA:F3:62:C4:77"
+            ]
+        }
+    }
+]
