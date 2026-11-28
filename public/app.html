@@ -4840,7 +4840,7 @@
             const isBypass = (parseInt(localStorage.getItem('mdtv_vip_bypass_until') || '0', 10) > Date.now());
             if (!state.user.isVip && !isBypass && previousEpisode !== epNumber && state.playMode !== 'foryou' && !isLongOrMovie) {
                 state.episodesWatchedCount++;
-                if (state.episodesWatchedCount % 5 === 0) {
+                if (state.episodesWatchedCount % 3 === 0) {
                     isPlaying = false;
                     initVideoPlayer(); // stop current background
                     document.getElementById('video-player-screen').classList.remove('hidden');
