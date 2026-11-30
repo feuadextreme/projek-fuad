@@ -1935,7 +1935,8 @@
                 id="drama-series-status"
                 class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm text-white focus:border-pink-500 focus:outline-none"
               >
-                <option value="ONGOING">Sedang Tayang (Ongoing)</option>
+                <option value="COMING_SOON">Segera Tayang (Coming Soon)</option>
+                <option value="ONGOING" selected>Sedang Tayang (Ongoing)</option>
                 <option value="COMPLETED">Tamat (Completed)</option>
               </select>
             </div>
@@ -2888,8 +2889,17 @@
         state.dramas.forEach((drama) => {
           const statusBadge =
             drama.status === "PUBLISHED"
-              ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">PUBLISHED</span>`
-              : `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">DRAFT</span>`;
+              ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">PUBLISHED</span>`
+              : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">DRAFT</span>`;
+
+          let seriesBadge = "";
+          if (drama.seriesStatus === "COMING_SOON") {
+            seriesBadge = `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-purple-500/10 text-purple-400 border border-purple-500/20">COMING SOON</span>`;
+          } else if (drama.seriesStatus === "COMPLETED") {
+            seriesBadge = `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">TAMAT</span>`;
+          } else {
+            seriesBadge = `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">ONGOING</span>`;
+          }
 
           const tr = document.createElement("tr");
           tr.className = "hover:bg-zinc-800/30 transition-colors";
@@ -2903,7 +2913,7 @@
                     </td>
                     <td class="px-6 py-4 text-zinc-400">${drama.genre || "-"}</td>
                     <td class="px-6 py-4 text-zinc-400">${drama.eps || 0} Ep</td>
-                    <td class="px-6 py-4">${statusBadge}</td>
+                    <td class="px-6 py-4"><div class="flex flex-col gap-1 items-start">${statusBadge}${seriesBadge}</div></td>
                     <td class="px-6 py-4">
                         <div class="flex items-center gap-1.5 text-zinc-300">
                             <i data-lucide="eye" class="w-4 h-4 text-pink-500"></i>

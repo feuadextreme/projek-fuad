@@ -3329,12 +3329,17 @@
                 coverUrl = `/_next/image?url=${encodeURIComponent(coverUrl)}&w=384&q=75`;
             }
 
-            // Hitung badge dinamis sesuai batch episode yang baru diupload
+            // Hitung badge dinamis sesuai status serial & batch episode
             let badgeText = drama.localization || 'SUB INDO';
             let badgeClass = 'bg-pink-600 text-white';
 
+            const isComingSoon = (drama.seriesStatus === 'COMING_SOON') || ((!drama.totalEpisodes || drama.totalEpisodes === 0) && (!drama.episodes || drama.episodes.length === 0) && (!drama.latestBatch) && (!drama.uploadedEpisodesCount || drama.uploadedEpisodesCount === 0));
             const batch = drama.latestBatch || getDramaLatestBatch(drama);
-            if (batch && batch.count > 0) {
+
+            if (isComingSoon) {
+                badgeText = 'SEGERA TAYANG';
+                badgeClass = 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-black';
+            } else if (batch && batch.count > 0) {
                 const isCompleted = (drama.seriesStatus === 'COMPLETED') || (drama.status === 'COMPLETED') || (drama.totalEpisodes > 0 && batch.totalUploaded >= drama.totalEpisodes);
                 if (isCompleted) {
                     badgeText = `TAMAT (${batch.totalUploaded} EP)`;
@@ -4082,9 +4087,12 @@
             if (synBtn) synBtn.innerText = 'Baca Selengkapnya';
 
             const totalEps = drama.episodes ? drama.episodes.length : (drama.totalEpisodes || (drama.uploadedEpisodesCount || 0));
+            const isComingSoon = (drama.seriesStatus === 'COMING_SOON') || (totalEps === 0);
             const batch = drama.latestBatch || (typeof getDramaLatestBatch === 'function' ? getDramaLatestBatch(drama) : null);
             let epStatusText = `${totalEps} Episode`;
-            if (batch && batch.count > 0) {
+            if (isComingSoon) {
+                epStatusText = 'Segera Tayang (Coming Soon)';
+            } else if (batch && batch.count > 0) {
                 const isCompleted = (drama.seriesStatus === 'COMPLETED') || (drama.status === 'COMPLETED') || (drama.totalEpisodes > 0 && batch.totalUploaded >= drama.totalEpisodes);
                 if (isCompleted) {
                     epStatusText += ` • Tamat (Full Episode)`;
@@ -4095,6 +4103,20 @@
                 }
             }
             document.getElementById('detail-total-episodes').innerText = epStatusText;
+
+            // Tombol aksi pada detail screen jika Coming Soon
+            const playBtn = document.querySelector('#drama-detail-screen button[onclick*="selectAndPlayEpisode"]');
+            if (playBtn) {
+                if (isComingSoon) {
+                    playBtn.innerHTML = '<i data-lucide="clock" class="w-4 h-4 text-purple-300"></i> Segera Hadir';
+                    playBtn.className = "mt-4 w-36 py-2.5 bg-purple-600/30 border border-purple-500/40 text-purple-200 font-bold rounded-xl flex items-center justify-center gap-2 transition active:scale-95 text-sm";
+                    playBtn.onclick = () => showToast("🎬 Drama ini segera hadir! Simpan ke Favorit (ikon Bintang) agar tidak ketinggalan saat rilis.");
+                } else {
+                    playBtn.innerHTML = '<i data-lucide="play" class="w-4 h-4 fill-white"></i> Putar';
+                    playBtn.className = "mt-4 w-32 py-2.5 bg-pink-600 hover:bg-pink-500 text-white font-black rounded-xl flex items-center justify-center gap-2 transition active:scale-95 shadow-[0_0_15px_rgba(219,39,119,0.3)] text-sm";
+                    playBtn.onclick = () => selectAndPlayEpisode(1);
+                }
+            }
 
             // Injeksi Iklan Banner Detail via iframe srcdoc untuk keamanan document.write
             if (state.adSettings) {
@@ -4155,9 +4177,20 @@
                 }).join('');
             }
 
-            // Render Episodes
-            if (chunks.length === 0) {
-                listContainer.innerHTML = '';
+            // Render Episodes (atau pesan Segera Tayang jika belum ada episode)
+            const isComingSoon = (drama.seriesStatus === 'COMING_SOON') || (chunks.length === 0);
+            if (isComingSoon) {
+                tabsContainer.classList.add('hidden');
+                listContainer.innerHTML = `
+                    <div class="col-span-full py-8 px-4 text-center bg-zinc-900/60 border border-purple-500/20 rounded-2xl my-2">
+                        <div class="w-12 h-12 rounded-full bg-purple-500/10 border border-purple-500/30 flex items-center justify-center mx-auto mb-3 text-purple-400">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="text-sm font-bold text-white mb-1">Segera Tayang di Drama Lokal TV</h4>
+                        <p class="text-xs text-zinc-400 max-w-xs mx-auto">Episode perdana sedang disiapkan. Klik ikon Bintang di atas untuk menyimpan ke Daftar Saya agar tidak ketinggalan saat rilis!</p>
+                    </div>
+                `;
+                if (typeof lucide !== 'undefined') lucide.createIcons();
                 return;
             }
             const activeChunk = chunks[detailActiveRangeIndex].items;
