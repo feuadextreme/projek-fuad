@@ -3295,6 +3295,32 @@
             }
         }
 
+        function getDramaLatestBatch(drama) {
+            if (drama.latestBatch) return drama.latestBatch;
+            if (!drama.episodes || drama.episodes.length === 0) return null;
+            const sorted = [...drama.episodes].sort((a, b) => b.ep - a.ep);
+            const batch = [sorted[0]];
+            for (let i = 1; i < sorted.length; i++) {
+                const prev = sorted[i - 1];
+                const curr = sorted[i];
+                const prevTs = curr.id ? (parseInt(curr.id.replace('ep_', ''), 10) || 0) : 0;
+                const currTs = prev.id ? (parseInt(prev.id.replace('ep_', ''), 10) || 0) : 0;
+                if (Math.abs(currTs - prevTs) <= 6 * 3600 * 1000) {
+                    batch.push(curr);
+                } else {
+                    break;
+                }
+            }
+            const nums = batch.map(x => x.ep);
+            drama.latestBatch = {
+                start: Math.min(...nums),
+                end: Math.max(...nums),
+                count: batch.length,
+                totalUploaded: drama.episodes.length
+            };
+            return drama.latestBatch;
+        }
+
         function generateDramaCard(drama, index = 0) {
             let coverUrl = drama.cover || 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&q=80&w=600';
 
@@ -3303,12 +3329,31 @@
                 coverUrl = `/_next/image?url=${encodeURIComponent(coverUrl)}&w=384&q=75`;
             }
 
+            // Hitung badge dinamis sesuai batch episode yang baru diupload
+            let badgeText = drama.localization || 'SUB INDO';
+            let badgeClass = 'bg-pink-600 text-white';
+
+            const batch = drama.latestBatch || getDramaLatestBatch(drama);
+            if (batch && batch.count > 0) {
+                const isCompleted = (drama.totalEpisodes > 0 && batch.totalUploaded >= drama.totalEpisodes) || (drama.status === 'COMPLETED');
+                if (isCompleted) {
+                    badgeText = `TAMAT (${batch.totalUploaded} EP)`;
+                    badgeClass = 'bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-black';
+                } else if (batch.start === 1) {
+                    badgeText = batch.end === 1 ? 'BARU: EP 1' : `BARU: EP 1–${batch.end}`;
+                    badgeClass = 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-black';
+                } else {
+                    badgeText = batch.start === batch.end ? `UPDATE: EP ${batch.end}` : `UPDATE: EP ${batch.start}–${batch.end}`;
+                    badgeClass = 'bg-gradient-to-r from-pink-600 to-rose-600 text-white font-black';
+                }
+            }
+
             const loadingAttr = index < 12 ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
             return `
                 <div onclick="openDramaDetail('${drama.id}')" class="cursor-pointer group flex flex-col bg-zinc-900 rounded-xl overflow-hidden shadow-lg border border-zinc-800/50 hover:border-zinc-700 transition-colors">
                     <div class="relative aspect-[3/4] w-full overflow-hidden">
                         <img src="${coverUrl}" alt="${drama.title}" ${loadingAttr} class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
-                        <span class="absolute top-0 right-0 px-1.5 py-0.5 rounded-bl-lg bg-pink-600 text-[8px] font-bold tracking-wider uppercase shadow-lg">${drama.localization || 'SUB INDO'}</span>
+                        <span class="absolute top-0 right-0 px-2 py-0.5 rounded-bl-lg ${badgeClass} text-[8px] sm:text-[9px] font-bold tracking-wider uppercase shadow-lg">${badgeText}</span>
                     </div>
                     <div class="p-2.5 flex-1 flex flex-col justify-between gap-1.5">
                         <h4 class="text-[11px] sm:text-xs font-bold leading-tight line-clamp-2 text-zinc-100 group-hover:text-pink-500 transition">${drama.title}</h4>
@@ -4036,7 +4081,20 @@
             const synBtn = document.getElementById('synopsis-toggle-btn');
             if (synBtn) synBtn.innerText = 'Baca Selengkapnya';
 
-            document.getElementById('detail-total-episodes').innerText = `${drama.episodes ? drama.episodes.length : (drama.totalEpisodes || 0)} Episode`;
+            const totalEps = drama.episodes ? drama.episodes.length : (drama.totalEpisodes || (drama.uploadedEpisodesCount || 0));
+            const batch = drama.latestBatch || (typeof getDramaLatestBatch === 'function' ? getDramaLatestBatch(drama) : null);
+            let epStatusText = `${totalEps} Episode`;
+            if (batch && batch.count > 0) {
+                const isCompleted = (drama.totalEpisodes > 0 && batch.totalUploaded >= drama.totalEpisodes) || (drama.status === 'COMPLETED');
+                if (isCompleted) {
+                    epStatusText += ` • Tamat (Full Episode)`;
+                } else if (batch.start === 1) {
+                    epStatusText += ` • Rilis Baru: Ep 1–${batch.end} (${batch.count} Episode)`;
+                } else {
+                    epStatusText += ` • Baru Ditambahkan: Ep ${batch.start}–${batch.end} (+${batch.count} Ep Baru)`;
+                }
+            }
+            document.getElementById('detail-total-episodes').innerText = epStatusText;
 
             // Injeksi Iklan Banner Detail via iframe srcdoc untuk keamanan document.write
             if (state.adSettings) {
@@ -4103,10 +4161,12 @@
                 return;
             }
             const activeChunk = chunks[detailActiveRangeIndex].items;
+            const batch = drama.latestBatch || (typeof getDramaLatestBatch === 'function' ? getDramaLatestBatch(drama) : null);
 
             listContainer.innerHTML = activeChunk.map(ep => {
                 const isLocked = isEpisodeLocked(drama.id, ep.ep);
                 const isCurrent = (ep.ep === state.currentPlayerEpisode);
+                const isNew = batch && (ep.ep >= batch.start && ep.ep <= batch.end);
 
                 let btnClass = "";
                 if (isCurrent) {
@@ -4117,7 +4177,9 @@
                     btnClass = "w-[52px] h-[52px] shrink-0 rounded-lg bg-pink-600 hover:bg-pink-500 transition-colors font-bold text-white flex flex-col items-center justify-center relative";
                 }
 
-                const badge = isCurrent ? '<div class="absolute top-1.5 right-1.5 flex gap-[1.5px] items-end h-[8px]"><div class="w-[2px] h-full bg-white rounded-full animate-[bounce_1s_infinite]"></div><div class="w-[2px] h-[60%] bg-white rounded-full animate-[bounce_1.2s_infinite]"></div><div class="w-[2px] h-[80%] bg-white rounded-full animate-[bounce_0.8s_infinite]"></div></div>' : '';
+                const badge = isCurrent 
+                    ? '<div class="absolute top-1.5 right-1.5 flex gap-[1.5px] items-end h-[8px]"><div class="w-[2px] h-full bg-white rounded-full animate-[bounce_1s_infinite]"></div><div class="w-[2px] h-[60%] bg-white rounded-full animate-[bounce_1.2s_infinite]"></div><div class="w-[2px] h-[80%] bg-white rounded-full animate-[bounce_0.8s_infinite]"></div></div>' 
+                    : (isNew ? '<span class="absolute -top-1.5 -right-1 px-1 py-0.2 bg-emerald-400 text-[8px] font-black text-black rounded-full shadow-md animate-pulse">BARU</span>' : '');
 
                 return `
                     <button onclick="selectAndPlayEpisode(${ep.ep})" class="${btnClass}">
@@ -5293,11 +5355,13 @@
             if (!drama || !drama.episodes) return;
 
             const playerGrid = document.getElementById('player-episode-grid');
+            const batch = drama.latestBatch || (typeof getDramaLatestBatch === 'function' ? getDramaLatestBatch(drama) : null);
 
             const generateButtonsHtml = () => {
                 return drama.episodes.map(ep => {
                     const isLocked = isEpisodeLocked(drama.id, ep.ep);
                     const isCurrent = (ep.ep === state.currentPlayerEpisode);
+                    const isNew = batch && (ep.ep >= batch.start && ep.ep <= batch.end);
 
                     let btnClass = "";
                     let badgeHtml = "";
@@ -5317,10 +5381,13 @@
                         btnClass = "aspect-square rounded-xl bg-pink-600 hover:bg-pink-500 font-extrabold text-white flex flex-col items-center justify-center gap-1 transition-all active:scale-95 relative";
                     }
 
+                    const newIndicator = (isNew && !isCurrent) ? '<span class="absolute -top-1.5 -right-1 px-1.5 py-0.5 bg-emerald-400 text-[8px] font-black text-black rounded-full shadow-md animate-pulse">BARU</span>' : '';
+
                     return `
                         <button onclick="selectAndPlayEpisode(${ep.ep})" class="${btnClass}">
                             <span class="text-xs">EP ${ep.ep}</span>
                             ${badgeHtml}
+                            ${newIndicator}
                         </button>
                     `;
                 }).join('');
