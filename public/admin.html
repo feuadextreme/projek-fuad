@@ -1918,15 +1918,25 @@
               class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm text-white focus:border-pink-500 focus:outline-none"
             ></textarea>
           </div>
-          <div class="grid grid-cols-2 gap-4">
+          <div class="grid grid-cols-3 gap-3">
             <div class="space-y-1">
-              <label class="text-sm font-semibold text-zinc-300">Status</label>
+              <label class="text-sm font-semibold text-zinc-300">Publikasi</label>
               <select
                 id="drama-status"
                 class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm text-white focus:border-pink-500 focus:outline-none"
               >
-                <option value="PUBLISHED">Published (Tampilkan)</option>
-                <option value="DRAFT">Draft (Sembunyikan)</option>
+                <option value="PUBLISHED">Published</option>
+                <option value="DRAFT">Draft</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <label class="text-sm font-semibold text-zinc-300">Status Serial</label>
+              <select
+                id="drama-series-status"
+                class="w-full bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-sm text-white focus:border-pink-500 focus:outline-none"
+              >
+                <option value="ONGOING">Sedang Tayang (Ongoing)</option>
+                <option value="COMPLETED">Tamat (Completed)</option>
               </select>
             </div>
             <div class="space-y-1">
@@ -2928,6 +2938,7 @@
         document.getElementById("drama-synopsis").value = "";
         document.getElementById("drama-cover").value = "";
         document.getElementById("drama-status").value = "DRAFT";
+        document.getElementById("drama-series-status").value = "ONGOING";
         document.getElementById("drama-localization").value = "SUB INDO";
         document.getElementById("drama-year").value = "";
         openModal("drama");
@@ -2946,6 +2957,7 @@
         document.getElementById("drama-synopsis").value = drama.synopsis || "";
         document.getElementById("drama-cover").value = drama.cover;
         document.getElementById("drama-status").value = drama.status;
+        document.getElementById("drama-series-status").value = drama.seriesStatus || "ONGOING";
         document.getElementById("drama-localization").value = drama.localization || "SUB INDO";
         openModal("drama");
       }
@@ -2961,6 +2973,7 @@
           synopsis: document.getElementById("drama-synopsis").value,
           cover: document.getElementById("drama-cover").value,
           status: document.getElementById("drama-status").value,
+          seriesStatus: document.getElementById("drama-series-status").value || "ONGOING",
           localization: document.getElementById("drama-localization").value,
         };
 

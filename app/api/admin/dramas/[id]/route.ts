@@ -33,6 +33,11 @@ export async function PUT(
       cover: body.cover,
       synopsis: body.synopsis,
       status: body.status,
+      localization: body.localization,
+      type: body.type,
+      region: body.region,
+      seriesStatus: body.seriesStatus !== undefined ? body.seriesStatus : 'ONGOING',
+      releaseYear: body.releaseYear ? parseInt(body.releaseYear) : null
     };
     
     await db.update(dramas).set(updateData).where(eq(dramas.id, id));

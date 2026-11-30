@@ -129,6 +129,7 @@ export async function POST(request: NextRequest) {
       localization: body.localization || 'SUB INDO',
       type: body.type || 'MOVIE',
       region: body.region || 'BARAT',
+      seriesStatus: body.seriesStatus || 'ONGOING',
       releaseYear: body.releaseYear ? parseInt(body.releaseYear) : null
     };
     

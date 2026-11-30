@@ -3335,7 +3335,7 @@
 
             const batch = drama.latestBatch || getDramaLatestBatch(drama);
             if (batch && batch.count > 0) {
-                const isCompleted = (drama.totalEpisodes > 0 && batch.totalUploaded >= drama.totalEpisodes) || (drama.status === 'COMPLETED');
+                const isCompleted = (drama.seriesStatus === 'COMPLETED') || (drama.status === 'COMPLETED') || (drama.totalEpisodes > 0 && batch.totalUploaded >= drama.totalEpisodes);
                 if (isCompleted) {
                     badgeText = `TAMAT (${batch.totalUploaded} EP)`;
                     badgeClass = 'bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-black';
@@ -4085,7 +4085,7 @@
             const batch = drama.latestBatch || (typeof getDramaLatestBatch === 'function' ? getDramaLatestBatch(drama) : null);
             let epStatusText = `${totalEps} Episode`;
             if (batch && batch.count > 0) {
-                const isCompleted = (drama.totalEpisodes > 0 && batch.totalUploaded >= drama.totalEpisodes) || (drama.status === 'COMPLETED');
+                const isCompleted = (drama.seriesStatus === 'COMPLETED') || (drama.status === 'COMPLETED') || (drama.totalEpisodes > 0 && batch.totalUploaded >= drama.totalEpisodes);
                 if (isCompleted) {
                     epStatusText += ` • Tamat (Full Episode)`;
                 } else if (batch.start === 1) {
@@ -4166,7 +4166,8 @@
             listContainer.innerHTML = activeChunk.map(ep => {
                 const isLocked = isEpisodeLocked(drama.id, ep.ep);
                 const isCurrent = (ep.ep === state.currentPlayerEpisode);
-                const isNew = batch && (ep.ep >= batch.start && ep.ep <= batch.end);
+                const isCompleted = (drama.seriesStatus === 'COMPLETED') || (drama.status === 'COMPLETED');
+                const isNew = !isCompleted && batch && (ep.ep >= batch.start && ep.ep <= batch.end);
 
                 let btnClass = "";
                 if (isCurrent) {
@@ -5361,7 +5362,8 @@
                 return drama.episodes.map(ep => {
                     const isLocked = isEpisodeLocked(drama.id, ep.ep);
                     const isCurrent = (ep.ep === state.currentPlayerEpisode);
-                    const isNew = batch && (ep.ep >= batch.start && ep.ep <= batch.end);
+                    const isCompleted = (drama.seriesStatus === 'COMPLETED') || (drama.status === 'COMPLETED');
+                const isNew = !isCompleted && batch && (ep.ep >= batch.start && ep.ep <= batch.end);
 
                     let btnClass = "";
                     let badgeHtml = "";
