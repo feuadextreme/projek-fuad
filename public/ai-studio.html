@@ -672,7 +672,7 @@
             </div>
 
             <!-- STEP 2: ASET PRODUKSI -->
-            <div id="step2-aset" class="hidden flex-1 flex flex-col p-5 lg:p-6 overflow-hidden">
+            <div id="step2-aset" class="hidden flex-1 flex-col p-5 lg:p-6 overflow-hidden">
                 <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
                     <div>
                         <h3 class="text-xl font-bold text-white mb-1">Aset Produksi Terdeteksi</h3>
@@ -707,7 +707,7 @@
                     <div>
                         <h4
                             class="text-emerald-400 font-bold flex items-center gap-2 mb-4 border-b border-brand-border pb-2 text-sm">
-                            <i data-lucide="map-pin" class="w-4 h-4"></i> Lokasi Utama
+                            <i data-lucide="map-pin" class="w-4 h-4"></i> Lokasi Utama (Terpisah LUAR &amp; DALAM)
                         </h4>
                         <div id="pippitLocationGrid"
                             class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
@@ -716,7 +716,7 @@
             </div>
 
             <!-- STEP 3: EPISODE (SHOOTING SCRIPT) -->
-            <div id="step3-episode" class="hidden flex-1 flex flex-col p-6 overflow-y-auto items-center justify-center">
+            <div id="step3-episode" class="hidden flex-1 flex-col p-6 overflow-y-auto items-center justify-center">
                 <div
                     class="w-full max-w-2xl bg-brand-surface border border-brand-border rounded-2xl p-8 text-center flex flex-col items-center">
                     <div
@@ -799,6 +799,12 @@
                     </button>
                 </div>
             </div>
+            <div id="historyActiveBanner"
+                class="px-5 py-2 bg-brand-primary/10 border-b border-brand-border/70 text-[11px] text-blue-300 font-semibold flex items-center justify-between">
+                <span>Proyek Aktif: <strong id="historyActiveProjectTitle" class="text-white">Belum ada proyek
+                        aktif</strong></span>
+                <span id="historyTotalCount" class="text-brand-muted">0 Proyek</span>
+            </div>
             <div class="p-5 overflow-y-auto flex-1 bg-brand-surface">
                 <div id="historyList" class="space-y-3"></div>
             </div>
@@ -870,10 +876,46 @@
             </div>
 
             <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
-                <div
-                    class="w-full h-56 bg-black rounded-xl border border-brand-border flex items-center justify-center overflow-hidden p-2">
-                    <img id="imageEditPreviewImg" src="" alt="Preview Edit"
-                        class="max-h-full max-w-full object-contain rounded-lg" />
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div
+                        class="bg-black rounded-xl border border-brand-border flex flex-col items-center justify-center overflow-hidden p-2 relative h-52">
+                        <span
+                            class="absolute top-2 left-2 bg-zinc-900/90 border border-zinc-700 text-[10px] font-bold text-zinc-300 px-2 py-0.5 rounded">Gambar
+                            Asli</span>
+                        <img id="imageEditPreviewImg" src="" alt="Preview Edit"
+                            class="max-h-full max-w-full object-contain rounded-lg" />
+                    </div>
+
+                    <div id="imageEditRefBox"
+                        class="bg-brand-bg rounded-xl border-2 border-dashed border-brand-border hover:border-fuchsia-500/50 transition-colors flex flex-col items-center justify-center overflow-hidden p-3 relative h-52">
+                        <span
+                            class="absolute top-2 left-2 bg-fuchsia-600/90 text-[10px] font-bold text-white px-2 py-0.5 rounded z-10">Referensi
+                            Wajah / Objek</span>
+                        <button type="button" id="btnRemoveEditRef" onclick="clearImageEditRef()"
+                            class="hidden absolute top-2 right-2 bg-red-600 hover:bg-red-500 text-white p-1 rounded-lg z-10 shadow"
+                            title="Hapus Foto Referensi">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+
+                        <div id="imageEditRefEmpty" class="flex flex-col items-center justify-center text-center px-2">
+                            <div
+                                class="w-10 h-10 rounded-full bg-fuchsia-500/15 border border-fuchsia-500/30 flex items-center justify-center text-fuchsia-400 mb-2">
+                                <i data-lucide="user-plus" class="w-5 h-5"></i>
+                            </div>
+                            <p class="text-xs font-bold text-zinc-200 mb-1">Upload Foto Wajah / Karakter</p>
+                            <p class="text-[10px] text-zinc-400 mb-3 leading-relaxed">Unggah foto wajah untuk mengganti
+                                wajah karakter utama di semua panel.</p>
+                            <label
+                                class="cursor-pointer bg-fuchsia-600/20 hover:bg-fuchsia-600 border border-fuchsia-500/40 text-fuchsia-300 hover:text-white text-[11px] font-bold px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 transition-all">
+                                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Pilih Foto
+                                <input type="file" id="imageEditRefInput" accept="image/*" class="hidden"
+                                    onchange="handleImageEditRefUpload(event)">
+                            </label>
+                        </div>
+
+                        <img id="imageEditRefPreviewImg" src="" alt="Preview Referensi"
+                            class="hidden max-h-full max-w-full object-contain rounded-lg" />
+                    </div>
                 </div>
 
                 <div>
@@ -1374,7 +1416,6 @@
         }
 
         async function loadAllPersistedState() {
-            // Migrasi proyek lama dari localStorage jika ada
             let savedProjects = await DramaStorageDB.get(getStoreKey('cDramaProjects'));
             if (!Array.isArray(savedProjects)) {
                 try {
@@ -1397,7 +1438,6 @@
                     await loadProject(target.id, false);
                 }
             } else {
-                // Fallback jika ada aset/episode tersimpan langsung
                 const savedAssets = await DramaStorageDB.get(getStoreKey('pippitAssets'));
                 if (savedAssets) {
                     pippitAssets = {
@@ -1419,7 +1459,6 @@
                 }
             }
 
-            // Pulihkan tampilan terakhir
             if (lastViewState.view === 'pippit') {
                 openPippitStudio(lastViewState.step || 1, true);
             } else if (lastViewState.view === 'manager') {
@@ -1515,43 +1554,48 @@
             const list = document.getElementById('historyList');
             list.innerHTML = '';
 
-            if (cachedProjects.length === 0) {
-                list.innerHTML = `
-                    <div class="text-center py-10 text-brand-muted">
-                        <i data-lucide="inbox" class="w-12 h-12 mx-auto mb-3 opacity-50"></i>
-                        <p class="text-sm font-medium">Belum ada riwayat proyek.</p>
-                        <p class="text-xs text-zinc-500 mt-1">Buat cerita baru atau klik Impor untuk memuat file backup (.json).</p>
-                    </div>`;
-            } else {
-                list.innerHTML = cachedProjects.map(p => {
-                    const dateStr = new Date(p.date || Date.now()).toLocaleString('id-ID');
-                    const isCurrent = p.id === cDramaCurrentId;
-                    const charCount = p.pippitAssets?.characters?.length || 0;
-                    const epCount = p.pippitEpisodes?.length || 0;
-                    return `
-                        <div onclick="loadProject('${p.id}')" class="group flex items-center justify-between p-4 rounded-xl border ${isCurrent ? 'border-brand-primary bg-brand-primary/10' : 'border-brand-border bg-brand-bg'} hover:border-brand-primary hover:bg-brand-primary/10 transition-all cursor-pointer">
-                            <div class="flex items-center gap-3.5 min-w-0">
-                                <div class="w-10 h-10 rounded-lg bg-brand-surface flex items-center justify-center border border-brand-border shrink-0">
-                                    <i data-lucide="film" class="w-5 h-5 ${isCurrent ? 'text-brand-primary' : 'text-zinc-400 group-hover:text-brand-primary'}"></i>
-                                </div>
-                                <div class="min-w-0">
-                                    <h3 class="text-white font-bold text-sm flex items-center gap-2 truncate">
-                                        <span class="truncate">${escapeHtmlAttr(p.title)}</span>
-                                        ${isCurrent ? '<span class="bg-brand-primary text-white text-[9px] px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0">Aktif</span>' : ''}
-                                    </h3>
-                                    <p class="text-[11px] text-brand-muted mt-0.5">${dateStr} &bull; Ep ${p.currentEpisode || 0} &bull; ${charCount} Karakter &bull; ${epCount} Ep Storyboard</p>
-                                </div>
-                            </div>
-                            <button onclick="deleteProject('${p.id}', event)" class="w-8 h-8 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white flex items-center justify-center transition-colors shrink-0 ml-2" title="Hapus Proyek">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
-                        </div>`;
-                }).join('');
+            const activeProj = cachedProjects.find(p => p.id === cDramaCurrentId);
+            const activeTitleEl = document.getElementById('historyActiveProjectTitle');
+            const totalCountEl = document.getElementById('historyTotalCount');
+            if (activeTitleEl) {
+                activeTitleEl.textContent = activeProj ? activeProj.title : 'Belum ada proyek aktif';
             }
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+            if (totalCountEl) {
+                totalCountEl.textContent = `${cachedProjects.length} Proyek`;
+            }
+
+            if (cachedProjects.length === 0) {
+                list.innerHTML = `<p class="text-brand-muted text-sm text-center py-8">Belum ada proyek yang tersimpan.</p>`;
+            } else {
+                cachedProjects.forEach(p => {
+                    const isCurrent = p.id === cDramaCurrentId;
+                    const dateStr = p.date ? new Date(p.date).toLocaleString('id-ID') : '';
+                    const item = document.createElement('div');
+                    item.className = `p-4 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${isCurrent
+                            ? 'bg-brand-primary/15 border-brand-primary'
+                            : 'bg-brand-bg border-brand-border hover:border-zinc-500'
+                        }`;
+                    item.onclick = () => loadProject(p.id);
+                    item.innerHTML = `
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <h4 class="text-sm font-bold text-white truncate">${escapeHtmlAttr(p.title || 'Proyek Tanpa Judul')}</h4>
+                                ${isCurrent ? '<span class="text-[10px] font-bold bg-brand-primary text-white px-2 py-0.5 rounded-full shrink-0">Aktif</span>' : ''}
+                            </div>
+                            <p class="text-xs text-brand-muted mt-0.5">${dateStr} • Episode ${p.currentEpisode || 0}</p>
+                        </div>
+                        <button onclick="deleteProject('${p.id}', event)" class="p-2 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-colors shrink-0" title="Hapus Proyek">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    `;
+                    list.appendChild(item);
+                });
+            }
+
             const modal = document.getElementById('historyModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         function closeHistoryModal() {
@@ -1560,58 +1604,244 @@
             modal.classList.remove('flex');
         }
 
-        async function exportProjectBackup() {
-            await saveCurrentProject();
+        function exportProjectBackup() {
             if (cachedProjects.length === 0) {
                 showToast('Belum ada proyek untuk di-backup.', 'warning');
                 return;
             }
-            const payload = {
-                app: 'FuadDramaAIEngine',
-                version: 2,
-                exportedAt: new Date().toISOString(),
-                activeProjectId: cDramaCurrentId,
-                projects: cachedProjects
+            try {
+                showToast('Menyiapkan file backup proyek & foto (hemat memori)...', 'info');
+
+                const parts = [];
+                const headerJson = JSON.stringify({
+                    app: 'FuadDramaAIEngine',
+                    version: 4,
+                    exportedAt: new Date().toISOString(),
+                    activeProjectId: cDramaCurrentId
+                });
+                parts.push(headerJson.slice(0, -1) + ',"projects":[');
+
+                for (let i = 0; i < cachedProjects.length; i++) {
+                    if (i > 0) parts.push(',');
+                    const p = cachedProjects[i];
+                    const metaJson = JSON.stringify({
+                        id: p.id,
+                        title: p.title,
+                        date: p.date,
+                        currentEpisode: p.currentEpisode,
+                        chatHistory: p.chatHistory || [],
+                        htmlContent: p.htmlContent || '',
+                        formState: p.formState || {},
+                        currentEpisodeId: p.currentEpisodeId || 1,
+                        activePippitClipIndex: p.activePippitClipIndex || 0
+                    });
+                    parts.push(metaJson.slice(0, -1));
+
+                    const assets = p.pippitAssets || { characters: [], locations: [], assets: [], rawContent: '' };
+                    parts.push(',"pippitAssets":{"rawContent":' + JSON.stringify(assets.rawContent || ''));
+
+                    for (const cat of ['characters', 'locations', 'assets']) {
+                        parts.push(',"' + cat + '":[');
+                        const list = Array.isArray(assets[cat]) ? assets[cat] : [];
+                        for (let j = 0; j < list.length; j++) {
+                            if (j > 0) parts.push(',');
+                            const it = list[j] || {};
+                            parts.push('{"name":' + JSON.stringify(it.name || ''));
+                            parts.push(',"desc":' + JSON.stringify(it.desc || ''));
+                            parts.push(',"outfit":' + JSON.stringify(it.outfit || ''));
+                            parts.push(',"outfitChanged":' + JSON.stringify(Boolean(it.outfitChanged)));
+                            parts.push(',"inCurrentEpisode":' + JSON.stringify(it.inCurrentEpisode !== false));
+                            parts.push(',"imageUrl":' + JSON.stringify(typeof it.imageUrl === 'string' ? it.imageUrl : ''));
+                            parts.push(',"originalFaceSheetUrl":' + JSON.stringify(typeof it.originalFaceSheetUrl === 'string' ? it.originalFaceSheetUrl : ''));
+                            parts.push('}');
+                        }
+                        parts.push(']');
+                    }
+                    parts.push('}');
+
+                    const eps = Array.isArray(p.pippitEpisodes) ? p.pippitEpisodes : [];
+                    parts.push(',"pippitEpisodes":[');
+                    for (let eIdx = 0; eIdx < eps.length; eIdx++) {
+                        if (eIdx > 0) parts.push(',');
+                        const ep = eps[eIdx] || {};
+                        parts.push('{"id":' + JSON.stringify(ep.id ?? (eIdx + 1)));
+                        parts.push(',"title":' + JSON.stringify(ep.title || `Episode ${eIdx + 1}`));
+                        parts.push(',"content":' + JSON.stringify(ep.content || ''));
+                        parts.push(',"clips":[');
+                        const clipsArr = Array.isArray(ep.clips) ? ep.clips : [];
+                        for (let cIdx = 0; cIdx < clipsArr.length; cIdx++) {
+                            if (cIdx > 0) parts.push(',');
+                            const c = clipsArr[cIdx] || {};
+                            parts.push(JSON.stringify({
+                                number: c.number ?? (cIdx + 1),
+                                duration: c.duration ?? 8,
+                                content: c.content || '',
+                                videoPrompt: c.videoPrompt || '',
+                                locationTag: c.locationTag || '',
+                                videoUrl: typeof c.videoUrl === 'string' ? c.videoUrl : '',
+                                superPrompt: c.superPrompt || '',
+                                flowVideoPrompt: c.flowVideoPrompt || '',
+                                continuityNote: c.continuityNote || '',
+                                lockPrevClip: c.lockPrevClip ?? null,
+                                strictAssetWardrobe: c.strictAssetWardrobe !== false,
+                                selectedRefs: c.selectedRefs || null
+                            }));
+                        }
+                        parts.push(']}');
+                    }
+                    parts.push(']}');
+                }
+                parts.push(']}');
+
+                const blob = new Blob(parts, { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                const safeName = (document.getElementById('outputTitleDisplay')?.innerText || 'Proyek_Drama')
+                    .replace(/[^a-zA-Z0-9_-]/g, '_')
+                    .substring(0, 30);
+                a.href = url;
+                a.download = `FuadDrama_Backup_${safeName}_${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 5000);
+                showToast('File backup (.json) berhasil diunduh!', 'success');
+            } catch (err) {
+                console.error('Export backup error:', err);
+                showToast('Gagal mengekspor backup: ' + (err.message || 'Memori penuh'), 'error');
+            }
+        }
+
+        function sanitizeImportedProject(rawProj, idx = 0) {
+            const safeProj = (rawProj && typeof rawProj === 'object') ? rawProj : {};
+            const rawAssets = (safeProj.pippitAssets && typeof safeProj.pippitAssets === 'object') ? safeProj.pippitAssets : {};
+            const normItem = (item) => ({
+                name: String(item?.name || 'Tanpa Nama'),
+                desc: String(item?.desc || ''),
+                outfit: String(item?.outfit || ''),
+                imageUrl: typeof item?.imageUrl === 'string' ? item.imageUrl : '',
+                originalFaceSheetUrl: typeof item?.originalFaceSheetUrl === 'string' ? item.originalFaceSheetUrl : '',
+                outfitChanged: Boolean(item?.outfitChanged),
+                inCurrentEpisode: item?.inCurrentEpisode !== false
+            });
+
+            const rawEps = Array.isArray(safeProj.pippitEpisodes) ? safeProj.pippitEpisodes : [];
+            const cleanEps = rawEps.map((ep, eIdx) => ({
+                id: Number(ep?.id) || (eIdx + 1),
+                title: String(ep?.title || `Episode ${eIdx + 1}`),
+                content: String(ep?.content || ''),
+                clips: Array.isArray(ep?.clips) ? ep.clips.map((c, cIdx) => ({
+                    number: Number(c?.number) || (cIdx + 1),
+                    duration: Number(c?.duration) || 8,
+                    content: String(c?.content || ''),
+                    videoPrompt: String(c?.videoPrompt || ''),
+                    locationTag: String(c?.locationTag || ''),
+                    videoUrl: typeof c?.videoUrl === 'string' ? c.videoUrl : '',
+                    superPrompt: String(c?.superPrompt || ''),
+                    flowVideoPrompt: String(c?.flowVideoPrompt || ''),
+                    continuityNote: String(c?.continuityNote || ''),
+                    lockPrevClip: c?.lockPrevClip ?? null,
+                    strictAssetWardrobe: c?.strictAssetWardrobe !== false,
+                    selectedRefs: c?.selectedRefs || null
+                })) : []
+            }));
+
+            return {
+                id: String(safeProj.id || `${Date.now()}_${idx}`),
+                title: String(safeProj.title || `Proyek Pulihan ${idx + 1}`),
+                date: safeProj.date || new Date().toISOString(),
+                currentEpisode: Number(safeProj.currentEpisode) || 0,
+                chatHistory: Array.isArray(safeProj.chatHistory) ? safeProj.chatHistory : [],
+                htmlContent: String(safeProj.htmlContent || ''),
+                formState: (safeProj.formState && typeof safeProj.formState === 'object') ? safeProj.formState : null,
+                pippitAssets: {
+                    characters: Array.isArray(rawAssets.characters) ? rawAssets.characters.map(normItem) : [],
+                    locations: Array.isArray(rawAssets.locations) ? rawAssets.locations.map(normItem) : [],
+                    assets: Array.isArray(rawAssets.assets) ? rawAssets.assets.map(normItem) : [],
+                    rawContent: String(rawAssets.rawContent || '')
+                },
+                pippitEpisodes: cleanEps,
+                currentEpisodeId: Number(safeProj.currentEpisodeId) || (cleanEps[0]?.id || 1),
+                activePippitClipIndex: Number(safeProj.activePippitClipIndex) || 0
             };
-            const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            const safeName = (document.getElementById('outputTitleDisplay')?.innerText || 'Proyek_Drama').replace(/[^a-zA-Z0-9_-]/g, '_').substring(0, 30);
-            a.href = url;
-            a.download = `FuadDrama_Backup_${safeName}_${new Date().toISOString().slice(0, 10)}.json`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('File backup (.json) berhasil diunduh! Simpan file ini untuk pemulihan kapan saja.', 'success');
         }
 
         function importProjectBackup(event) {
             const file = event.target.files?.[0];
             if (!file) return;
+
+            const sizeMB = file.size / (1024 * 1024);
+            if (sizeMB > 180) {
+                showToast(`Ukuran file ${sizeMB.toFixed(1)} MB terlalu besar untuk memori browser. Coba ekspor per proyek atau kurangi gambar storyboard.`, 'error');
+                event.target.value = '';
+                return;
+            }
+
+            showToast(`Membaca file (${sizeMB.toFixed(1)} MB) & memulihkan ke IndexedDB...`, 'info');
             const reader = new FileReader();
             reader.onload = async (e) => {
                 try {
-                    const parsed = JSON.parse(e.target.result);
-                    const incoming = Array.isArray(parsed.projects) ? parsed.projects : (parsed.id ? [parsed] : []);
-                    if (incoming.length === 0) throw new Error('Format file backup tidak valid.');
-
-                    for (const proj of incoming) {
-                        const idx = cachedProjects.findIndex(p => p.id === proj.id);
-                        if (idx >= 0) cachedProjects[idx] = proj;
-                        else cachedProjects.unshift(proj);
+                    const text = e.target?.result;
+                    if (!text || typeof text !== 'string') {
+                        throw new Error('Isi file kosong atau tidak terbaca.');
                     }
+
+                    let parsed = null;
+                    try {
+                        parsed = JSON.parse(text);
+                    } catch (parseErr) {
+                        throw new Error('File JSON tidak valid atau terpotong saat diunduh.');
+                    }
+
+                    let rawList = [];
+                    if (Array.isArray(parsed?.projects)) {
+                        rawList = parsed.projects;
+                    } else if (parsed && (parsed.id || parsed.chatHistory || parsed.pippitAssets)) {
+                        rawList = [parsed];
+                    } else if (Array.isArray(parsed)) {
+                        rawList = parsed;
+                    }
+
+                    if (rawList.length === 0) {
+                        throw new Error('File JSON tidak berisi data proyek Fuad Drama AI.');
+                    }
+
+                    const activeIdFromFile = parsed?.activeProjectId ? String(parsed.activeProjectId) : null;
+                    const mergedProjects = [...cachedProjects];
+                    let firstImportedId = null;
+
+                    for (let idx = 0; idx < rawList.length; idx++) {
+                        const cleanProj = sanitizeImportedProject(rawList[idx], idx);
+                        rawList[idx] = null;
+                        if (!firstImportedId) firstImportedId = cleanProj.id;
+
+                        const existingIdx = mergedProjects.findIndex(p => p.id === cleanProj.id);
+                        if (existingIdx >= 0) mergedProjects[existingIdx] = cleanProj;
+                        else mergedProjects.unshift(cleanProj);
+                    }
+
+                    parsed = null;
+                    cachedProjects = mergedProjects;
                     await DramaStorageDB.set(getStoreKey('cDramaProjects'), cachedProjects);
-                    const targetId = parsed.activeProjectId || incoming[0].id;
-                    await loadProject(targetId, false);
-                    showToast(`Berhasil memulihkan ${incoming.length} proyek beserta foto-fotonya!`, 'success');
+
+                    const targetId = activeIdFromFile || firstImportedId;
+                    if (targetId) {
+                        await loadProject(targetId, false);
+                    }
+                    closeHistoryModal();
+                    showToast(`Berhasil memuat ${rawList.length} proyek beserta foto & episode!`, 'success');
                 } catch (err) {
-                    showToast('Gagal memuat file backup: ' + err.message, 'error');
+                    console.error('Import backup error:', err);
+                    showToast('Gagal memuat file: ' + (err.message || 'Format file rusak'), 'error');
                 } finally {
                     event.target.value = '';
                 }
             };
-            reader.readAsText(file);
+            reader.onerror = () => {
+                showToast('Browser gagal membaca file dari perangkat.', 'error');
+                event.target.value = '';
+            };
+            reader.readAsText(file, 'UTF-8');
         }
 
         async function startNewProject() {
@@ -1741,7 +1971,7 @@
             if (/horor|misteri|vampir|reinkarnasi|wuxia|xianxia|sihir|fantasi/.test(list)) {
                 guide.push('- GAYA FANTASI & MISTIS: Sertakan elemen supernatural, aura kekuatan, atau pengetahuan masa depan (untuk reinkarnasi/time-travel).');
             }
-            return guide.join('\n') || '- GAYA DRAMA VERTIKAL: Pacing cepat, emosional, dialog tajam, dan cliffhanger kuat di setiap akhir episode.';
+            return guide.join('\n') || '- GAYA DRAMA VERTIKAL / DRACIN: Pacing cepat, emosional, dialog lisan natural & tajam, serta cliffhanger kuat di setiap akhir episode.';
         }
 
         // =========================================================================
@@ -1779,46 +2009,52 @@
                 : 'PENTING: Bangun eskalasi cerita secara bertahap (Multi-Episode) dengan hook kuat dan cliffhanger tajam di setiap episode.';
 
             const baseRole = isAction
-                ? 'Anda adalah Penulis Naskah dan Sutradara Ahli Film Action & VFX Blockbuster Hollywood skala besar.'
-                : 'Anda adalah Penulis Naskah dan Sutradara Ahli untuk Micro-Drama Vertikal bergaya C-Drama/Dracin viral di TikTok & Reels.';
+                ? 'Anda adalah Showrunner, Penulis Skenario Utama, dan Sutradara Film Action & VFX Blockbuster Hollywood/Asia kelas dunia.'
+                : 'Anda adalah Showrunner, Penulis Skenario Utama, dan Sutradara Profesional Spesialis Micro-Drama Vertikal & Dracin (C-Drama / Short Drama) Viral seperti produksi Tencent WeTV, Douyin, dan ReelShort. Anda memahami ritme emosi cepat, adu gengsi/kuasa, pembalikan fakta di menit akhir, serta dialog lisan yang hidup seperti orang sungguhan mengobrol.';
 
             const tokohBlock = isAction
                 ? '- Protagonis Utama: Tentukan otomatis sesuai genre aksi & konflik\n'
                 : `- Tokoh Wanita: ${tokohW}\n- Tokoh Pria: ${tokohP}\n`;
 
+            const dracinCraftBlock = `PEDOMAN PRODUKSI DRACIN / SHORT DRAMA BERKUALITAS:
+- ALUR & BEAT PENONTON: Bangun hook pembuka yang langsung memancing rasa ingin tahu, eskalasi konflik yang membuat penonton gemas atau terkesima, dan penutup adegan/episode yang menggantung (cliffhanger / reversal) secara wajar dan masuk akal.
+- DIALOG LISAN ALAMI (BUKAN BAHASA TERJEMAHAN KAKU): Tulis dialog seperti orang asli berbicara sehari-hari dengan karakter peran masing-masing. Hindari kalimat kaku, literal/terjemahan canggung ("Aku merasa sangat terluka oleh tindakanmu yang tidak adil", "Mari kita hadapi kenyataan ini bersama"), atau dialog panjang seperti pidato/membaca sinopsis. Gunakan kalimat pendek-tajam, interupsi wajar, jeda reaksi, sindiran halus/pedas sesuai karakter, dan interaksi dua arah yang saling menyahut.
+- KAMERA, ANGLE & VISUAL DRACIN: Padukan shot yang bervariasi sesuai emosi—Extreme Close-Up (mata, jari mengetuk meja, napas tertahan), Over-the-Shoulder saat adu argumen/tatap muka, Low Angle saat tokoh dominan menekan lawan bicara, Tracking/Dolly masuk perlahan saat rahasia mulai terbuka, serta pencahayaan dan komposisi yang mendukung suasana.`;
+
             const systemPrompt = `${baseRole}
 
-ATURAN MUTLAK:
-- Gunakan nama fiktif khas Indonesia modern yang unik dan tidak pasaran (jangan gunakan nama artis sungguhan).
-- Visual wajah karakter: Asia/Indonesia yang realistis dan fotogenik.
-- Dialog 100% natural layaknya percakapan nyata, ping-pong cepat, tidak kaku/puitis terjemahan.
-- ${pacingInstruction}
+STANDAR PENYUTRADARAAN PROFESIONAL (WAJIB DITERAPKAN):
+1. KEDALAMAN DRAMATIK & SUBTEKS: Setiap adegan memiliki tujuan dramatik (beat), konflik batin, ironi dramatis, dan perubahan dinamika kekuasaan (power shift) antar tokoh.
+2. SHOW, DON'T TELL: Emosi disampaikan lewat bahasa tubuh mikro (rahang mengeras, tangan gemetar menahan amarah, tatapan dingin menusuk, langkah terhenti), bukan dialog klise yang menjelaskan perasaan sendiri.
+3. NAMA & VISUAL REALISTIS: Gunakan nama fiktif khas Indonesia modern yang berkelas dan tidak pasaran (dilarang nama artis sungguhan). Visual karakter Asia/Indonesia fotogenik dan realistis.
+4. ${dracinCraftBlock}
+5. ${pacingInstruction}
 
 PANDUAN GENRE AKTIF:
 ${genreStyle}
 
 PARAMETER CERITA:
-- Judul: ${judul || 'Tentukan otomatis judul yang sangat memikat'}
+- Judul: ${judul || 'Tentukan otomatis judul yang sangat memikat & berkelas'}
 - Genre: ${genreStr}
 ${tokohBlock}- Konflik Utama: ${konflik}
 - Ending Target: ${ending}
 - Gaya Cerita: ${style}
 - Tingkat Plot Twist: ${twist}
 
-Tugas Anda di TAHAP 1 ini HANYALAH membuat Konsep Dasar. JANGAN menulis naskah episode dulu.
+Tugas Anda di TAHAP 1 ini HANYALAH menyusun Master Pitch Deck (Konsep Dasar). JANGAN menulis naskah episode dulu.
 FORMAT KELUARAN WAJIB DALAM BAHASA ${bahasa.toUpperCase()}:
 
 ## 📖 JUDUL CERITA
-${judul || '(Tuliskan 1 judul paling dramatis dan click-worthy)'}
+${judul || '(Tuliskan 1 judul paling dramatis, elegan, dan click-worthy)'}
 
-## 🪝 HOOK PEMBUKA
-(1-2 kalimat pembuka yang langsung memancing emosi & rasa penasaran penonton)
+## 🪝 HOOK PEMBUKA (3 DETIK PERTAMA)
+(1-2 kalimat pembuka dengan visual & konflik mengejutkan yang langsung mengunci perhatian penonton)
 
-## 📖 SINOPSIS CERITA
-(Jelaskan latar belakang tokoh, konflik utama, eskalasi drama, dan garis besar plot twist)
+## 📖 SINOPSIS CERITA (3-ACT STRUCTURE)
+(Susun secara profesional: Babak 1 Pengenalan & Pemicu Konflik, Babak 2 Eskalasi Pengkhianatan & Pembalikan Keadaan, Babak 3 Klimaks Puncak & Resolusi)
 
-## 💡 TEMA CERITA
-(Sebutkan 3-5 tema utama beserta penjelasan singkat)`;
+## 💡 TEMA & TONE VISUAL SUTRADARA
+(Sebutkan 3-5 tema utama, atmosfer sinematografi, dan gaya penyutradaraan)`;
 
             currentEpisode = 0;
             cDramaCurrentId = Date.now().toString();
@@ -1828,7 +2064,6 @@ ${judul || '(Tuliskan 1 judul paling dramatis dan click-worthy)'}
                 const resultText = await callGeminiText(chatHistory, { temperature: 0.75, maxOutputTokens: 8192 });
                 chatHistory.push({ role: 'model', parts: [{ text: resultText }] });
 
-                // Coba deteksi judul otomatis dari output jika input judul kosong
                 if (!judul) {
                     const titleMatch = resultText.match(/JUDUL CERITA\s*\n+([^\n#]+)/i);
                     if (titleMatch && titleMatch[1]) {
@@ -1876,7 +2111,7 @@ ${judul || '(Tuliskan 1 judul paling dramatis dan click-worthy)'}
             const eps = (formatKonten === 'pendek' || formatKonten === 'action_pendek') ? '1' : document.getElementById('jumlahEpisode').value;
             const genreStr = Array.from(selectedGenres).join(', ');
 
-            const prompt = `Buatkan Konsep, Karakter, Outline lengkap 1-${eps} episode (tanpa disingkat), dan Naskah Episode 1 format [SCENE 1]..[SCENE 15] untuk drama vertikal.\nJudul: ${judul || 'Otomatis'}\nGenre: ${genreStr}\nTokoh Wanita: ${tokohW}\nTokoh Pria: ${tokohP}\nKonflik: ${konflik}`;
+            const prompt = `Buatkan Konsep, Karakter, Outline lengkap 1-${eps} episode (tanpa disingkat), dan Naskah Episode 1 format [SCENE 1]..[SCENE 15] untuk drama vertikal ala Dracin dengan dialog lisan alami & arahan kamera sinematik.\nJudul: ${judul || 'Otomatis'}\nGenre: ${genreStr}\nTokoh Wanita: ${tokohW}\nTokoh Pria: ${tokohP}\nKonflik: ${konflik}`;
 
             pendingManualAction = { type: 'main_story', title: judul || 'Hasil Cerita', prompt };
             document.getElementById('emptyState').classList.add('hidden');
@@ -2005,9 +2240,22 @@ ${judul || '(Tuliskan 1 judul paling dramatis dan click-worthy)'}
 
             let promptText = '';
             let title = '';
+            const outputDiv = document.getElementById('aiContentOutput');
+            const scrollBox = document.getElementById('resultScrollContainer');
+            const loadingId = 'loading-' + Date.now();
 
             if (type === 'stage_2') {
                 title = 'Tahap 2: Karakter, Lokasi & Aset';
+                if (outputDiv) {
+                    outputDiv.innerHTML += `
+                        <div id="${loadingId}" class="mt-6 pt-6 border-t border-brand-border/60 flex flex-col items-center justify-center text-brand-muted py-6">
+                            <i data-lucide="loader-2" class="w-7 h-7 animate-spin mb-3 text-brand-primary"></i>
+                            <p class="text-xs font-semibold loading-status-text">Gemini sedang menyusun ${escapeHtmlAttr(title)}...</p>
+                        </div>
+                    `;
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                }
+                if (scrollBox) scrollBox.scrollTop = scrollBox.scrollHeight;
                 promptText = `Berdasarkan Tahap 1, sekarang masuk ke TAHAP 2. Buat profil detail Karakter Utama, Daftar Lokasi Utama, dan Aset/Properti Penting.
 
 ATURAN:
@@ -2028,6 +2276,16 @@ FORMAT KELUARAN:
                 const totalEps = parseInt(epsNum, 10) || 1;
                 const endingTarget = document.getElementById('endingStyle')?.value || 'Happy Ending';
                 title = `Tahap 3: Konflik & Outline (${totalEps} Episode)`;
+                if (outputDiv) {
+                    outputDiv.innerHTML += `
+                        <div id="${loadingId}" class="mt-6 pt-6 border-t border-brand-border/60 flex flex-col items-center justify-center text-brand-muted py-6">
+                            <i data-lucide="loader-2" class="w-7 h-7 animate-spin mb-3 text-brand-primary"></i>
+                            <p class="text-xs font-semibold loading-status-text">Gemini sedang menyusun ${escapeHtmlAttr(title)}...</p>
+                        </div>
+                    `;
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                }
+                if (scrollBox) scrollBox.scrollTop = scrollBox.scrollHeight;
                 promptText = `Bagus sekali. Sekarang masuk ke TAHAP 3. Kembangkan dinamika konflik dan buat Outline LENGKAP dari Episode 1 hingga Episode ${totalEps} secara berurutan.
 
 ATURAN MUTLAK OUTLINE (WAJIB DIPATUHI 100%):
@@ -2052,32 +2310,109 @@ Ringkasan alur 2-3 kalimat padat + cliffhanger akhir episode.
                 currentEpisode++;
                 title = `Episode ${currentEpisode}`;
 
-                // Kontinuitas Antar Episode: ambil akhir dari episode sebelumnya jika Ep >= 2
+                outputDiv.innerHTML += `
+                    <div id="${loadingId}" class="mt-6 pt-6 border-t border-brand-border/60 flex flex-col items-center justify-center text-brand-muted py-6">
+                        <i data-lucide="loader-2" class="w-7 h-7 animate-spin mb-3 text-brand-primary"></i>
+                        <p class="text-xs font-semibold loading-status-text">Gemini sedang memproses ${escapeHtmlAttr(title)}...</p>
+                    </div>
+                `;
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+                if (scrollBox) scrollBox.scrollTop = scrollBox.scrollHeight;
+
+                const statusEl = document.querySelector(`#${loadingId} .loading-status-text`);
+                let crossEpisodeSummaryBlock = '';
+
+                if (currentEpisode > 1) {
+                    const prevCount = currentEpisode - 1;
+                    if (statusEl) {
+                        statusEl.textContent = `Membaca alur & dialog Episode 1–${prevCount} serta rencana outline Episode ${currentEpisode}...`;
+                    }
+
+                    const allModelTexts = chatHistory
+                        .filter(m => m.role === 'model')
+                        .map(m => m.parts?.[0]?.text || '')
+                        .filter(Boolean);
+
+                    const episodeModelTexts = allModelTexts.slice(3);
+                    if (episodeModelTexts.length > 0) {
+                        const compactEpisodes = episodeModelTexts.map((epText, idx) => {
+                            const epNum = idx + 1;
+                            const trimmed = epText.length > 900
+                                ? `${epText.slice(0, 320)}\n...\n${epText.slice(-580)}`
+                                : epText;
+                            return `[Ep ${epNum}]\n${trimmed}`;
+                        });
+                        crossEpisodeSummaryBlock = `
+BACAAN ALUR & DIALOG EPISODE 1 s/d ${prevCount} (Cukup dibaca agar nyambung & tidak salah alur):
+"""
+${compactEpisodes.join('\n\n')}
+"""
+`;
+                    }
+                }
+
+                let episodeOutlineBlock = '';
+                const stage3ModelText = chatHistory.filter(m => m.role === 'model')[2]?.parts?.[0]?.text || '';
+                if (stage3ModelText) {
+                    const epPattern = new RegExp(`(?:\\*\\*)?Episode\\s*${currentEpisode}\\b[\\s\\S]*?(?=(?:\\*\\*)?Episode\\s*${currentEpisode + 1}\\b|$)`, 'i');
+                    const epMatch = stage3ModelText.match(epPattern);
+                    if (epMatch && epMatch[0]) {
+                        episodeOutlineBlock = `
+OUTLINE TAHAP 3 KHUSUS EPISODE ${currentEpisode} (Cukup baca & ikuti bagian ini, tidak perlu membuat outline baru):
+"""
+${epMatch[0].trim()}
+"""
+`;
+                    }
+                }
+
                 let prevEpContinuityBlock = '';
                 if (currentEpisode > 1) {
                     const modelMsgs = chatHistory.filter(m => m.role === 'model');
                     const lastModelText = modelMsgs[modelMsgs.length - 1]?.parts?.[0]?.text || '';
-                    const tailExcerpt = lastModelText.slice(-1400).trim();
+                    const tailExcerpt = lastModelText.slice(-1800).trim();
                     prevEpContinuityBlock = `
-KONTINUITAS KETAT DARI EPISODE ${currentEpisode - 1} (WAJIB NYAMBUNG & TIDAK LONCAT):
-Berikut bagian akhir Episode ${currentEpisode - 1}:
+${crossEpisodeSummaryBlock}
+KONDISI TERAKHIR & KALIMAT/KEJADIAN PENUTUP EPISODE ${currentEpisode - 1}:
 """
 ${tailExcerpt}
 """
-ATURAN PENYAMBUNGAN:
-- [SCENE 1] Episode ${currentEpisode} HARUS melanjutkan langsung dari momen/cliffhanger terakhir Episode ${currentEpisode - 1} secara logis, kronologis, dan mulus!
-- Jaga konsistensi lokasi, posisi karakter, dan barang yang dipegang (kecuali memang diceritakan berpindah tempat secara jelas).
-- Jika di Episode ${currentEpisode} karakter mengalami perubahan status/waktu dan perlu berganti pakaian, tuliskan dengan jelas di [ACTION] (misal: mengenakan setelan jas mewah baru).`;
+ATURAN PENYAMBUNGAN ANTAR EPISODE (WAJIB DIPATUHI):
+- [SCENE 1] Episode ${currentEpisode} WAJIB melanjutkan langsung detik/situasi, emosi, dan benang merah kalimat/keputusan di akhir Episode ${currentEpisode - 1} tanpa lompatan waktu atau lompatan topik yang aneh.
+- Pertahankan konsistensi janji, rahasia, posisi/status tokoh, dan gaya dialog Dracin dari Episode 1 sampai Episode ${currentEpisode - 1}.`;
                 }
 
-                promptText = `Tulis NASKAH LENGKAP untuk **Episode ${currentEpisode}** berdasarkan Outline Episode Utama.
-${prevEpContinuityBlock}
+                let masterLibraryBlock = '';
+                const existingLocNames = (pippitAssets.locations || []).map(l => l.name).filter(Boolean);
+                const existingCharNames = (pippitAssets.characters || []).map(c => c.name).filter(Boolean);
+                const existingAssetNames = (pippitAssets.assets || []).map(a => a.name).filter(Boolean);
+                if (existingLocNames.length > 0 || existingCharNames.length > 0 || existingAssetNames.length > 0) {
+                    masterLibraryBlock = `\nMASTER LIBRARY PROYEK (WAJIB GUNAKAN NAMA PERSIS INI JIKA KARAKTER/LOKASI/ASET YANG SAMA MUNCUL LAGI):\n` +
+                        (existingCharNames.length > 0 ? `- Karakter: ${existingCharNames.join(', ')}\n` : '') +
+                        (existingLocNames.length > 0 ? `- Lokasi: ${existingLocNames.join(', ')}\n` : '') +
+                        (existingAssetNames.length > 0 ? `- Aset: ${existingAssetNames.join(', ')}\n` : '');
+                }
 
-ATURAN PENULISAN NASKAH:
-- 100% Bahasa Indonesia natural, dialog ping-pong cepat, emosional, anti kaku.
-- Maksimal 2 dialog per scene agar pas untuk klip video 8-10 detik.
-- Fokus pada 1-3 lokasi utama agar tensi terjaga.
-- Pecah menjadi **10 sampai 15 SCENE** berurutan dengan aksi fisik detail (Show, Don't Tell) dan ditutup CLIFFHANGER kuat.
+                promptText = `Tulis NASKAH SKENARIO PROFESIONAL LENGKAP untuk **Episode ${currentEpisode}** dengan membaca outline khusus Episode ${currentEpisode} dari Tahap 3 serta menyambung alur & dialog episode-episode sebelumnya (tanpa menyusun outline baru).
+${episodeOutlineBlock}
+${prevEpContinuityBlock}
+${masterLibraryBlock}
+
+STANDAR PENYUTRADARAAN DRACIN / SHORT DRAMA PROFESIONAL (WAJIB DIPATUHI):
+1. STRUKTUR DRAMATIK & RANTAI KONTINUITAS ANTAR KLIP ([SCENE 1] -> [SCENE 2] -> ... -> [SCENE 15]):
+   - Setiap klip [SCENE N] WAJIB menyambung langsung dari reaksi, aksi, dan kalimat terakhir di [SCENE N-1] (kecuali jika ada transisi lokasi/waktu yang jelas dan tetap dijelaskan secara mulus, bukan lompat tanpa sebab).
+   - Dialog di klip berikutnya harus merupakan respons alami atas dialog atau tindakan di klip sebelumnya—jangan tiba-tiba berganti topik atau mengulang percakapan yang sama persis.
+   - [SCENE 1-2]: Hook visual & emosional langsung menyambung ketegangan akhir episode sebelumnya.
+   - [SCENE 3-9]: Eskalasi konflik bertahap, adu strategi/dialog tajam dengan subteks kuat, setiap adegan mengubah posisi tawar karakter (power dynamic).
+   - [SCENE 10-15]: Puncak ketegangan episode + Plot Twist / Cliffhanger menggantung yang memaksa penonton klik episode berikutnya.
+2. ATURAN KONSISTENSI KARAKTER (ANTI TERLEWAT):
+   - SETIAP karakter yang berbicara (berdialog) ataupun hadir secara fisik di adegan (termasuk tokoh pendukung seperti dokter, pengacara, asisten, satpam, pelayan, mertua, dll.) WAJIB ditulis lengkap nama perannya di baris \`KARAKTER:\` dan diberi nama jelas (contoh: \`DOKTER HENDRA\`, \`ASISTEN RAKA\`, jangan hanya \`PRIA 1\`).
+   - DILARANG menulis dialog untuk karakter yang tidak tercantum di baris \`KARAKTER:\` pada scene tersebut!
+3. GAYA DIALOG DRACIN ALAMI & ARAHAN KAMERA / ANGLE SINEMATIK:
+   - Tulis dialog seperti percakapan orang sungguhan yang hidup dan saling berinteraksi (nyambung, memotong/menyahut wajar, menyindir, menahan emosi, atau membalikkan keadaan), dengan cita rasa drama vertikal / Dracin modern yang kuat.
+   - DILARANG membuat dialog yang kaku, terlalu puitis/formal seperti terjemahan mentah, atau terdengar seperti menjelaskan alur cerita kepada penonton.
+   - Rancang setiap adegan dengan pilihan angle kamera & gerakan kamera yang jelas (Extreme Close-Up, Close-Up, Medium Close-Up, Over-the-Shoulder, Low Angle, High Angle, Push-In / Tracking Shot, pencahayaan & kedalaman ruang) di \`[VISUAL PROMPT]\` dan \`[ACTION]\`.
+   - Dialog 100% Bahasa Indonesia lisan natural, singkat, tajam, maksimal 2-3 baris dialog per scene agar pas untuk klip video 8-10 detik.
 ${genreStyle}
 
 FORMAT WAJIB (FOUNTAIN-READY):
@@ -2085,33 +2420,20 @@ FORMAT WAJIB (FOUNTAIN-READY):
 [SCENE 1]
 **DALAM/LUAR. NAMA LOKASI - WAKTU**
 LOKASI: [Nama persis lokasi]
-KARAKTER: [Nama persis karakter yang muncul]
+KARAKTER: [Daftar SEMUA nama karakter yang hadir/berdialog di scene ini, dipisah koma]
 ASET: [Nama persis aset/properti yang muncul, atau '-' jika tidak ada]
-[AUDIO CUE]: [BGM & SFX]
-[VISUAL PROMPT]: [Prompt bahasa Inggris detail: camera angle, lighting, physical action, environment, NO real celebrity names]
-[ACTION]: [Deskripsi gestur & blocking detail berurutan]
+[AUDIO CUE]: [BGM & SFX sinematik spesifik]
+[VISUAL PROMPT]: [Prompt bahasa Inggris detail: camera shot type & angle, camera movement, lens/lighting, physical blocking, facial micro-expression, environment, NO real celebrity names]
+[ACTION]: [Deskripsi angle kamera, blocking, gestur mikro, dan interaksi aksi fisik secara berurutan]
 
 NAMA KARAKTER
-(Petunjuk ekspresi & nada bicara)
-Dialog natural yang tajam dan emosional.
+(Petunjuk subteks, ekspresi mikro & intonasi)
+Dialog natural yang tajam dan saling berinteraksi.
 
 [SCENE 2]
-... lanjutkan sampai minimal [SCENE 10]–[SCENE 15] ditutup cliffhanger!
+... lanjutkan sampai minimal [SCENE 10]–[SCENE 15] ditutup cliffhanger kelas atas!
 [END SCRIPT]`;
             }
-
-            const outputDiv = document.getElementById('aiContentOutput');
-            const scrollBox = document.getElementById('resultScrollContainer');
-            const loadingId = 'loading-' + Date.now();
-
-            outputDiv.innerHTML += `
-                <div id="${loadingId}" class="mt-6 pt-6 border-t border-brand-border/60 flex flex-col items-center justify-center text-brand-muted py-6">
-                    <i data-lucide="loader-2" class="w-7 h-7 animate-spin mb-3 text-brand-primary"></i>
-                    <p class="text-xs font-semibold loading-status-text">Gemini sedang memproses ${escapeHtmlAttr(title)}...</p>
-                </div>
-            `;
-            if (typeof lucide !== 'undefined') lucide.createIcons();
-            if (scrollBox) scrollBox.scrollTop = scrollBox.scrollHeight;
 
             chatHistory.push({ role: 'user', parts: [{ text: promptText }] });
 
@@ -2119,7 +2441,6 @@ Dialog natural yang tajam dan emosional.
                 let resultText = '';
                 const totalEpsNum = parseInt(epsNum, 10) || 1;
 
-                // Batching otomatis per 15 episode untuk Stage 3 jika >15 episode agar tidak pernah disingkat
                 if (type === 'stage_3' && totalEpsNum > 15) {
                     const endingTarget = document.getElementById('endingStyle')?.value || 'Happy Ending';
                     const batchSize = 15;
@@ -2346,7 +2667,6 @@ FORMAT SETIAP EPISODE:
         }
 
         function importFromMainOutput(silent = false) {
-            // Prioritaskan mengambil episode terakhir dari chatHistory
             const modelMsgs = chatHistory.filter(m => m.role === 'model').map(m => m.parts[0].text);
             let chosen = '';
             for (let i = modelMsgs.length - 1; i >= 0; i--) {
@@ -2383,7 +2703,7 @@ FORMAT SETIAP EPISODE:
                     badge.innerHTML = '<i data-lucide="check" class="w-3 h-3"></i>';
                 } else {
                     tab.className = 'flex items-center gap-2 text-zinc-500 font-bold text-xs sm:text-sm py-5 cursor-pointer hover:text-zinc-300';
-                    badge.className = 'w-5 h-5 rounded-full bg-zinc-800 text-zinc-400 flex items-center justify-center text-[10px]';
+                    badge.className = 'w-5 h-5 rounded-full bg-zinc-800 flex items-center justify-center text-[10px]';
                     badge.innerHTML = String(i);
                 }
             }
@@ -2391,62 +2711,142 @@ FORMAT SETIAP EPISODE:
         }
 
         function pippitGoToStep(step, skipSave = false) {
-            const inputVal = document.getElementById('pippitScriptInput')?.value?.trim() || '';
-            if (inputVal) pippitAssets.rawContent = inputVal;
-
-            ['step1-naskah', 'step2-aset', 'step3-episode', 'step4-kanvas'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) {
+            const stepNum = parseInt(step, 10) || 1;
+            for (let i = 1; i <= 4; i++) {
+                const el = document.getElementById(
+                    i === 1 ? 'step1-naskah' : i === 2 ? 'step2-aset' : i === 3 ? 'step3-episode' : 'step4-kanvas'
+                );
+                if (!el) continue;
+                if (i === stepNum) {
+                    el.classList.remove('hidden');
+                    el.classList.add('flex');
+                } else {
                     el.classList.add('hidden');
                     el.classList.remove('flex');
                 }
-            });
-
-            const map = { 1: 'step1-naskah', 2: 'step2-aset', 3: 'step3-episode', 4: 'step4-kanvas' };
-            const targetEl = document.getElementById(map[step] || 'step1-naskah');
-            if (targetEl) {
-                targetEl.classList.remove('hidden');
-                targetEl.classList.add('flex');
             }
-
-            if (step === 2) {
-                renderPippitAssetCards();
-                setActiveMenu('nav-studio-karakter');
-            } else if (step === 4) {
-                renderKanvasPippit();
-                setActiveMenu('nav-studio-storyboard');
-            } else {
-                setActiveMenu('nav-studio-storyboard');
-            }
-
-            updatePippitTabs(step);
-            if (!skipSave) saveViewState('pippit', step);
+            updatePippitTabs(stepNum);
+            if (stepNum === 2) renderPippitAssetCards();
+            if (stepNum === 4) renderKanvasPippit();
+            setActiveMenu(stepNum === 2 ? 'nav-studio-karakter' : 'nav-studio-storyboard');
+            if (!skipSave) saveViewState('pippit', stepNum);
         }
 
-        // =========================================================================
-        // 7. STEP 1 -> 2: ANALISIS NASKAH & ASET PRODUKSI (CHARACTER SHEET 3:4)
-        // =========================================================================
-        function normalisasiOtomatis(raw) {
-            if (!raw || typeof raw !== 'string') return null;
-            const clean = raw.replace(/[*_#]/g, '').trim();
-            if (/\b(mobil|suv|sedan|motor|truk|pesawat|car|vehicle)\b/i.test(clean)) return null;
+        function normalisasiOtomatis(rawName) {
+            if (!rawName) return null;
+            const trimmed = String(rawName).trim();
+            const match = trimmed.match(/^(dalam|luar|int|ext)[\.\:\-\s]+(.+)$/i);
+            if (match) {
+                const rawTipe = match[1].toLowerCase();
+                const tipe = (rawTipe.startsWith('luar') || rawTipe.startsWith('ext')) ? 'LUAR' : 'DALAM';
+                return { tipe, core: match[2].trim() };
+            }
+            const lower = trimmed.toLowerCase();
+            const isOutdoorKeyword = /\b(halaman|terbuka|jalan|raya|trotoar|parkir|taman|rooftop|atap|teras|balkon|pantai|sungai|hutan|lapangan|gerbang|depan gedung|depan rumah|luar ruangan|outdoor)\b/i.test(lower);
+            return { tipe: isOutdoorKeyword ? 'LUAR' : 'DALAM', core: trimmed };
+        }
 
-            let tipe = 'DALAM';
-            if (/^EXT\.|\bLUAR\b|\bhalaman\b|\bparkir\b|\bjalan\b|\btaman\b|\brooftop\b|\bpantai\b/i.test(clean)) {
-                tipe = 'LUAR';
-            } else if (/^INT\/EXT\.|\bDALAM\/LUAR\b/i.test(clean)) {
-                tipe = 'DALAM/LUAR';
+        function parseLocationZoneAndCore(rawName) {
+            const norm = normalisasiOtomatis(rawName);
+            const zone = norm ? norm.tipe : 'DALAM';
+            const core = (norm ? norm.core : String(rawName || ''))
+                .toLowerCase()
+                .replace(/^(?:dalam\.|luar\.|int\.|ext\.)\s*/i, '')
+                .replace(/[^a-z0-9\s]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            return { zone, core };
+        }
+
+        function inferSceneLocationZone(sceneText) {
+            const text = String(sceneText || '');
+            const locMatch = text.match(/LOKASI\s*:\s*([^\n]+)/i);
+            const headingMatch = text.match(/(?:\*\*)?(?:DALAM|LUAR|INT|EXT)\.[^\n*]+/i);
+            const headerSample = `${locMatch ? locMatch[1] : ''} ${headingMatch ? headingMatch[0] : ''}`.trim();
+
+            if (headerSample) {
+                if (/\b(?:LUAR|EXT)\b[\.\:\-\s]/i.test(headerSample)) return 'LUAR';
+                if (/\b(?:DALAM|INT)\b[\.\:\-\s]/i.test(headerSample)) return 'DALAM';
+                const parsed = normalisasiOtomatis(headerSample);
+                if (parsed) return parsed.tipe;
+            }
+            return null;
+        }
+
+        function stripDialogueLinesForEntityMatching(scriptText) {
+            const lines = String(scriptText || '').split(/\r?\n/);
+            const metaPattern = /^\s*(?:\*{0,2})?(?:\[SCENE\s*\d+\]|(?:DALAM|LUAR|INT|EXT)\.|LOKASI\s*:|KARAKTER\s*:|ASET\s*:|\[AUDIO CUE\]|\[VISUAL PROMPT\]|\[ACTION\])/i;
+            const speakerPattern = /^[A-Z][A-Z0-9\s.'-]{1,32}$/;
+            const parenPattern = /^\s*\([^)]*\)\s*$/;
+
+            const filtered = [];
+            for (let i = 0; i < lines.length; i++) {
+                const raw = lines[i];
+                const trimmed = raw.replace(/[*_]/g, '').trim();
+                if (!trimmed) {
+                    filtered.push(raw);
+                    continue;
+                }
+                if (metaPattern.test(trimmed)) {
+                    filtered.push(raw);
+                    continue;
+                }
+                if (speakerPattern.test(trimmed) && !/[.:!?]$/.test(trimmed) && !/^(KARAKTER|LOKASI|ASET|ACTION|SCENE|AUDIO|VISUAL)/.test(trimmed)) {
+                    filtered.push(raw);
+                    let j = i + 1;
+                    while (j < lines.length) {
+                        const nextTrim = lines[j].replace(/[*_]/g, '').trim();
+                        if (!nextTrim) break;
+                        if (metaPattern.test(nextTrim)) break;
+                        if (speakerPattern.test(nextTrim) && !/[.:!?]$/.test(nextTrim)) break;
+                        if (parenPattern.test(nextTrim) || /[a-zA-Z0-9]/.test(nextTrim)) {
+                            j++;
+                            continue;
+                        }
+                        break;
+                    }
+                    i = j - 1;
+                    continue;
+                }
+                if (parenPattern.test(trimmed)) {
+                    continue;
+                }
+                filtered.push(raw);
+            }
+            return filtered.join('\n');
+        }
+
+        function extractSpeakerNamesFromScript(scriptText) {
+            const found = new Set();
+            if (!scriptText) return found;
+
+            const charHeaderRegex = /^\s*\*{0,2}KARAKTER\s*:\s*\*{0,2}(.+)$/gim;
+            let m;
+            while ((m = charHeaderRegex.exec(scriptText)) !== null) {
+                const rawLine = m[1].replace(/[*_\[\]]/g, '').trim();
+                rawLine.split(/[,;&/]+/).forEach(part => {
+                    const clean = part.replace(/\(.*?\)/g, '').trim();
+                    if (clean && clean !== '-' && clean.length >= 2 && clean.length <= 40) {
+                        found.add(clean);
+                    }
+                });
             }
 
-            const core = clean
-                .replace(/^(?:INT\.|EXT\.|INT\/EXT\.|I\/E\.|DALAM\.|LUAR\.)\s*/gi, '')
-                .replace(/^(?:DALAM|LUAR)\s+/gi, '')
-                .split(/\s*-\s*/)[0]
-                .replace(/\(.*?\)/g, '')
-                .trim();
-
-            if (!core || core.length < 3) return null;
-            return { tipe, core };
+            const lines = scriptText.split(/\r?\n/);
+            const ignoreHeaders = /^(START SCRIPT|END SCRIPT|SCENE|DALAM|LUAR|INT|EXT|LOKASI|KARAKTER|ASET|AUDIO CUE|VISUAL PROMPT|ACTION|BGM|SFX|CUT TO|FADE|EPISODE|JUDUL)/i;
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i].replace(/[*_]/g, '').trim();
+                if (!line || line.length < 2 || line.length > 35) continue;
+                if (ignoreHeaders.test(line)) continue;
+                if (/^[A-Z][A-Z\s.'-]{1,32}$/.test(line) && !/[.:!?]$/.test(line)) {
+                    const nextLine = (lines[i + 1] || '').trim();
+                    if (nextLine && !nextLine.startsWith('[')) {
+                        const titleCase = line.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+                        found.add(titleCase);
+                    }
+                }
+            }
+            return found;
         }
 
         async function pippitAnalyzeScript() {
@@ -2469,26 +2869,45 @@ FORMAT SETIAP EPISODE:
                 const oldLocs = [...(pippitAssets.locations || [])];
                 const oldAssets = [...(pippitAssets.assets || [])];
 
+                const detectedSpeakers = Array.from(extractSpeakerNamesFromScript(activeScript));
+                const speakerHintBlock = detectedSpeakers.length > 0
+                    ? `\nDAFTAR NAMA PEMBICARA DIALOG & BARIS KARAKTER YANG TERDETEKSI DI NASKAH INI (WAJIB MASUK SEMUANYA KE "characters", JANGAN ADA SATU PUN YANG TERLEWAT):\n- ${detectedSpeakers.join('\n- ')}\n`
+                    : '';
+
                 const prevCharsContext = oldChars.length > 0
-                    ? `\nDAFTAR KARAKTER & PAKAIAN DARI EPISODE SEBELUMNYA (UNTUK DETEKSI GANTI BAJU):\n` +
+                    ? `\nDAFTAR KARAKTER MASTER PROYEK (GUNAKAN NAMA PERSIS YANG SAMA JIKA ORANGNYA SAMA):\n` +
                     oldChars.map(o => `- ${o.name}: ${o.outfit || o.desc || 'Belum ada data'}`).join('\n')
                     : '';
 
-                const prompt = `Analisis naskah drama berikut dan ekstrak entitas produksi dalam format JSON murni.
-${prevCharsContext}
+                const prevLocsContext = oldLocs.length > 0
+                    ? `\nDAFTAR LOKASI MASTER PROYEK (WAJIB PISAHKAN LUAR. DAN DALAM. — JANGAN MENGGABUNGKAN LUAR DAN DALAM MENJADI SATU LOKASI):\n` +
+                    oldLocs.map(o => `- ${o.name}: ${o.desc || ''}`).join('\n')
+                    : '';
 
-KETENTUAN:
-1. "characters": Semua karakter yang berdialog/beraksi.
-   - "desc": Detail fisik lengkap (Umur, Jenis Kelamin, Bentuk Wajah & Kulit, Rambut/Hijab/Cadar, Postur, dan Pakaian Lengkap beserta warna spesifik).
-   - "outfit": HANYA deskripsi pakaian, sepatu, dan aksesoris karakter pada episode ini (JANGAN tulis bentuk wajah/umur di kolom ini).
-   - "outfitChanged": boolean. Isi true HANYA JIKA karakter tersebut sudah ada di daftar episode sebelumnya DAN pada naskah episode ini BENAR-BENAR diceritakan berganti pakaian/kostum yang berbeda (misalnya dari pakaian lusuh/rumahan berubah menjadi setelan jas bos besar, gaun pesta, seragam baru, dll). Jika tidak ada perintah ganti pakaian, pakaiannya sama, atau karakter baru muncul pertama kali, WAJIB isi false!
-2. "locations": Semua lokasi unik di adegan (gunakan awalan DALAM. atau LUAR.).
-3. "assets": 3-6 properti/benda penting yang dipegang atau menjadi fokus adegan (bukan perabot standar).
+                const prevAssetsContext = oldAssets.length > 0
+                    ? `\nDAFTAR ASET MASTER PROYEK (WAJIB GUNAKAN NAMA PERSIS JIKA BENDANYA SAMA):\n` +
+                    oldAssets.map(o => `- ${o.name}: ${o.desc || ''}`).join('\n')
+                    : '';
+
+                const prompt = `Analisis naskah drama berikut secara menyeluruh dari [SCENE 1] sampai adegan paling akhir dan ekstrak SEMUA entitas produksi dalam format JSON murni.
+${speakerHintBlock}${prevCharsContext}
+${prevLocsContext}
+${prevAssetsContext}
+
+KETENTUAN PENTING:
+1. "characters": WAJIB memuat **SEMUA** karakter tanpa terkecuali—baik tokoh utama, tokoh baru yang muncul di pertengahan/akhir episode, maupun karakter pendukung yang berdialog atau beraksi (dokter, pengacara, asisten, satpam, pelayan, dll.).
+  - JANGAN menganggap kata benda, panggilan sapaan, atau nama yang hanya disebut sekilas di tengah kalimat dialog sebagai karakter baru kecuali memang tokoh yang hadir/berbicara.
+  - "desc": Detail fisik lengkap (Umur, Jenis Kelamin, Bentuk Wajah & Kulit, Rambut/Hijab/Cadar, Postur, dan Pakaian Lengkap beserta warna spesifik).
+  - "outfit": HANYA deskripsi pakaian, sepatu, dan aksesoris karakter pada episode ini.
+  - "outfitChanged": boolean. Isi true HANYA JIKA karakter tersebut sudah ada di daftar sebelumnya DAN pada naskah episode ini BENAR-BENAR berganti pakaian/kostum yang berbeda.
+2. "locations": Pisahkan secara tegas antara **LUAR.** (eksterior / luar ruangan / halaman / jalan / taman / teras) dan **DALAM.** (interior / dalam ruangan).
+  - DILARANG KERAS menyamakan atau menggabungkan area luar ruangan dan dalam ruangan menjadi satu lokasi! Jika suatu tempat memiliki adegan di luar dan di dalam (misal: LUAR. HALAMAN RUMAH dan DALAM. RUANG TAMU RUMAH), buatkan sebagai entri lokasi terpisah dengan awalan LUAR. dan DALAM. yang jelas.
+3. "assets": 3-6 properti/benda penting yang dipegang atau menjadi fokus visual adegan (bukan perabot standar atau kata dalam dialog).
 
 FORMAT JSON MURNI:
 {
   "characters": [{"name": "...", "desc": "...", "outfit": "...", "outfitChanged": false}],
-  "locations": [{"name": "...", "desc": "..."}],
+  "locations": [{"name": "LUAR. ... atau DALAM. ...", "desc": "..."}],
   "assets": [{"name": "...", "desc": "..."}]
 }
 
@@ -2502,43 +2921,123 @@ ${activeScript}`;
                 jsonStr = jsonStr.replace(/```json/gi, '').replace(/```/g, '').trim();
                 const parsed = JSON.parse(jsonStr);
 
-                pippitAssets.characters = (parsed.characters || []).map(c => {
-                    const match = oldChars.find(o => o.name.toLowerCase().trim() === c.name.toLowerCase().trim());
-                    const hasOldPhoto = Boolean(match?.imageUrl && match.imageUrl.length > 20);
-                    return {
-                        name: c.name,
-                        desc: c.desc || '',
-                        outfit: c.outfit || match?.outfit || '',
-                        imageUrl: match?.imageUrl || '',
-                        originalFaceSheetUrl: match?.originalFaceSheetUrl || match?.imageUrl || '',
-                        outfitChanged: Boolean(hasOldPhoto && c.outfitChanged === true)
-                    };
-                });
+                const normalizeKey = (s) => String(s || '').toLowerCase()
+                    .replace(/^(?:dalam\.|luar\.|dalam\/luar\.|int\.|ext\.|int\/ext\.)\s*/i, '')
+                    .replace(/[^a-z0-9\s]/g, ' ')
+                    .replace(/\s+/g, ' ')
+                    .trim();
 
-                pippitAssets.assets = (parsed.assets || []).map(a => {
-                    const match = oldAssets.find(o => o.name.toLowerCase().trim() === a.name.toLowerCase().trim());
-                    return { name: a.name, desc: a.desc || '', imageUrl: match?.imageUrl || '' };
-                });
+                const findBestMatch = (list, targetName) => {
+                    const tKey = normalizeKey(targetName);
+                    if (!tKey) return null;
+                    let exact = list.find(o => normalizeKey(o.name) === tKey);
+                    if (exact) return exact;
+                    return list.find(o => {
+                        const oKey = normalizeKey(o.name);
+                        return oKey && (oKey.includes(tKey) || tKey.includes(oKey));
+                    }) || null;
+                };
 
-                const locs = [];
-                const seenLoc = new Set();
-                (parsed.locations || []).forEach(l => {
-                    const norm = normalisasiOtomatis(l.name);
-                    const finalName = norm ? `${norm.tipe}. ${norm.core.toUpperCase()}` : l.name.toUpperCase();
-                    const key = finalName.toLowerCase();
-                    if (!seenLoc.has(key)) {
-                        seenLoc.add(key);
-                        const match = oldLocs.find(o => o.name.toLowerCase().includes((norm?.core || l.name).toLowerCase()));
-                        locs.push({ name: finalName, desc: l.desc || '', imageUrl: match?.imageUrl || '' });
+                const mergedChars = oldChars.map(o => ({ ...o, inCurrentEpisode: false, outfitChanged: false }));
+                (parsed.characters || []).forEach(c => {
+                    if (!c || !c.name) return;
+                    const existing = findBestMatch(mergedChars, c.name);
+                    if (existing) {
+                        const hasOldPhoto = Boolean(existing.imageUrl && existing.imageUrl.length > 20);
+                        existing.inCurrentEpisode = true;
+                        existing.desc = c.desc || existing.desc;
+                        existing.outfit = c.outfit || existing.outfit || '';
+                        if (!existing.originalFaceSheetUrl && existing.imageUrl) {
+                            existing.originalFaceSheetUrl = existing.imageUrl;
+                        }
+                        existing.outfitChanged = Boolean(hasOldPhoto && c.outfitChanged === true);
+                    } else {
+                        mergedChars.push({
+                            name: c.name,
+                            desc: c.desc || 'Karakter pendukung drama Indonesia modern, wajah realistis, pakaian rapi sesuai peran.',
+                            outfit: c.outfit || '',
+                            imageUrl: '',
+                            originalFaceSheetUrl: '',
+                            outfitChanged: false,
+                            inCurrentEpisode: true
+                        });
                     }
                 });
-                pippitAssets.locations = locs;
+
+                detectedSpeakers.forEach(spkName => {
+                    const existing = findBestMatch(mergedChars, spkName);
+                    if (existing) {
+                        existing.inCurrentEpisode = true;
+                    } else {
+                        mergedChars.push({
+                            name: spkName,
+                            desc: `Karakter ${spkName} dalam cerita drama Indonesia modern, usia dewasa, wajah Asia/Indonesia realistis, mengenakan pakaian rapi sesuai latar adegan.`,
+                            outfit: 'Pakaian rapi sesuai peran dalam adegan',
+                            imageUrl: '',
+                            originalFaceSheetUrl: '',
+                            outfitChanged: false,
+                            inCurrentEpisode: true
+                        });
+                    }
+                });
+
+                mergedChars.sort((a, b) => (b.inCurrentEpisode ? 1 : 0) - (a.inCurrentEpisode ? 1 : 0));
+                pippitAssets.characters = mergedChars;
+
+                const mergedAssets = oldAssets.map(o => ({ ...o, inCurrentEpisode: false }));
+                (parsed.assets || []).forEach(a => {
+                    const existing = findBestMatch(mergedAssets, a.name);
+                    if (existing) {
+                        existing.inCurrentEpisode = true;
+                        if (a.desc && !existing.desc) existing.desc = a.desc;
+                    } else {
+                        mergedAssets.push({
+                            name: a.name,
+                            desc: a.desc || '',
+                            imageUrl: '',
+                            inCurrentEpisode: true
+                        });
+                    }
+                });
+                mergedAssets.sort((a, b) => (b.inCurrentEpisode ? 1 : 0) - (a.inCurrentEpisode ? 1 : 0));
+                pippitAssets.assets = mergedAssets;
+
+                const mergedLocs = oldLocs.map(o => ({ ...o, inCurrentEpisode: false }));
+                (parsed.locations || []).forEach(l => {
+                    const norm = normalisasiOtomatis(l.name);
+                    const zone = norm ? norm.tipe : 'DALAM';
+                    const coreUpper = (norm ? norm.core : l.name).toUpperCase().trim();
+                    const finalName = `${zone}. ${coreUpper}`;
+
+                    const existing = mergedLocs.find(o => {
+                        const oParsed = parseLocationZoneAndCore(o.name);
+                        if (oParsed.zone !== zone) return false;
+                        const newCoreLower = coreUpper.toLowerCase();
+                        return oParsed.core === newCoreLower;
+                    });
+
+                    if (existing) {
+                        existing.inCurrentEpisode = true;
+                        if (l.desc && !existing.desc) existing.desc = l.desc;
+                    } else {
+                        mergedLocs.push({
+                            name: finalName,
+                            desc: l.desc || '',
+                            imageUrl: '',
+                            inCurrentEpisode: true
+                        });
+                    }
+                });
+                mergedLocs.sort((a, b) => (b.inCurrentEpisode ? 1 : 0) - (a.inCurrentEpisode ? 1 : 0));
+                pippitAssets.locations = mergedLocs;
                 pippitAssets.rawContent = rawInput;
 
                 await savePippitAssets();
                 renderPippitAssetCards();
                 pippitGoToStep(2);
-                showToast(`Analisis selesai: ${pippitAssets.characters.length} Karakter, ${pippitAssets.assets.length} Aset, ${pippitAssets.locations.length} Lokasi.`, 'success');
+                const activeChars = mergedChars.filter(x => x.inCurrentEpisode).length;
+                const activeLocs = mergedLocs.filter(x => x.inCurrentEpisode).length;
+                showToast(`Analisis selesai! ${activeChars} Karakter & ${activeLocs} Lokasi aktif di Ep ${currentEpisodeId} (total ${mergedLocs.length} lokasi tersimpan aman).`, 'success');
             } catch (err) {
                 console.error(err);
                 showToast('Gagal menganalisis naskah: ' + err.message, 'error');
@@ -2570,9 +3069,9 @@ EXACT LAYOUT & GRAPHIC DESIGN:
 - Solid thick pure BLACK outer frame and clean black grid dividers between every panel.
 - TOP HEADER BANNER: Solid black bar across the top with bold uppercase YELLOW sans-serif text reading "${name.toUpperCase()}" centered cleanly.
 - UPPER SECTION (2-column split, pure clean solid white studio background inside each panel):
-  * LEFT LARGE PANEL (spanning ~58% width): Full-body front standing portrait from head to toe showing shoes and complete outfit, with a small black label box at bottom-center reading "FULL BODY" in bold yellow text.
-  * RIGHT UPPER PANEL: Strict 90-degree left-facing head-and-shoulders profile shot, with black label box at bottom-center reading "SIDE VIEW" in bold yellow text.
-  * RIGHT MIDDLE PANEL: 3/4 angle head-and-shoulders portrait, with black label box at bottom-center reading "3/4 VIEW" in bold yellow text.
+  - LEFT LARGE PANEL (spanning ~58% width): Full-body front standing portrait from head to toe showing shoes and complete outfit, with a small black label box at bottom-center reading "FULL BODY" in bold yellow text.
+  - RIGHT UPPER PANEL: Strict 90-degree left-facing head-and-shoulders profile shot, with black label box at bottom-center reading "SIDE VIEW" in bold yellow text.
+  - RIGHT MIDDLE PANEL: 3/4 angle head-and-shoulders portrait, with black label box at bottom-center reading "3/4 VIEW" in bold yellow text.
 - BOTTOM ROW (4 equal square close-up face panels side-by-side on clean white studio background, each with a black label box at bottom-center in bold yellow text):
   1. "SMILING" (warm natural smile)
   2. "FLAT" (neutral calm expression)
@@ -2624,10 +3123,6 @@ Ultra-realistic studio photography, crisp natural skin texture, consistent softb
             }
         };
 
-        /**
-         * Memotong strip wajah close-up dari baris bawah Character Sheet 3:4
-         * agar Gemini Image mendapat referensi wajah resolusi tinggi yang tidak meleset.
-         */
         function cropFaceStripFromSheet(dataUrl) {
             return new Promise((resolve) => {
                 if (!dataUrl || !dataUrl.startsWith('data:')) return resolve(null);
@@ -2653,10 +3148,6 @@ Ultra-realistic studio photography, crisp natural skin texture, consistent softb
             });
         }
 
-        /**
-         * Sinkronkan kostum karakter mengikuti pakaian episode baru TANPA mengubah wajah/identitas.
-         * Menggunakan Character Sheet asli + potongan wajah close-up sebagai kunci wajah mutlak.
-         */
         window.syncCharacterOutfitToEpisode = async function (index, buttonElement) {
             const item = pippitAssets.characters?.[index];
             if (!item || !item.imageUrl) return showToast('Buat foto karakter terlebih dahulu.', 'warning');
@@ -2712,10 +3203,6 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
             }
         };
 
-        /**
-         * Baca ulang tampilan visual (pakaian/warna/aksesoris) dari foto aset yang baru diedit
-         * agar deskripsi teks aset selalu sinkron dengan gambar yang tampil.
-         */
         async function syncAssetDescFromImage(item, type) {
             if (!item || !item.imageUrl) return;
             const inlineImg = dataUrlToInlineData(item.imageUrl);
@@ -2776,15 +3263,19 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
                     const hasImg = Boolean(item.imageUrl && item.imageUrl.length > 20);
                     const safeName = escapeHtmlAttr(item.name);
                     const safeFile = `${item.name.replace(/[^a-zA-Z0-9_-]/g, '_')}_${type}.png`;
+                    const isArchive = item.inCurrentEpisode === false;
                     return `
-                        <div class="bg-brand-surface border border-brand-border rounded-xl p-3.5 flex flex-col group hover:border-brand-primary transition-colors">
+                        <div class="bg-brand-surface border ${isArchive ? 'border-brand-border/60 opacity-85' : 'border-brand-border'} rounded-xl p-3.5 flex flex-col group hover:border-brand-primary hover:opacity-100 transition-all">
                             <div class="w-full ${aspectClass} bg-zinc-900 rounded-lg mb-3 flex items-center justify-center relative overflow-hidden border border-zinc-800">
                                 <i data-lucide="${iconName}" class="w-8 h-8 text-zinc-600 ${hasImg ? 'hidden' : ''}"></i>
                                 ${hasImg ? `<img src="${item.imageUrl}" onclick="openImageLightbox('${item.imageUrl}', '${safeName}', '${safeFile}')" class="w-full h-full object-contain cursor-zoom-in bg-black" />` : ''}
                                 ${type === 'character' && hasImg && item.outfitChanged ? `
                                 <div class="absolute top-2 left-2 bg-amber-500/95 text-black text-[9px] font-black px-2 py-0.5 rounded shadow z-10 pointer-events-none uppercase">
                                     Kostum Ep ${currentEpisodeId} Berubah
-                                </div>` : ''}
+                                </div>` : `
+                                <div class="absolute top-2 left-2 ${isArchive ? 'bg-zinc-900/90 text-zinc-400 border border-zinc-700' : 'bg-emerald-600/90 text-white'} text-[9px] font-bold px-2 py-0.5 rounded shadow z-10 pointer-events-none">
+                                    ${isArchive ? 'Arsip Ep Lalu' : `Aktif Ep ${currentEpisodeId}`}
+                                </div>`}
                                 <div class="absolute inset-0 bg-black/70 flex flex-col gap-1.5 items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity p-2 z-20">
                                     <button onclick="generateAssetImage('${type}', ${i}, this)"
                                         class="w-full max-w-[155px] bg-amber-400 hover:bg-amber-300 text-black text-[11px] font-bold px-3 py-1.5 rounded-lg flex items-center justify-center gap-1.5 shadow">
@@ -2851,24 +3342,24 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
             if (firstSceneIdx !== -1) scriptText = scriptText.substring(firstSceneIdx);
 
             const rawScenes = scriptText.split(/(?=\[SCENE\s*\d+\])/i);
-            rawScenes.forEach(sceneText => {
+            rawScenes.forEach((sceneText, idx) => {
                 const content = sceneText.trim();
                 if (!content || !/\[SCENE\s*\d+\]/i.test(content)) return;
+
+                const sceneNumMatch = content.match(/\[SCENE\s*(\d+)\]/i);
+                const clipNumber = sceneNumMatch ? (parseInt(sceneNumMatch[1], 10) || (idx + 1)) : (idx + 1);
 
                 let videoPrompt = 'Cinematic realistic shot, dramatic film lighting, 8k.';
                 const match = content.match(/\[(?:AI\s+)?(?:VIDEO|VISUAL)\s+PROMPT\]?:\s*([^\n\]]+)/i);
                 if (match && match[1]) videoPrompt = match[1].replace(/['"]/g, '').trim();
 
-                // Ekstrak lokasi scene untuk deteksi otomatis pindah lokasi antar klip/episode
-                const locMatch = content.match(/LOKASI\s*:\s*([^\n]+)/i) || content.match(/(?:\*\*)?(?:DALAM|LUAR|INT|EXT)\.[^\n*]+/i);
-                const locationTag = locMatch ? (locMatch[1] || locMatch[0]).replace(/[*_]/g, '').trim().toLowerCase() : '';
-
-                const wordCount = content.split(/\s+/).length;
-                const duration = Math.min(Math.max(Math.ceil(wordCount / 2.5), 5), 10);
+                const locMatch = content.match(/LOKASI\s*:\s*([^\n]+)/i);
+                const headingMatch = content.match(/(?:\*\*)?(?:DALAM|LUAR|INT|EXT)\.[^\n*]+/i);
+                const locationTag = (locMatch?.[1] || headingMatch?.[0] || '').replace(/[*_]/g, '').trim();
 
                 clips.push({
-                    number: clips.length + 1,
-                    duration,
+                    number: clipNumber,
+                    duration: 8,
                     content,
                     videoPrompt,
                     locationTag,
@@ -2876,226 +3367,454 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
                     superPrompt: '',
                     flowVideoPrompt: '',
                     continuityNote: '',
-                    lockPrevClip: null, // null = deteksi otomatis berdasarkan kesamaan lokasi
-                    strictAssetWardrobe: true, // default kunci 100% wajah & baju ikuti foto Aset Produksi
+                    lockPrevClip: null,
+                    strictAssetWardrobe: true,
                     selectedRefs: null
                 });
             });
+
             return clips;
         }
 
-        async function pippitGenerateShootingScript() {
+        window.pippitGenerateShootingScript = async function () {
+            const rawScript = (document.getElementById('pippitScriptInput')?.value || pippitAssets.rawContent || '').trim();
+            if (!rawScript) {
+                showToast('Naskah episode masih kosong. Isi naskah di Langkah 1 terlebih dahulu.', 'warning');
+                pippitGoToStep(1);
+                return;
+            }
+
             const btn = document.getElementById('btnGenerateShootingScript');
-            const origHtml = btn.innerHTML;
-            btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Menyusun Klip...`;
-            btn.disabled = true;
-            if (typeof lucide !== 'undefined') lucide.createIcons();
+            const origHtml = btn ? btn.innerHTML : '';
+            if (btn) {
+                btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Menyusun Klip & Mencocokkan Aset...`;
+                btn.disabled = true;
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }
 
             try {
-                const parsedClips = parsePippitClips(pippitAssets.rawContent);
+                pippitAssets.rawContent = rawScript;
+                let parsedClips = parsePippitClips(rawScript);
+
                 if (parsedClips.length === 0) {
-                    showToast('Format [SCENE 1], [SCENE 2] tidak ditemukan pada naskah. Pastikan naskah memiliki tag [SCENE].', 'warning');
-                    return;
+                    const breakdownPrompt = `Ubah naskah episode berikut menjadi adegan [SCENE 1] sampai [SCENE 10] dengan format terstruktur ala produksi Dracin / Short Drama agar siap masuk ke kanvas storyboard.
+
+ATURAN KONTINUITAS KLIP KE KLIP & KUALITAS DIALOG DRACIN (WAJIB):
+- Pastikan tiap [SCENE N] menyambung langsung dari reaksi, aksi, dan dialog akhir [SCENE N-1] agar alur cerita dan percakapan mengalir mulus tanpa melompat atau kontradiksi dengan bagian sebelumnya.
+- Pertahankan & pertajam dialog agar terdengar seperti orang asli mengobrol secara alami (bukan terjemahan kaku atau pembacaan naskah/sinopsis), saling merespons dengan emosi nyata, serta sertakan detail angle kamera, pergerakan kamera, dan ekspresi wajah yang hidup.
+
+FORMAT SETIAP ADEGAN:
+[SCENE 1]
+**DALAM/LUAR. NAMA LOKASI - WAKTU**
+LOKASI: [Nama persis lokasi]
+KARAKTER: [Daftar karakter yang hadir]
+ASET: [Daftar aset atau '-']
+[AUDIO CUE]: [Suara/musik]
+[VISUAL PROMPT]: [Deskripsi visual sinematik bahasa Inggris: camera angle, framing, lens/lighting, action, facial expression]
+[ACTION]: [Aksi tokoh, angle kamera & reaksi]
+
+NAMA TOKOH
+Dialog natural dan interaktif.
+
+NASKAH:
+${rawScript}`;
+
+                    const structured = await callGeminiText([{ role: 'user', parts: [{ text: breakdownPrompt }] }], {
+                        temperature: 0.4,
+                        maxOutputTokens: 8192
+                    });
+                    parsedClips = parsePippitClips(structured);
                 }
 
-                // Pertahankan gambar & analisa jika klip sudah pernah dibuat sebelumnya
-                const oldClips = window.pippitClips || [];
-                parsedClips.forEach((c, idx) => {
-                    if (oldClips[idx] && oldClips[idx].videoUrl) {
-                        c.videoUrl = oldClips[idx].videoUrl;
-                        c.flowVideoPrompt = oldClips[idx].flowVideoPrompt || '';
-                        c.continuityNote = oldClips[idx].continuityNote || '';
-                        c.superPrompt = oldClips[idx].superPrompt || '';
-                    }
-                });
+                if (parsedClips.length === 0) {
+                    throw new Error('Tidak dapat mendeteksi adegan [SCENE] dari naskah.');
+                }
+
+                await autoMatchAllClipsReferencesWithAI(parsedClips);
 
                 window.pippitClips = parsedClips;
                 pippitClips = window.pippitClips;
                 activePippitClipIndex = 0;
 
-                const epIdx = pippitEpisodes.findIndex(e => e.id === currentEpisodeId);
-                if (epIdx >= 0) {
-                    pippitEpisodes[epIdx].clips = pippitClips;
-                    pippitEpisodes[epIdx].content = pippitAssets.rawContent;
-                } else {
-                    pippitEpisodes.push({
-                        id: currentEpisodeId,
-                        title: `Episode ${currentEpisodeId}`,
-                        content: pippitAssets.rawContent,
-                        clips: pippitClips
-                    });
-                }
-
                 await savePippitEpisodes();
                 pippitGoToStep(4);
-                showToast(`${pippitClips.length} klip storyboard siap di Kanvas!`, 'success');
+                showToast(`${parsedClips.length} klip siap di Kanvas dengan pencocokan karakter & lokasi ketat!`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal membuat naskah pengambilan gambar: ' + err.message, 'error');
             } finally {
-                btn.innerHTML = origHtml;
-                btn.disabled = false;
-                if (typeof lucide !== 'undefined') lucide.createIcons();
+                if (btn) {
+                    btn.innerHTML = origHtml;
+                    btn.disabled = false;
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                }
             }
+        };
+
+        const GENERIC_LOC_STOPWORDS = new Set(['dalam', 'luar', 'int', 'ext', 'ruang', 'ruangan', 'kamar', 'area', 'tempat', 'bagian', 'depan', 'belakang', 'lantai', 'gedung', 'kantor', 'rumah', 'siang', 'malam', 'pagi', 'sore', 'milik', 'yang', 'dengan', 'dan', 'di', 'ke', 'dari']);
+
+        function hasExactWordMatch(haystackLower, candidateNameLower) {
+            const clean = String(candidateNameLower || '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+            if (!clean || clean.length < 2) return false;
+            const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+            const re = new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, 'i');
+            return re.test(String(haystackLower || ''));
         }
 
         function detectClipReferences(clip) {
             if (clip.selectedRefs) return clip.selectedRefs;
-            const textLower = (clip.content || '').toLowerCase();
+            const content = clip.content || '';
+            const nonDialogueText = stripDialogueLinesForEntityMatching(content);
+            const nonDialogueLower = nonDialogueText.toLowerCase();
 
-            const matchList = (items) => {
-                const indices = [];
-                (items || []).forEach((item, idx) => {
-                    const name = (item.name || '').toLowerCase().trim();
-                    if (!name) return;
-                    const firstWord = name.replace(/^(dalam\.|luar\.|dalam\/luar\.)\s*/i, '').split(/\s+/)[0];
-                    if (textLower.includes(name) || (firstWord && firstWord.length >= 3 && textLower.includes(firstWord))) {
-                        indices.push(idx);
-                    }
+            const charLineMatch = content.match(/KARAKTER\s*:\s*([^\n]+)/i);
+            const locLineMatch = content.match(/LOKASI\s*:\s*([^\n]+)/i);
+            const headingMatch = content.match(/(?:\*\*)?(?:DALAM|LUAR|INT|EXT)\.[^\n*]+/i);
+            const assetLineMatch = content.match(/ASET\s*:\s*([^\n]+)/i);
+
+            const charHeaderLower = (charLineMatch ? charLineMatch[1] : '').toLowerCase();
+            const locHeaderLower = `${locLineMatch ? locLineMatch[1] : ''} ${headingMatch ? headingMatch[0] : ''}`.toLowerCase();
+            const assetHeaderLower = (assetLineMatch ? assetLineMatch[1] : '').toLowerCase();
+
+            const sceneSpeakers = Array.from(extractSpeakerNamesFromScript(content)).map(s => s.toLowerCase());
+
+            const matchedChars = [];
+            (pippitAssets.characters || []).forEach((item, idx) => {
+                const fullName = (item.name || '').toLowerCase().trim();
+                if (!fullName) return;
+                const firstWord = fullName.split(/\s+/)[0];
+
+                const inCharHeader = hasExactWordMatch(charHeaderLower, fullName) ||
+                    (firstWord.length >= 3 && !GENERIC_LOC_STOPWORDS.has(firstWord) && hasExactWordMatch(charHeaderLower, firstWord));
+                const isActualSpeaker = sceneSpeakers.some(spk => spk === fullName || hasExactWordMatch(spk, fullName) || hasExactWordMatch(fullName, spk));
+                const inActionOrVisual = hasExactWordMatch(nonDialogueLower, fullName);
+
+                if (inCharHeader || isActualSpeaker || inActionOrVisual) {
+                    matchedChars.push(idx);
+                }
+            });
+
+            const sceneZone = inferSceneLocationZone(content);
+            let bestLocIdx = -1;
+            let bestLocScore = 0;
+
+            (pippitAssets.locations || []).forEach((item, idx) => {
+                const parsedLoc = parseLocationZoneAndCore(item.name);
+                if (sceneZone && parsedLoc.zone !== sceneZone) {
+                    return;
+                }
+                const cleanCore = parsedLoc.core;
+                if (!cleanCore) return;
+
+                let score = 0;
+                if (locHeaderLower && hasExactWordMatch(locHeaderLower, cleanCore)) score += 15;
+                if (hasExactWordMatch(nonDialogueLower, cleanCore)) score += 8;
+
+                const tokens = cleanCore.split(/\s+/).filter(w => w.length >= 3 && !GENERIC_LOC_STOPWORDS.has(w));
+                tokens.forEach(tok => {
+                    if (locHeaderLower && hasExactWordMatch(locHeaderLower, tok)) score += 4;
+                    else if (hasExactWordMatch(nonDialogueLower, tok)) score += 2;
                 });
-                return indices;
-            };
+
+                if (sceneZone && parsedLoc.zone === sceneZone && score > 0) {
+                    score += 2;
+                }
+
+                if (score > bestLocScore) {
+                    bestLocScore = score;
+                    bestLocIdx = idx;
+                }
+            });
+
+            if (bestLocIdx === -1 && (pippitAssets.locations || []).length > 0) {
+                if (sceneZone) {
+                    const zoneMatchIdx = pippitAssets.locations.findIndex(l => parseLocationZoneAndCore(l.name).zone === sceneZone);
+                    bestLocIdx = zoneMatchIdx >= 0 ? zoneMatchIdx : 0;
+                } else {
+                    bestLocIdx = 0;
+                }
+            }
+
+            const matchedLocs = bestLocIdx >= 0 ? [bestLocIdx] : [];
+
+            const matchedAssets = [];
+            (pippitAssets.assets || []).forEach((item, idx) => {
+                const name = (item.name || '').toLowerCase().trim();
+                if (!name || name.length < 3) return;
+                if (hasExactWordMatch(assetHeaderLower, name) || hasExactWordMatch(nonDialogueLower, name)) {
+                    matchedAssets.push(idx);
+                }
+            });
 
             const detected = {
-                characters: matchList(pippitAssets.characters),
-                locations: matchList(pippitAssets.locations),
-                assets: matchList(pippitAssets.assets)
+                characters: matchedChars,
+                locations: matchedLocs,
+                assets: matchedAssets
             };
-            // Jika tidak ada lokasi terdeteksi tapi ada lokasi di aset, pilih lokasi pertama
-            if (detected.locations.length === 0 && pippitAssets.locations.length > 0) {
-                detected.locations.push(0);
-            }
             clip.selectedRefs = detected;
             return detected;
         }
 
-        window.toggleClipReference = async function (clipIndex, category, itemIdx) {
+        async function autoMatchAllClipsReferencesWithAI(clipsList) {
+            if (!Array.isArray(clipsList) || clipsList.length === 0) return;
+            const chars = pippitAssets.characters || [];
+            const locs = pippitAssets.locations || [];
+            const assets = pippitAssets.assets || [];
+            if (chars.length === 0 && locs.length === 0 && assets.length === 0) return;
+
+            try {
+                const libraryPrompt = `MASTER LIBRARY ASET PRODUKSI (GUNAKAN NOMOR INDEX INI):
+KARAKTER:
+${chars.map((c, i) => `[${i}] ${c.name} ${c.imageUrl ? '(Punya Foto)' : ''}`).join('\n') || '(Kosong)'}
+
+LOKASI (TERPISAH LUAR vs DALAM):
+${locs.map((l, i) => `[${i}] ${l.name} ${l.imageUrl ? '(Punya Foto)' : ''}`).join('\n') || '(Kosong)'}
+
+ASET / PROPERTI:
+${assets.map((a, i) => `[${i}] ${a.name} ${a.imageUrl ? '(Punya Foto)' : ''}`).join('\n') || '(Kosong)'}`;
+
+                const clipsSummary = clipsList.map((c, idx) => `--- KLIP INDEX ${idx} (Klip 0${c.number}) ---\n${c.content.slice(0, 800)}`).join('\n\n');
+
+                const prompt = `Anda adalah Continuity Director yang sangat teliti dan tidak pernah menebak sembarangan.
+Tugas Anda: Untuk SETIAP klip di bawah ini, pilih index Karakter, Lokasi, dan Aset dari MASTER LIBRARY yang BENAR-BENAR MUNCUL SECARA VISUAL di dalam adegan klip tersebut.
+
+ATURAN ANTI-NGACO (WAJIB DIPATUHI 100%):
+1. "characters": Pilih HANYA index karakter yang hadir secara fisik atau benar-benar berdialog di klip ini. JANGAN PERNAH memasukkan karakter/nama yang hanya disebut sekilas di dalam kalimat dialog atau obrolan orang lain jika tokohnya tidak hadir di scene tersebut!
+2. "locations": Pilih TEPAT 1 index lokasi yang zonanya (LUAR. vs DALAM.) dan tempatnya sesuai dengan klip ini. Jika adegan di LUAR ruangan, JANGAN pilih lokasi DALAM ruangan; jika adegan di DALAM ruangan, JANGAN pilih lokasi LUAR ruangan.
+3. "assets": Pilih HANYA index aset/properti yang secara eksplisit tercantum di baris ASET: atau benar-benar terlihat/dipegang secara fisik di adegan klip ini. Jika tidak ada aset fisik yang muncul, kembalikan array kosong [].
+
+${libraryPrompt}
+
+DAFTAR KLIP EPISODE INI:
+${clipsSummary}
+
+KEMBALIKAN JSON MURNI TANPA MARKDOWN:
+{
+  "matches": [
+    {"clipIndex": 0, "characters": [0, 1], "locations": [0], "assets": []}
+  ]
+}`;
+
+                let raw = await callGeminiText([{ role: 'user', parts: [{ text: prompt }] }], {
+                    temperature: 0.05,
+                    responseMimeType: 'application/json'
+                });
+                raw = raw.replace(/```json/gi, '').replace(/```/g, '').trim();
+                const parsed = JSON.parse(raw);
+
+                if (Array.isArray(parsed.matches)) {
+                    parsed.matches.forEach(m => {
+                        const targetClip = clipsList[m.clipIndex];
+                        if (!targetClip) return;
+
+                        const sceneZone = inferSceneLocationZone(targetClip.content);
+                        const nonDialogueLower = stripDialogueLinesForEntityMatching(targetClip.content).toLowerCase();
+                        const charHeaderLower = (targetClip.content.match(/KARAKTER\s*:\s*([^\n]+)/i)?.[1] || '').toLowerCase();
+                        const assetHeaderLower = (targetClip.content.match(/ASET\s*:\s*([^\n]+)/i)?.[1] || '').toLowerCase();
+                        const sceneSpeakers = Array.from(extractSpeakerNamesFromScript(targetClip.content)).map(s => s.toLowerCase());
+
+                        const validChars = (Array.isArray(m.characters) ? m.characters : [])
+                            .filter(i => Number.isInteger(i) && i >= 0 && i < chars.length)
+                            .filter(i => {
+                                const cName = (chars[i]?.name || '').toLowerCase().trim();
+                                if (!cName) return false;
+                                const firstWord = cName.split(/\s+/)[0];
+                                return hasExactWordMatch(charHeaderLower, cName) ||
+                                    (firstWord.length >= 3 && !GENERIC_LOC_STOPWORDS.has(firstWord) && hasExactWordMatch(charHeaderLower, firstWord)) ||
+                                    sceneSpeakers.some(spk => spk === cName || hasExactWordMatch(spk, cName)) ||
+                                    hasExactWordMatch(nonDialogueLower, cName);
+                            });
+
+                        let validLocs = (Array.isArray(m.locations) ? m.locations : [])
+                            .filter(i => Number.isInteger(i) && i >= 0 && i < locs.length)
+                            .filter(i => !sceneZone || parseLocationZoneAndCore(locs[i]?.name).zone === sceneZone)
+                            .slice(0, 1);
+
+                        if (validLocs.length === 0 && locs.length > 0) {
+                            if (sceneZone) {
+                                const zIdx = locs.findIndex(l => parseLocationZoneAndCore(l.name).zone === sceneZone);
+                                validLocs = [zIdx >= 0 ? zIdx : 0];
+                            } else {
+                                validLocs = [0];
+                            }
+                        }
+
+                        const validAssets = (Array.isArray(m.assets) ? m.assets : [])
+                            .filter(i => Number.isInteger(i) && i >= 0 && i < assets.length)
+                            .filter(i => {
+                                const aName = (assets[i]?.name || '').toLowerCase().trim();
+                                return aName && (hasExactWordMatch(assetHeaderLower, aName) || hasExactWordMatch(nonDialogueLower, aName));
+                            });
+
+                        targetClip.selectedRefs = {
+                            characters: validChars,
+                            locations: validLocs,
+                            assets: validAssets
+                        };
+                    });
+                }
+
+                clipsList.forEach(c => {
+                    if (!c.selectedRefs) {
+                        detectClipReferences(c);
+                    }
+                });
+            } catch (err) {
+                console.warn('AI Auto-Match references fallback to local matcher:', err);
+                clipsList.forEach(c => {
+                    c.selectedRefs = null;
+                    detectClipReferences(c);
+                });
+            }
+        }
+
+        window.autoMatchSingleClipWithAI = async function (clipIndex, btnEl) {
             const clip = window.pippitClips[clipIndex];
             if (!clip) return;
-            const refs = detectClipReferences(clip);
-            const arr = refs[category] || [];
-            const pos = arr.indexOf(itemIdx);
-            if (pos >= 0) arr.splice(pos, 1);
-            else arr.push(itemIdx);
-            refs[category] = arr;
-            await savePippitEpisodes();
-            renderKanvasPippit();
+            const origHtml = btnEl ? btnEl.innerHTML : '';
+            if (btnEl) {
+                btnEl.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> Mencocokkan...`;
+                btnEl.disabled = true;
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }
+            try {
+                clip.selectedRefs = null;
+                await autoMatchAllClipsReferencesWithAI([clip]);
+                await savePippitEpisodes();
+                renderKanvasPippit();
+                showToast(`Foto referensi Klip 0${clip.number} berhasil dipilih ulang tanpa mengambil kata dialog!`, 'success');
+            } catch (err) {
+                showToast('Gagal mencocokkan otomatis: ' + err.message, 'error');
+                if (btnEl) {
+                    btnEl.innerHTML = origHtml;
+                    btnEl.disabled = false;
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                }
+            }
         };
 
-        /**
-         * Mencari klip sebelumnya untuk kontinuitas spasial:
-         * - Untuk Klip 2+, ambil Klip sebelumnya di episode yang sama.
-         * - Untuk Klip 1 di Episode 2+, ambil klip terakhir dari Episode sebelumnya!
-         */
         function getPreviousContinuityClip(clipIndex) {
+            const clips = window.pippitClips || [];
             if (clipIndex > 0) {
-                const prev = window.pippitClips[clipIndex - 1];
+                const prev = clips[clipIndex - 1];
                 if (prev && prev.videoUrl) {
-                    return { clip: prev, label: `Klip 0${prev.number}`, crossEpisode: false };
+                    return { clip: prev, label: `Klip 0${prev.number}`, sameEpisode: true };
                 }
                 return null;
             }
-            // Klip 01: cek episode sebelumnya
-            const sortedEps = [...pippitEpisodes].sort((a, b) => a.id - b.id);
-            const prevEps = sortedEps.filter(e => e.id < currentEpisodeId && Array.isArray(e.clips) && e.clips.length > 0);
-            if (prevEps.length > 0) {
-                const prevEp = prevEps[prevEps.length - 1];
-                for (let i = prevEp.clips.length - 1; i >= 0; i--) {
-                    if (prevEp.clips[i] && prevEp.clips[i].videoUrl) {
-                        return {
-                            clip: prevEp.clips[i],
-                            label: `Ep ${prevEp.id} Klip 0${prevEp.clips[i].number}`,
-                            crossEpisode: true
-                        };
+            if (clipIndex === 0 && currentEpisodeId > 1 && Array.isArray(pippitEpisodes)) {
+                const prevEps = pippitEpisodes
+                    .filter(e => e.id < currentEpisodeId && Array.isArray(e.clips) && e.clips.length > 0)
+                    .sort((a, b) => b.id - a.id);
+                for (const ep of prevEps) {
+                    for (let i = ep.clips.length - 1; i >= 0; i--) {
+                        if (ep.clips[i] && ep.clips[i].videoUrl) {
+                            return {
+                                clip: ep.clips[i],
+                                label: `Ep ${ep.id} Klip 0${ep.clips[i].number}`,
+                                sameEpisode: false
+                            };
+                        }
                     }
                 }
             }
             return null;
         }
 
-        function isClipLocationSimilar(clipA, clipB) {
-            if (!clipA || !clipB) return false;
-            const norm = (c) => {
-                const raw = c.locationTag || (c.content?.match(/LOKASI\s*:\s*([^\n]+)/i)?.[1]) || (c.content?.match(/(?:DALAM|LUAR|INT|EXT)\.[^\n*]+/i)?.[0]) || '';
-                return raw.toLowerCase().replace(/^(dalam|luar|int|ext|int\/ext)\.?\s*/i, '').split('-')[0].replace(/[^a-z0-9\s]/g, '').trim();
-            };
-            const a = norm(clipA);
-            const b = norm(clipB);
-            if (!a || !b) return true;
-            if (a === b || a.includes(b) || b.includes(a)) return true;
-            const wordsA = a.split(/\s+/).filter(w => w.length >= 4);
-            const wordsB = b.split(/\s+/).filter(w => w.length >= 4);
-            const overlap = wordsA.filter(w => wordsB.includes(w));
-            return overlap.length >= 1;
-        }
-
         function shouldUsePrevClipLock(clipIndex) {
-            const clip = window.pippitClips[clipIndex];
-            if (!clip) return false;
+            const clip = (window.pippitClips || [])[clipIndex];
             const prevInfo = getPreviousContinuityClip(clipIndex);
-            if (!prevInfo || !prevInfo.clip || !prevInfo.clip.videoUrl) return false;
+            if (!clip || !prevInfo || !prevInfo.clip?.videoUrl) return false;
+
             if (clip.lockPrevClip === true) return true;
             if (clip.lockPrevClip === false) return false;
-            // Mode otomatis (null): hanya kunci jika lokasi masih sama dengan klip/episode sebelumnya
-            return isClipLocationSimilar(clip, prevInfo.clip);
+
+            const curLocs = clip.selectedRefs?.locations || [];
+            const prevLocs = prevInfo.clip.selectedRefs?.locations || [];
+            if (curLocs.length > 0 && prevLocs.length > 0) {
+                return curLocs.some(locIdx => prevLocs.includes(locIdx));
+            }
+
+            const curTag = (clip.locationTag || '').trim();
+            const prevTag = (prevInfo.clip.locationTag || '').trim();
+            if (curTag && prevTag) {
+                return curTag === prevTag || curTag.includes(prevTag) || prevTag.includes(curTag);
+            }
+
+            return prevInfo.sameEpisode;
         }
 
-        window.togglePrevClipLock = async function (clipIndex) {
-            const clip = window.pippitClips[clipIndex];
+        window.toggleClipReference = async function (clipIndex, cat, idx) {
+            const clip = (window.pippitClips || [])[clipIndex];
             if (!clip) return;
-            const currentlyLocked = shouldUsePrevClipLock(clipIndex);
-            clip.lockPrevClip = !currentlyLocked;
+            const refs = detectClipReferences(clip);
+            if (!Array.isArray(refs[cat])) refs[cat] = [];
+            const pos = refs[cat].indexOf(idx);
+            if (pos >= 0) {
+                refs[cat].splice(pos, 1);
+            } else {
+                refs[cat].push(idx);
+            }
+            clip.selectedRefs = refs;
             await savePippitEpisodes();
             renderKanvasPippit();
         };
 
         window.toggleStrictAssetWardrobe = async function (clipIndex) {
-            const clip = window.pippitClips[clipIndex];
+            const clip = (window.pippitClips || [])[clipIndex];
             if (!clip) return;
-            clip.strictAssetWardrobe = clip.strictAssetWardrobe === false ? true : false;
+            clip.strictAssetWardrobe = !(clip.strictAssetWardrobe !== false);
             await savePippitEpisodes();
             renderKanvasPippit();
         };
 
-        /**
-         * Menganalisa foto storyboard dengan Gemini Vision untuk menghasilkan:
-         * 1. continuityNote: catatan posisi kiri/kanan, duduk/berdiri, warna ruangan, letak properti untuk klip berikutnya.
-         * 2. flowVideoPrompt: Prompt Video Flow AI / Veo dengan STRICT VISUAL LOCK agar warna/objek/posisi tidak berubah.
-         */
+        window.togglePrevClipLock = async function (clipIndex) {
+            const clip = (window.pippitClips || [])[clipIndex];
+            if (!clip) return;
+            clip.lockPrevClip = !shouldUsePrevClipLock(clipIndex);
+            await savePippitEpisodes();
+            renderKanvasPippit();
+        };
+
         window.analyzeStoryboardForFlowAI = async function (clipIndex, silent = false) {
-            const clip = window.pippitClips[clipIndex];
+            const clip = (window.pippitClips || [])[clipIndex];
             if (!clip || !clip.videoUrl) {
-                if (!silent) showToast('Generate gambar storyboard dulu sebelum menganalisis.', 'warning');
+                if (!silent) showToast('Belum ada gambar storyboard untuk dianalisis.', 'warning');
                 return;
             }
-
             const inlineImg = dataUrlToInlineData(clip.videoUrl);
             if (!inlineImg) return;
 
-            if (!silent) showToast(`Gemini Vision menganalisis foto Klip 0${clip.number}...`, 'info');
+            if (!silent) showToast(`Gemini Vision sedang menganalisis Klip 0${clip.number}...`, 'info');
 
             try {
-                const visionPrompt = `You are a Continuity Supervisor & AI Video Director for Google Flow / Veo 3.
-Analyze the attached 5-panel storyboard image and the scene script below.
-Return PURE JSON with two keys:
-1. "continuityNote": Detailed Indonesian spatial continuity log describing the EXACT final state in Panel 5: exact left/right screen position of each character, posture (sitting/standing/leaning), exact clothing colors, exact room wall/furniture colors, lighting direction, and prop placement on tables/hands so the NEXT clip continues seamlessly without breaking the 180-degree rule.
-2. "flowVideoPrompt": Ultra-detailed English video generation prompt for Google Flow / Veo starting with "STRICT VISUAL LOCK — DO NOT CHANGE room colors, furniture, props, clothing, or character left/right positions from the reference storyboard image." Then describe exact locked environment colors/objects, exact character positions & outfits, and smooth continuous camera & character acting matching the script.
+                const prompt = `Analyze this 5-panel cinematic storyboard image for Klip 0${clip.number} alongside its script below.
+Return PURE JSON without markdown:
+{
+  "continuityNote": "1-2 sentences in Indonesian describing the EXACT final state in Panel 5: who is on the left/right side of screen, sitting or standing, exact outfit colors, room wall/furniture colors, and objects on the table/hands so the next clip maintains 100% spatial continuity.",
+  "flowVideoPrompt": "A single detailed English prompt for Google Flow / Veo 3 starting with 'STRICT VISUAL LOCK:' that locks the exact room colors, lighting, props on table/background, exact character outfits, left/right positions, and describes smooth cinematic camera angle/movement and realistic acting matching the script."
+}
 
-SCENE SCRIPT:
-${clip.content}`;
+SCRIPT:
+${clip.content.slice(0, 1000)}`;
 
-                let rawJson = await callGeminiText(
-                    [{ role: 'user', parts: [inlineImg, { text: visionPrompt }] }],
-                    { temperature: 0.2, responseMimeType: 'application/json' }
-                );
-                rawJson = rawJson.replace(/```json/gi, '').replace(/```/g, '').trim();
-                const parsed = JSON.parse(rawJson);
+                let raw = await callGeminiText([{ role: 'user', parts: [inlineImg, { text: prompt }] }], {
+                    temperature: 0.2,
+                    responseMimeType: 'application/json',
+                    maxOutputTokens: 1500
+                });
+                raw = raw.replace(/```json/gi, '').replace(/```/g, '').trim();
+                const parsed = JSON.parse(raw);
 
-                clip.continuityNote = parsed.continuityNote || '';
-                clip.flowVideoPrompt = parsed.flowVideoPrompt || '';
+                if (parsed.continuityNote) clip.continuityNote = parsed.continuityNote.trim();
+                if (parsed.flowVideoPrompt) clip.flowVideoPrompt = parsed.flowVideoPrompt.trim();
+
                 await savePippitEpisodes();
-                renderKanvasPippit();
-                if (!silent) showToast('Prompt Flow AI & Catatan Kontinuitas berhasil diperbarui!', 'success');
+                if (activePippitClipIndex === clipIndex) renderKanvasPippit();
+                if (!silent) showToast(`Analisa kontinuitas & Prompt Flow AI Klip 0${clip.number} diperbarui!`, 'success');
             } catch (err) {
-                console.warn('Vision analysis error:', err);
-                if (!silent) showToast('Gagal menganalisis foto: ' + err.message, 'error');
+                console.warn('analyzeStoryboardForFlowAI error:', err);
+                if (!silent) showToast('Gagal menganalisis foto storyboard: ' + err.message, 'error');
             }
         };
 
@@ -3120,7 +3839,6 @@ ${clip.content}`;
                 let refContextText = '';
                 const lockedCharNames = [];
 
-                // 1. PRIORITAS #1: Foto Referensi KARAKTER (Wajah & Kostum)
                 (refs.characters || []).forEach(idx => {
                     const c = pippitAssets.characters[idx];
                     if (c) {
@@ -3131,7 +3849,7 @@ ${clip.content}`;
                         }
                     }
                 });
-                // 2. PRIORITAS #2: Foto Referensi LOKASI
+
                 (refs.locations || []).forEach(idx => {
                     const l = pippitAssets.locations[idx];
                     if (l) {
@@ -3139,7 +3857,7 @@ ${clip.content}`;
                         if (l.imageUrl) referenceImages.push({ label: `MASTER LOCATION REFERENCE: ${l.name}`, dataUrl: l.imageUrl });
                     }
                 });
-                // 3. PRIORITAS #3: Foto Referensi ASET/PROPERTI
+
                 (refs.assets || []).forEach(idx => {
                     const a = pippitAssets.assets[idx];
                     if (a) {
@@ -3148,7 +3866,6 @@ ${clip.content}`;
                     }
                 });
 
-                // 4. Cek Kunci Kontinuitas dari Klip/Episode Sebelumnya (otomatis mati jika pindah lokasi!)
                 let continuityPromptBlock = '';
                 const prevInfo = getPreviousContinuityClip(clipIndex);
                 const useLock = shouldUsePrevClipLock(clipIndex);
@@ -3174,7 +3891,6 @@ STRICT SPATIAL & 180-DEGREE CONTINUITY LOCK:
                 }
 
                 const strictWardrobe = clip.strictAssetWardrobe !== false;
-                // Jika Kunci Wajah & Baju Aset aktif, bersihkan baris [VISUAL PROMPT] mentah yang sering bentrok warna baju dengan foto Aset Produksi
                 const cleanedScriptForStoryboard = strictWardrobe
                     ? clip.content.replace(/^\[VISUAL PROMPT\]:.*$/gim, '[VISUAL PROMPT]: Strictly follow the exact face, hairstyle, clothing color, and props from the attached MASTER REFERENCE IMAGES.').trim()
                     : clip.content.trim();
@@ -3272,7 +3988,6 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
             const isLocked = shouldUsePrevClipLock(activeIndex);
             const isStrictWardrobe = activeClip.strictAssetWardrobe !== false;
 
-            // Highlight nama karakter, lokasi, aset pada naskah klip
             let markedContent = typeof marked !== 'undefined' ? marked.parse(activeClip.content) : activeClip.content;
             (pippitAssets.characters || []).forEach(c => {
                 if (!c.name) return;
@@ -3295,7 +4010,6 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
             const secs = totalSeconds % 60;
             const timeStr = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
 
-            // Chip Referensi yang bisa diklik user
             const buildRefChips = (items, cat, colorClass) => {
                 if (!items || items.length === 0) return '';
                 return items.map((item, idx) => {
@@ -3380,6 +4094,11 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <span class="text-[11px] font-bold text-zinc-300 uppercase tracking-wider">Foto Referensi yang Digabung (Klik untuk ubah)</span>
                                     <div class="flex flex-wrap items-center gap-1.5">
+                                        <button onclick="autoMatchSingleClipWithAI(${activeIndex}, this)"
+                                            class="text-[11px] px-2.5 py-1.5 rounded-lg font-bold border bg-blue-500/15 hover:bg-blue-500/25 border-blue-500/40 text-blue-300 flex items-center gap-1.5 transition-all"
+                                            title="Minta Gemini memilih ulang foto Karakter, Lokasi, & Aset yang paling tepat untuk klip ini">
+                                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Pilih Otomatis AI
+                                        </button>
                                         <button onclick="toggleStrictAssetWardrobe(${activeIndex})"
                                             class="text-[11px] px-2.5 py-1.5 rounded-lg font-bold border flex items-center gap-1.5 transition-all ${isStrictWardrobe
                     ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300'
@@ -3542,12 +4261,52 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
         // =========================================================================
         // 9. IMAGE EDIT MODAL (ASET PRODUKSI & STORYBOARD KANVAS)
         // =========================================================================
+        function handleImageEditRefUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file || !currentEditContext) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const dataUrl = e.target.result;
+                currentEditContext.customRefImageUrl = dataUrl;
+
+                const previewImg = document.getElementById('imageEditRefPreviewImg');
+                const emptyBox = document.getElementById('imageEditRefEmpty');
+                const removeBtn = document.getElementById('btnRemoveEditRef');
+
+                previewImg.src = dataUrl;
+                previewImg.classList.remove('hidden');
+                emptyBox.classList.add('hidden');
+                removeBtn.classList.remove('hidden');
+
+                const promptBox = document.getElementById('imageEditPromptInput');
+                if (promptBox && !promptBox.value.trim()) {
+                    promptBox.value = currentEditContext.mode === 'asset' && currentEditContext.assetType === 'character'
+                        ? 'Gunakan wajah dan identitas dari foto referensi yang diunggah untuk menggantikan wajah karakter utama di seluruh 7 panel (Full Body, Side View, 3/4 View, Smiling, Flat, Laughing, Sad), pertahankan pakaian dan tata letak sheet.'
+                        : 'Ganti wajah karakter utama menggunakan wajah dari foto referensi yang diunggah tanpa mengubah posisi, pakaian, dan latar belakang adegan.';
+                }
+                showToast('Foto referensi berhasil diunggah!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearImageEditRef() {
+            if (currentEditContext) {
+                currentEditContext.customRefImageUrl = null;
+            }
+            const input = document.getElementById('imageEditRefInput');
+            if (input) input.value = '';
+            document.getElementById('imageEditRefPreviewImg')?.classList.add('hidden');
+            document.getElementById('imageEditRefEmpty')?.classList.remove('hidden');
+            document.getElementById('btnRemoveEditRef')?.classList.add('hidden');
+        }
+
         function openImageEditModalWithContext(ctx) {
-            currentEditContext = ctx;
+            currentEditContext = { ...ctx, customRefImageUrl: null };
             document.getElementById('imageEditModalTitle').textContent = ctx.title;
             document.getElementById('imageEditModalSubtitle').textContent = ctx.subtitle;
             document.getElementById('imageEditPreviewImg').src = ctx.imageUrl;
             document.getElementById('imageEditPromptInput').value = '';
+            clearImageEditRef();
 
             const chipsContainer = document.getElementById('imageEditQuickChips');
             chipsContainer.innerHTML = (ctx.quickChips || []).map(text => `
@@ -3578,10 +4337,10 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
 
             const quickChips = type === 'character'
                 ? [
+                    'Ganti wajah karakter utama di semua 7 panel menjadi wajah dari foto referensi yang diunggah, pertahankan pakaian & layout',
                     'Ganti pakaian menjadi setelan jas/gaun mewah konglomerat, wajah & rambut 100% sama',
                     'Tambahkan gelang emas tipis & jam tangan mewah tanpa mengubah wajah',
-                    'Ubah warna hijab/pakaian menjadi biru dongker elegan, wajah tetap sama',
-                    'Ubah gaya rambut lebih rapi & modern tanpa mengubah bentuk wajah'
+                    'Ubah warna hijab/pakaian menjadi biru dongker elegan, wajah tetap sama'
                 ]
                 : type === 'location'
                     ? [
@@ -3603,7 +4362,7 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
                 imageUrl: item.imageUrl,
                 title: `Edit Gambar: ${item.name}`,
                 subtitle: type === 'character'
-                    ? 'Wajah, identitas, & tata letak 7-panel Character Sheet tetap dikunci 100% sama.'
+                    ? 'Upload foto wajah sendiri untuk face-swap, atau edit kostum dengan wajah tetap dikunci.'
                     : 'Struktur & sudut gambar asli dipertahankan, hanya menerapkan perubahan yang diminta.',
                 quickChips
             });
@@ -3619,11 +4378,11 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
                 aspectRatio: '9:16',
                 imageUrl: clip.videoUrl,
                 title: `Edit Gambar Adegan: Klip 0${clip.number}`,
-                subtitle: 'Ubah bagian/panel tertentu tanpa merusak wajah karakter & struktur 5-panel.',
+                subtitle: 'Ubah bagian/panel tertentu atau ganti wajah tokoh memakai foto referensi yang diunggah.',
                 quickChips: [
+                    'Ganti wajah karakter utama menggunakan wajah dari foto referensi yang diunggah di semua panel',
                     'Pada panel 4, buat ekspresi tokoh terlihat lebih terkejut dan mata berkaca-kaca',
                     'Hapus objek yang tidak sesuai di atas meja pada panel 3',
-                    'Tambahkan gelang emas di pergelangan tangan tokoh wanita di semua panel',
                     'Buat pencahayaan ruangan sedikit lebih hangat dan sinematik'
                 ]
             });
@@ -3643,15 +4402,34 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
             try {
                 let editPrompt = '';
                 const editReferenceImages = [{ label: 'ORIGINAL IMAGE TO EDIT', dataUrl: currentEditContext.imageUrl }];
+                const hasCustomRef = Boolean(currentEditContext.customRefImageUrl);
+
+                if (hasCustomRef) {
+                    editReferenceImages.push({
+                        label: 'UPLOADED TARGET FACE / SUBJECT REFERENCE IMAGE (USE THIS IDENTITY/FACE)',
+                        dataUrl: currentEditContext.customRefImageUrl
+                    });
+                }
 
                 if (currentEditContext.mode === 'asset' && currentEditContext.assetType === 'character') {
                     const charItem = pippitAssets.characters?.[currentEditContext.index];
-                    const faceAnchor = charItem?.originalFaceSheetUrl || currentEditContext.imageUrl;
-                    const faceCloseUp = await cropFaceStripFromSheet(faceAnchor);
-                    if (faceCloseUp) {
-                        editReferenceImages.push({ label: `STRICT FACE IDENTITY LOCK CLOSE-UP (DO NOT CHANGE THIS FACE): ${charItem?.name || 'Character'}`, dataUrl: faceCloseUp });
-                    }
-                    editPrompt = `EDIT the attached 3:4 Character Design Reference Sheet image strictly following the user's instruction below.
+
+                    if (hasCustomRef) {
+                        editPrompt = `EDIT the attached 3:4 Character Design Reference Sheet image by replacing the character's face/head identity with the person shown in the UPLOADED TARGET FACE / SUBJECT REFERENCE IMAGE.
+CRITICAL FACE SWAP & SHEET PRESERVATION RULES:
+- Replace the character's face, facial features, eyes, nose, lips, jawline, skin tone, and hair/head appearance across ALL 7 PANELS ("FULL BODY", "SIDE VIEW", "3/4 VIEW", "SMILING", "FLAT", "LAUGHING", "SAD") so every panel clearly depicts the EXACT PERSON from the UPLOADED TARGET FACE REFERENCE IMAGE!
+- Adapt the facial expressions naturally in the bottom 4 close-up panels ("SMILING", "FLAT", "LAUGHING", "SAD") and accurate 90-degree profile in "SIDE VIEW" while preserving 100% likeness to the uploaded person.
+- KEEP the exact same solid black poster frame, yellow top name banner, 7-panel layout, body poses, outfit, and plain solid white studio background from the ORIGINAL IMAGE unless instructed otherwise.
+
+USER EDIT INSTRUCTION:
+"${instruction}"`;
+                    } else {
+                        const faceAnchor = charItem?.originalFaceSheetUrl || currentEditContext.imageUrl;
+                        const faceCloseUp = await cropFaceStripFromSheet(faceAnchor);
+                        if (faceCloseUp) {
+                            editReferenceImages.push({ label: `STRICT FACE IDENTITY LOCK CLOSE-UP (DO NOT CHANGE THIS FACE): ${charItem?.name || 'Character'}`, dataUrl: faceCloseUp });
+                        }
+                        editPrompt = `EDIT the attached 3:4 Character Design Reference Sheet image strictly following the user's instruction below.
 CRITICAL PRESERVATION RULES (ZERO FACE DRIFT):
 - DO NOT generate a new person! KEEP the EXACT SAME person's face, eyes, eyebrows, nose, lips, jawline, skin tone, and identity 100% pixel-identical to the attached face reference across ALL 7 panels.
 - KEEP the EXACT SAME black poster frame, yellow top name banner, 7-panel layout (FULL BODY, SIDE VIEW, 3/4 VIEW, SMILING, FLAT, LAUGHING, SAD), and white studio background.
@@ -3659,16 +4437,18 @@ CRITICAL PRESERVATION RULES (ZERO FACE DRIFT):
 
 USER EDIT INSTRUCTION:
 "${instruction}"`;
+                    }
                 } else if (currentEditContext.mode === 'asset') {
-                    editPrompt = `EDIT the attached reference image strictly following the user's instruction below.
+                    editPrompt = `EDIT the attached reference image strictly following the user's instruction below${hasCustomRef ? ', incorporating the uploaded reference image as instructed' : ''}.
 KEEP the exact original composition, camera angle, and main structure. Only modify what is requested.
 
 USER EDIT INSTRUCTION:
 "${instruction}"`;
                 } else {
-                    editPrompt = `EDIT the attached 9:16 5-panel storyboard collage strictly following the user's instruction below.
+                    editPrompt = `EDIT the attached 9:16 5-panel storyboard collage strictly following the user's instruction below${hasCustomRef ? ' using the UPLOADED TARGET FACE / SUBJECT REFERENCE IMAGE' : ''}.
 CRITICAL PRESERVATION RULES:
-- KEEP the EXACT SAME 5-panel grid layout, black borders, panel numbers (1–5), character faces, room colors, and positions unless explicitly asked to change them.
+- KEEP the EXACT SAME 5-panel grid layout, black borders, panel numbers (1–5), room colors, and positions unless explicitly asked to change them.
+- ${hasCustomRef ? 'Ensure the target character face matches the UPLOADED TARGET FACE REFERENCE IMAGE consistently across every panel where they appear.' : 'Keep character faces unchanged.'}
 - ONLY apply the exact modification requested by the user seamlessly and photorealistically.
 
 USER EDIT INSTRUCTION:
@@ -3685,14 +4465,23 @@ USER EDIT INSTRUCTION:
                     const item = listMap[currentEditContext.assetType]?.[currentEditContext.index];
                     if (item) {
                         item.imageUrl = newImageUrl;
-                        if (currentEditContext.assetType === 'character') item.outfitChanged = false;
-                        // Sinkronkan deskripsi teks aset agar warna baju/tampilan terbaru cocok dengan foto
+                        if (currentEditContext.assetType === 'character') {
+                            item.outfitChanged = false;
+                            if (hasCustomRef) {
+                                item.originalFaceSheetUrl = newImageUrl;
+                            }
+                        }
                         await syncAssetDescFromImage(item, currentEditContext.assetType);
                         renderPippitAssetCards();
                         await savePippitAssets();
                     }
                     closeImageEditModal();
-                    showToast('Gambar & deskripsi aset berhasil disinkronkan dengan wajah tetap terjaga!', 'success');
+                    showToast(
+                        hasCustomRef
+                            ? 'Wajah karakter berhasil diganti dengan foto yang diunggah dan dikunci ke semua panel!'
+                            : 'Gambar & deskripsi aset berhasil disinkronkan dengan wajah tetap terjaga!',
+                        'success'
+                    );
                 } else {
                     const idx = currentEditContext.clipIndex;
                     const clip = window.pippitClips[idx];
@@ -3716,137 +4505,117 @@ USER EDIT INSTRUCTION:
         }
 
         // =========================================================================
-        // 10. EPISODE MANAGER DASHBOARD
+        // 10. EPISODE MANAGER
         // =========================================================================
+        async function saveEpisodeAndGoToManager() {
+            await savePippitEpisodes();
+            openEpisodeManager();
+            showToast(`Episode ${currentEpisodeId} tersimpan!`, 'success');
+        }
+
         function openEpisodeManager(skipSave = false) {
-            setActiveMenu('nav-manajer-episode');
             document.getElementById('mainStudioView').classList.add('hidden');
             document.getElementById('pippitPipelineScreen').classList.add('hidden');
             document.getElementById('pippitPipelineScreen').classList.remove('flex');
             const manager = document.getElementById('episodeManagerView');
             manager.classList.remove('hidden');
             manager.classList.add('flex');
-            renderEpisodeManagerList();
+            setActiveMenu('nav-manajer-episode');
+            renderEpisodeManager();
             if (!skipSave) saveViewState('manager', 1);
         }
 
-        function renderEpisodeManagerList() {
+        function renderEpisodeManager() {
             const grid = document.getElementById('episodeGrid');
             if (!grid) return;
 
+            if (pippitEpisodes.length === 0 && (pippitAssets.rawContent || window.pippitClips.length > 0)) {
+                pippitEpisodes.push({
+                    id: currentEpisodeId || 1,
+                    title: `Episode ${currentEpisodeId || 1}`,
+                    content: pippitAssets.rawContent || '',
+                    clips: window.pippitClips || []
+                });
+            }
+
             if (pippitEpisodes.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full py-12 flex flex-col items-center justify-center border-2 border-dashed border-brand-border rounded-2xl bg-brand-surface text-center px-4">
-                        <div class="w-16 h-16 rounded-full bg-brand-bg flex items-center justify-center mb-4">
-                            <i data-lucide="film" class="w-8 h-8 text-zinc-600"></i>
-                        </div>
-                        <h3 class="text-lg font-bold text-white mb-2">Belum ada episode tersimpan</h3>
-                        <p class="text-zinc-400 text-sm mb-6 max-w-sm">Simpan episode dari Studio Storyboard atau buat episode baru sekarang.</p>
-                        <button onclick="createNewEpisode()" class="bg-brand-primary hover:bg-blue-500 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all">
-                            Buat Episode 1
-                        </button>
-                    </div>`;
-                if (typeof lucide !== 'undefined') lucide.createIcons();
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-zinc-400 text-sm">Belum ada episode tersimpan. Klik "Tambah Episode Baru" untuk memulai.</div>`;
                 return;
             }
 
-            grid.innerHTML = [...pippitEpisodes]
-                .sort((a, b) => a.id - b.id)
-                .map(ep => {
-                    const words = (ep.content || '').trim() ? ep.content.trim().split(/\s+/).length : 0;
-                    const clipsCount = ep.clips ? ep.clips.length : 0;
-                    const readyImgs = ep.clips ? ep.clips.filter(c => c.videoUrl).length : 0;
-                    return `
-                        <div class="bg-brand-surface border border-brand-border rounded-2xl p-5 flex flex-col hover:border-brand-primary transition-all">
-                            <div class="flex items-center gap-3 mb-4">
-                                <div class="w-11 h-11 rounded-xl bg-brand-bg border border-brand-border flex items-center justify-center text-brand-primary">
-                                    <i data-lucide="clapperboard" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <h3 class="font-bold text-base text-white">${escapeHtmlAttr(ep.title || 'Episode ' + ep.id)}</h3>
-                                    <p class="text-xs text-zinc-400">Episode ${ep.id}</p>
-                                </div>
+            grid.innerHTML = pippitEpisodes.map(ep => {
+                const clipsArr = ep.clips || [];
+                const totalSec = clipsArr.reduce((acc, c) => acc + (c.duration || 8), 0);
+                const previewImg = clipsArr.find(c => c.videoUrl)?.videoUrl || '';
+
+                return `
+                    <div class="bg-brand-surface border border-brand-border rounded-2xl p-5 flex flex-col justify-between hover:border-brand-primary transition-all">
+                        <div>
+                            <div class="aspect-video bg-black rounded-xl mb-4 overflow-hidden border border-zinc-800 flex items-center justify-center relative">
+                                ${previewImg
+                        ? `<img src="${previewImg}" class="w-full h-full object-cover" />`
+                        : `<i data-lucide="film" class="w-8 h-8 text-zinc-600"></i>`}
+                                <span class="absolute top-2 left-2 bg-brand-primary text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">EPISODE ${ep.id}</span>
                             </div>
-                            <div class="flex flex-wrap items-center gap-2 mb-5">
-                                <span class="bg-brand-bg px-2.5 py-1 rounded-lg border border-brand-border text-[11px] text-zinc-300">${words} Kata</span>
-                                <span class="bg-brand-bg px-2.5 py-1 rounded-lg border border-brand-border text-[11px] text-zinc-300">${clipsCount} Klip</span>
-                                <span class="bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20 text-[11px] text-emerald-400">${readyImgs}/${clipsCount} Foto Siap</span>
-                            </div>
-                            <div class="mt-auto flex gap-2">
-                                <button onclick="editEpisode(${ep.id})" class="flex-1 bg-brand-primary/15 hover:bg-brand-primary text-blue-300 hover:text-white font-bold py-2.5 rounded-xl transition-all text-xs flex items-center justify-center gap-1.5">
-                                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Buka / Edit
-                                </button>
-                                <button onclick="deleteEpisode(${ep.id})" class="w-10 bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white rounded-xl transition-all flex items-center justify-center" title="Hapus Episode">
-                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                </button>
-                            </div>
-                        </div>`;
-                }).join('');
+                            <h3 class="text-white font-bold text-base mb-1">${escapeHtmlAttr(ep.title || `Episode ${ep.id}`)}</h3>
+                            <p class="text-xs text-zinc-400 mb-4">${clipsArr.length} Klip • Total Durasi ${totalSec}s</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openEpisodeInKanvas(${ep.id})"
+                                class="flex-1 bg-brand-primary hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                                <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Buka Kanvas
+                            </button>
+                            <button onclick="deleteEpisodeItem(${ep.id})"
+                                class="px-3 py-2.5 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 rounded-xl text-xs font-bold transition-colors">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>`;
+            }).join('');
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         async function createNewEpisode() {
             const nextId = pippitEpisodes.length > 0 ? Math.max(...pippitEpisodes.map(e => e.id)) + 1 : 1;
+            const newEp = { id: nextId, title: `Episode ${nextId}`, content: '', clips: [] };
+            pippitEpisodes.push(newEp);
             currentEpisodeId = nextId;
             pippitAssets.rawContent = '';
             window.pippitClips = [];
             pippitClips = window.pippitClips;
             activePippitClipIndex = 0;
-
-            const inputEl = document.getElementById('pippitScriptInput');
-            if (inputEl) inputEl.value = '';
-
+            document.getElementById('pippitScriptInput').value = '';
             await savePippitEpisodes();
             openPippitStudio(1);
-            showToast(`Episode ${nextId} dibuat! Paste naskah Episode ${nextId} lalu klik Analisis Naskah.`, 'info');
+            showToast(`Episode ${nextId} dibuat! Masukkan naskahnya di Langkah 1.`, 'success');
         }
 
-        async function editEpisode(id) {
-            currentEpisodeId = parseInt(id, 10);
-            const ep = pippitEpisodes.find(e => e.id === currentEpisodeId);
-            if (ep) {
-                pippitAssets.rawContent = ep.content || '';
-                window.pippitClips = ep.clips || [];
+        async function openEpisodeInKanvas(epId) {
+            const ep = pippitEpisodes.find(e => e.id === epId);
+            if (!ep) return;
+            currentEpisodeId = ep.id;
+            pippitAssets.rawContent = ep.content || '';
+            window.pippitClips = ep.clips || [];
+            pippitClips = window.pippitClips;
+            activePippitClipIndex = 0;
+            document.getElementById('pippitScriptInput').value = ep.content || '';
+            await savePippitEpisodes();
+            openPippitStudio(4);
+        }
+
+        async function deleteEpisodeItem(epId) {
+            const ok = await showConfirmModal(`Hapus Episode ${epId}?`, 'Hapus Episode');
+            if (!ok) return;
+            pippitEpisodes = pippitEpisodes.filter(e => e.id !== epId);
+            if (currentEpisodeId === epId) {
+                currentEpisodeId = pippitEpisodes[0]?.id || 1;
+                window.pippitClips = pippitEpisodes[0]?.clips || [];
                 pippitClips = window.pippitClips;
             }
-            const inputEl = document.getElementById('pippitScriptInput');
-            if (inputEl) inputEl.value = pippitAssets.rawContent;
-            activePippitClipIndex = 0;
-            await DramaStorageDB.set(getStoreKey('currentEpisodeId'), currentEpisodeId);
-            openPippitStudio(pippitClips.length > 0 ? 4 : 1);
-        }
-
-        async function saveEpisodeAndGoToManager() {
-            const raw = document.getElementById('pippitScriptInput')?.value?.trim() || pippitAssets.rawContent || '';
-            pippitAssets.rawContent = raw;
-            if (!raw && (!pippitClips || pippitClips.length === 0)) {
-                showToast('Belum ada naskah atau klip untuk disimpan.', 'warning');
-                return;
-            }
-            let ep = pippitEpisodes.find(e => e.id === currentEpisodeId);
-            if (!ep) {
-                pippitEpisodes.push({
-                    id: currentEpisodeId,
-                    title: `Episode ${currentEpisodeId}`,
-                    content: raw,
-                    clips: [...(pippitClips || [])]
-                });
-            } else {
-                ep.content = raw;
-                ep.clips = [...(pippitClips || [])];
-            }
-            await savePippitEpisodes();
-            openEpisodeManager();
-            showToast(`Episode ${currentEpisodeId} berhasil disimpan!`, 'success');
-        }
-
-        async function deleteEpisode(id) {
-            const ok = await showConfirmModal(`Yakin ingin menghapus Episode ${id}?`, 'Hapus Episode');
-            if (!ok) return;
-            pippitEpisodes = pippitEpisodes.filter(e => e.id !== id);
-            await savePippitEpisodes();
-            renderEpisodeManagerList();
-            showToast(`Episode ${id} dihapus.`, 'info');
+            await DramaStorageDB.set(getStoreKey('pippitEpisodes'), pippitEpisodes);
+            await saveCurrentProject();
+            renderEpisodeManager();
+            showToast(`Episode ${epId} dihapus.`, 'info');
         }
 
         // =========================================================================
@@ -3861,7 +4630,6 @@ USER EDIT INSTRUCTION:
                 saveCurrentProject();
             });
 
-            // Auto-save form ketika diubah
             const formEl = document.getElementById('storyForm');
             if (formEl) {
                 formEl.addEventListener('change', () => saveCurrentProject());
