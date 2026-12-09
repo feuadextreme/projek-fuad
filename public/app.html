@@ -3321,6 +3321,10 @@
             return drama.latestBatch;
         }
 
+        function isDramaCompleted(drama) {
+            return Boolean(drama && (drama.seriesStatus === 'COMPLETED' || drama.status === 'COMPLETED'));
+        }
+
         function generateDramaCard(drama, index = 0) {
             let coverUrl = drama.cover || 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&q=80&w=600';
 
@@ -3340,7 +3344,7 @@
                 badgeText = 'SEGERA TAYANG';
                 badgeClass = 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-black';
             } else if (batch && batch.count > 0) {
-                const isCompleted = (drama.seriesStatus === 'COMPLETED') || (drama.status === 'COMPLETED') || (drama.totalEpisodes > 0 && batch.totalUploaded >= drama.totalEpisodes);
+                const isCompleted = isDramaCompleted(drama);
                 if (isCompleted) {
                     badgeText = `TAMAT (${batch.totalUploaded} EP)`;
                     badgeClass = 'bg-gradient-to-r from-amber-500 to-yellow-500 text-black font-black';
@@ -4093,7 +4097,7 @@
             if (isComingSoon) {
                 epStatusText = 'Segera Tayang (Coming Soon)';
             } else if (batch && batch.count > 0) {
-                const isCompleted = (drama.seriesStatus === 'COMPLETED') || (drama.status === 'COMPLETED') || (drama.totalEpisodes > 0 && batch.totalUploaded >= drama.totalEpisodes);
+                const isCompleted = isDramaCompleted(drama);
                 if (isCompleted) {
                     epStatusText += ` • Tamat (Full Episode)`;
                 } else if (batch.start === 1) {
@@ -4199,7 +4203,7 @@
             listContainer.innerHTML = activeChunk.map(ep => {
                 const isLocked = isEpisodeLocked(drama.id, ep.ep);
                 const isCurrent = (ep.ep === state.currentPlayerEpisode);
-                const isCompleted = (drama.seriesStatus === 'COMPLETED') || (drama.status === 'COMPLETED');
+                const isCompleted = isDramaCompleted(drama);
                 const isNew = !isCompleted && batch && (ep.ep >= batch.start && ep.ep <= batch.end);
 
                 let btnClass = "";
@@ -5395,7 +5399,7 @@
                 return drama.episodes.map(ep => {
                     const isLocked = isEpisodeLocked(drama.id, ep.ep);
                     const isCurrent = (ep.ep === state.currentPlayerEpisode);
-                    const isCompleted = (drama.seriesStatus === 'COMPLETED') || (drama.status === 'COMPLETED');
+                    const isCompleted = isDramaCompleted(drama);
                 const isNew = !isCompleted && batch && (ep.ep >= batch.start && ep.ep <= batch.end);
 
                     let btnClass = "";
