@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.DS_Store
+*.md
+*.db
+*.zip
+android
+ios
+capacitor.config.json
+capacitor.config.ts
+scratch
+archive_temp_files
+docker-compose.yml
+kode penting cloudflare.txt

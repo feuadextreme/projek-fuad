@@ -1,7 +1,6 @@
 {
   "name": "projek-fuad",
   "version": "1.0.0",
-  "type": "commonjs",
   "description": "",
   "main": "index.js",
   "scripts": {
@@ -21,23 +20,38 @@
   },
   "homepage": "https://github.com/feuadextreme/projek-fuad#readme",
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1108.0",
+    "@aws-sdk/s3-request-presigner": "^3.1108.0",
+    "@capacitor-community/admob": "^8.0.0",
     "@capacitor/android": "^8.4.2",
+    "@capacitor/app": "^8.1.1",
     "@capacitor/cli": "^8.4.2",
     "@capacitor/core": "^8.4.2",
-    "@codetrix-studio/capacitor-google-auth": "^3.4.0-rc.4",
+    "@capacitor/push-notifications": "^8.1.2",
+    "@capacitor/share": "^8.0.1",
+    "@capgo/capacitor-social-login": "^8.3.38",
     "better-sqlite3": "^12.11.1",
+    "cordova-plugin-installreferrer": "^5.0.0",
+    "drizzle-kit": "^0.31.10",
     "drizzle-orm": "^0.45.2",
+    "firebase": "^12.17.1",
+    "firebase-admin": "^14.2.0",
+    "jsdom": "^30.1.1",
     "moov-faststart": "^1.0.4",
     "next": "^16.2.10",
+    "puppeteer": "^25.9.0",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7"
+    "react-dom": "^19.2.7",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4",
+    "ssh2": "^1.17.0"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.13",
     "@types/node": "^26.1.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
-    "drizzle-kit": "^0.31.10",
-    "typescript": "7.0.2"
+    "playwright": "^1.63.0",
+    "typescript": "^5.9.3"
   }
 }

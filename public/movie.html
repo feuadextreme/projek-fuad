@@ -20,6 +20,7 @@
       const currentDomain = window.location.hostname;
       // Jika diakses dari domain utama, tendang kembali ke halaman utama
       if (
+        currentDomain.includes("dramalokal.my.id") ||
         currentDomain.includes("microdramatv.cloud") ||
         currentDomain.includes("vercel.app")
       ) {

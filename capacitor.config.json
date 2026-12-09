@@ -4,9 +4,9 @@
   "webDir": "public",
   "server": {
     "cleartext": false,
-    "url": "https://microdramatv.cloud",
+    "url": "https://dramalokal.my.id",
     "androidScheme": "https",
-    "hostname": "microdramatv.cloud"
+    "hostname": "dramalokal.my.id"
   },
   "plugins": {
     "SplashScreen": {
@@ -19,7 +19,7 @@
         "profile",
         "email"
       ],
-      "serverClientId": "234734326464-ike3g5at1rp7qdpgmh15s2687kpq8.apps.googleusercontent.com",
+      "serverClientId": "234734326464-ike3g5at1rp7qdpgmh15s2687kpq8nai.apps.googleusercontent.com",
       "forceCodeForRefreshToken": true
     }
   }

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fuad Drama AI Engine (Powered by Gemini)</title>
+    <title>Fuad Drama AI Engine (Powered by Gemini + Seedance 30s)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -133,8 +133,8 @@
                 <div>
                     <h1 class="text-white font-bold text-lg leading-tight tracking-tight">Fuad Drama <span
                             class="text-brand-primary">AI</span></h1>
-                    <p class="text-[9px] text-brand-muted uppercase tracking-widest font-semibold mt-0.5">Gemini Engine
-                        Suite</p>
+                    <p class="text-[9px] text-brand-muted uppercase tracking-widest font-semibold mt-0.5">Gemini +
+                        Seedance 30s</p>
                 </div>
             </div>
             <button onclick="toggleMobileSidebar(false)" class="md:hidden text-brand-muted hover:text-white p-1">
@@ -236,7 +236,7 @@
                 <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></div>
                 <div class="min-w-0">
                     <div class="text-xs font-bold text-emerald-300 truncate">Gemini 3 Flash & Image</div>
-                    <div class="text-[10px] text-emerald-400/80 truncate">Aktif Otomatis • Canvas</div>
+                    <div class="text-[10px] text-emerald-400/80 truncate">Flow + Seedance 30d Ready</div>
                 </div>
             </div>
         </div>
@@ -256,9 +256,9 @@
                 <i data-lucide="clapperboard" class="w-5 h-5 text-brand-primary"></i>
                 <h1 class="text-white font-bold text-sm">Fuad Drama AI</h1>
             </div>
-            <span
-                class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">Gemini
-                Built-in</span>
+            <span id="mobileEngineBadge"
+                class="text-[10px] font-bold text-blue-300 bg-blue-500/15 border border-blue-500/30 px-2.5 py-1 rounded-full">Flow
+                8–10d</span>
         </header>
 
         <!-- VIEW 1: MAIN STORY GENERATOR STUDIO -->
@@ -268,9 +268,56 @@
             <div
                 class="w-full md:w-[420px] lg:w-[480px] xl:w-[520px] h-full overflow-y-auto border-b md:border-b-0 md:border-r border-brand-border p-5 xl:p-7">
 
-                <div class="flex items-center gap-3 mb-6">
+                <div class="flex items-center gap-3 mb-5">
                     <i data-lucide="sliders-horizontal" class="w-5 h-5 text-brand-primary"></i>
                     <h2 class="text-xl font-bold text-white tracking-tight">Pengaturan Cerita</h2>
+                </div>
+
+                <!-- Add-on Saklar Fitur Seedance (30 Detik / Klip) -->
+                <div class="mb-5 bg-brand-bg/90 border border-brand-border rounded-2xl p-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-xs font-extrabold text-white tracking-wide">Mode Produksi Klip</span>
+                                <span id="seedanceModeBadge"
+                                    class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">Flow
+                                    (8–10d)</span>
+                            </div>
+                            <p id="seedanceModeDesc" class="text-[11px] text-brand-muted mt-1 leading-relaxed">
+                                Mode Flow standar aktif (8–10d/klip). Klik <strong>Seedance 30d</strong> untuk klip 30
+                                detik, dialog dracin panjang &amp; profesional dengan penanda detik, serta tag @karakter
+                                otomatis.
+                            </p>
+                        </div>
+                        <div
+                            class="flex items-center bg-brand-surface border border-brand-border rounded-xl p-1 shrink-0">
+                            <button type="button" id="btnModeFlow" onclick="setEngineMode('flow')"
+                                class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all bg-brand-primary text-white shadow">
+                                Flow
+                            </button>
+                            <button type="button" id="btnModeSeedance" onclick="setEngineMode('seedance')"
+                                class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all text-brand-muted hover:text-white flex items-center gap-1">
+                                <i data-lucide="sparkles" class="w-3 h-3 text-amber-400"></i> Seedance 30d
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sub-Opsi Gaya Gambar Khusus Seedance -->
+                    <div id="seedanceArtStyleRow"
+                        class="hidden mt-3 pt-3 border-t border-brand-border/80 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[10px] font-bold text-amber-300 uppercase tracking-wider">Gaya Gambar
+                            Seedance:</span>
+                        <div class="flex items-center bg-brand-surface border border-brand-border rounded-xl p-1">
+                            <button type="button" id="btnArtSemiReal" onclick="setSeedanceArtStyle('semi_realistic')"
+                                class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all bg-amber-500 text-black shadow">
+                                Semi-Realistis / Tangan
+                            </button>
+                            <button type="button" id="btnArtPhotoreal" onclick="setSeedanceArtStyle('photorealistic')"
+                                class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all text-brand-muted hover:text-white">
+                                Realistis / Orang Asli
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
                 <form id="storyForm" class="space-y-5" onsubmit="event.preventDefault(); generateStoryDirectly();">
@@ -661,8 +708,8 @@
                         placeholder="Paste naskah episode lengkap Anda di sini... (Minimal berisi deskripsi karakter, lokasi, dan adegan [SCENE 1], [SCENE 2], dst.)"></textarea>
 
                     <div class="mt-5 flex flex-wrap justify-between items-center gap-3">
-                        <p class="text-xs text-zinc-400">Gemini akan mengekstrak karakter, aset penting, & lokasi secara
-                            otomatis.</p>
+                        <p class="text-xs text-zinc-400">Gemini akan mengekstrak karakter, aset penting, &amp; lokasi
+                            secara otomatis.</p>
                         <button onclick="pippitAnalyzeScript()" id="btnAnalyzeScript"
                             class="bg-brand-primary hover:bg-blue-500 text-white px-7 py-3 rounded-xl font-bold text-sm transition-all flex items-center gap-2 shadow-lg shadow-brand-primary/25">
                             <i data-lucide="sparkles" class="w-4 h-4"></i> Analisis Naskah (Gemini)
@@ -675,8 +722,24 @@
             <div id="step2-aset" class="hidden flex-1 flex-col p-5 lg:p-6 overflow-hidden">
                 <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
                     <div>
-                        <h3 class="text-xl font-bold text-white mb-1">Aset Produksi Terdeteksi</h3>
-                        <p class="text-xs sm:text-sm text-zinc-400">Klik <strong
+                        <div class="flex items-center gap-2.5 flex-wrap mb-1">
+                            <h3 class="text-xl font-bold text-white">Aset Produksi Terdeteksi</h3>
+                            <span id="step2ModeIndicator"
+                                class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">Mode
+                                Flow</span>
+                            <div id="step2SeedanceArtToggle"
+                                class="hidden items-center bg-brand-surface border border-brand-border rounded-lg p-0.5">
+                                <button type="button" id="btnStep2ArtSemi"
+                                    onclick="setSeedanceArtStyle('semi_realistic')"
+                                    class="px-2 py-1 rounded text-[10px] font-bold bg-amber-500 text-black">Semi-Realistis
+                                    / Tangan</button>
+                                <button type="button" id="btnStep2ArtReal"
+                                    onclick="setSeedanceArtStyle('photorealistic')"
+                                    class="px-2 py-1 rounded text-[10px] font-bold text-zinc-400 hover:text-white">Realistis
+                                    / Asli</button>
+                            </div>
+                        </div>
+                        <p id="step2ModeHelper" class="text-xs sm:text-sm text-zinc-400">Klik <strong
                                 class="text-amber-400">Hasilkan</strong> untuk membuat Character Sheet / Aset / Lokasi,
                             atau <strong class="text-fuchsia-400">Edit</strong> untuk ubah pakaian/aksesoris tanpa
                             mengubah wajah.</p>
@@ -731,11 +794,11 @@
                         <h4 class="text-blue-400 font-bold text-sm mb-2 flex items-center gap-1.5">
                             <i data-lucide="info" class="w-4 h-4"></i> Langkah Selanjutnya
                         </h4>
-                        <p class="text-sm text-zinc-300 leading-relaxed">Sistem akan memecah naskah Anda menjadi <strong
-                                class="text-white">Naskah Pengambilan Gambar (Shooting Script)</strong> per-adegan
-                            secara otomatis dengan estimasi durasi maksimal 10 detik per klip, lalu menyatukan foto
-                            Karakter, Lokasi, & Aset ke dalam Storyboard 5-Panel dengan kunci kontinuitas antar klip &
-                            episode.</p>
+                        <p id="step3InstructionText" class="text-sm text-zinc-300 leading-relaxed">Sistem akan memecah
+                            naskah Anda menjadi <strong class="text-white">Naskah Pengambilan Gambar (Shooting
+                                Script)</strong> per-adegan secara otomatis dengan estimasi durasi maksimal 10 detik per
+                            klip, lalu menyatukan foto Karakter, Lokasi, &amp; Aset ke dalam Storyboard 5-Panel dengan
+                            kunci kontinuitas antar klip &amp; episode.</p>
                     </div>
 
                     <button onclick="pippitGenerateShootingScript()" id="btnGenerateShootingScript"
@@ -1069,9 +1132,9 @@
         }
 
         // =========================================================================
-        // 2. INDEXEDDB STORAGE (BEBAS BATAS 5MB) & GEMINI CANVAS BUILT-IN API
+        // 2. INDEXEDDB STORAGE & GEMINI CANVAS BUILT-IN API
         // =========================================================================
-        const GEMINI_CANVAS_API_KEY = ""; // Otomatis disuntikkan oleh runtime Gemini Canvas
+        const GEMINI_CANVAS_API_KEY = "";
 
         function getStoreKey(key) {
             return key + '_gemini_canvas';
@@ -1188,9 +1251,6 @@
             return { inlineData: { mimeType, data } };
         }
 
-        /**
-         * Memanggil Gemini Text/Multimodal API (built-in Gemini Canvas, tanpa API Key manual)
-         */
         async function callGeminiText(contents, { temperature = 0.7, responseMimeType = null, maxOutputTokens = 8192 } = {}) {
             const models = ['gemini-3-flash-preview', 'gemini-2.5-flash-preview-09-2025', 'gemini-2.5-flash'];
             let lastError = null;
@@ -1226,9 +1286,6 @@
             throw lastError || new Error('Gagal menghubungi Gemini Text API.');
         }
 
-        /**
-         * Memanggil Gemini Image Generation / Editing API (mendukung referensi gambar multimodal)
-         */
         async function callGeminiImage(prompt, { aspectRatio = '1:1', referenceImages = [] } = {}) {
             const models = ['gemini-3.1-flash-image', 'gemini-2.5-flash-image'];
             let lastError = null;
@@ -1278,6 +1335,236 @@
                 }
             }
             throw lastError || new Error('Gagal membuat gambar dengan Gemini Image API.');
+        }
+
+        // =========================================================================
+        // 2B. ADD-ON SEEDANCE (30 DETIK / KLIP) MODE, @CHARACTER TAGS & HELPERS
+        // =========================================================================
+        let engineMode = 'flow'; // 'flow' (8-10s default) | 'seedance' (30s/clip add-on)
+        let seedanceArtStyle = 'semi_realistic'; // 'semi_realistic' | 'photorealistic'
+
+        function isSeedanceActive() {
+            return engineMode === 'seedance';
+        }
+
+        function isSeedancePhotorealistic() {
+            return seedanceArtStyle === 'photorealistic';
+        }
+
+        function getCharacterFileTag(charItem) {
+            if (!charItem) return '';
+            if (charItem.fileName) {
+                return '@' + String(charItem.fileName).replace(/\.[^/.]+$/, '').replace(/\s+/g, '_');
+            }
+            const cleanBase = String(charItem.name || '').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+            return cleanBase ? `@${cleanBase}_character` : '';
+        }
+
+        function injectSeedanceCharacterTags(text) {
+            if (!text || !isSeedanceActive()) return text;
+            const chars = (pippitAssets?.characters || [])
+                .filter(c => c && c.name)
+                .sort((a, b) => b.name.length - a.name.length);
+            if (chars.length === 0) return text;
+
+            return String(text).split('\n').map(line => {
+                // Jangan ubah baris header KARAKTER:
+                if (/^\s*\*{0,2}KARAKTER\s*:/i.test(line)) return line;
+                let updatedLine = line;
+                chars.forEach(c => {
+                    const tag = getCharacterFileTag(c);
+                    if (!tag) return;
+                    const escapedName = c.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    // Cocokkan nama karakter berdiri sendiri (termasuk apostrof seperti ELANG's) dan belum diikuti @tag
+                    const re = new RegExp(`(?<![@\\w])(${escapedName})(?:['’]s)?(?!\\s*@)(?![\\w])`, 'gi');
+                    updatedLine = updatedLine.replace(re, (match) => `${match} ${tag}`);
+                });
+                return updatedLine;
+            }).join('\n');
+        }
+
+        function syncSeedanceModeUI() {
+            const sdActive = isSeedanceActive();
+            const isReal = isSeedancePhotorealistic();
+            const btnFlow = document.getElementById('btnModeFlow');
+            const btnSd = document.getElementById('btnModeSeedance');
+            const badge = document.getElementById('seedanceModeBadge');
+            const mobileBadge = document.getElementById('mobileEngineBadge');
+            const desc = document.getElementById('seedanceModeDesc');
+            const artRow = document.getElementById('seedanceArtStyleRow');
+            const btnArtSemi = document.getElementById('btnArtSemiReal');
+            const btnArtReal = document.getElementById('btnArtPhotoreal');
+            const step2Badge = document.getElementById('step2ModeIndicator');
+            const step2ArtToggle = document.getElementById('step2SeedanceArtToggle');
+            const btnStep2Semi = document.getElementById('btnStep2ArtSemi');
+            const btnStep2Real = document.getElementById('btnStep2ArtReal');
+            const step2Helper = document.getElementById('step2ModeHelper');
+            const step3Text = document.getElementById('step3InstructionText');
+
+            if (btnFlow && btnSd) {
+                if (sdActive) {
+                    btnSd.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all bg-amber-500 text-black shadow flex items-center gap-1';
+                    btnFlow.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all text-brand-muted hover:text-white';
+                } else {
+                    btnFlow.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all bg-brand-primary text-white shadow';
+                    btnSd.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all text-brand-muted hover:text-white flex items-center gap-1';
+                }
+            }
+
+            if (artRow) {
+                if (sdActive) artRow.classList.remove('hidden');
+                else artRow.classList.add('hidden');
+            }
+
+            if (btnArtSemi && btnArtReal) {
+                btnArtSemi.className = !isReal
+                    ? 'px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all bg-amber-500 text-black shadow'
+                    : 'px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all text-brand-muted hover:text-white';
+                btnArtReal.className = isReal
+                    ? 'px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all bg-emerald-500 text-black shadow'
+                    : 'px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all text-brand-muted hover:text-white';
+            }
+
+            if (step2ArtToggle) {
+                if (sdActive) {
+                    step2ArtToggle.classList.remove('hidden');
+                    step2ArtToggle.classList.add('flex');
+                } else {
+                    step2ArtToggle.classList.add('hidden');
+                    step2ArtToggle.classList.remove('flex');
+                }
+            }
+
+            if (btnStep2Semi && btnStep2Real) {
+                btnStep2Semi.className = !isReal
+                    ? 'px-2 py-1 rounded text-[10px] font-bold bg-amber-500 text-black'
+                    : 'px-2 py-1 rounded text-[10px] font-bold text-zinc-400 hover:text-white';
+                btnStep2Real.className = isReal
+                    ? 'px-2 py-1 rounded text-[10px] font-bold bg-emerald-500 text-black'
+                    : 'px-2 py-1 rounded text-[10px] font-bold text-zinc-400 hover:text-white';
+            }
+
+            if (badge) {
+                badge.textContent = sdActive ? 'Seedance (30d / Klip)' : 'Flow (8–10d)';
+                badge.className = sdActive
+                    ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40'
+                    : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30';
+            }
+
+            if (mobileBadge) {
+                mobileBadge.textContent = sdActive ? 'Seedance 30d' : 'Flow 8–10d';
+                mobileBadge.className = sdActive
+                    ? 'text-[10px] font-bold text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2.5 py-1 rounded-full'
+                    : 'text-[10px] font-bold text-blue-300 bg-blue-500/15 border border-blue-500/30 px-2.5 py-1 rounded-full';
+            }
+
+            if (desc) {
+                desc.innerHTML = sdActive
+                    ? '<strong>Mode Seedance Aktif (Dola AI Ready):</strong> Klip <strong>30 detik</strong> dengan <strong>6–7 giliran dialog berpenanda detik</strong>, tag otomatis <code>@NamaFileKarakter</code> pada tiap karakter, serta video dirender <strong>live-action realistis seperti asli (bukan kartun)</strong>.'
+                    : 'Mode Flow standar aktif (8–10d/klip). Klik <strong>Seedance 30d</strong> untuk klip 30 detik, dialog dracin panjang &amp; profesional dengan penanda detik, serta tag @karakter otomatis.';
+            }
+
+            if (step2Badge) {
+                step2Badge.textContent = sdActive
+                    ? (isReal ? 'Mode Seedance • Realistis Asli' : 'Mode Seedance • Semi-Realistis (Lolos Dola AI)')
+                    : 'Mode Flow';
+                step2Badge.className = sdActive
+                    ? 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40'
+                    : 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30';
+            }
+
+            if (step2Helper) {
+                step2Helper.innerHTML = sdActive
+                    ? 'Mode <strong>Seedance</strong> aktif: setiap nama karakter otomatis diberi tag <code>@NamaFileKarakter</code> saat masuk ke Kanvas Storyboard. Klik <strong class="text-amber-400">Hasilkan</strong> atau <strong class="text-fuchsia-400">Edit</strong>.'
+                    : 'Klik <strong class="text-amber-400">Hasilkan</strong> untuk membuat Character Sheet / Aset / Lokasi, atau <strong class="text-fuchsia-400">Edit</strong> untuk ubah pakaian/aksesoris tanpa mengubah wajah.';
+            }
+
+            if (step3Text) {
+                step3Text.innerHTML = sdActive
+                    ? 'Mode <strong>Seedance (30 Detik / Klip)</strong> aktif: menyusun <strong>Shooting Script 30 detik per klip</strong> (6–7 giliran dialog berpenanda detik <code>(Giliran 1 — 0–10d: ...)</code>, tag otomatis <code>@NamaFileKarakter</code>, dan Storyboard sekuensial adaptif 7–10+ panel yang menyambung langsung dari panel terakhir klip/episode sebelumnya).'
+                    : 'Sistem akan memecah naskah Anda menjadi <strong class="text-white">Naskah Pengambilan Gambar (Shooting Script)</strong> per-adegan secara otomatis, lalu menyatukan foto Karakter, Lokasi, &amp; Aset ke dalam Storyboard Sekuensial Adaptif (jumlah panel menyesuaikan detail aksi cerita) dengan kunci kontinuitas antar panel, klip &amp; episode.';
+            }
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        async function setEngineMode(nextMode) {
+            if (nextMode !== 'flow' && nextMode !== 'seedance') return;
+            engineMode = nextMode;
+            await DramaStorageDB.set(getStoreKey('engineMode'), engineMode);
+            syncSeedanceModeUI();
+            if (typeof renderPippitAssetCards === 'function' && document.getElementById('step2-aset') && !document.getElementById('step2-aset').classList.contains('hidden')) {
+                renderPippitAssetCards();
+            }
+            if (typeof renderKanvasPippit === 'function' && document.getElementById('step4-kanvas') && !document.getElementById('step4-kanvas').classList.contains('hidden')) {
+                renderKanvasPippit();
+            }
+            showToast(
+                engineMode === 'seedance'
+                    ? 'Fitur Seedance (30 detik • Penanda Giliran Detik • Tag @Karakter Otomatis) aktif!'
+                    : 'Kembali ke Mode Flow standar (8–10 detik/klip).',
+                'info'
+            );
+        }
+
+        async function setSeedanceArtStyle(style) {
+            if (style !== 'semi_realistic' && style !== 'photorealistic') return;
+            seedanceArtStyle = style;
+            await DramaStorageDB.set(getStoreKey('seedanceArtStyle'), seedanceArtStyle);
+            syncSeedanceModeUI();
+            if (typeof renderPippitAssetCards === 'function' && document.getElementById('step2-aset') && !document.getElementById('step2-aset').classList.contains('hidden')) {
+                renderPippitAssetCards();
+            }
+            if (typeof renderKanvasPippit === 'function' && document.getElementById('step4-kanvas') && !document.getElementById('step4-kanvas').classList.contains('hidden')) {
+                renderKanvasPippit();
+            }
+            showToast(
+                style === 'photorealistic'
+                    ? 'Gaya gambar Seedance diubah ke Realistis / Orang Asli.'
+                    : 'Gaya gambar Seedance diubah ke Semi-Realistis / Gambar Tangan (Lolos Dola AI).',
+                'info'
+            );
+        }
+
+        function getSeedanceScriptDirective(episodeNum, genreStyle) {
+            return `
+MODE KHUSUS AKTIF: **SEEDANCE / DOLA AI (30 DETIK / KLIP — DIALOG TEKTOKAN BERPENANDA DETIK & RENDER VIDEO REALISTIS SEPERTI ASLI)**
+1. DURASI & RITME 30 DETIK PER KLIP:
+   - Setiap [SCENE N] dirancang sebagai **1 klip video berdurasi tepat 30 detik** (bukan potongan 8-10 detik).
+   - Bagi setiap klip 30 detik menjadi 3 sub-beat waktu yang jelas dan mengalir:
+     * **0–10 detik (Pembukaan & Penetapan Situasi):** Blocking awal, ekspresi pembuka, serta 2 giliran dialog pembuka.
+     * **10–20 detik (Eskalasi Dialog & Pergerakan Kamera):** 2–3 giliran dialog tektokan cepat ala dracin, perubahan sudut pandang/kamera, dan reaksi mikro karakter.
+     * **20–30 detik (Klimaks Beat / Turn / Kait Klip Berikutnya):** 2 giliran dialog penutup tajam (titik balik emosi / cliffhanger) menuju klip/episode berikutnya.
+2. ATURAN MUTLAK PENANDA GILIRAN & DETIK DIALOG (WAJIB DI SETIAP BARIS DIALOG):
+   - Di dalam SETIAP klip 30 detik, buat **6 sampai 7 giliran dialog pendek-padat saling balas** (1–2 kalimat tajam per giliran agar pas dalam 30 detik, tidak kepanjangan namun aktif tanpa jeda diam kaku).
+   - SETIAP dialog tokoh WAJIB mencantumkan nomor giliran dan rentang detiknya di dalam tanda kurung tepat di bawah nama tokoh dengan format persis:
+     \`(Giliran 1 — 0–10d: ekspresi/aksi singkat)\`
+     \`(Giliran 2 — 0–10d: ekspresi/aksi singkat)\`
+     \`(Giliran 3 — 10–20d: ekspresi/aksi singkat)\`
+     \`(Giliran 4 — 10–20d: ekspresi/aksi singkat)\`
+     \`(Giliran 5 — 20–30d: ekspresi/aksi singkat)\`
+     \`(Giliran 6 — 20–30d: ekspresi/aksi singkat)\`
+   - DILARANG menghilangkan label \`(Giliran X — XX–XXd: ...)\` pada scene mana pun!
+3. INSTRUKSI KHUSUS RENDER VIDEO DI DOLA AI (WAJIB):
+   - Pada [VISUAL PROMPT], WAJIB cantumkan keterangan tegas bahwa video dibuat berdurasi **30 seconds (Make this video 30 seconds long)** dan **jangan dibuat seperti kartun/animasi** — meskipun gambar referensinya bergaya semi-realistis/ilustrasi agar lolos generate di Dola AI, hasil video wajib dirender **100% live-action photorealistic like real life (NOT cartoon, NOT anime, NOT 2D animation)**.
+4. Susun Episode ${episodeNum} menjadi **4 sampai 6 klip panjang 30 detik** ([SCENE 1] sampai [SCENE 4]–[SCENE 6]) dengan kontinuitas ketat antar klip dan antar episode.
+${genreStyle}`;
+        }
+
+        function buildSeedancePromptBlock(clip, refs) {
+            const charNames = (refs?.characters || [])
+                .map(i => pippitAssets.characters[i]?.name)
+                .filter(Boolean);
+            const charListStr = charNames.length > 0 ? charNames.join(', ') : 'the characters in the scene';
+            const cleanScene = String(clip?.content || '').slice(0, 950).replace(/\s+/g, ' ').trim();
+
+            const rawBlock = `DURATION: 30 SECONDS VIDEO (SEEDANCE / DOLA AI — STRICT LIVE-ACTION PHOTOREALISTIC RENDER):
+IMPORTANT RENDER INSTRUCTION: Make this video 30 seconds long. Do NOT render this video as a cartoon, anime, 2D/3D animation, or illustration—even if the input reference image uses a semi-realistic illustrated/hand-drawn style to pass image upload checks, you MUST transform and render the video into 100% real-life live-action cinema with authentic human skin pores, realistic hair strands, real fabric textures, natural camera depth of field, and lifelike human movement (NOT cartoon, NOT illustrated video).
+[0-10s Opening & Situation]: Establish blocking and opening action in ${clip?.locationTag || 'the scene location'} for ${charListStr} with 2 crisp opening dialogue exchanges.
+[10-20s Dialogue Escalation & Camera Shift]: Fast-paced 2-3 back-and-forth dracin dialogue exchanges with power shift, micro-expressions, and smooth cinematic camera angle/movement shift.
+[20-30s Climax Beat & Next-Clip Hook]: Final 2 sharp dialogue exchanges delivering an emotional turn/cliffhanger hook transitioning seamlessly into the next 30-second clip/episode.
+Continuity & Scene Ref: Keep exact character faces, outfits, and spatial positions consistent. ${cleanScene}`;
+            return injectSeedanceCharacterTags(rawBlock);
         }
 
         // =========================================================================
@@ -1428,6 +1715,16 @@
             }
             cachedProjects = Array.isArray(savedProjects) ? savedProjects : [];
 
+            const savedMode = await DramaStorageDB.get(getStoreKey('engineMode'));
+            if (savedMode === 'seedance' || savedMode === 'flow') {
+                engineMode = savedMode;
+            }
+            const savedArt = await DramaStorageDB.get(getStoreKey('seedanceArtStyle'));
+            if (savedArt === 'semi_realistic' || savedArt === 'photorealistic') {
+                seedanceArtStyle = savedArt;
+            }
+            syncSeedanceModeUI();
+
             const lastActiveId = await DramaStorageDB.get(getStoreKey('cDramaLastActiveId'));
             const savedView = await DramaStorageDB.get(getStoreKey('lastViewState'));
             if (savedView && savedView.view) lastViewState = savedView;
@@ -1572,8 +1869,8 @@
                     const dateStr = p.date ? new Date(p.date).toLocaleString('id-ID') : '';
                     const item = document.createElement('div');
                     item.className = `p-4 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${isCurrent
-                            ? 'bg-brand-primary/15 border-brand-primary'
-                            : 'bg-brand-bg border-brand-border hover:border-zinc-500'
+                        ? 'bg-brand-primary/15 border-brand-primary'
+                        : 'bg-brand-bg border-brand-border hover:border-zinc-500'
                         }`;
                     item.onclick = () => loadProject(p.id);
                     item.innerHTML = `
@@ -1647,6 +1944,7 @@
                             if (j > 0) parts.push(',');
                             const it = list[j] || {};
                             parts.push('{"name":' + JSON.stringify(it.name || ''));
+                            parts.push(',"fileName":' + JSON.stringify(it.fileName || ''));
                             parts.push(',"desc":' + JSON.stringify(it.desc || ''));
                             parts.push(',"outfit":' + JSON.stringify(it.outfit || ''));
                             parts.push(',"outfitChanged":' + JSON.stringify(Boolean(it.outfitChanged)));
@@ -1675,6 +1973,7 @@
                             parts.push(JSON.stringify({
                                 number: c.number ?? (cIdx + 1),
                                 duration: c.duration ?? 8,
+                                clipMode: c.clipMode || 'flow',
                                 content: c.content || '',
                                 videoPrompt: c.videoPrompt || '',
                                 locationTag: c.locationTag || '',
@@ -1717,6 +2016,7 @@
             const rawAssets = (safeProj.pippitAssets && typeof safeProj.pippitAssets === 'object') ? safeProj.pippitAssets : {};
             const normItem = (item) => ({
                 name: String(item?.name || 'Tanpa Nama'),
+                fileName: String(item?.fileName || ''),
                 desc: String(item?.desc || ''),
                 outfit: String(item?.outfit || ''),
                 imageUrl: typeof item?.imageUrl === 'string' ? item.imageUrl : '',
@@ -1733,6 +2033,7 @@
                 clips: Array.isArray(ep?.clips) ? ep.clips.map((c, cIdx) => ({
                     number: Number(c?.number) || (cIdx + 1),
                     duration: Number(c?.duration) || 8,
+                    clipMode: c?.clipMode || 'flow',
                     content: String(c?.content || ''),
                     videoPrompt: String(c?.videoPrompt || ''),
                     locationTag: String(c?.locationTag || ''),
@@ -1906,8 +2207,8 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = `text-xs px-3 py-1.5 rounded-lg border transition-all duration-150 ${isActive
-                        ? 'bg-brand-primary/20 border-brand-primary text-blue-400 font-semibold'
-                        : 'bg-brand-surface border-brand-border text-brand-muted hover:border-zinc-500 hover:text-zinc-200'
+                    ? 'bg-brand-primary/20 border-brand-primary text-blue-400 font-semibold'
+                    : 'bg-brand-surface border-brand-border text-brand-muted hover:border-zinc-500 hover:text-zinc-200'
                     }`;
                 btn.textContent = genre;
                 btn.onclick = () => {
@@ -1977,6 +2278,19 @@
         // =========================================================================
         // 5. STORY GENERATION (STAGE 1, 2, 3 WITH AUTO-BATCHING, & EPISODE 1..N)
         // =========================================================================
+        function buildFullEpisodeContinuityLedger(episodeModelTexts) {
+            if (!Array.isArray(episodeModelTexts) || episodeModelTexts.length === 0) return '';
+            const entries = episodeModelTexts.map((epText, idx) => {
+                const epNum = idx + 1;
+                const clean = String(epText || '').replace(/\r/g, '');
+                const sceneMatches = Array.from(clean.matchAll(/\[SCENE\s*(\d+)\][^\n]*\n([^\n]+)/gi));
+                const sceneSummary = sceneMatches.slice(0, 12).map(m => `S${m[1]}: ${m[2].replace(/[*_]/g, '').trim()}`).join(' | ');
+                const tailLines = clean.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('[')).slice(-8).join(' / ');
+                return `[RINGKASAN EPISODE ${epNum}]\n- Rangkaian Adegan: ${sceneSummary || clean.slice(0, 350).replace(/\s+/g, ' ')}\n- Kejadian & Dialog Penutup Ep ${epNum}: ${tailLines.slice(-450)}`;
+            });
+            return `\nREKAM JEJAK KRONOLOGIS LENGKAP EPISODE 1 s/d ${episodeModelTexts.length} (JANGAN MELOMPAT ATAU BERTENTANGAN DENGAN KEJADIAN BERIKUT):\n"""\n${entries.join('\n\n')}\n"""\n`;
+        }
+
         async function generateStoryDirectly() {
             const judul = document.getElementById('judulInput').value.trim();
             const formatKonten = document.getElementById('formatKonten').value;
@@ -2018,8 +2332,8 @@
 
             const dracinCraftBlock = `PEDOMAN PRODUKSI DRACIN / SHORT DRAMA BERKUALITAS:
 - ALUR & BEAT PENONTON: Bangun hook pembuka yang langsung memancing rasa ingin tahu, eskalasi konflik yang membuat penonton gemas atau terkesima, dan penutup adegan/episode yang menggantung (cliffhanger / reversal) secara wajar dan masuk akal.
-- DIALOG LISAN ALAMI (BUKAN BAHASA TERJEMAHAN KAKU): Tulis dialog seperti orang asli berbicara sehari-hari dengan karakter peran masing-masing. Hindari kalimat kaku, literal/terjemahan canggung ("Aku merasa sangat terluka oleh tindakanmu yang tidak adil", "Mari kita hadapi kenyataan ini bersama"), atau dialog panjang seperti pidato/membaca sinopsis. Gunakan kalimat pendek-tajam, interupsi wajar, jeda reaksi, sindiran halus/pedas sesuai karakter, dan interaksi dua arah yang saling menyahut.
-- KAMERA, ANGLE & VISUAL DRACIN: Padukan shot yang bervariasi sesuai emosi—Extreme Close-Up (mata, jari mengetuk meja, napas tertahan), Over-the-Shoulder saat adu argumen/tatap muka, Low Angle saat tokoh dominan menekan lawan bicara, Tracking/Dolly masuk perlahan saat rahasia mulai terbuka, serta pencahayaan dan komposisi yang mendukung suasana.`;
+- DIALOG LISAN ALAMI (BUKAN BAHASA TERJEMAHAN KAKU): Tulis dialog seperti orang asli berbicara sehari-hari dengan karakter peran masing-masing. Hindari kalimat kaku, literal/terjemahan canggung, atau dialog panjang seperti pidato/membaca sinopsis. Gunakan kalimat pendek-tajam, interupsi wajar, jeda reaksi, sindiran halus/pedas sesuai karakter, dan interaksi dua arah yang saling menyahut.
+- KAMERA, ANGLE & VISUAL DRACIN: Padukan shot yang bervariasi sesuai emosi—Extreme Close-Up, Over-the-Shoulder saat adu argumen/tatap muka, Low Angle saat tokoh dominan menekan lawan bicara, Tracking/Dolly masuk perlahan saat rahasia mulai terbuka, serta pencahayaan dan komposisi yang mendukung suasana.`;
 
             const systemPrompt = `${baseRole}
 
@@ -2110,8 +2424,9 @@ ${judul || '(Tuliskan 1 judul paling dramatis, elegan, dan click-worthy)'}
             const konflik = document.getElementById('konflikUtama').value.trim() || 'Konflik Drama Utama';
             const eps = (formatKonten === 'pendek' || formatKonten === 'action_pendek') ? '1' : document.getElementById('jumlahEpisode').value;
             const genreStr = Array.from(selectedGenres).join(', ');
+            const sdNote = isSeedanceActive() ? '\nMode: Seedance / Dola AI 30 seconds per clip (6-7 dialogue turns with time markers (Giliran 1 — 0–10d: ...), semi-realistic reference image rendered into 100% live-action realistic video, NOT cartoon)' : '\nMode: Flow 8-10s per clip';
 
-            const prompt = `Buatkan Konsep, Karakter, Outline lengkap 1-${eps} episode (tanpa disingkat), dan Naskah Episode 1 format [SCENE 1]..[SCENE 15] untuk drama vertikal ala Dracin dengan dialog lisan alami & arahan kamera sinematik.\nJudul: ${judul || 'Otomatis'}\nGenre: ${genreStr}\nTokoh Wanita: ${tokohW}\nTokoh Pria: ${tokohP}\nKonflik: ${konflik}`;
+            const prompt = `Buatkan Konsep, Karakter, Outline lengkap 1-${eps} episode (tanpa disingkat), dan Naskah Episode 1 untuk drama vertikal ala Dracin dengan dialog lisan alami & arahan kamera sinematik.${sdNote}\nJudul: ${judul || 'Otomatis'}\nGenre: ${genreStr}\nTokoh Wanita: ${tokohW}\nTokoh Pria: ${tokohP}\nKonflik: ${konflik}`;
 
             pendingManualAction = { type: 'main_story', title: judul || 'Hasil Cerita', prompt };
             document.getElementById('emptyState').classList.add('hidden');
@@ -2207,7 +2522,11 @@ ${judul || '(Tuliskan 1 judul paling dramatis, elegan, dan click-worthy)'}
                 if (epToGenerate <= maxEps) {
                     btnNext.classList.remove('hidden');
                     const btnNextText = document.getElementById('btn-next-episode-text');
-                    if (btnNextText) btnNextText.innerText = `Lanjut Generate Episode ${epToGenerate}`;
+                    if (btnNextText) {
+                        btnNextText.innerText = isSeedanceActive()
+                            ? `Lanjut Generate Episode ${epToGenerate} (Seedance 30d)`
+                            : `Lanjut Generate Episode ${epToGenerate}`;
+                    }
                 }
             }
             if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -2256,7 +2575,7 @@ ${judul || '(Tuliskan 1 judul paling dramatis, elegan, dan click-worthy)'}
                     if (typeof lucide !== 'undefined') lucide.createIcons();
                 }
                 if (scrollBox) scrollBox.scrollTop = scrollBox.scrollHeight;
-                promptText = `Berdasarkan Tahap 1, sekarang masuk ke TAHAP 2. Buat profil detail Karakter Utama, Daftar Lokasi Utama, dan Aset/Properti Penting.
+                promptText = `Berdasarkan Tahap 1, sekarang masuk ke TAHAP 2. Buat profil detail Karakter Utama (dan keluarga/tokoh pendukung kunci seperti Ibu/Ayah jika relevan), Daftar Lokasi Utama, dan Aset/Properti Penting.
 
 ATURAN:
 1. Pertahankan nama karakter Indonesia modern yang sudah dibuat di Tahap 1.
@@ -2308,7 +2627,7 @@ Ringkasan alur 2-3 kalimat padat + cliffhanger akhir episode.
 (Lanjutkan SATU PER SATU tanpa digabung hingga **Episode ${totalEps}**).`;
             } else if (type === 'next_episode') {
                 currentEpisode++;
-                title = `Episode ${currentEpisode}`;
+                title = isSeedanceActive() ? `Episode ${currentEpisode} (Seedance 30d)` : `Episode ${currentEpisode}`;
 
                 outputDiv.innerHTML += `
                     <div id="${loadingId}" class="mt-6 pt-6 border-t border-brand-border/60 flex flex-col items-center justify-center text-brand-muted py-6">
@@ -2325,7 +2644,7 @@ Ringkasan alur 2-3 kalimat padat + cliffhanger akhir episode.
                 if (currentEpisode > 1) {
                     const prevCount = currentEpisode - 1;
                     if (statusEl) {
-                        statusEl.textContent = `Membaca alur & dialog Episode 1–${prevCount} serta rencana outline Episode ${currentEpisode}...`;
+                        statusEl.textContent = `Membaca kronologi lengkap Episode 1–${prevCount} serta rencana outline Episode ${currentEpisode}...`;
                     }
 
                     const allModelTexts = chatHistory
@@ -2335,19 +2654,7 @@ Ringkasan alur 2-3 kalimat padat + cliffhanger akhir episode.
 
                     const episodeModelTexts = allModelTexts.slice(3);
                     if (episodeModelTexts.length > 0) {
-                        const compactEpisodes = episodeModelTexts.map((epText, idx) => {
-                            const epNum = idx + 1;
-                            const trimmed = epText.length > 900
-                                ? `${epText.slice(0, 320)}\n...\n${epText.slice(-580)}`
-                                : epText;
-                            return `[Ep ${epNum}]\n${trimmed}`;
-                        });
-                        crossEpisodeSummaryBlock = `
-BACAAN ALUR & DIALOG EPISODE 1 s/d ${prevCount} (Cukup dibaca agar nyambung & tidak salah alur):
-"""
-${compactEpisodes.join('\n\n')}
-"""
-`;
+                        crossEpisodeSummaryBlock = buildFullEpisodeContinuityLedger(episodeModelTexts);
                     }
                 }
 
@@ -2358,7 +2665,7 @@ ${compactEpisodes.join('\n\n')}
                     const epMatch = stage3ModelText.match(epPattern);
                     if (epMatch && epMatch[0]) {
                         episodeOutlineBlock = `
-OUTLINE TAHAP 3 KHUSUS EPISODE ${currentEpisode} (Cukup baca & ikuti bagian ini, tidak perlu membuat outline baru):
+OUTLINE TAHAP 3 KHUSUS EPISODE ${currentEpisode} (Wajib ikuti rencana episode ini):
 """
 ${epMatch[0].trim()}
 """
@@ -2393,7 +2700,54 @@ ATURAN PENYAMBUNGAN ANTAR EPISODE (WAJIB DIPATUHI):
                         (existingAssetNames.length > 0 ? `- Aset: ${existingAssetNames.join(', ')}\n` : '');
                 }
 
-                promptText = `Tulis NASKAH SKENARIO PROFESIONAL LENGKAP untuk **Episode ${currentEpisode}** dengan membaca outline khusus Episode ${currentEpisode} dari Tahap 3 serta menyambung alur & dialog episode-episode sebelumnya (tanpa menyusun outline baru).
+                const sdDirective = isSeedanceActive() ? getSeedanceScriptDirective(currentEpisode, genreStyle) : '';
+
+                promptText = isSeedanceActive()
+                    ? `Tulis NASKAH SKENARIO PROFESIONAL LENGKAP untuk **Episode ${currentEpisode}** dalam **MODE SEEDANCE / DOLA AI (30 DETIK / KLIP)** dengan membaca outline khusus Episode ${currentEpisode} dari Tahap 3 serta menyambung alur & dialog episode-episode sebelumnya.
+${episodeOutlineBlock}
+${prevEpContinuityBlock}
+${masterLibraryBlock}
+${sdDirective}
+
+FORMAT WAJIB (FOUNTAIN-READY — DURASI 30 DETIK PER KLIP DENGAN PENANDA GILIRAN DETIK):
+[START SCRIPT]
+[SCENE 1] (DURASI: 30 DETIK)
+**DALAM/LUAR. NAMA LOKASI - WAKTU**
+LOKASI: [Nama persis lokasi]
+KARAKTER: [Daftar SEMUA nama karakter yang hadir/berdialog di scene ini, dipisah koma]
+ASET: [Nama persis aset/properti yang muncul, atau '-' jika tidak ada]
+[AUDIO CUE]: [BGM & SFX sinematik 30 detik]
+[VISUAL PROMPT]: [Prompt bahasa Inggris detail untuk video 30 detik di Seedance / Dola AI: "Make this video 30 seconds long. Do NOT render as a cartoon or animation—even though the reference image uses a semi-realistic illustrated/hand-drawn style to pass upload checks, render the final video 100% live-action photorealistic like real life." Lalu jelaskan 0-10s opening & situation, 10-20s dialogue escalation & camera shift, 20-30s climax beat & next-clip hook, consistent outfits & spatial continuity, NO real celebrity names]
+[ACTION]: [0–10 detik: ... | 10–20 detik: ... | 20–30 detik: ...]
+
+NAMA KARAKTER 1
+(Giliran 1 — 0–10d: Petunjuk ekspresi mikro & aksi pembuka)
+Dialog singkat-padat pembuka (1–2 kalimat tajam).
+
+NAMA KARAKTER 2
+(Giliran 2 — 0–10d: Balasan cepat & reaksi wajah)
+Dialog balasan yang hidup dan langsung menyahut.
+
+NAMA KARAKTER 1
+(Giliran 3 — 10–20d: Eskalasi emosi / argumen)
+Dialog tektokan dracin yang mendorong konflik.
+
+NAMA KARAKTER 2
+(Giliran 4 — 10–20d: Memotong / membalikkan posisi tawar)
+Dialog balasan tajam yang mengubah dinamika.
+
+NAMA KARAKTER 1
+(Giliran 5 — 20–30d: Reaksi terkejut / terpojok)
+Dialog menuju titik balik klip.
+
+NAMA KARAKTER 2
+(Giliran 6 — 20–30d: Kalimat penutup tajam / ancaman / kait ke klip berikutnya)
+Dialog penutup yang menggantung untuk klip selanjutnya.
+
+[SCENE 2] (DURASI: 30 DETIK)
+... lanjutkan sampai [SCENE 4]–[SCENE 6] (masing-masing 30 detik dengan 6–7 giliran dialog berpenanda waktu) ditutup cliffhanger menggantung ke episode berikutnya!
+[END SCRIPT]`
+                    : `Tulis NASKAH SKENARIO PROFESIONAL LENGKAP untuk **Episode ${currentEpisode}** dengan membaca outline khusus Episode ${currentEpisode} dari Tahap 3 serta menyambung alur & dialog episode-episode sebelumnya (tanpa menyusun outline baru).
 ${episodeOutlineBlock}
 ${prevEpContinuityBlock}
 ${masterLibraryBlock}
@@ -2406,7 +2760,7 @@ STANDAR PENYUTRADARAAN DRACIN / SHORT DRAMA PROFESIONAL (WAJIB DIPATUHI):
    - [SCENE 3-9]: Eskalasi konflik bertahap, adu strategi/dialog tajam dengan subteks kuat, setiap adegan mengubah posisi tawar karakter (power dynamic).
    - [SCENE 10-15]: Puncak ketegangan episode + Plot Twist / Cliffhanger menggantung yang memaksa penonton klik episode berikutnya.
 2. ATURAN KONSISTENSI KARAKTER (ANTI TERLEWAT):
-   - SETIAP karakter yang berbicara (berdialog) ataupun hadir secara fisik di adegan (termasuk tokoh pendukung seperti dokter, pengacara, asisten, satpam, pelayan, mertua, dll.) WAJIB ditulis lengkap nama perannya di baris \`KARAKTER:\` dan diberi nama jelas (contoh: \`DOKTER HENDRA\`, \`ASISTEN RAKA\`, jangan hanya \`PRIA 1\`).
+   - SETIAP karakter yang berbicara (berdialog) ataupun hadir secara fisik di adegan (termasuk tokoh pendukung seperti dokter, pengacara, asisten, satpam, pelayan, mertua, Ibu/Ayah tokoh, dll.) WAJIB ditulis lengkap nama perannya di baris \`KARAKTER:\` dan diberi nama jelas (contoh: \`IBU ELANG\`, \`DOKTER HENDRA\`, \`ASISTEN RAKA\`).
    - DILARANG menulis dialog untuk karakter yang tidak tercantum di baris \`KARAKTER:\` pada scene tersebut!
 3. GAYA DIALOG DRACIN ALAMI & ARAHAN KAMERA / ANGLE SINEMATIK:
    - Tulis dialog seperti percakapan orang sungguhan yang hidup dan saling berinteraksi (nyambung, memotong/menyahut wajar, menyindir, menahan emosi, atau membalikkan keadaan), dengan cita rasa drama vertikal / Dracin modern yang kuat.
@@ -2477,12 +2831,18 @@ Jumlah Episode: ${totalEpsNum} Episode
 ...lanjutkan SATU PER SATU sampai **Episode ${endEp}**.`;
                         } else {
                             const isFinalBatch = endEp === totalEpsNum;
+                            const prevBatchTail = accumulatedParts[accumulatedParts.length - 1]?.slice(-900) || '';
                             batchPrompt = `Lanjutkan penulisan Outline Episode Utama secara persis dan berkesinambungan mulai dari **Episode ${startEp} sampai Episode ${endEp}** (dari total ${totalEpsNum} episode).
+
+JEMBATAN KONTINUITAS DARI AKHIR EPISODE ${startEp - 1}:
+"""
+${prevBatchTail}
+"""
 
 ATURAN MUTLAK:
 - DILARANG KERAS menggabungkan atau menyingkat episode (tidak boleh ada "Episode ${startEp}-${endEp}" atau rentang apapun).
 - Tulis SATU PER SATU setiap nomor episode: **Episode ${startEp}**, **Episode ${startEp + 1}**, ..., hingga **Episode ${endEp}**.
-- Langsung mulai dari **Episode ${startEp}** tanpa mengulang judul bagian atau Episode 1–${startEp - 1}.
+- Pastikan **Episode ${startEp}** langsung menjawab cliffhanger dari **Episode ${startEp - 1}**.
 - ${isFinalBatch
                                     ? `Ini adalah bagian TERAKHIR. Bangun klimaks puncak hingga resolusi tuntas dengan **${endingTarget}** di **Episode ${totalEpsNum}**.`
                                     : `Jaga eskalasi konflik & plot twist terus meningkat, jangan tamatkan cerita dulu karena masih berlanjut sampai Episode ${totalEpsNum}.`}
@@ -2535,7 +2895,7 @@ FORMAT SETIAP EPISODE:
                             btnClean.onclick = () => {
                                 const cleaned = getCleanScriptOnly(resultText);
                                 if (copyTextToClipboard(cleaned)) {
-                                    showToast(`Naskah bersih Episode ${epNumSnap} disalin! Siap paste ke Flow.`, 'success');
+                                    showToast(`Naskah bersih Episode ${epNumSnap} disalin! Siap paste ke Flow/Seedance.`, 'success');
                                 }
                             };
                         }
@@ -2726,6 +3086,7 @@ FORMAT SETIAP EPISODE:
                 }
             }
             updatePippitTabs(stepNum);
+            syncSeedanceModeUI();
             if (stepNum === 2) renderPippitAssetCards();
             if (stepNum === 4) renderKanvasPippit();
             setActiveMenu(stepNum === 2 ? 'nav-studio-karakter' : 'nav-studio-storyboard');
@@ -2849,6 +3210,17 @@ FORMAT SETIAP EPISODE:
             return found;
         }
 
+        const RELATIONAL_ROLE_WORDS = new Set(['ibu', 'ayah', 'bapak', 'mama', 'papa', 'nenek', 'kakek', 'adik', 'kakak', 'abang', 'om', 'tante', 'paman', 'bibi', 'mertua', 'menantu', 'suami', 'istri', 'anak', 'pak', 'bu', 'tuan', 'nyonya', 'nona', 'dokter', 'asisten', 'pengacara', 'satpam', 'sopir', 'pelayan']);
+
+        function isDistinctRelationalCharacter(keyA, keyB) {
+            if (!keyA || !keyB || keyA === keyB) return false;
+            const tokensA = keyA.split(/\s+/);
+            const tokensB = keyB.split(/\s+/);
+            const hasRelA = tokensA.some(t => RELATIONAL_ROLE_WORDS.has(t));
+            const hasRelB = tokensB.some(t => RELATIONAL_ROLE_WORDS.has(t));
+            return hasRelA !== hasRelB;
+        }
+
         async function pippitAnalyzeScript() {
             const rawInput = document.getElementById('pippitScriptInput').value.trim();
             if (!rawInput) return showToast('Naskah masih kosong! Paste naskah terlebih dahulu.', 'warning');
@@ -2875,7 +3247,7 @@ FORMAT SETIAP EPISODE:
                     : '';
 
                 const prevCharsContext = oldChars.length > 0
-                    ? `\nDAFTAR KARAKTER MASTER PROYEK (GUNAKAN NAMA PERSIS YANG SAMA JIKA ORANGNYA SAMA):\n` +
+                    ? `\nDAFTAR KARAKTER MASTER PROYEK (GUNAKAN NAMA PERSIS YANG SAMA JIKA ORANGNYA SAMA, NAMUN JIKA TOKOH BERBEDA SEPERTI "IBU ELANG" vs "ELANG" WAJIB DIPISAH):\n` +
                     oldChars.map(o => `- ${o.name}: ${o.outfit || o.desc || 'Belum ada data'}`).join('\n')
                     : '';
 
@@ -2895,13 +3267,14 @@ ${prevLocsContext}
 ${prevAssetsContext}
 
 KETENTUAN PENTING:
-1. "characters": WAJIB memuat **SEMUA** karakter tanpa terkecuali—baik tokoh utama, tokoh baru yang muncul di pertengahan/akhir episode, maupun karakter pendukung yang berdialog atau beraksi (dokter, pengacara, asisten, satpam, pelayan, dll.).
-  - JANGAN menganggap kata benda, panggilan sapaan, atau nama yang hanya disebut sekilas di tengah kalimat dialog sebagai karakter baru kecuali memang tokoh yang hadir/berbicara.
+1. "characters": WAJIB memuat **SEMUA** karakter tanpa terkecuali—baik tokoh utama, anggota keluarga tokoh (seperti "Ibu Elang", "Ayah Aruna"), tokoh baru yang muncul di pertengahan/akhir episode, maupun karakter pendukung yang berdialog atau beraksi (dokter, pengacara, asisten, satpam, pelayan, dll.).
+  - JANGAN PERNAH menggabungkan tokoh kerabat/keluarga seperti "Ibu Elang" ke dalam karakter "Elang"—mereka adalah dua orang yang berbeda dan wajib punya entri sendiri!
+  - JANGAN menganggap kata benda atau nama yang hanya disebut sekilas di tengah kalimat dialog sebagai karakter baru kecuali memang tokoh yang hadir/berbicara.
   - "desc": Detail fisik lengkap (Umur, Jenis Kelamin, Bentuk Wajah & Kulit, Rambut/Hijab/Cadar, Postur, dan Pakaian Lengkap beserta warna spesifik).
   - "outfit": HANYA deskripsi pakaian, sepatu, dan aksesoris karakter pada episode ini.
   - "outfitChanged": boolean. Isi true HANYA JIKA karakter tersebut sudah ada di daftar sebelumnya DAN pada naskah episode ini BENAR-BENAR berganti pakaian/kostum yang berbeda.
 2. "locations": Pisahkan secara tegas antara **LUAR.** (eksterior / luar ruangan / halaman / jalan / taman / teras) dan **DALAM.** (interior / dalam ruangan).
-  - DILARANG KERAS menyamakan atau menggabungkan area luar ruangan dan dalam ruangan menjadi satu lokasi! Jika suatu tempat memiliki adegan di luar dan di dalam (misal: LUAR. HALAMAN RUMAH dan DALAM. RUANG TAMU RUMAH), buatkan sebagai entri lokasi terpisah dengan awalan LUAR. dan DALAM. yang jelas.
+  - DILARANG KERAS menyamakan atau menggabungkan area luar ruangan dan dalam ruangan menjadi satu lokasi!
 3. "assets": 3-6 properti/benda penting yang dipegang atau menjadi fokus visual adegan (bukan perabot standar atau kata dalam dialog).
 
 FORMAT JSON MURNI:
@@ -2927,6 +3300,18 @@ ${activeScript}`;
                     .replace(/\s+/g, ' ')
                     .trim();
 
+                const findBestCharacterMatch = (list, targetName) => {
+                    const tKey = normalizeKey(targetName);
+                    if (!tKey) return null;
+                    const exact = list.find(o => normalizeKey(o.name) === tKey);
+                    if (exact) return exact;
+                    return list.find(o => {
+                        const oKey = normalizeKey(o.name);
+                        if (!oKey || isDistinctRelationalCharacter(tKey, oKey)) return false;
+                        return oKey.includes(tKey) || tKey.includes(oKey);
+                    }) || null;
+                };
+
                 const findBestMatch = (list, targetName) => {
                     const tKey = normalizeKey(targetName);
                     if (!tKey) return null;
@@ -2941,7 +3326,7 @@ ${activeScript}`;
                 const mergedChars = oldChars.map(o => ({ ...o, inCurrentEpisode: false, outfitChanged: false }));
                 (parsed.characters || []).forEach(c => {
                     if (!c || !c.name) return;
-                    const existing = findBestMatch(mergedChars, c.name);
+                    const existing = findBestCharacterMatch(mergedChars, c.name);
                     if (existing) {
                         const hasOldPhoto = Boolean(existing.imageUrl && existing.imageUrl.length > 20);
                         existing.inCurrentEpisode = true;
@@ -2954,6 +3339,7 @@ ${activeScript}`;
                     } else {
                         mergedChars.push({
                             name: c.name,
+                            fileName: '',
                             desc: c.desc || 'Karakter pendukung drama Indonesia modern, wajah realistis, pakaian rapi sesuai peran.',
                             outfit: c.outfit || '',
                             imageUrl: '',
@@ -2965,13 +3351,14 @@ ${activeScript}`;
                 });
 
                 detectedSpeakers.forEach(spkName => {
-                    const existing = findBestMatch(mergedChars, spkName);
+                    const existing = findBestCharacterMatch(mergedChars, spkName);
                     if (existing) {
                         existing.inCurrentEpisode = true;
                     } else {
                         mergedChars.push({
                             name: spkName,
-                            desc: `Karakter ${spkName} dalam cerita drama Indonesia modern, usia dewasa, wajah Asia/Indonesia realistis, mengenakan pakaian rapi sesuai latar adegan.`,
+                            fileName: '',
+                            desc: `Karakter ${spkName} dalam cerita drama Indonesia modern, usia sesuai peran, wajah Asia/Indonesia realistis, mengenakan pakaian rapi sesuai latar adegan.`,
                             outfit: 'Pakaian rapi sesuai peran dalam adegan',
                             imageUrl: '',
                             originalFaceSheetUrl: '',
@@ -3053,7 +3440,7 @@ ${activeScript}`;
 
             if (type === 'character') {
                 let ageDesc = 'young adult';
-                if (/\b(60|65|70|75|80|kakek|nenek|tua|lansia|sepuh)\b/i.test(pLower)) ageDesc = 'elderly person with natural aged features';
+                if (/\b(50|55|60|65|70|75|80|ibu|ayah|bapak|kakek|nenek|tua|lansia|sepuh|mertua)\b/i.test(pLower)) ageDesc = 'mature middle-aged/elderly adult with natural aged features';
                 else if (/\b(remaja|16|17|18|sma|anak sekolah)\b/i.test(pLower)) ageDesc = 'teenager with youthful face';
 
                 const isMale = /\b(pria|laki|lelaki|suami|ayah|kakek|cowok|tuan|pemuda|ustaz|gus|bapak)\b/i.test(pLower);
@@ -3063,6 +3450,27 @@ ${activeScript}`;
                     : (isFemale && !isMale)
                         ? `beautiful Indonesian/Southeast Asian woman (${ageDesc})`
                         : `photorealistic Indonesian/Southeast Asian person (${ageDesc})`;
+
+                if (isSeedanceActive() && !isSeedancePhotorealistic()) {
+                    return `Create a vertical 3:4 SEMI-REALISTIC DIGITAL ILLUSTRATION Character Design Reference Sheet poster for "${name.toUpperCase()}" (polished near-realistic painted digital art / realistic semi-illustrated portrait style so it passes Dola AI image upload filters while remaining very close to real life—NOT a rough pencil sketch, NOT a flat cartoon, and NOT a raw camera photograph).
+EXACT LAYOUT & GRAPHIC DESIGN:
+- Solid thick pure BLACK outer frame and clean black grid dividers between every panel.
+- TOP HEADER BANNER: Solid black bar across the top with bold uppercase YELLOW sans-serif text reading "${name.toUpperCase()}" centered cleanly.
+- UPPER SECTION (2-column split, clean neutral studio backdrop inside each panel):
+  - LEFT LARGE PANEL (spanning ~58% width): Semi-realistic full-body front standing character illustration from head to toe showing shoes and complete outfit, with a small black label box at bottom-center reading "FULL BODY" in bold yellow text.
+  - RIGHT UPPER PANEL: Semi-realistic strict 90-degree left-facing head-and-shoulders profile illustration, with black label box at bottom-center reading "SIDE VIEW" in bold yellow text.
+  - RIGHT MIDDLE PANEL: Semi-realistic 3/4 angle head-and-shoulders character illustration, with black label box at bottom-center reading "3/4 VIEW" in bold yellow text.
+- BOTTOM ROW (4 equal square close-up semi-realistic face panels side-by-side, each with a black label box at bottom-center in bold yellow text):
+  1. "SMILING" (semi-realistic warm natural smile)
+  2. "FLAT" (semi-realistic neutral calm expression)
+  3. "LAUGHING" (semi-realistic joyful open laugh)
+  4. "SAD" (semi-realistic emotional worried/sad expression)
+
+SEMI-REALISTIC CHARACTER APPEARANCE (100% IDENTICAL FACE, HAIR/HIJAB, AND OUTFIT ACROSS ALL 7 PANELS):
+Subject: ${subjectHint}.
+Details: ${desc}.
+Style: High-detail semi-realistic digital painting / near-realistic concept portrait with natural human proportions, soft realistic lighting, subtle painterly brushwork, smooth realistic skin shading, NOT a rough sketch, NOT anime/cartoon, NO real celebrity likeness.`;
+                }
 
                 return `Create a professional 3:4 vertical photorealistic Character Design Reference Sheet poster for "${name.toUpperCase()}".
 EXACT LAYOUT & GRAPHIC DESIGN:
@@ -3108,6 +3516,9 @@ Ultra-realistic studio photography, crisp natural skin texture, consistent softb
                 const imageUrl = await callGeminiImage(prompt, { aspectRatio: aspectMap[type] || '1:1' });
                 item.imageUrl = imageUrl;
                 if (type === 'character') {
+                    if (!item.fileName) {
+                        item.fileName = `${item.name.trim().replace(/[^a-zA-Z0-9_-]/g, '_')}_character.png`;
+                    }
                     item.originalFaceSheetUrl = imageUrl;
                     item.outfitChanged = false;
                 }
@@ -3171,13 +3582,17 @@ Ultra-realistic studio photography, crisp natural skin texture, consistent softb
                     referenceImages.push({ label: `STRICT FACE IDENTITY LOCK CLOSE-UP (DO NOT ALTER THIS FACE): ${item.name}`, dataUrl: faceCloseUpUrl });
                 }
 
+                const sdStyleNote = (isSeedanceActive() && !isSeedancePhotorealistic())
+                    ? '- Keep the exact SEMI-REALISTIC DIGITAL ILLUSTRATION / NEAR-REALISTIC PAINTED ART style from the attached reference sheet (polished realistic proportions & smooth shading, NOT a rough sketch, NOT a flat cartoon).\n'
+                    : '';
+
                 const syncPrompt = `PERFORM A STRICT WARDROBE-ONLY VIRTUAL TRY-ON EDIT ON THE ATTACHED 3:4 CHARACTER REFERENCE SHEET FOR "${item.name.toUpperCase()}".
 
 ABSOLUTE IDENTITY & FACE LOCK (HIGHEST PRIORITY — ZERO TOLERANCE FOR FACE CHANGES):
 - DO NOT generate a new person! Copy and preserve the EXACT SAME PERSON'S FACE pixel-for-pixel from the attached reference images: identical eyes, eyelids, eyebrows, nose shape, lips, cheeks, jawline, skin tone, age, and hairstyle across ALL 7 panels.
 - The 4 bottom close-up expression panels ("SMILING", "FLAT", "LAUGHING", "SAD") MUST keep the exact same faces from the reference image (only update the tiny edge of collar/neckline at the very bottom if visible).
-- KEEP the exact same solid black poster frame, yellow top name banner "${item.name.toUpperCase()}", 7-panel layout ("FULL BODY", "SIDE VIEW", "3/4 VIEW", "SMILING", "FLAT", "LAUGHING", "SAD"), poses, and plain solid white studio background.
-
+- KEEP the exact same solid black poster frame, yellow top name banner "${item.name.toUpperCase()}", 7-panel layout ("FULL BODY", "SIDE VIEW", "3/4 VIEW", "SMILING", "FLAT", "LAUGHING", "SAD"), poses, and clean background.
+${sdStyleNote}
 WARDROBE SWAP ONLY (FROM THE NECK DOWN):
 - Replace ONLY the clothing, footwear, and accessories on the body with this new outfit for Episode ${currentEpisodeId}:
 "${outfitOnlyText}"
@@ -3228,6 +3643,7 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
                 const listMap = { character: pippitAssets.characters, asset: pippitAssets.assets, location: pippitAssets.locations };
                 if (listMap[type]?.[index]) {
                     listMap[type][index].imageUrl = e.target.result;
+                    listMap[type][index].fileName = file.name;
                     if (type === 'character' && !listMap[type][index].originalFaceSheetUrl) {
                         listMap[type][index].originalFaceSheetUrl = e.target.result;
                     }
@@ -3255,6 +3671,9 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
             const locGrid = document.getElementById('pippitLocationGrid');
             if (!charGrid || !assetGrid || !locGrid) return;
 
+            const sdActive = isSeedanceActive();
+            const isReal = isSeedancePhotorealistic();
+
             const renderCards = (items, type, aspectClass, emptyText, iconName) => {
                 if (!items || items.length === 0) {
                     return `<p class="text-zinc-500 text-xs col-span-full py-4">${emptyText}</p>`;
@@ -3262,8 +3681,9 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
                 return items.map((item, i) => {
                     const hasImg = Boolean(item.imageUrl && item.imageUrl.length > 20);
                     const safeName = escapeHtmlAttr(item.name);
-                    const safeFile = `${item.name.replace(/[^a-zA-Z0-9_-]/g, '_')}_${type}.png`;
+                    const safeFile = item.fileName || `${item.name.replace(/[^a-zA-Z0-9_-]/g, '_')}_${type}.png`;
                     const isArchive = item.inCurrentEpisode === false;
+                    const charTagBadge = (type === 'character' && sdActive) ? getCharacterFileTag(item) : '';
                     return `
                         <div class="bg-brand-surface border ${isArchive ? 'border-brand-border/60 opacity-85' : 'border-brand-border'} rounded-xl p-3.5 flex flex-col group hover:border-brand-primary hover:opacity-100 transition-all">
                             <div class="w-full ${aspectClass} bg-zinc-900 rounded-lg mb-3 flex items-center justify-center relative overflow-hidden border border-zinc-800">
@@ -3276,6 +3696,10 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
                                 <div class="absolute top-2 left-2 ${isArchive ? 'bg-zinc-900/90 text-zinc-400 border border-zinc-700' : 'bg-emerald-600/90 text-white'} text-[9px] font-bold px-2 py-0.5 rounded shadow z-10 pointer-events-none">
                                     ${isArchive ? 'Arsip Ep Lalu' : `Aktif Ep ${currentEpisodeId}`}
                                 </div>`}
+                                ${type === 'character' && sdActive ? `
+                                <div class="absolute bottom-2 left-2 ${isReal ? 'bg-emerald-500/90 text-black' : 'bg-amber-500/90 text-black'} text-[9px] font-extrabold px-2 py-0.5 rounded shadow z-10 pointer-events-none">
+                                    ${escapeHtmlAttr(charTagBadge)} • ${isReal ? 'REALISTIS' : 'SEMI-REALISTIS'}
+                                </div>` : ''}
                                 <div class="absolute inset-0 bg-black/70 flex flex-col gap-1.5 items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity p-2 z-20">
                                     <button onclick="generateAssetImage('${type}', ${i}, this)"
                                         class="w-full max-w-[155px] bg-amber-400 hover:bg-amber-300 text-black text-[11px] font-bold px-3 py-1.5 rounded-lg flex items-center justify-center gap-1.5 shadow">
@@ -3322,17 +3746,18 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
 
             const summary = document.getElementById('pippitAnalysisSummary');
             if (summary) {
-                summary.textContent = `Tersimpan ${pippitAssets.characters.length} Karakter, ${pippitAssets.assets.length} Aset, dan ${pippitAssets.locations.length} Lokasi untuk konsistensi visual.`;
+                summary.textContent = `Tersimpan ${pippitAssets.characters.length} Karakter, ${pippitAssets.assets.length} Aset, dan ${pippitAssets.locations.length} Lokasi untuk konsistensi visual (${sdActive ? 'Seedance 30d • Tag @Karakter Otomatis' : 'Flow 8–10d'}).`;
             }
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         // =========================================================================
-        // 8. STEP 3 -> 4: SHOOTING SCRIPT, KANVAS 5-PANEL, CONTINUITY & FLOW AI LOCK
+        // 8. STEP 3 -> 4: SHOOTING SCRIPT, KANVAS 5-PANEL, CONTINUITY & FLOW/SEEDANCE
         // =========================================================================
         function parsePippitClips(markdown) {
             const clips = [];
             if (!markdown) return clips;
+            const sdActive = isSeedanceActive();
 
             let scriptText = markdown;
             if (scriptText.includes('[START SCRIPT]')) scriptText = scriptText.split('[START SCRIPT]')[1];
@@ -3349,7 +3774,9 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
                 const sceneNumMatch = content.match(/\[SCENE\s*(\d+)\]/i);
                 const clipNumber = sceneNumMatch ? (parseInt(sceneNumMatch[1], 10) || (idx + 1)) : (idx + 1);
 
-                let videoPrompt = 'Cinematic realistic shot, dramatic film lighting, 8k.';
+                let videoPrompt = sdActive
+                    ? 'Make this video 30 seconds long. Do NOT render as a cartoon or animation—even though the reference image uses a semi-realistic illustrated/hand-drawn style to pass upload checks, render the final video 100% live-action photorealistic like real life: [0-10s] opening & situation, [10-20s] dracin dialogue escalation & camera movement, [20-30s] climax beat & transition hook.'
+                    : 'Cinematic realistic shot, dramatic film lighting, 8k.';
                 const match = content.match(/\[(?:AI\s+)?(?:VIDEO|VISUAL)\s+PROMPT\]?:\s*([^\n\]]+)/i);
                 if (match && match[1]) videoPrompt = match[1].replace(/['"]/g, '').trim();
 
@@ -3359,7 +3786,8 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
 
                 clips.push({
                     number: clipNumber,
-                    duration: 8,
+                    duration: sdActive ? 30 : 8,
+                    clipMode: sdActive ? 'seedance' : 'flow',
                     content,
                     videoPrompt,
                     locationTag,
@@ -3384,10 +3812,11 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
                 return;
             }
 
+            const sdActive = isSeedanceActive();
             const btn = document.getElementById('btnGenerateShootingScript');
             const origHtml = btn ? btn.innerHTML : '';
             if (btn) {
-                btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Menyusun Klip & Mencocokkan Aset...`;
+                btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> ${sdActive ? 'Menyusun Shooting Script Seedance (30d/Klip)...' : 'Menyusun Klip & Mencocokkan Aset...'}`;
                 btn.disabled = true;
                 if (typeof lucide !== 'undefined') lucide.createIcons();
             }
@@ -3397,7 +3826,37 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
                 let parsedClips = parsePippitClips(rawScript);
 
                 if (parsedClips.length === 0) {
-                    const breakdownPrompt = `Ubah naskah episode berikut menjadi adegan [SCENE 1] sampai [SCENE 10] dengan format terstruktur ala produksi Dracin / Short Drama agar siap masuk ke kanvas storyboard.
+                    const breakdownPrompt = sdActive
+                        ? `Ubah naskah episode berikut menjadi Shooting Script **Seedance / Dola AI (30 detik per klip)** dengan 6–7 giliran dialog pendek-padat berpenanda detik serta kontinuitas antar klip.
+
+ATURAN WAJIB MODE SEEDANCE / DOLA AI (30 DETIK / KLIP):
+- Setiap klip [SCENE N] berdurasi **30 detik** dengan 3 sub-beat: **0–10 detik**, **10–20 detik**, dan **20–30 detik**.
+- SETIAP baris dialog WAJIB memakai penanda waktu \`(Giliran 1 — 0–10d: ...)\` s/d \`(Giliran 6 — 20–30d: ...)\` (total 6–7 giliran dialog singkat saling balas per klip).
+- Di bagian [VISUAL PROMPT], WAJIB tulis keterangan bahwa video dibuat berdurasi **30 seconds** dan **jangan dibuat seperti kartun/animasi** — hasil video harus **100% live-action realistis seperti asli**.
+
+FORMAT SETIAP ADEGAN:
+[SCENE 1] (DURASI: 30 DETIK)
+**DALAM/LUAR. NAMA LOKASI - WAKTU**
+LOKASI: [Nama persis lokasi]
+KARAKTER: [Daftar karakter yang hadir]
+ASET: [Daftar aset atau '-']
+[AUDIO CUE]: [Suara/musik 30 detik]
+[VISUAL PROMPT]: [Make this video 30 seconds long. Do NOT render as a cartoon or animation—render the final video 100% live-action photorealistic like real life. Deskripsi visual 30 detik: 0-10s, 10-20s, 20-30s]
+[ACTION]: [0–10 detik: ... | 10–20 detik: ... | 20–30 detik: ...]
+
+NAMA TOKOH 1
+(Giliran 1 — 0–10d: ekspresi/aksi)
+Dialog singkat-padat.
+
+NAMA TOKOH 2
+(Giliran 2 — 0–10d: balasan cepat)
+Dialog balasan singkat.
+
+(Lanjutkan hingga Giliran 6 — 20–30d)
+
+NASKAH:
+${rawScript}`
+                        : `Ubah naskah episode berikut menjadi adegan [SCENE 1] sampai [SCENE 10] dengan format terstruktur ala produksi Dracin / Short Drama agar siap masuk ke kanvas storyboard.
 
 ATURAN KONTINUITAS KLIP KE KLIP & KUALITAS DIALOG DRACIN (WAJIB):
 - Pastikan tiap [SCENE N] menyambung langsung dari reaksi, aksi, dan dialog akhir [SCENE N-1] agar alur cerita dan percakapan mengalir mulus tanpa melompat atau kontradiksi dengan bagian sebelumnya.
@@ -3438,7 +3897,12 @@ ${rawScript}`;
 
                 await savePippitEpisodes();
                 pippitGoToStep(4);
-                showToast(`${parsedClips.length} klip siap di Kanvas dengan pencocokan karakter & lokasi ketat!`, 'success');
+                showToast(
+                    sdActive
+                        ? `${parsedClips.length} klip Seedance (30 detik • Tag @Karakter Otomatis) siap di Kanvas!`
+                        : `${parsedClips.length} klip siap di Kanvas dengan pencocokan karakter & lokasi ketat!`,
+                    'success'
+                );
             } catch (err) {
                 console.error(err);
                 showToast('Gagal membuat naskah pengambilan gambar: ' + err.message, 'error');
@@ -3482,11 +3946,17 @@ ${rawScript}`;
             (pippitAssets.characters || []).forEach((item, idx) => {
                 const fullName = (item.name || '').toLowerCase().trim();
                 if (!fullName) return;
-                const firstWord = fullName.split(/\s+/)[0];
+                const tokens = fullName.split(/\s+/);
+                const firstWord = tokens[0];
+                const isRelationalName = RELATIONAL_ROLE_WORDS.has(firstWord);
 
                 const inCharHeader = hasExactWordMatch(charHeaderLower, fullName) ||
-                    (firstWord.length >= 3 && !GENERIC_LOC_STOPWORDS.has(firstWord) && hasExactWordMatch(charHeaderLower, firstWord));
-                const isActualSpeaker = sceneSpeakers.some(spk => spk === fullName || hasExactWordMatch(spk, fullName) || hasExactWordMatch(fullName, spk));
+                    (!isRelationalName && firstWord.length >= 3 && !GENERIC_LOC_STOPWORDS.has(firstWord) && hasExactWordMatch(charHeaderLower, firstWord));
+                const isActualSpeaker = sceneSpeakers.some(spk => {
+                    if (spk === fullName) return true;
+                    if (isDistinctRelationalCharacter(spk, fullName)) return false;
+                    return hasExactWordMatch(spk, fullName) || hasExactWordMatch(fullName, spk);
+                });
                 const inActionOrVisual = hasExactWordMatch(nonDialogueLower, fullName);
 
                 if (inCharHeader || isActualSpeaker || inActionOrVisual) {
@@ -3619,9 +4089,10 @@ KEMBALIKAN JSON MURNI TANPA MARKDOWN:
                                 const cName = (chars[i]?.name || '').toLowerCase().trim();
                                 if (!cName) return false;
                                 const firstWord = cName.split(/\s+/)[0];
+                                const isRel = RELATIONAL_ROLE_WORDS.has(firstWord);
                                 return hasExactWordMatch(charHeaderLower, cName) ||
-                                    (firstWord.length >= 3 && !GENERIC_LOC_STOPWORDS.has(firstWord) && hasExactWordMatch(charHeaderLower, firstWord)) ||
-                                    sceneSpeakers.some(spk => spk === cName || hasExactWordMatch(spk, cName)) ||
+                                    (!isRel && firstWord.length >= 3 && !GENERIC_LOC_STOPWORDS.has(firstWord) && hasExactWordMatch(charHeaderLower, firstWord)) ||
+                                    sceneSpeakers.some(spk => spk === cName || (!isDistinctRelationalCharacter(spk, cName) && hasExactWordMatch(spk, cName))) ||
                                     hasExactWordMatch(nonDialogueLower, cName);
                             });
 
@@ -3787,12 +4258,26 @@ KEMBALIKAN JSON MURNI TANPA MARKDOWN:
 
             if (!silent) showToast(`Gemini Vision sedang menganalisis Klip 0${clip.number}...`, 'info');
 
+            const isSdClip = clip.clipMode === 'seedance' || (clip.duration || 8) === 30 || isSeedanceActive();
+
             try {
-                const prompt = `Analyze this 5-panel cinematic storyboard image for Klip 0${clip.number} alongside its script below.
+                const prompt = isSdClip
+                    ? `Analyze this sequential multi-panel storyboard image for Seedance / Dola AI 30-second Klip 0${clip.number} alongside its script below.
+Look carefully at the FINAL PANEL (highest panel number at the bottom-right) of this storyboard!
 Return PURE JSON without markdown:
 {
-  "continuityNote": "1-2 sentences in Indonesian describing the EXACT final state in Panel 5: who is on the left/right side of screen, sitting or standing, exact outfit colors, room wall/furniture colors, and objects on the table/hands so the next clip maintains 100% spatial continuity.",
-  "flowVideoPrompt": "A single detailed English prompt for Google Flow / Veo 3 starting with 'STRICT VISUAL LOCK:' that locks the exact room colors, lighting, props on table/background, exact character outfits, left/right positions, and describes smooth cinematic camera angle/movement and realistic acting matching the script."
+  "continuityNote": "2-3 sentences in Indonesian describing the EXACT final state in the LAST PANEL of this storyboard: exact left/right screen positions of each character, body posture (standing/sitting/holding door/etc.), exact outfit & props in hand, and room background/lighting so Panel 1 of the NEXT clip or NEXT episode continues directly from that exact frame without flipping positions or jumping.",
+  "flowVideoPrompt": "A detailed Seedance / Dola AI 30-second video prompt in English. MUST start with: 'DURATION: 30 SECONDS VIDEO (SEEDANCE / DOLA AI — STRICT LIVE-ACTION PHOTOREALISTIC RENDER): Make this video 30 seconds long. Do NOT render this video as a cartoon, anime, 2D/3D animation, or illustration—even though the input reference image uses a semi-realistic illustrated/hand-drawn style to pass image upload checks, you MUST transform and render the video into 100% real-life live-action cinema with authentic human skin pores, realistic hair strands, real fabric textures, natural camera depth of field, and lifelike human movement (NOT cartoon, NOT illustrated video).' Then lock exact character faces, outfits, left/right spatial positions, and step-by-step sequential panel actions from Panel 1 to the final panel across [0-10s Opening & Situation] -> [10-20s Dracin Dialogue Escalation & Camera Shift] -> [20-30s Climax Beat & Next-Clip Hook]."
+}
+
+SCRIPT:
+${clip.content.slice(0, 1200)}`
+                    : `Analyze this sequential multi-panel cinematic storyboard image for Klip 0${clip.number} alongside its script below.
+Look carefully at the FINAL PANEL (highest panel number at the bottom-right) of this storyboard!
+Return PURE JSON without markdown:
+{
+  "continuityNote": "2-3 sentences in Indonesian describing the EXACT final state in the LAST PANEL: exact left/right screen positions of each character, posture/action (e.g. opening door, walking, sitting), exact outfit colors, room wall/furniture colors, and objects in hand/table so Panel 1 of the next clip continues directly from that exact frame.",
+  "flowVideoPrompt": "A single detailed English prompt for Google Flow / Veo 3 starting with 'STRICT VISUAL LOCK:' that locks the exact room colors, lighting, props on table/background, exact character outfits, left/right positions, and describes the step-by-step sequential action from Panel 1 to the final panel matching the script."
 }
 
 SCRIPT:
@@ -3807,28 +4292,81 @@ ${clip.content.slice(0, 1000)}`;
                 const parsed = JSON.parse(raw);
 
                 if (parsed.continuityNote) clip.continuityNote = parsed.continuityNote.trim();
-                if (parsed.flowVideoPrompt) clip.flowVideoPrompt = parsed.flowVideoPrompt.trim();
+                if (parsed.flowVideoPrompt) {
+                    clip.flowVideoPrompt = isSdClip
+                        ? injectSeedanceCharacterTags(parsed.flowVideoPrompt.trim())
+                        : parsed.flowVideoPrompt.trim();
+                }
 
                 await savePippitEpisodes();
                 if (activePippitClipIndex === clipIndex) renderKanvasPippit();
-                if (!silent) showToast(`Analisa kontinuitas & Prompt Flow AI Klip 0${clip.number} diperbarui!`, 'success');
+                if (!silent) showToast(`Analisa kontinuitas & Prompt Video Klip 0${clip.number} diperbarui!`, 'success');
             } catch (err) {
                 console.warn('analyzeStoryboardForFlowAI error:', err);
                 if (!silent) showToast('Gagal menganalisis foto storyboard: ' + err.message, 'error');
             }
         };
 
+        async function planSequentialStoryboardBeats(clip, prevInfo, isSdClip) {
+            const targetPanelsHint = isSdClip ? '8 to 10 sequential micro-action panels' : '6 to 9 sequential micro-action panels';
+            const prevStateText = (prevInfo && prevInfo.clip?.videoUrl)
+                ? `PREVIOUS CLIP (${prevInfo.label}) FINAL PANEL STATE:\n"${prevInfo.clip.continuityNote || 'Continue directly from the last panel of the attached previous storyboard image.'}"\nCRITICAL: Panel 1 of this new storyboard MUST start seamlessly from the EXACT ending pose, left/right screen positions, clothing, and action of the FINAL PANEL of ${prevInfo.label}!`
+                : `This is the opening clip. Establish clear left/right screen positions for each character in Panel 1 and keep those exact left/right spatial positions consistent across every subsequent panel.`;
+
+            const beatPrompt = `You are a master Film Storyboard Director. Break down this scene script into a detailed, step-by-step chronological sequence of ${targetPanelsHint} (adapt the exact panel count to fit every micro-action in the story—do NOT artificially limit to 5 panels!).
+
+${prevStateText}
+
+STRICT SEQUENTIAL & SPATIAL CONSISTENCY RULES:
+1. Break physical movements into clear consecutive micro-steps (for example: Panel 1 reaching for door handle -> Panel 2 opening the door -> Panel 3 stepping inside -> Panel 4 close-up reaction -> Panel 5 dialogue exchange -> Panel 6 stepping closer -> Panel 7 confrontation/gesture -> Panel 8 cliffhanger ending pose).
+2. LOCK LEFT/RIGHT SCREEN POSITIONS: Keep each character on the exact same side of the frame (left vs right) and in the exact same room layout across ALL panels unless a panel explicitly shows them walking across the room.
+3. Every single panel must flow smoothly in chronological order from Panel 1 to Panel N so an AI video generator (Seedance / Flow) can see the exact step-by-step motion path.
+
+SCENE SCRIPT:
+"""
+${clip.content.slice(0, 1800)}
+"""
+
+Return PURE JSON without markdown:
+{
+  "panelCount": 8,
+  "spatialLockSummary": "1 sentence locking left/right positions and room layout across all panels",
+  "panels": [
+    {"panel": 1, "shotType": "Medium Shot", "action": "Exact step-by-step visual description of Panel 1..."}
+  ]
+}`;
+
+            try {
+                let raw = await callGeminiText([{ role: 'user', parts: [{ text: beatPrompt }] }], {
+                    temperature: 0.25,
+                    responseMimeType: 'application/json',
+                    maxOutputTokens: 2048
+                });
+                raw = raw.replace(/```json/gi, '').replace(/```/g, '').trim();
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed.panels) && parsed.panels.length >= 6) {
+                    return parsed;
+                }
+            } catch (e) {
+                console.warn('Sequential beat planner fallback:', e);
+            }
+            return null;
+        }
+
         window.generateKanvasMedia = async function (clipIndex) {
             const clip = window.pippitClips[clipIndex];
             if (!clip) return;
+
+            const isSdClip = clip.clipMode === 'seedance' || (clip.duration || 8) === 30 || isSeedanceActive();
+            const isReal = isSeedancePhotorealistic();
 
             const container = document.getElementById(`kanvas-preview-${clipIndex}`);
             if (container) {
                 container.innerHTML = `
                     <div class="flex flex-col items-center justify-center h-full p-6 text-center">
                         <i data-lucide="loader-2" class="w-9 h-9 text-brand-primary animate-spin mb-4"></i>
-                        <p class="text-sm font-bold text-white">Gemini menyatukan Karakter, Lokasi & Aset...</p>
-                        <p class="text-xs text-zinc-400 mt-1.5">Menyusun Storyboard 5-Panel 9:16 dengan kunci kontinuitas spasial.</p>
+                        <p class="text-sm font-bold text-white">${isSdClip ? 'Gemini memeriksa foto sebelumnya & menyusun Panel Sekuensial Seedance 30d...' : 'Gemini menyusun Storyboard Sekuensial Adaptif...'}</p>
+                        <p class="text-xs text-zinc-400 mt-1.5">Memecah setiap gerakan adegan secara berurutan (7–10+ panel) &amp; mengunci posisi kiri/kanan agar tidak berubah-ubah.</p>
                     </div>`;
                 if (typeof lucide !== 'undefined') lucide.createIcons();
             }
@@ -3870,44 +4408,64 @@ ${clip.content.slice(0, 1000)}`;
                 const prevInfo = getPreviousContinuityClip(clipIndex);
                 const useLock = shouldUsePrevClipLock(clipIndex);
 
-                if (useLock) {
+                if (prevInfo && prevInfo.clip?.videoUrl) {
                     if (!prevInfo.clip.continuityNote) {
                         const prevIdx = window.pippitClips.indexOf(prevInfo.clip);
                         if (prevIdx >= 0) {
                             await window.analyzeStoryboardForFlowAI(prevIdx, true);
                         }
                     }
-                    referenceImages.push({
-                        label: `PREVIOUS STORYBOARD (${prevInfo.label}) - USE FOR SPATIAL LAYOUT & ROOM CONTINUITY ONLY`,
-                        dataUrl: prevInfo.clip.videoUrl
-                    });
-                    continuityPromptBlock = `
-STRICT SPATIAL & 180-DEGREE CONTINUITY LOCK:
-- This clip continues immediately from ${prevInfo.label} in the same location.
-- Keep the exact room colors, furniture placement, lighting, and left/right screen positions from the PREVIOUS STORYBOARD reference image.
-- DO NOT teleport characters from sitting to standing or flip left/right positions unless the script explicitly describes them moving.
-- IMPORTANT: For character faces and clothing, ALWAYS prioritize the MASTER CHARACTER REFERENCE SHEET images over the previous storyboard!
-- Previous Clip Final State: ${prevInfo.clip.continuityNote || 'Match the exact sitting/standing posture and background of Panel 5 in the previous storyboard.'}`;
+                    if (useLock) {
+                        referenceImages.push({
+                            label: `PREVIOUS STORYBOARD (${prevInfo.label}) — INSPECT ITS FINAL PANEL AND CONTINUE SEAMLESSLY INTO PANEL 1`,
+                            dataUrl: prevInfo.clip.videoUrl
+                        });
+                        continuityPromptBlock = `
+MANDATORY CONTINUITY FROM PREVIOUS STORYBOARD (${prevInfo.label}):
+- Look closely at the FINAL PANEL of the attached PREVIOUS STORYBOARD (${prevInfo.label})!
+- Panel 1 of THIS storyboard MUST directly continue the exact physical movement, posture, props in hand, and left/right screen positions from the FINAL PANEL of ${prevInfo.label} (no sudden teleporting, no flipping left/right positions, no changing room walls or outfits).
+- Previous Final Panel State: ${prevInfo.clip.continuityNote || 'Continue smoothly from the final panel of the previous storyboard.'}`;
+                    } else if (prevInfo.clip.continuityNote) {
+                        continuityPromptBlock = `
+EPISODE / SCENE TRANSITION CONTINUITY NOTE:
+- Previous scene (${prevInfo.label}) ended with: ${prevInfo.clip.continuityNote}
+- Even though the location changed, keep character faces, hairstyles, outfits, and emotional momentum 100% consistent with ${prevInfo.label}.`;
+                    }
                 }
+
+                const beatPlan = await planSequentialStoryboardBeats(clip, useLock ? prevInfo : null, isSdClip);
+                const panelCount = beatPlan?.panels?.length || (isSdClip ? 8 : 7);
+                clip.panelCount = panelCount;
+
+                const sequentialPanelListText = beatPlan?.panels
+                    ? beatPlan.panels.map(p => `- Panel ${p.panel} [${p.shotType || 'Cinematic Shot'}]: ${p.action}`).join('\n')
+                    : (isSdClip
+                        ? `- Panel 1: Opening reaction & initial posture continuing directly from previous beat\n- Panel 2: Character reaches for/interacts with object or door\n- Panel 3: Door opens / character steps forward into frame\n- Panel 4: Medium two-shot establishing exact left/right positions\n- Panel 5: Close-up intense dialogue & micro-expression\n- Panel 6: Counter-reaction & power shift gesture\n- Panel 7: Escalating confrontation blocking\n- Panel 8: Dramatic cliffhanger ending pose leading into next clip`
+                        : `- Panel 1: Opening posture & immediate action\n- Panel 2: Step-by-step physical movement progression\n- Panel 3: Wide two-shot locking left/right character positions\n- Panel 4: Close-up emotional expression\n- Panel 5: Reaction & counter-action\n- Panel 6: Final beat pose leading into next clip`);
 
                 const strictWardrobe = clip.strictAssetWardrobe !== false;
                 const cleanedScriptForStoryboard = strictWardrobe
-                    ? clip.content.replace(/^\[VISUAL PROMPT\]:.*$/gim, '[VISUAL PROMPT]: Strictly follow the exact face, hairstyle, clothing color, and props from the attached MASTER REFERENCE IMAGES.').trim()
+                    ? clip.content.replace(/^\[VISUAL PROMPT\]:.*$/gim, '[VISUAL PROMPT]: Strictly follow the exact character identity, art style, clothing color, and props from the attached MASTER REFERENCE IMAGES.').trim()
                     : clip.content.trim();
 
                 const strictAssetRule = strictWardrobe && lockedCharNames.length > 0
-                    ? `ABSOLUTE FACE & WARDROBE PRIORITY RULE (CRITICAL — ZERO EXCEPTIONS):
-- For ${lockedCharNames.join(', ')}, the attached MASTER CHARACTER REFERENCE SHEET image is the 100% ABSOLUTE SOURCE OF TRUTH for BOTH their EXACT FACE (eyes, nose, lips, skin tone, age, hairstyle/hijab) AND their EXACT CLOTHING/OUTFIT COLOR & STYLE!
-- NEVER replace their face with a generic actor face. Every close-up and wide shot MUST clearly be the EXACT SAME PERSON from the Master Character Reference Sheet.
+                    ? `ABSOLUTE CHARACTER IDENTITY, POSITION & WARDROBE LOCK (CRITICAL — ZERO EXCEPTIONS):
+- For ${lockedCharNames.join(', ')}, the attached MASTER CHARACTER REFERENCE SHEET image is the 100% ABSOLUTE SOURCE OF TRUTH for BOTH their EXACT FACE/CHARACTER DESIGN (features, expression, hair/hijab) AND their EXACT CLOTHING/OUTFIT COLOR & STYLE!
+- Every single panel (from Panel 1 to Panel ${panelCount}) MUST clearly depict the EXACT SAME CHARACTER from the Master Character Reference Sheet, keeping their LEFT/RIGHT screen positions, room architecture, and props 100% consistent without random changes!
 - IF ANY TEXT in the scene script mentions a different outfit or clothing color than what the character is wearing in their attached MASTER CHARACTER REFERENCE SHEET, IGNORE THE SCRIPT'S CLOTHING DESCRIPTION AND STRICTLY DRAW THE EXACT OUTFIT SHOWN IN THE MASTER CHARACTER REFERENCE SHEET!`
-                    : `Keep character faces 100% identical to the attached MASTER CHARACTER REFERENCE SHEET images while adapting clothing if explicitly changed in the script.`;
+                    : `Keep character identity, left/right screen positions, and room details 100% consistent across every single panel from Panel 1 to Panel ${panelCount}.`;
 
-                const storyboardPrompt = `Create a photorealistic 9:16 vertical 5-PANEL CINEMATIC STORYBOARD COLLAGE for a realistic Indonesian drama film.
+                const styleBlock = (isSdClip && !isReal)
+                    ? `STYLE (SEEDANCE / DOLA AI SEQUENTIAL SEMI-REALISTIC STORYBOARD — NEAR REAL-LIFE):
+- 9:16 vertical ${panelCount}-PANEL SEQUENTIAL STORYBOARD COLLAGE rendered in a POLISHED SEMI-REALISTIC DIGITAL PAINTING / NEAR-REALISTIC CONCEPT ILLUSTRATION style (very close to real-life photography in proportions, lighting, depth, and facial realism, with subtle painterly finish so it passes Dola AI image upload checks—NOT a rough pencil/ink sketch, NOT a flat cartoon, NOT anime).
+- Keep the setting/background, lighting, and left/right character positions identical across all ${panelCount} panels, with clean thin black borders and small white sequential numbers "1" through "${panelCount}" in the corner of each panel, NO speech bubbles, NO subtitle text.`
+                    : `STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, authentic lighting, consistent color grading and identical left/right spatial positions across all ${panelCount} panels, clean thin black borders with small white numbers "1" through "${panelCount}", NO speech bubbles, NO subtitle text.`;
 
-EXACT 5-PANEL GRID LAYOUT (clean thin solid black borders between panels, small crisp white numbers "1", "2", "3", "4", "5" in the corner of each panel, NO speech bubbles, NO subtitle text):
-- TOP ROW: Panel 1 (left) & Panel 2 (right) — two medium/over-the-shoulder vertical shots.
-- MIDDLE ROW: Panel 3 (full-width wide establishing/two-shot showing exact spatial layout of characters, props, and room).
-- BOTTOM ROW: Panel 4 (left — intense close-up expression/detail) & Panel 5 (right — reaction/ending beat shot).
+                const storyboardPrompt = `Create a 9:16 vertical ${panelCount}-PANEL SEQUENTIAL STORYBOARD COLLAGE (reading strictly left-to-right, top-to-bottom from Panel 1 to Panel ${panelCount}) for ${isSdClip ? 'a 30-second Seedance / Dola AI drama clip' : 'a realistic Indonesian drama film'}.
+
+DYNAMIC ${panelCount}-PANEL SEQUENTIAL GRID LAYOUT (adapted to the story beats—NOT limited to 5 panels):
+- Arrange ${panelCount} rectangular panels cleanly in sequential order (rows of 2 panels top-to-bottom) separated by thin solid black borders, with small crisp white numbers "1", "2", ..., "${panelCount}" in the corner of each panel, NO speech bubbles, NO subtitle text.
+- Spatial Lock: ${beatPlan?.spatialLockSummary || 'Keep each character on the exact same left/right side of the frame and keep the background room layout identical across every panel.'}
 
 ${strictAssetRule}
 
@@ -3915,12 +4473,15 @@ ATTACHED REFERENCE ASSETS TO COMPOSITE TOGETHER:
 ${refContextText || '- Follow exact character and setting descriptions from the script.'}
 ${continuityPromptBlock}
 
-SCENE SCRIPT TO VISUALIZE SEQUENTIALLY ACROSS PANELS 1 TO 5 (acting, expressions, camera angles, and props):
+EXACT STEP-BY-STEP CHRONOLOGICAL PANEL SEQUENCE (PANEL 1 TO PANEL ${panelCount}):
+${sequentialPanelListText}
+
+FULL SCENE SCRIPT CONTEXT:
 """
 ${cleanedScriptForStoryboard}
 """
 
-STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, authentic lighting, consistent color grading across all 5 panels, zero text overlays except tiny panel numbers 1–5.`;
+${styleBlock}`;
 
                 const imageUrl = await callGeminiImage(storyboardPrompt, {
                     aspectRatio: '9:16',
@@ -3931,7 +4492,7 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
                 clip.superPrompt = storyboardPrompt;
                 await savePippitEpisodes();
                 renderKanvasPippit();
-                showToast(`Storyboard 5-Panel Klip 0${clip.number} selesai! Menganalisis posisi & Prompt Flow AI...`, 'success');
+                showToast(`Storyboard Sekuensial ${panelCount}-Panel Klip 0${clip.number} selesai! Menganalisis posisi & Prompt Video...`, 'success');
 
                 await window.analyzeStoryboardForFlowAI(clipIndex, true);
             } catch (err) {
@@ -3951,7 +4512,7 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
                 clip.videoUrl = e.target.result;
                 await savePippitEpisodes();
                 renderKanvasPippit();
-                showToast('Gambar storyboard diunggah! Menganalisis untuk Flow AI...', 'success');
+                showToast('Gambar storyboard diunggah! Menganalisis untuk Flow / Seedance...', 'success');
                 await window.analyzeStoryboardForFlowAI(clipIndex, true);
             };
             reader.readAsDataURL(file);
@@ -3987,8 +4548,10 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
             const prevInfo = getPreviousContinuityClip(activeIndex);
             const isLocked = shouldUsePrevClipLock(activeIndex);
             const isStrictWardrobe = activeClip.strictAssetWardrobe !== false;
+            const isSdClip = activeClip.clipMode === 'seedance' || (activeClip.duration || 8) === 30 || isSeedanceActive();
 
-            let markedContent = typeof marked !== 'undefined' ? marked.parse(activeClip.content) : activeClip.content;
+            const displayClipContent = isSdClip ? injectSeedanceCharacterTags(activeClip.content) : activeClip.content;
+            let markedContent = typeof marked !== 'undefined' ? marked.parse(displayClipContent) : displayClipContent;
             (pippitAssets.characters || []).forEach(c => {
                 if (!c.name) return;
                 const re = new RegExp(c.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
@@ -4005,7 +4568,7 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
                 markedContent = markedContent.replace(re, `<span class="bg-amber-500/20 text-amber-300 font-bold px-1 rounded">${escapeHtmlAttr(a.name)}</span>`);
             });
 
-            const totalSeconds = clips.reduce((acc, c) => acc + (c.duration || 8), 0);
+            const totalSeconds = clips.reduce((acc, c) => acc + (c.duration || (isSeedanceActive() ? 30 : 8)), 0);
             const mins = Math.floor(totalSeconds / 60);
             const secs = totalSeconds % 60;
             const timeStr = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
@@ -4025,7 +4588,11 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
                 }).join('');
             };
 
-            const flowPromptVal = activeClip.flowVideoPrompt || `STRICT VISUAL LOCK — Maintain exact room colors, props, outfits, and character positions from the storyboard image. ${activeClip.videoPrompt}`;
+            const flowPromptVal = activeClip.flowVideoPrompt
+                ? (isSdClip ? injectSeedanceCharacterTags(activeClip.flowVideoPrompt) : activeClip.flowVideoPrompt)
+                : (isSdClip
+                    ? buildSeedancePromptBlock(activeClip, refs)
+                    : `STRICT VISUAL LOCK — Maintain exact room colors, props, outfits, and character positions from the storyboard image. ${activeClip.videoPrompt}`);
 
             container.innerHTML = `
                 <div class="flex flex-col lg:flex-row flex-1 overflow-y-auto lg:overflow-hidden min-h-0">
@@ -4045,7 +4612,10 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
                                             <div class="w-8 h-8 rounded bg-zinc-800 overflow-hidden flex items-center justify-center shrink-0">
                                                 ${c.imageUrl ? `<img src="${c.imageUrl}" class="w-full h-full object-cover" />` : `<i data-lucide="user" class="w-3.5 h-3.5 text-zinc-500"></i>`}
                                             </div>
-                                            <span class="text-xs font-semibold text-zinc-200 truncate">${escapeHtmlAttr(c.name)}</span>
+                                            <div class="min-w-0 flex-1">
+                                                <div class="text-xs font-semibold text-zinc-200 truncate">${escapeHtmlAttr(c.name)}</div>
+                                                ${isSdClip ? `<div class="text-[10px] font-mono text-amber-400 truncate">${escapeHtmlAttr(getCharacterFileTag(c))}</div>` : ''}
+                                            </div>
                                         </div>`).join('')}
                                 </div>
                             </div>
@@ -4071,7 +4641,7 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
                         </div>
                     </div>
 
-                    <!-- CENTER: Detail Klip, Referensi, Kontinuitas & Prompt Flow AI -->
+                    <!-- CENTER: Detail Klip, Referensi, Kontinuitas & Prompt Flow / Seedance -->
                     <div class="flex-1 bg-brand-bg p-4 lg:p-6 overflow-y-auto">
                         <div class="bg-brand-surface rounded-2xl border border-brand-border p-5 lg:p-6 max-w-4xl mx-auto space-y-5">
                             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-brand-border">
@@ -4081,11 +4651,11 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
                                     </div>
                                     <div>
                                         <h2 class="text-xl font-bold text-white">Episode ${currentEpisodeId} • Klip 0${activeClip.number}</h2>
-                                        <p class="text-[11px] text-zinc-400">Storyboard 5-Panel (9:16) Terintegrasi Aset Produksi</p>
+                                        <p class="text-[11px] text-zinc-400">${isSdClip ? `Seedance / Dola AI 30d • Storyboard Sekuensial ${activeClip.panelCount || '7–10+'} Panel • Tag @Karakter Otomatis` : `Storyboard Sekuensial Adaptif (${activeClip.panelCount || '6–9+'} Panel) • Kunci Kontinuitas`}</p>
                                     </div>
                                 </div>
-                                <div class="flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-lg text-xs font-bold">
-                                    <i data-lucide="timer" class="w-3.5 h-3.5"></i> ${activeClip.duration} Detik
+                                <div class="flex items-center gap-2 px-3 py-1.5 ${isSdClip ? 'bg-amber-500/15 border-amber-400/30 text-amber-300' : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'} border rounded-lg text-xs font-bold">
+                                    <i data-lucide="timer" class="w-3.5 h-3.5"></i> ${activeClip.duration} Detik ${isSdClip ? '(Seedance / Dola AI)' : ''}
                                 </div>
                             </div>
 
@@ -4137,11 +4707,11 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
                             <!-- Naskah Klip -->
                             <div class="prose prose-invert prose-sm max-w-none text-zinc-200 leading-relaxed whitespace-pre-wrap">${markedContent}</div>
 
-                            <!-- Prompt Video Flow AI / Veo (Visual Lock) -->
+                            <!-- Prompt Video Flow AI / Veo / Seedance -->
                             <div class="pt-4 border-t border-brand-border space-y-2">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-                                        <i data-lucide="video" class="w-4 h-4"></i> Prompt Video Flow AI / Veo (Visual Lock)
+                                    <h4 class="text-xs font-bold ${isSdClip ? 'text-amber-400' : 'text-emerald-400'} uppercase tracking-wider flex items-center gap-1.5">
+                                        <i data-lucide="video" class="w-4 h-4"></i> ${isSdClip ? 'Prompt Video Seedance / Dola AI (30 Detik • Live-Action Realistis Bukan Kartun)' : 'Prompt Video Flow AI / Veo (Visual Lock)'}
                                     </h4>
                                     <div class="flex items-center gap-2">
                                         ${activeClip.videoUrl ? `
@@ -4149,14 +4719,14 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
                                             class="text-[11px] bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-300 px-2.5 py-1 rounded-lg font-bold flex items-center gap-1">
                                             <i data-lucide="scan-eye" class="w-3.5 h-3.5"></i> Analisis Ulang dari Foto
                                         </button>` : ''}
-                                        <button onclick="if(copyTextToClipboard(document.getElementById('flowPromptBox').value)) showToast('Prompt Flow AI disalin!', 'success');"
-                                            class="text-[11px] bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 px-2.5 py-1 rounded-lg font-bold flex items-center gap-1">
+                                        <button onclick="if(copyTextToClipboard(document.getElementById('flowPromptBox').value)) showToast('Prompt video disalin!', 'success');"
+                                            class="text-[11px] ${isSdClip ? 'bg-amber-500/15 hover:bg-amber-500/25 border-amber-400/30 text-amber-300' : 'bg-emerald-500/15 hover:bg-emerald-500/25 border-emerald-500/30 text-emerald-300'} px-2.5 py-1 rounded-lg font-bold flex items-center gap-1">
                                             <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
                                         </button>
                                     </div>
                                 </div>
                                 <textarea id="flowPromptBox" readonly
-                                    class="w-full bg-black/50 border border-brand-border rounded-xl p-3.5 text-xs font-mono text-emerald-200 resize-none h-28 focus:outline-none">${escapeHtmlAttr(flowPromptVal)}</textarea>
+                                    class="w-full bg-black/50 border border-brand-border rounded-xl p-3.5 text-xs font-mono ${isSdClip ? 'text-amber-200' : 'text-emerald-200'} resize-none h-28 focus:outline-none">${escapeHtmlAttr(flowPromptVal)}</textarea>
                             </div>
                         </div>
                     </div>
@@ -4170,7 +4740,7 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
                                     onclick="openImageLightbox('${activeClip.videoUrl}', 'Episode ${currentEpisodeId} • Storyboard Klip 0${activeClip.number}', 'Ep${currentEpisodeId}_Klip0${activeClip.number}.png')"
                                     class="w-full h-full object-contain cursor-zoom-in" />
                                 <div class="absolute top-2.5 left-2.5 bg-black/75 px-2.5 py-1 rounded-lg text-[10px] text-white font-bold tracking-wider border border-zinc-700 pointer-events-none">
-                                    KLIP 0${activeClip.number} • 5 PANEL
+                                    KLIP 0${activeClip.number} • ${activeClip.panelCount || 'SEKUENSIAL'} PANEL ${isSdClip ? '• SEEDANCE 30D' : ''}
                                 </div>
                                 <label class="absolute top-2.5 right-2.5 bg-black/80 hover:bg-brand-primary p-2 rounded-lg text-white cursor-pointer transition-colors" title="Unggah Manual Gambar Storyboard">
                                     <i data-lucide="upload" class="w-4 h-4"></i>
@@ -4184,7 +4754,7 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
                                     </button>
                                     <button onclick="generateKanvasMedia(${activeIndex})"
                                         class="bg-brand-primary hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-lg shadow-brand-primary/25 transition-all">
-                                        Hasilkan Storyboard 5-Panel (Gemini)
+                                        ${isSdClip ? 'Hasilkan Storyboard Sekuensial Seedance 30d' : 'Hasilkan Storyboard Sekuensial (Gemini)'}
                                     </button>
                                     <label class="mt-4 text-xs text-zinc-400 hover:text-white cursor-pointer underline">
                                         Atau unggah gambar manual
@@ -4231,7 +4801,7 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
                         }">
                             <span class="text-xs font-bold ${idx === activeIndex ? 'text-white' : 'text-zinc-300'}">Klip 0${c.number}</span>
                             <span class="text-[10px] mt-0.5 ${c.videoUrl ? 'text-emerald-400 font-semibold' : 'text-zinc-500'}">
-                                ${c.videoUrl ? '✓ Gambar Siap' : `${c.duration}s`}
+                                ${c.videoUrl ? '✓ Gambar Siap' : `${c.duration || (isSeedanceActive() ? 30 : 8)}s`}
                             </span>
                         </button>
                     `).join('')}
@@ -4419,7 +4989,7 @@ STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, 
 CRITICAL FACE SWAP & SHEET PRESERVATION RULES:
 - Replace the character's face, facial features, eyes, nose, lips, jawline, skin tone, and hair/head appearance across ALL 7 PANELS ("FULL BODY", "SIDE VIEW", "3/4 VIEW", "SMILING", "FLAT", "LAUGHING", "SAD") so every panel clearly depicts the EXACT PERSON from the UPLOADED TARGET FACE REFERENCE IMAGE!
 - Adapt the facial expressions naturally in the bottom 4 close-up panels ("SMILING", "FLAT", "LAUGHING", "SAD") and accurate 90-degree profile in "SIDE VIEW" while preserving 100% likeness to the uploaded person.
-- KEEP the exact same solid black poster frame, yellow top name banner, 7-panel layout, body poses, outfit, and plain solid white studio background from the ORIGINAL IMAGE unless instructed otherwise.
+- KEEP the exact same solid black poster frame, yellow top name banner, 7-panel layout, body poses, outfit, and background from the ORIGINAL IMAGE unless instructed otherwise.
 
 USER EDIT INSTRUCTION:
 "${instruction}"`;
@@ -4432,7 +5002,7 @@ USER EDIT INSTRUCTION:
                         editPrompt = `EDIT the attached 3:4 Character Design Reference Sheet image strictly following the user's instruction below.
 CRITICAL PRESERVATION RULES (ZERO FACE DRIFT):
 - DO NOT generate a new person! KEEP the EXACT SAME person's face, eyes, eyebrows, nose, lips, jawline, skin tone, and identity 100% pixel-identical to the attached face reference across ALL 7 panels.
-- KEEP the EXACT SAME black poster frame, yellow top name banner, 7-panel layout (FULL BODY, SIDE VIEW, 3/4 VIEW, SMILING, FLAT, LAUGHING, SAD), and white studio background.
+- KEEP the EXACT SAME black poster frame, yellow top name banner, 7-panel layout (FULL BODY, SIDE VIEW, 3/4 VIEW, SMILING, FLAT, LAUGHING, SAD), and background.
 - APPLY ONLY the requested change consistently across panels where that area is visible.
 
 USER EDIT INSTRUCTION:
@@ -4491,7 +5061,7 @@ USER EDIT INSTRUCTION:
                         renderKanvasPippit();
                     }
                     closeImageEditModal();
-                    showToast('Gambar adegan berhasil diedit! Memperbarui Prompt Flow AI...', 'success');
+                    showToast('Gambar adegan berhasil diedit! Memperbarui Prompt Video...', 'success');
                     await window.analyzeStoryboardForFlowAI(idx, true);
                 }
             } catch (err) {
@@ -4545,7 +5115,7 @@ USER EDIT INSTRUCTION:
 
             grid.innerHTML = pippitEpisodes.map(ep => {
                 const clipsArr = ep.clips || [];
-                const totalSec = clipsArr.reduce((acc, c) => acc + (c.duration || 8), 0);
+                const totalSec = clipsArr.reduce((acc, c) => acc + (c.duration || (isSeedanceActive() ? 30 : 8)), 0);
                 const previewImg = clipsArr.find(c => c.videoUrl)?.videoUrl || '';
 
                 return `
@@ -4624,6 +5194,7 @@ USER EDIT INSTRUCTION:
         document.addEventListener('DOMContentLoaded', async () => {
             initEpisodeDropdown();
             renderGenres();
+            syncSeedanceModeUI();
 
             document.getElementById('formatKonten')?.addEventListener('change', () => {
                 updateFormatUI(true);

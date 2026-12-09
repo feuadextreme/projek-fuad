@@ -27,6 +27,17 @@ export async function GET(
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
 
+    // Auto-expire VIP status if the expiry date has passed
+    if (user.vipStatus === 'active' && user.vipExpiryDate) {
+      const now = new Date();
+      if (new Date(user.vipExpiryDate) < now) {
+        await db.update(users)
+          .set({ vipStatus: 'expired' })
+          .where(eq(users.id, id));
+        user.vipStatus = 'expired';
+      }
+    }
+
     return NextResponse.json({ 
       message: "User details fetched",
       data: user 

@@ -19,7 +19,7 @@ import com.getcapacitor.PluginCall;
 class CustomAdMobPlugin extends Plugin {
     @PluginMethod
     public void showBanner(PluginCall call) {
-        String adId = call.getString("adId", "ca-app-pub-3940256099942544/6300978111");
+        String adId = call.getString("adId", "ca-app-pub-2935147329387039/7747965751");
         ((MainActivity) getActivity()).showBannerAd(adId);
         call.resolve();
     }
@@ -73,22 +73,18 @@ public class MainActivity extends BridgeActivity {
                         
                         String finalAdUnitId = adUnitId;
                         if (finalAdUnitId == null || finalAdUnitId.trim().isEmpty()) {
-                            finalAdUnitId = "ca-app-pub-3940256099942544/6300978111";
+                            finalAdUnitId = "ca-app-pub-2935147329387039/7747965751";
                         }
                         mAdView.setAdUnitId(finalAdUnitId);
                         
                         mAdView.setAdListener(new com.google.android.gms.ads.AdListener() {
                             @Override
                             public void onAdFailedToLoad(com.google.android.gms.ads.LoadAdError adError) {
-                                if (bridge != null && bridge.getWebView() != null) {
-                                    bridge.getWebView().evaluateJavascript("alert('AdMob Error: " + adError.getMessage() + "');", null);
-                                }
+                                android.util.Log.w("CustomAdMob", "AdMob Failed: " + adError.getMessage());
                             }
                             @Override
                             public void onAdLoaded() {
-                                if (bridge != null && bridge.getWebView() != null) {
-                                    bridge.getWebView().evaluateJavascript("alert('AdMob Loaded Successfully!');", null);
-                                }
+                                android.util.Log.d("CustomAdMob", "AdMob Loaded Successfully");
                             }
                         });
                         
@@ -113,9 +109,7 @@ public class MainActivity extends BridgeActivity {
                         mAdView.bringToFront();
                     }
                 } catch (Exception e) {
-                    if (bridge != null && bridge.getWebView() != null) {
-                        bridge.getWebView().evaluateJavascript("alert('Native Error: " + e.getMessage() + "');", null);
-                    }
+                    android.util.Log.e("CustomAdMob", "Native Banner Error", e);
                     e.printStackTrace();
                 }
             }

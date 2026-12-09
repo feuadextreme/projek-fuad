@@ -7,3 +7,28 @@ sqlite.db
 dist
 build
 .DS_Store
+
+# Secrets & local-only files
+docker-compose.yml
+kode penting cloudflare.txt
+*.zip
+*.tsbuildinfo
+
+# Scratch / temporary debugging artifacts
+scratch/
+archive_temp_files/
+diff.txt
+match.json
+recovered.json
+pippit_*.txt
+original-ai-studio.html
+player_ui.html
+safe_patch.js
+scratch.html
+scratch_*.js
+script2.js
+server-dramatalk.js
+temp.html
+temp_check.js
+test_jsdom.js
+test_script_*.js

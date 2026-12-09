@@ -4458,7 +4458,7 @@
             if (index >= 0 && url) {
                 // Apply same URL translations as video to avoid CORS/Internet Positif blocks
                 let finalUrl = url.replace('mdtv.b-cdn.net', 'mdtv-volume.b-cdn.net');
-                finalUrl = finalUrl.replace('pub-46606ff1b4714734918b952c5da5304f.r2.dev', 'cdn.microdramatv.cloud');
+                finalUrl = finalUrl.replace('pub-46606ff1b4714734918b952c5da5304f.r2.dev', 'cdn.dramalokal.my.id').replace('cdn.microdramatv.cloud', 'cdn.dramalokal.my.id');
                 // Add cache busting to prevent CORS race condition with the video <track> element's request
                 finalUrl += (finalUrl.includes('?') ? '&' : '?') + 't=' + Date.now();
                 parsedCues = await loadAndParseVTT(finalUrl);
@@ -4534,7 +4534,7 @@
                 // Auto-translate old Standard Tier CDN links to the new Volume Tier CDN link
                 url = url.replace('mdtv.b-cdn.net', 'mdtv-volume.b-cdn.net');
                 // Auto-translate R2 dev link to Custom Domain to bypass Internet Positif
-                url = url.replace('pub-46606ff1b4714734918b952c5da5304f.r2.dev', 'cdn.microdramatv.cloud');
+                url = url.replace('pub-46606ff1b4714734918b952c5da5304f.r2.dev', 'cdn.dramalokal.my.id').replace('cdn.microdramatv.cloud', 'cdn.dramalokal.my.id');
 
                 if (url.toLowerCase().includes('.m3u8')) {
                     if (typeof Hls !== 'undefined' && Hls.isSupported()) {
@@ -5549,7 +5549,7 @@
                         });
                         adMobInitialized = true;
                     }
-                    let adUnitId = 'ca-app-pub-3940256099942544/5224354917';
+                    let adUnitId = 'ca-app-pub-2935147329387039/1768258646';
                     const adDataSettings = await fetchAdSettings();
                     if (adDataSettings) {
                         const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
@@ -5593,7 +5593,7 @@
                         adMobInterstitialInitialized = true;
                     }
 
-                    let adUnitId = 'ca-app-pub-3940256099942544/1033173712'; // Default test interstitial ID
+                    let adUnitId = 'ca-app-pub-2935147329387039/3870082883'; // Default interstitial ID
                     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
                     if (isIOS && state.adSettings && state.adSettings.iosInterstitialUnitId) {
                         adUnitId = state.adSettings.iosInterstitialUnitId.trim();
@@ -7555,22 +7555,22 @@
             try {
                 // 1. PRIORITAS UTAMA: Custom AdMob Plugin (100% Native & Anti-Crash)
                 if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.CustomAdMob) {
-                    window.Capacitor.Plugins.CustomAdMob.showBanner({ adId: bannerId || 'ca-app-pub-3940256099942544/6300978111' });
+                    window.Capacitor.Plugins.CustomAdMob.showBanner({ adId: bannerId || 'ca-app-pub-2935147329387039/7747965751' });
                 }
                 // 2. Prioritaskan Native Interface (Android)
                 else if (window.Android && typeof window.Android.showBannerAd === 'function') {
-                    window.Android.showBannerAd(bannerId || 'ca-app-pub-3940256099942544/6300978111');
+                    window.Android.showBannerAd(bannerId || 'ca-app-pub-2935147329387039/7747965751');
                 }
                 // 3. Prioritaskan Native Interface (AndroidHost)
                 else if (window.AndroidHost && typeof window.AndroidHost.showAdmobBanner === 'function') {
-                    window.AndroidHost.showAdmobBanner(bannerId || 'ca-app-pub-3940256099942544/6300978111');
+                    window.AndroidHost.showAdmobBanner(bannerId || 'ca-app-pub-2935147329387039/7747965751');
                 }
                 // 4. Fallback ke Capacitor AdMob Community Plugin
                 else if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
                     if (!isCapacitorAdMobInitialized) {
                         isCapacitorAdMobInitialized = true;
                         window.Capacitor.Plugins.AdMob.showBanner({
-                            adId: bannerId || 'ca-app-pub-3940256099942544/6300978111',
+                            adId: bannerId || 'ca-app-pub-2935147329387039/7747965751',
                             adSize: 'LARGE_BANNER',
                             position: 'BOTTOM_CENTER'
                         }).catch(err => console.log('Capacitor AdMob Error:', err));

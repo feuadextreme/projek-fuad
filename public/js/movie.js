@@ -837,7 +837,7 @@ async function selectSubtitle(index, url) {
 
     if (index >= 0 && url) {
         let finalUrl = url.replace('mdtv.b-cdn.net', 'mdtv-volume.b-cdn.net');
-        finalUrl = finalUrl.replace('pub-46606ff1b4714734918b952c5da5304f.r2.dev', 'cdn.microdramatv.cloud');
+        finalUrl = finalUrl.replace('pub-46606ff1b4714734918b952c5da5304f.r2.dev', 'cdn.dramalokal.my.id').replace('cdn.microdramatv.cloud', 'cdn.dramalokal.my.id');
         // Add cache busting to prevent CORS race condition with the video <track> element's request
         finalUrl += (finalUrl.includes('?') ? '&' : '?') + 't=' + Date.now();
         parsedCues = await loadAndParseVTT(finalUrl);
@@ -945,7 +945,7 @@ function playEpisode(index) {
     if (url) {
         url = url.replace('mdtv.b-cdn.net', 'mdtv-volume.b-cdn.net');
         // Auto-translate R2 dev link to Custom Domain to bypass Internet Positif
-        url = url.replace('pub-46606ff1b4714734918b952c5da5304f.r2.dev', 'cdn.microdramatv.cloud');
+        url = url.replace('pub-46606ff1b4714734918b952c5da5304f.r2.dev', 'cdn.dramalokal.my.id').replace('cdn.microdramatv.cloud', 'cdn.dramalokal.my.id');
     }
 
     // 1. CLEAR AND INJECT SUBTITLES BEFORE ASSIGNING SRC OR HLS!
@@ -1512,7 +1512,7 @@ async function showAdMobInterstitialAd(callback) {
             adMobInterstitialInitialized = true;
         }
         
-        let adUnitId = 'ca-app-pub-3940256099942544/1033173712'; // Default test interstitial ID
+        let adUnitId = 'ca-app-pub-2935147329387039/3870082883'; // Default interstitial ID
         const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
         if (isIOS && adSettings && adSettings.iosInterstitialUnitId) {
             adUnitId = String(adSettings.iosInterstitialUnitId).trim();

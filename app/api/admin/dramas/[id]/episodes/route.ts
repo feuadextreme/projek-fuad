@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '../../../../../db';
 import { episodes   } from '../../../../../db/schema';
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 
 export async function GET(
   request: NextRequest,
@@ -33,10 +33,16 @@ export async function POST(
         epNumber: body.epNumber || 1,
         isFreeDefault: body.isFreeDefault || false,
         playbackUrl: body.playbackUrl || null,
+        subtitles: body.subtitles || null,
         processingStatus: 'ready'
       };
     
     await db.insert(episodes).values(newEpisode);
+    
+    // Update totalEpisodes count
+    const { dramas } = await import('../../../../../db/schema');
+    await db.update(dramas).set({ totalEpisodes: sql`${dramas.totalEpisodes} + 1` }).where(eq(dramas.id, id));
+    
     return NextResponse.json({ message: "Episode created successfully", data: newEpisode }, { status: 201 });
   } catch (error) {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });

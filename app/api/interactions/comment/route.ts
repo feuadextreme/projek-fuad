@@ -12,18 +12,23 @@ export async function GET(request: Request) {
   }
 
   try {
-    const comments = await db
+    const commentsResult = await db
       .select({
         id: dramaComments.id,
         content: dramaComments.content,
         createdAt: dramaComments.createdAt,
-        userId: users.id,
+        userId: dramaComments.userId,
         userName: users.name,
       })
       .from(dramaComments)
-      .innerJoin(users, eq(dramaComments.userId, users.id))
+      .leftJoin(users, eq(dramaComments.userId, users.id))
       .where(eq(dramaComments.dramaId, dramaId))
       .orderBy(desc(dramaComments.createdAt));
+
+    const comments = commentsResult.map(c => ({
+      ...c,
+      userName: c.userName || (c.userId.startsWith('guest_') ? 'Penonton' : 'User')
+    }));
 
     return NextResponse.json({ success: true, comments });
   } catch (error) {

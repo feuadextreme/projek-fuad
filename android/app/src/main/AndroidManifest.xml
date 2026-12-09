@@ -14,7 +14,7 @@
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-6668929126903313~4188764231"/>
+            android:value="ca-app-pub-2935147329387039~6849194935"/>
 
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
@@ -36,8 +36,8 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="https" android:host="microdramatv.cloud" />
-                <data android:scheme="http" android:host="microdramatv.cloud" />
+                <data android:scheme="https" android:host="dramalokal.my.id" />
+                <data android:scheme="http" android:host="dramalokal.my.id" />
             </intent-filter>
 
             <!-- 3. Custom Deep Link Scheme (mdtv://play) -->

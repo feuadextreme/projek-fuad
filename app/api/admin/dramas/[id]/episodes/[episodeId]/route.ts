@@ -62,6 +62,7 @@ export async function PUT(
       description: body.description,
       playbackUrl: body.playbackUrl || body.videoUrl,
       isFreeDefault: body.isFreeDefault,
+      subtitles: body.subtitles,
     };
     await db.update(episodes).set(updateData).where(eq(episodes.id, episodeId));
     return NextResponse.json({ message: "Episode updated successfully" });
