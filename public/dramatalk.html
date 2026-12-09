@@ -6,7 +6,6 @@
     <title>DramaTalk - DL TV</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
     <style>
         body {
             background-color: #09090B; /* Zinc-950 */
@@ -204,6 +203,7 @@
         let peerConnection = null;
         let localStream = null;
         let partnerId = null;
+        let pendingIceCandidates = [];
         let callTimerInterval = null;
         let callSeconds = 0;
         let isMuted = false;
@@ -264,23 +264,31 @@
 
         const ICE_SERVERS = {
             iceServers: [
-                { urls: 'stun:stun.l.google.com:19302' }
+                { urls: 'stun:stun.l.google.com:19302' },
+                { urls: 'stun:stun1.l.google.com:19302' }
             ]
         };
 
         async function initMedia() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                alert("Perangkat atau browser belum mendukung akses mikrofon (pastikan dibuka lewat aplikasi Drama Lokal TV atau HTTPS).");
+                return false;
+            }
             try {
                 localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
                 return true;
             } catch (err) {
                 console.error("Gagal akses mic:", err);
-                alert("Izinkan akses mikrofon untuk fitur ini!");
+                const msg = (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError'))
+                    ? "Izin mikrofon ditolak. Aktifkan izin Mikrofon di Pengaturan HP -> Aplikasi -> Drama Lokal TV -> Izin, lalu coba lagi."
+                    : "Tidak bisa mengakses mikrofon: " + (err?.message || "Periksa izin mikrofon perangkat.");
+                alert(msg);
                 return false;
             }
         }
 
         let searchCount = parseInt(localStorage.getItem('dramatalk_search_count') || '0');
-        const admobId = localStorage.getItem('dramatalk_admob_id') || 'ca-app-pub-3940256099942544/1033173712'; // Test Interstitial ID
+        const admobId = localStorage.getItem('dramatalk_admob_id') || 'ca-app-pub-2935147329387039/3870082883';
 
         function showAdOverlay(onComplete) {
             document.getElementById('ad-overlay').classList.remove('hidden');
@@ -354,18 +362,110 @@
             }
         }
 
+        class DramaTalkSignaling {
+            constructor() {
+                this.clientId = 'dt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+                this.handlers = {};
+                this.active = true;
+                this.pollTimer = null;
+            }
+
+            on(event, fn) {
+                this.handlers[event] = fn;
+            }
+
+            dispatch(event, data) {
+                if (this.handlers[event]) {
+                    this.handlers[event](data);
+                }
+            }
+
+            async post(payload) {
+                const res = await fetch('/api/dramatalk', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ clientId: this.clientId, ...payload })
+                });
+                return res.json();
+            }
+
+            async emit(event, data = {}) {
+                if (!this.active) return;
+                if (event === 'find_match') {
+                    const res = await this.post({ action: 'find_match' });
+                    this.handleEvents(res?.events);
+                    this.schedulePoll();
+                    return;
+                }
+                await this.post({
+                    action: 'signal',
+                    target: data.target,
+                    eventType: event,
+                    payload: data
+                });
+            }
+
+            handleEvents(events) {
+                if (!Array.isArray(events)) return;
+                for (const ev of events) {
+                    this.dispatch(ev.type, ev);
+                }
+            }
+
+            schedulePoll() {
+                if (!this.active) return;
+                this.pollTimer = setTimeout(async () => {
+                    if (!this.active) return;
+                    try {
+                        const res = await this.post({ action: 'poll' });
+                        if (this.active) this.handleEvents(res?.events);
+                    } catch (e) {
+                        console.error('DramaTalk poll error:', e);
+                    }
+                    this.schedulePoll();
+                }, 700);
+            }
+
+            disconnect() {
+                if (!this.active) return;
+                this.active = false;
+                if (this.pollTimer) {
+                    clearTimeout(this.pollTimer);
+                    this.pollTimer = null;
+                }
+                const payload = JSON.stringify({ action: 'leave', clientId: this.clientId });
+                if (navigator.sendBeacon) {
+                    navigator.sendBeacon('/api/dramatalk', payload);
+                } else {
+                    fetch('/api/dramatalk', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: payload,
+                        keepalive: true
+                    }).catch(() => {});
+                }
+            }
+        }
+
+        async function flushPendingIceCandidates() {
+            if (!peerConnection || !peerConnection.remoteDescription) return;
+            while (pendingIceCandidates.length > 0) {
+                const candidate = pendingIceCandidates.shift();
+                try {
+                    await peerConnection.addIceCandidate(new RTCIceCandidate(candidate));
+                } catch (e) {
+                    console.error('Error flushing ice candidate', e);
+                }
+            }
+        }
+
         async function executeMatching() {
             const hasMic = await initMedia();
             if (!hasMic) return;
 
             showView('view-searching');
 
-            // Connect to our standalone signaling server
-            socket = io('http://localhost:3001');
-
-            socket.on('connect', () => {
-                socket.emit('find_match');
-            });
+            socket = new DramaTalkSignaling();
 
             socket.on('matched', async (data) => {
                 partnerId = data.partnerId;
@@ -375,21 +475,28 @@
             });
 
             socket.on('webrtc_offer', async (data) => {
-                if(!peerConnection) setupWebRTC(false);
+                if (!peerConnection) setupWebRTC(false);
                 await peerConnection.setRemoteDescription(new RTCSessionDescription(data.sdp));
+                await flushPendingIceCandidates();
                 const answer = await peerConnection.createAnswer();
                 await peerConnection.setLocalDescription(answer);
                 socket.emit('webrtc_answer', { target: partnerId, sdp: peerConnection.localDescription });
             });
 
             socket.on('webrtc_answer', async (data) => {
+                if (!peerConnection) return;
                 await peerConnection.setRemoteDescription(new RTCSessionDescription(data.sdp));
+                await flushPendingIceCandidates();
             });
 
             socket.on('webrtc_ice_candidate', async (data) => {
                 try {
-                    await peerConnection.addIceCandidate(new RTCIceCandidate(data.candidate));
-                } catch(e) {
+                    if (peerConnection && peerConnection.remoteDescription) {
+                        await peerConnection.addIceCandidate(new RTCIceCandidate(data.candidate));
+                    } else {
+                        pendingIceCandidates.push(data.candidate);
+                    }
+                } catch (e) {
                     console.error('Error adding ice candidate', e);
                 }
             });
@@ -402,6 +509,14 @@
             socket.on('chat_message', (data) => {
                 appendMessage(data.message, false);
             });
+
+            try {
+                await socket.emit('find_match');
+            } catch (err) {
+                console.error('Gagal menghubungkan DramaTalk:', err);
+                alert("Gagal terhubung ke server DramaTalk. Coba lagi sebentar.");
+                cleanup();
+            }
         }
 
         function setupWebRTC(isInitiator) {
@@ -483,6 +598,7 @@
 
         function cleanup() {
             stopTimer();
+            pendingIceCandidates = [];
             if (peerConnection) {
                 peerConnection.close();
                 peerConnection = null;
@@ -498,6 +614,10 @@
             partnerId = null;
             showView('view-initial');
         }
+
+        window.addEventListener('pagehide', () => {
+            if (socket) socket.disconnect();
+        });
     </script>
 </body>
 </html>
