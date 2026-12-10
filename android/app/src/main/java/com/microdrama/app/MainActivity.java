@@ -91,6 +91,7 @@ public class MainActivity extends BridgeActivity {
             .enablePendingPurchases(
                 PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()
             )
+            .enableAutoServiceReconnection()
             .build();
         billingClient.startConnection(new BillingClientStateListener() {
             @Override
@@ -172,7 +173,7 @@ public class MainActivity extends BridgeActivity {
             .setProductList(Collections.singletonList(product))
             .build();
 
-        billingClient.queryProductDetailsAsync(params, (billingResult, productDetailsList) -> {
+        billingClient.queryProductDetailsAsync(params, (billingResult, queryProductDetailsResult) -> {
             if (billingResult.getResponseCode() != BillingClient.BillingResponseCode.OK) {
                 notifyJsBillingError(
                     String.valueOf(billingResult.getResponseCode()),
@@ -180,6 +181,8 @@ public class MainActivity extends BridgeActivity {
                 );
                 return;
             }
+            List<ProductDetails> productDetailsList = queryProductDetailsResult != null
+                ? queryProductDetailsResult.getProductDetailsList() : null;
             if (productDetailsList == null || productDetailsList.isEmpty()) {
                 notifyJsBillingError(
                     "NOT_FOUND",

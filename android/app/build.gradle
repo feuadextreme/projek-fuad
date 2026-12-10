@@ -10,8 +10,8 @@ android {
         applicationId "com.microdrama.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 5
-        versionName "1.4"
+        versionCode 6
+        versionName "1.5"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -44,7 +44,7 @@ dependencies {
     implementation project(':capacitor-cordova-android-plugins')
     implementation 'com.google.android.gms:play-services-ads:23.3.0'
     implementation 'com.google.ads.mediation:unity:4.12.5.0'
-    implementation 'com.android.billingclient:billing:7.1.1'
+    implementation 'com.android.billingclient:billing:8.0.0'
 }
 
 apply from: 'capacitor.build.gradle'
