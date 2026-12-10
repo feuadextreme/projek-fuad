@@ -15,6 +15,20 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.PluginCall;
 
+import com.android.billingclient.api.BillingClient;
+import com.android.billingclient.api.BillingClientStateListener;
+import com.android.billingclient.api.BillingFlowParams;
+import com.android.billingclient.api.BillingResult;
+import com.android.billingclient.api.ConsumeParams;
+import com.android.billingclient.api.PendingPurchasesParams;
+import com.android.billingclient.api.ProductDetails;
+import com.android.billingclient.api.Purchase;
+import com.android.billingclient.api.QueryProductDetailsParams;
+import com.android.billingclient.api.QueryPurchasesParams;
+import java.util.Collections;
+import java.util.List;
+import org.json.JSONObject;
+
 @CapacitorPlugin(name = "CustomAdMob")
 class CustomAdMobPlugin extends Plugin {
     @PluginMethod
@@ -34,12 +48,14 @@ class CustomAdMobPlugin extends Plugin {
 public class MainActivity extends BridgeActivity {
 
     private AdView mAdView;
+    private BillingClient billingClient;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(CustomAdMobPlugin.class);
         super.onCreate(savedInstanceState);
         MobileAds.initialize(this, initializationStatus -> {});
+        initPlayBilling();
         
         // mendaftarkan Javascript Interface 'Android' ke WebView Capacitor
         if (bridge != null && bridge.getWebView() != null) {
@@ -55,6 +71,198 @@ public class MainActivity extends BridgeActivity {
             bridge.getWebView().addJavascriptInterface(this, "Android");
             bridge.getWebView().addJavascriptInterface(this, "AndroidHost");
         }
+        checkPendingPlayPurchases();
+    }
+
+    @Override
+    public void onDestroy() {
+        if (billingClient != null) {
+            billingClient.endConnection();
+        }
+        super.onDestroy();
+    }
+
+    // ---- GOOGLE PLAY BILLING v7 (VIP IN-APP PURCHASES) ----
+    private void initPlayBilling() {
+        if (billingClient != null) return;
+        billingClient = BillingClient.newBuilder(this)
+            .setListener(this::handlePurchasesUpdated)
+            .enablePendingPurchases(
+                PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()
+            )
+            .build();
+        billingClient.startConnection(new BillingClientStateListener() {
+            @Override
+            public void onBillingSetupFinished(BillingResult billingResult) {
+                if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK) {
+                    checkPendingPlayPurchases();
+                }
+            }
+
+            @Override
+            public void onBillingServiceDisconnected() {
+                // Reconnects lazily when buyPlayProduct is called
+            }
+        });
+    }
+
+    private void checkPendingPlayPurchases() {
+        if (billingClient == null || !billingClient.isReady()) return;
+        QueryPurchasesParams params = QueryPurchasesParams.newBuilder()
+            .setProductType(BillingClient.ProductType.INAPP)
+            .build();
+        billingClient.queryPurchasesAsync(params, (billingResult, purchases) -> {
+            if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK && purchases != null) {
+                for (Purchase purchase : purchases) {
+                    if (purchase.getPurchaseState() == Purchase.PurchaseState.PURCHASED) {
+                        consumeAndNotifyPurchase(purchase);
+                    }
+                }
+            }
+        });
+    }
+
+    @JavascriptInterface
+    public boolean isPlayBillingAvailable() {
+        return true;
+    }
+
+    @JavascriptInterface
+    public void buyPlayProduct(final String productId) {
+        if (productId == null || productId.trim().isEmpty()) {
+            notifyJsBillingError("INVALID_ID", "ID produk VIP tidak valid.");
+            return;
+        }
+        runOnUiThread(() -> {
+            if (billingClient == null) {
+                initPlayBilling();
+            }
+            if (billingClient.isReady()) {
+                launchProductPurchase(productId.trim());
+            } else {
+                billingClient.startConnection(new BillingClientStateListener() {
+                    @Override
+                    public void onBillingSetupFinished(BillingResult billingResult) {
+                        if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK) {
+                            launchProductPurchase(productId.trim());
+                        } else {
+                            notifyJsBillingError(
+                                String.valueOf(billingResult.getResponseCode()),
+                                "Google Play Billing belum siap: " + billingResult.getDebugMessage()
+                            );
+                        }
+                    }
+
+                    @Override
+                    public void onBillingServiceDisconnected() {
+                        notifyJsBillingError("DISCONNECTED", "Koneksi ke Google Play terputus. Coba lagi.");
+                    }
+                });
+            }
+        });
+    }
+
+    private void launchProductPurchase(final String productId) {
+        QueryProductDetailsParams.Product product = QueryProductDetailsParams.Product.newBuilder()
+            .setProductId(productId)
+            .setProductType(BillingClient.ProductType.INAPP)
+            .build();
+        QueryProductDetailsParams params = QueryProductDetailsParams.newBuilder()
+            .setProductList(Collections.singletonList(product))
+            .build();
+
+        billingClient.queryProductDetailsAsync(params, (billingResult, productDetailsList) -> {
+            if (billingResult.getResponseCode() != BillingClient.BillingResponseCode.OK) {
+                notifyJsBillingError(
+                    String.valueOf(billingResult.getResponseCode()),
+                    "Gagal memuat produk Google Play: " + billingResult.getDebugMessage()
+                );
+                return;
+            }
+            if (productDetailsList == null || productDetailsList.isEmpty()) {
+                notifyJsBillingError(
+                    "NOT_FOUND",
+                    "Produk VIP (" + productId + ") belum aktif di Google Play Store."
+                );
+                return;
+            }
+            ProductDetails details = productDetailsList.get(0);
+            BillingFlowParams.ProductDetailsParams productDetailsParams =
+                BillingFlowParams.ProductDetailsParams.newBuilder()
+                    .setProductDetails(details)
+                    .build();
+            BillingFlowParams flowParams = BillingFlowParams.newBuilder()
+                .setProductDetailsParamsList(Collections.singletonList(productDetailsParams))
+                .build();
+            runOnUiThread(() -> {
+                BillingResult launchResult = billingClient.launchBillingFlow(MainActivity.this, flowParams);
+                if (launchResult.getResponseCode() != BillingClient.BillingResponseCode.OK) {
+                    notifyJsBillingError(
+                        String.valueOf(launchResult.getResponseCode()),
+                        "Gagal membuka pembayaran Google Play: " + launchResult.getDebugMessage()
+                    );
+                }
+            });
+        });
+    }
+
+    private void handlePurchasesUpdated(BillingResult billingResult, List<Purchase> purchases) {
+        int code = billingResult.getResponseCode();
+        if (code == BillingClient.BillingResponseCode.OK && purchases != null) {
+            for (Purchase purchase : purchases) {
+                if (purchase.getPurchaseState() == Purchase.PurchaseState.PURCHASED) {
+                    consumeAndNotifyPurchase(purchase);
+                } else if (purchase.getPurchaseState() == Purchase.PurchaseState.PENDING) {
+                    notifyJsBillingError("PENDING", "Pembayaran sedang menunggu konfirmasi Google Play.");
+                }
+            }
+        } else if (code == BillingClient.BillingResponseCode.USER_CANCELED) {
+            notifyJsBillingError("CANCELLED", "Pembayaran dibatalkan.");
+        } else {
+            notifyJsBillingError(String.valueOf(code), "Pembayaran gagal: " + billingResult.getDebugMessage());
+        }
+    }
+
+    private void consumeAndNotifyPurchase(final Purchase purchase) {
+        ConsumeParams consumeParams = ConsumeParams.newBuilder()
+            .setPurchaseToken(purchase.getPurchaseToken())
+            .build();
+        billingClient.consumeAsync(consumeParams, (billingResult, purchaseToken) -> {
+            if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK) {
+                String prodId = (purchase.getProducts() != null && !purchase.getProducts().isEmpty())
+                    ? purchase.getProducts().get(0) : "";
+                String orderId = purchase.getOrderId() != null ? purchase.getOrderId() : "";
+                notifyJsBillingSuccess(prodId, purchaseToken, orderId);
+            } else {
+                notifyJsBillingError(
+                    String.valueOf(billingResult.getResponseCode()),
+                    "Gagal memverifikasi transaksi Google Play."
+                );
+            }
+        });
+    }
+
+    private void notifyJsBillingSuccess(String productId, String purchaseToken, String orderId) {
+        final String js = "if (typeof window.__onPlayBillingSuccess === 'function') { window.__onPlayBillingSuccess("
+            + JSONObject.quote(productId) + ", "
+            + JSONObject.quote(purchaseToken) + ", "
+            + JSONObject.quote(orderId) + "); }";
+        runOnUiThread(() -> {
+            if (bridge != null && bridge.getWebView() != null) {
+                bridge.getWebView().evaluateJavascript(js, null);
+            }
+        });
+    }
+
+    private void notifyJsBillingError(String code, String message) {
+        final String js = "if (typeof window.__onPlayBillingError === 'function') { window.__onPlayBillingError("
+            + JSONObject.quote(code) + ", "
+            + JSONObject.quote(message) + "); }";
+        runOnUiThread(() -> {
+            if (bridge != null && bridge.getWebView() != null) {
+                bridge.getWebView().evaluateJavascript(js, null);
+            }
+        });
     }
 
     // ---- FUNGSI PEMANGGIL BANNER ADMOB DARI JAVASCRIPT ----

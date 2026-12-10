@@ -1035,7 +1035,7 @@
                         <!-- User Profile Card -->
                         <div class="bg-zinc-900 border border-zinc-800/60 rounded-2xl p-5 relative">
                             <!-- VIP Tag badge -->
-                            <div id="profile-vip-badge" style="display: none !important;"
+                            <div id="profile-vip-badge"
                                 class="absolute top-4 right-4 hidden px-2.5 py-0.5 rounded-full bg-gradient-to-r from-yellow-500 to-amber-600 text-[9px] font-extrabold text-zinc-950 flex items-center gap-1">
                                 <i data-lucide="crown" class="w-2.5 h-2.5 fill-zinc-950"></i> VIP AKTIF
                             </div>
@@ -1056,7 +1056,7 @@
                             </div>
 
                             <!-- VIP Action Button -->
-                            <div id="vip-promo-banner" style="display: none !important;"
+                            <div id="vip-promo-banner"
                                 class="w-full mt-5 bg-gradient-to-r from-pink-600 to-fuchsia-600 p-4 rounded-xl flex items-center justify-between cursor-pointer glow-magenta transition-transform active:scale-[0.98]"
                                 onclick="openVipModal()">
                                 <div>
@@ -1207,17 +1207,16 @@
 
                         <div class="px-5 space-y-8">
 
-                            <!-- VIP UNAVAILABLE ANNOUNCEMENT -->
+                            <!-- VIP INFO BANNER -->
                             <div
-                                class="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4 flex items-start gap-3">
-                                <i data-lucide="info" class="w-5 h-5 text-yellow-500 mt-0.5 shrink-0"></i>
+                                class="bg-pink-500/10 border border-pink-500/30 rounded-xl p-4 flex items-start gap-3">
+                                <i data-lucide="crown" class="w-5 h-5 text-yellow-400 mt-0.5 shrink-0"></i>
                                 <div>
-                                    <h4 class="text-xs font-bold text-yellow-500 mb-1">Informasi Akses VIP</h4>
+                                    <h4 class="text-xs font-bold text-yellow-400 mb-1">Keuntungan Member VIP</h4>
                                     <p class="text-[11px] text-zinc-300 leading-relaxed">
-                                        Mohon maaf, saat ini fitur aktivasi paket VIP sedang tidak tersedia dalam masa
-                                        pembaruan sistem. Namun jangan khawatir, seluruh fitur aplikasi dan semua
-                                        episode drama atau film tetap bisa Anda tonton secara <strong
-                                            class="text-white">GRATIS</strong> (dengan dukungan iklan).
+                                        Nikmati seluruh episode drama <strong class="text-white">tanpa iklan</strong>
+                                        dan akses instan. Pembayaran aman & otomatis lewat <strong class="text-white">Google Play</strong>
+                                        (GoPay, DANA, OVO, ShopeePay, Pulsa).
                                     </p>
                                 </div>
                             </div>
@@ -1233,18 +1232,18 @@
                             </div>
 
                             <!-- 2. Select Payment Channel -->
-                            <div class="space-y-4">
-                                <h4 class="text-[11px] font-black uppercase tracking-widest text-zinc-400">LANGKAH 2:
-                                    METODE PEMBAYARAN LOKAL</h4>
+                            <div id="payment-channel-section" class="space-y-4">
+                                <h4 id="payment-channel-title" class="text-[11px] font-black uppercase tracking-widest text-zinc-400">LANGKAH 2:
+                                    METODE PEMBAYARAN</h4>
 
                                 <div id="payment-methods-grid" class="space-y-3">
                                     <!-- Dynamic Payment Methods will be rendered here -->
                                 </div>
                             </div>
 
-                            <button id="btn-buy" disabled
-                                class="w-full mt-6 px-1 py-4 rounded-xl bg-zinc-800 font-bold text-zinc-500 cursor-not-allowed flex items-center justify-center gap-2">
-                                <i data-lucide="shield-check" class="w-5 h-5"></i> BAYAR SEKARANG (TIDAK TERSEDIA)
+                            <button id="btn-buy" onclick="processSelectedPayment()"
+                                class="w-full mt-6 px-1 py-4 rounded-xl bg-gradient-to-r from-pink-600 to-fuchsia-600 hover:opacity-95 font-black text-white shadow-lg shadow-pink-500/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i> AKTIFKAN VIP SEKARANG
                             </button>
                         </div>
                     </div>
@@ -1472,7 +1471,7 @@
                                 class="text-amber-400 font-extrabold tracking-tight">50Rb</span>
                         </div>
                     </button>
-                    <button id="player-vip-btn" onclick="handlePlayerVipClick()" style="display: none !important;"
+                    <button id="player-vip-btn" onclick="handlePlayerVipClick()"
                         class="w-9 h-9 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center border border-zinc-800/60 pointer-events-auto transition-all">
                         <i id="player-vip-icon" data-lucide="crown" class="w-5 h-5 text-zinc-300"></i>
                     </button>
@@ -1784,7 +1783,7 @@
                 </button>
 
                 <!-- Core Opsi 2: Activate VIP (Premium Bypass) -->
-                <button onclick="goToVipCheckout()" style="display: none !important;"
+                <button onclick="goToVipCheckout()"
                     class="w-full mt-3 py-3.5 rounded-xl bg-gradient-to-r from-pink-600 to-fuchsia-600 text-white flex items-center justify-between px-1 text-left active:scale-[0.98] transition-all glow-magenta">
                     <div class="flex items-center gap-3">
                         <div
@@ -4215,8 +4214,8 @@
                     btnClass = "w-[52px] h-[52px] shrink-0 rounded-lg bg-pink-600 hover:bg-pink-500 transition-colors font-bold text-white flex flex-col items-center justify-center relative";
                 }
 
-                const badge = isCurrent 
-                    ? '<div class="absolute top-1.5 right-1.5 flex gap-[1.5px] items-end h-[8px]"><div class="w-[2px] h-full bg-white rounded-full animate-[bounce_1s_infinite]"></div><div class="w-[2px] h-[60%] bg-white rounded-full animate-[bounce_1.2s_infinite]"></div><div class="w-[2px] h-[80%] bg-white rounded-full animate-[bounce_0.8s_infinite]"></div></div>' 
+                const badge = isCurrent
+                    ? '<div class="absolute top-1.5 right-1.5 flex gap-[1.5px] items-end h-[8px]"><div class="w-[2px] h-full bg-white rounded-full animate-[bounce_1s_infinite]"></div><div class="w-[2px] h-[60%] bg-white rounded-full animate-[bounce_1.2s_infinite]"></div><div class="w-[2px] h-[80%] bg-white rounded-full animate-[bounce_0.8s_infinite]"></div></div>'
                     : (isNew ? '<span class="absolute -top-1.5 -right-1 px-1 py-0.2 bg-emerald-400 text-[8px] font-black text-black rounded-full shadow-md animate-pulse">BARU</span>' : '');
 
                 return `
@@ -5400,7 +5399,7 @@
                     const isLocked = isEpisodeLocked(drama.id, ep.ep);
                     const isCurrent = (ep.ep === state.currentPlayerEpisode);
                     const isCompleted = isDramaCompleted(drama);
-                const isNew = !isCompleted && batch && (ep.ep >= batch.start && ep.ep <= batch.end);
+                    const isNew = !isCompleted && batch && (ep.ep >= batch.start && ep.ep <= batch.end);
 
                     let btnClass = "";
                     let badgeHtml = "";
@@ -5958,6 +5957,8 @@
 
         function openVipModal() {
             switchTab('wallet');
+            renderVIPsUI();
+            renderAccountsUI();
             document.getElementById('paywall-overlay').classList.add('hidden');
             isPlaying = false;
             initVideoPlayer();
@@ -6702,9 +6703,42 @@
             renderVIPsUI();
         }
 
+        function isNativePlayBilling() {
+            return Boolean(window.Android && typeof window.Android.buyPlayProduct === 'function');
+        }
+
+        function resolvePlayProductId(vip) {
+            if (!vip) return 'vip_30_hari';
+            if (typeof vip.id === 'string' && vip.id.startsWith('vip_')) return vip.id;
+            const days = Number(vip.durationDays || 30);
+            if (days <= 7) return 'vip_7_hari';
+            if (days <= 31) return 'vip_30_hari';
+            if (days <= 95) return 'vip_90_hari';
+            return 'vip_365_hari';
+        }
+
         function renderAccountsUI() {
             const grid = document.getElementById('payment-methods-grid');
             if (!grid) return;
+
+            if (isNativePlayBilling()) {
+                grid.innerHTML = `
+                    <div class="p-3.5 rounded-xl border-2 border-pink-500 bg-pink-500/10 flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-7 bg-emerald-600 rounded border border-emerald-400/40 flex items-center justify-center font-black text-[9px] text-white">PLAY</div>
+                            <div>
+                                <p class="text-xs font-bold text-white">Google Play Billing (Resmi)</p>
+                                <p class="text-[10px] text-zinc-400">GoPay, DANA, OVO, ShopeePay, Pulsa, Kartu</p>
+                            </div>
+                        </div>
+                        <div class="w-4 h-4 rounded-full border border-pink-500 flex items-center justify-center">
+                            <div class="w-2 h-2 rounded-full bg-pink-500"></div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
             grid.innerHTML = state.accounts.map(acc => {
                 const isSelected = state.selectedPaymentMethod === acc.id;
                 const activeCardCls = isSelected ? "p-3.5 rounded-xl border-2 border-pink-500 bg-pink-500/5 flex justify-between items-center cursor-pointer transition-all" : "p-3.5 rounded-xl border border-zinc-800 bg-zinc-900/40 flex justify-between items-center cursor-pointer transition-all";
@@ -6762,7 +6796,58 @@
             }
         }
 
-        // --- GATEWAY SIMULATOR INTEGRATION ---
+        let pendingPlayBillingPackage = null;
+
+        window.__onPlayBillingSuccess = async function (productId, purchaseToken, orderId) {
+            const btn = document.getElementById('btn-buy');
+            try {
+                const userId = localStorage.getItem('userId');
+                const pkgId = pendingPlayBillingPackage?.id || productId;
+                const res = await apiFetch('/api/payment/google-play', 'POST', {
+                    userId,
+                    productId,
+                    packageId: pkgId,
+                    purchaseToken,
+                    orderId
+                });
+                const data = await res.json();
+                if (data.success) {
+                    state.user.isVip = true;
+                    updateUIVIPState();
+                    const badge = document.getElementById('profile-vip-badge');
+                    if (badge) badge.classList.remove('hidden');
+                    showToast("Pembayaran Google Play berhasil! Akun VIP aktif 👑");
+                    switchTab('profile');
+                } else {
+                    showToast(data.message || "Gagal mengaktifkan VIP di server.");
+                }
+            } catch (err) {
+                console.error("Verify Play Billing error:", err);
+                showToast("Pembayaran diterima, gagal menghubungi server. Coba refresh aplikasi.");
+            } finally {
+                pendingPlayBillingPackage = null;
+                if (btn) {
+                    btn.innerHTML = '<i data-lucide="shield-check" class="w-5 h-5"></i> AKTIFKAN VIP SEKARANG';
+                    btn.disabled = false;
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                }
+            }
+        };
+
+        window.__onPlayBillingError = function (code, message) {
+            pendingPlayBillingPackage = null;
+            const btn = document.getElementById('btn-buy');
+            if (btn) {
+                btn.innerHTML = '<i data-lucide="shield-check" class="w-5 h-5"></i> AKTIFKAN VIP SEKARANG';
+                btn.disabled = false;
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }
+            if (code !== 'CANCELLED') {
+                showToast(message || "Pembayaran Google Play gagal.");
+            }
+        };
+
+        // --- VIP CHECKOUT INTEGRATION (GOOGLE PLAY BILLING / PAYWUZ WEB) ---
         async function processSelectedPayment() {
             if (!state.user.loggedIn) {
                 openAuthModal();
@@ -6770,11 +6855,29 @@
                 return;
             }
 
-            const acc = state.accounts.find(a => a.id === state.selectedPaymentMethod);
-            const vip = state.vips.find(v => v.id === state.selectedPackage);
+            const vip = state.vips.find(v => v.id === state.selectedPackage) || state.vips[0];
+            if (!vip) {
+                showToast("Silakan pilih Paket VIP terlebih dahulu!");
+                return;
+            }
 
-            if (!acc || !vip) {
-                showToast("Silakan pilih Paket VIP dan Metode Pembayaran terlebih dahulu!");
+            const btn = document.getElementById('btn-buy');
+
+            // Native Android App: Wajib gunakan Google Play Billing resmi
+            if (isNativePlayBilling()) {
+                const productId = resolvePlayProductId(vip);
+                pendingPlayBillingPackage = vip;
+                if (btn) {
+                    btn.innerText = 'Membuka Google Play...';
+                    btn.disabled = true;
+                }
+                window.Android.buyPlayProduct(productId);
+                return;
+            }
+
+            const acc = state.accounts.find(a => a.id === state.selectedPaymentMethod);
+            if (!acc) {
+                showToast("Silakan pilih Metode Pembayaran terlebih dahulu (atau beli lewat aplikasi Android Google Play)!");
                 return;
             }
 
@@ -8085,26 +8188,30 @@
                         <div class="flex flex-col items-center gap-1.5 cursor-pointer hover:opacity-80"
                             onclick="shareReferralLink('facebook')">
                             <div class="w-12 h-12 rounded-full bg-[#1877F2] flex items-center justify-center shadow-lg">
-                                <i data-lucide="facebook" class="w-5 h-5 text-white"></i></div>
+                                <i data-lucide="facebook" class="w-5 h-5 text-white"></i>
+                            </div>
                             <span class="text-[10px] text-zinc-400">Facebook</span>
                         </div>
                         <div class="flex flex-col items-center gap-1.5 cursor-pointer hover:opacity-80"
                             onclick="shareReferralLink('instagram')">
                             <div
                                 class="w-12 h-12 rounded-full bg-gradient-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] flex items-center justify-center shadow-lg">
-                                <i data-lucide="instagram" class="w-5 h-5 text-white"></i></div>
+                                <i data-lucide="instagram" class="w-5 h-5 text-white"></i>
+                            </div>
                             <span class="text-[10px] text-zinc-400">Instagram</span>
                         </div>
                         <div class="flex flex-col items-center gap-1.5 cursor-pointer hover:opacity-80"
                             onclick="shareReferralLink('copy')">
                             <div class="w-12 h-12 rounded-full bg-pink-500 flex items-center justify-center shadow-lg">
-                                <i data-lucide="link" class="w-5 h-5 text-white"></i></div>
+                                <i data-lucide="link" class="w-5 h-5 text-white"></i>
+                            </div>
                             <span class="text-[10px] text-zinc-400">Salin tautan</span>
                         </div>
                         <div class="flex flex-col items-center gap-1.5 cursor-pointer hover:opacity-80"
                             onclick="shareReferralLink('other')">
                             <div class="w-12 h-12 rounded-full bg-zinc-700 flex items-center justify-center shadow-lg">
-                                <i data-lucide="more-horizontal" class="w-5 h-5 text-white"></i></div>
+                                <i data-lucide="more-horizontal" class="w-5 h-5 text-white"></i>
+                            </div>
                             <span class="text-[10px] text-zinc-400">Lainnya</span>
                         </div>
                     </div>
