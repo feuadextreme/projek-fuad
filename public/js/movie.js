@@ -1089,8 +1089,9 @@ function playEpisode(index) {
     // Reset ad timer to current restored time to prevent instant ad popup on resume
     lastAdTime = parseFloat(localStorage.getItem('mdtv_last_movie_time')) || 0;
     
-    const hasAnyVast = adSettings.movieVastUrl || adSettings.movieVastUrl2 || adSettings.movieVastUrl3;
-    const isApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
+    const isVipUser = localStorage.getItem('mdtv_is_vip') === 'true';
+    const hasAnyVast = !isVipUser && (adSettings.movieVastUrl || adSettings.movieVastUrl2 || adSettings.movieVastUrl3);
+    const isApp = !isVipUser && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
     
     if (isApp) {
         isPlaying = true;
@@ -1452,6 +1453,7 @@ let isAdPlaying = false;
 let adSkipTimer = null;
 
 function checkMidRollAd(currentTime) {
+    if (localStorage.getItem('mdtv_is_vip') === 'true') return;
     const hasAnyVast = adSettings.movieVastUrl || adSettings.movieVastUrl2 || adSettings.movieVastUrl3;
     const isApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob;
     if (!hasAnyVast && !isApp) return; // No ad configured and not in app

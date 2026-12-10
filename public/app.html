@@ -2338,6 +2338,7 @@
                         updateUIVIPState();
                     }
 
+                    localStorage.setItem('mdtv_is_vip', state.user.isVip ? 'true' : 'false');
                     localStorage.setItem('mdtv_user', JSON.stringify(state.user));
 
                     // Update UI Profil if logged in
@@ -4121,25 +4122,30 @@
                 }
             }
 
-            // Injeksi Iklan Banner Detail via iframe srcdoc untuk keamanan document.write
+            // Injeksi Iklan Banner Detail via iframe srcdoc untuk keamanan document.write (skip jika VIP)
             if (state.adSettings) {
                 const banner1Container = document.getElementById('detail-banner-1-container');
                 const banner2Container = document.getElementById('detail-banner-2-container');
 
-                const getIframeStr = (slot) => {
-                    return `<iframe class="w-full border-0 pointer-events-auto h-[60px]" scrolling="no" src="/ad.html?slot=${slot}"></iframe>`;
-                };
+                if (state.user && state.user.isVip) {
+                    if (banner1Container) banner1Container.innerHTML = '';
+                    if (banner2Container) banner2Container.innerHTML = '';
+                } else {
+                    const getIframeStr = (slot) => {
+                        return `<iframe class="w-full border-0 pointer-events-auto h-[60px]" scrolling="no" src="/ad.html?slot=${slot}"></iframe>`;
+                    };
 
-                if (banner1Container && state.adSettings.detailBannerAd1) {
-                    banner1Container.innerHTML = getIframeStr('detailBannerAd1');
-                } else if (banner1Container) {
-                    banner1Container.innerHTML = '';
-                }
+                    if (banner1Container && state.adSettings.detailBannerAd1) {
+                        banner1Container.innerHTML = getIframeStr('detailBannerAd1');
+                    } else if (banner1Container) {
+                        banner1Container.innerHTML = '';
+                    }
 
-                if (banner2Container && state.adSettings.detailBannerAd2) {
-                    banner2Container.innerHTML = getIframeStr('detailBannerAd2');
-                } else if (banner2Container) {
-                    banner2Container.innerHTML = '';
+                    if (banner2Container && state.adSettings.detailBannerAd2) {
+                        banner2Container.innerHTML = getIframeStr('detailBannerAd2');
+                    } else if (banner2Container) {
+                        banner2Container.innerHTML = '';
+                    }
                 }
             }
 
@@ -5292,6 +5298,7 @@
             state.user.email = "ID: Guest_982312";
             state.user.avatar = "";
             state.user.isVip = false;
+            localStorage.setItem('mdtv_is_vip', 'false');
 
             document.getElementById('profile-name').innerText = state.user.name;
             document.getElementById('profile-email').innerText = state.user.email;
@@ -6813,6 +6820,8 @@
                 const data = await res.json();
                 if (data.success) {
                     state.user.isVip = true;
+                    localStorage.setItem('mdtv_is_vip', 'true');
+                    if (typeof hideAdmobBanner === 'function') hideAdmobBanner();
                     updateUIVIPState();
                     const badge = document.getElementById('profile-vip-badge');
                     if (badge) badge.classList.remove('hidden');
@@ -7648,6 +7657,10 @@
         let isCapacitorAdMobInitialized = false;
 
         function showAdmobBanner() {
+            if (state.user && state.user.isVip) {
+                if (typeof hideAdmobBanner === 'function') hideAdmobBanner();
+                return;
+            }
             const adWrapper = document.getElementById('admob-banner-wrapper');
             const adContainer = document.getElementById('admob-banner-container');
             const isAdEnabled = state.adSettings && (state.adSettings.admobEnabled === true || state.adSettings.admobEnabled === 'true');

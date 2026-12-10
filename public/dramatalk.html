@@ -353,7 +353,8 @@
             searchCount++;
             localStorage.setItem('dramatalk_search_count', searchCount);
 
-            if (searchCount % 5 === 0) {
+            const isVip = localStorage.getItem('mdtv_is_vip') === 'true';
+            if (!isVip && searchCount % 5 === 0) {
                 showNativeAdMobInterstitial(() => {
                     executeMatching();
                 });
