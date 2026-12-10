@@ -1208,14 +1208,14 @@
                         <div class="px-5 space-y-8">
 
                             <!-- VIP INFO BANNER -->
-                            <div
-                                class="bg-pink-500/10 border border-pink-500/30 rounded-xl p-4 flex items-start gap-3">
+                            <div class="bg-pink-500/10 border border-pink-500/30 rounded-xl p-4 flex items-start gap-3">
                                 <i data-lucide="crown" class="w-5 h-5 text-yellow-400 mt-0.5 shrink-0"></i>
                                 <div>
                                     <h4 class="text-xs font-bold text-yellow-400 mb-1">Keuntungan Member VIP</h4>
                                     <p class="text-[11px] text-zinc-300 leading-relaxed">
                                         Nikmati seluruh episode drama <strong class="text-white">tanpa iklan</strong>
-                                        dan akses instan. Pembayaran aman & otomatis lewat <strong class="text-white">Google Play</strong>
+                                        dan akses instan. Pembayaran aman & otomatis lewat <strong
+                                            class="text-white">Google Play</strong>
                                         (GoPay, DANA, OVO, ShopeePay, Pulsa).
                                     </p>
                                 </div>
@@ -1233,7 +1233,8 @@
 
                             <!-- 2. Select Payment Channel -->
                             <div id="payment-channel-section" class="space-y-4">
-                                <h4 id="payment-channel-title" class="text-[11px] font-black uppercase tracking-widest text-zinc-400">LANGKAH 2:
+                                <h4 id="payment-channel-title"
+                                    class="text-[11px] font-black uppercase tracking-widest text-zinc-400">LANGKAH 2:
                                     METODE PEMBAYARAN</h4>
 
                                 <div id="payment-methods-grid" class="space-y-3">
@@ -3403,6 +3404,17 @@
 
         // --- TAB NAVIGATION ENGINE ---
         async function switchTab(tabId, isBack = false) {
+            // Pastikan banner AdMob & timer player selalu dimatikan saat berpindah tab utama
+            if (typeof adShowTimeout !== 'undefined' && adShowTimeout) {
+                clearTimeout(adShowTimeout);
+                adShowTimeout = null;
+            }
+            if (typeof playerHideTimeout !== 'undefined' && playerHideTimeout) {
+                clearTimeout(playerHideTimeout);
+                playerHideTimeout = null;
+            }
+            if (typeof hideAdmobBanner === 'function') hideAdmobBanner();
+
             const hht = document.getElementById('home-header-top');
             const hhb = document.getElementById('home-header-bottom');
             if (hht) hht.style.display = (tabId === 'home') ? 'flex' : 'none';
@@ -5963,6 +5975,7 @@
         }
 
         function openVipModal() {
+            if (typeof closeVideoPlayer === 'function') closeVideoPlayer();
             switchTab('wallet');
             renderVIPsUI();
             renderAccountsUI();
@@ -7656,8 +7669,20 @@
         let adShowTimeout = null;
         let isCapacitorAdMobInitialized = false;
 
+        function isPlayerActiveForBanner() {
+            if (state.user && state.user.isVip) return false;
+            if (state.playMode === 'foryou') return false;
+            const playerScreen = document.getElementById('video-player-screen');
+            if (!playerScreen || playerScreen.classList.contains('hidden')) return false;
+            const paywall = document.getElementById('paywall-overlay');
+            if (paywall && !paywall.classList.contains('hidden')) return false;
+            const header = document.getElementById('player-ui-header');
+            if (!header || !header.classList.contains('hide-player-ui')) return false;
+            return Boolean(isPlaying);
+        }
+
         function showAdmobBanner() {
-            if (state.user && state.user.isVip) {
+            if (!isPlayerActiveForBanner()) {
                 if (typeof hideAdmobBanner === 'function') hideAdmobBanner();
                 return;
             }
@@ -7760,10 +7785,13 @@
             if (typeof playerHideTimeout !== 'undefined' && playerHideTimeout) clearTimeout(playerHideTimeout);
             if (adShowTimeout) clearTimeout(adShowTimeout);
 
-            if (state.playMode === 'foryou') return;
+            const playerScreen = document.getElementById('video-player-screen');
+            if (state.playMode === 'foryou' || !playerScreen || playerScreen.classList.contains('hidden')) return;
 
             // Timer 3 detik: Sembunyikan SELURUH UI
             playerHideTimeout = setTimeout(() => {
+                const activePlayer = document.getElementById('video-player-screen');
+                if (!activePlayer || activePlayer.classList.contains('hidden')) return;
                 const paywall = document.getElementById('paywall-overlay');
                 if (paywall && !paywall.classList.contains('hidden')) return;
 
@@ -7773,10 +7801,12 @@
                     if (el) el.classList.add('hide-player-ui');
                 });
 
-                // Timer 7 detik: Munculkan Banner AdMob setelah UI tersembunyi
+                // Timer 7 detik: Munculkan Banner AdMob setelah UI tersembunyi (hanya jika player masih aktif)
                 if (adShowTimeout) clearTimeout(adShowTimeout);
                 adShowTimeout = setTimeout(() => {
-                    showAdmobBanner();
+                    if (isPlayerActiveForBanner()) {
+                        showAdmobBanner();
+                    }
                 }, 7000);
 
             }, 3000);
@@ -7811,7 +7841,9 @@
 
                 if (typeof adShowTimeout !== 'undefined' && adShowTimeout) clearTimeout(adShowTimeout);
                 adShowTimeout = setTimeout(() => {
-                    showAdmobBanner();
+                    if (isPlayerActiveForBanner()) {
+                        showAdmobBanner();
+                    }
                 }, 7000);
             }
         }

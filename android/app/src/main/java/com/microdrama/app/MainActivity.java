@@ -48,6 +48,7 @@ class CustomAdMobPlugin extends Plugin {
 public class MainActivity extends BridgeActivity {
 
     private AdView mAdView;
+    private boolean bannerShouldBeVisible = false;
     private BillingClient billingClient;
 
     @Override
@@ -268,9 +269,11 @@ public class MainActivity extends BridgeActivity {
     // ---- FUNGSI PEMANGGIL BANNER ADMOB DARI JAVASCRIPT ----
     @JavascriptInterface
     public void showBannerAd(final String adUnitId) {
+        bannerShouldBeVisible = true;
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
+                if (!bannerShouldBeVisible) return;
                 try {
                     if (bridge != null && bridge.getWebView() != null) {
                         bridge.getWebView().evaluateJavascript("console.log('Java: showBannerAd called');", null);
@@ -293,6 +296,9 @@ public class MainActivity extends BridgeActivity {
                             @Override
                             public void onAdLoaded() {
                                 android.util.Log.d("CustomAdMob", "AdMob Loaded Successfully");
+                                if (mAdView != null) {
+                                    mAdView.setVisibility(bannerShouldBeVisible ? View.VISIBLE : View.GONE);
+                                }
                             }
                         });
                         
@@ -307,12 +313,12 @@ public class MainActivity extends BridgeActivity {
                         mAdView.setZ(100f);
                         mAdView.setElevation(100f);
                         
-                        mAdView.setVisibility(View.VISIBLE);
+                        mAdView.setVisibility(bannerShouldBeVisible ? View.VISIBLE : View.GONE);
                         mAdView.bringToFront();
                         AdRequest adRequest = new AdRequest.Builder().build();
                         mAdView.loadAd(adRequest);
                     } else {
-                        mAdView.setVisibility(View.VISIBLE);
+                        mAdView.setVisibility(bannerShouldBeVisible ? View.VISIBLE : View.GONE);
                         mAdView.setZ(100f);
                         mAdView.bringToFront();
                     }
@@ -331,12 +337,13 @@ public class MainActivity extends BridgeActivity {
 
     @JavascriptInterface
     public void hideBannerAd() {
+        bannerShouldBeVisible = false;
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
                 try {
                     if (mAdView != null) {
-                        mAdView.setVisibility(View.INVISIBLE);
+                        mAdView.setVisibility(View.GONE);
                     }
                 } catch (Exception e) {
                     if (bridge != null && bridge.getWebView() != null) {
