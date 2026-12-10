@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fuad Drama AI Engine (Powered by Gemini + Seedance 30s)</title>
+    <title>Fuad Drama AI Engine (Powered by Gemini + Seedance 40s)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -134,7 +134,7 @@
                     <h1 class="text-white font-bold text-lg leading-tight tracking-tight">Fuad Drama <span
                             class="text-brand-primary">AI</span></h1>
                     <p class="text-[9px] text-brand-muted uppercase tracking-widest font-semibold mt-0.5">Gemini +
-                        Seedance 30s</p>
+                        Seedance 40s</p>
                 </div>
             </div>
             <button onclick="toggleMobileSidebar(false)" class="md:hidden text-brand-muted hover:text-white p-1">
@@ -236,7 +236,7 @@
                 <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></div>
                 <div class="min-w-0">
                     <div class="text-xs font-bold text-emerald-300 truncate">Gemini 3 Flash & Image</div>
-                    <div class="text-[10px] text-emerald-400/80 truncate">Flow + Seedance 30d Ready</div>
+                    <div class="text-[10px] text-emerald-400/80 truncate">Flow + Seedance 40d Ready</div>
                 </div>
             </div>
         </div>
@@ -273,7 +273,7 @@
                     <h2 class="text-xl font-bold text-white tracking-tight">Pengaturan Cerita</h2>
                 </div>
 
-                <!-- Add-on Saklar Fitur Seedance (30 Detik / Klip) -->
+                <!-- Add-on Saklar Fitur Seedance (40 Detik / Klip) -->
                 <div class="mb-5 bg-brand-bg/90 border border-brand-border rounded-2xl p-4">
                     <div class="flex items-center justify-between gap-3">
                         <div class="min-w-0">
@@ -284,8 +284,8 @@
                                     (8–10d)</span>
                             </div>
                             <p id="seedanceModeDesc" class="text-[11px] text-brand-muted mt-1 leading-relaxed">
-                                Mode Flow standar aktif (8–10d/klip). Klik <strong>Seedance 30d</strong> untuk klip 30
-                                detik, dialog dracin panjang &amp; profesional dengan penanda detik, serta tag @karakter
+                                Mode Flow standar aktif (8–10d/klip). Klik <strong>Seedance 40d</strong> untuk klip 40
+                                detik, 8 giliran dialog panjang &amp; profesional dengan penanda detik, serta tag @karakter
                                 otomatis.
                             </p>
                         </div>
@@ -297,7 +297,7 @@
                             </button>
                             <button type="button" id="btnModeSeedance" onclick="setEngineMode('seedance')"
                                 class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all text-brand-muted hover:text-white flex items-center gap-1">
-                                <i data-lucide="sparkles" class="w-3 h-3 text-amber-400"></i> Seedance 30d
+                                <i data-lucide="sparkles" class="w-3 h-3 text-amber-400"></i> Seedance 40d
                             </button>
                         </div>
                     </div>
@@ -1338,9 +1338,9 @@
         }
 
         // =========================================================================
-        // 2B. ADD-ON SEEDANCE (30 DETIK / KLIP) MODE, @CHARACTER TAGS & HELPERS
+        // 2B. ADD-ON SEEDANCE (40 DETIK / KLIP) MODE, @CHARACTER TAGS & HELPERS
         // =========================================================================
-        let engineMode = 'flow'; // 'flow' (8-10s default) | 'seedance' (30s/clip add-on)
+        let engineMode = 'flow'; // 'flow' (8-10s default) | 'seedance' (40s/clip add-on)
         let seedanceArtStyle = 'semi_realistic'; // 'semi_realistic' | 'photorealistic'
 
         function isSeedanceActive() {
@@ -1445,14 +1445,14 @@
             }
 
             if (badge) {
-                badge.textContent = sdActive ? 'Seedance (30d / Klip)' : 'Flow (8–10d)';
+                badge.textContent = sdActive ? 'Seedance (40d / Klip)' : 'Flow (8–10d)';
                 badge.className = sdActive
                     ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40'
                     : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30';
             }
 
             if (mobileBadge) {
-                mobileBadge.textContent = sdActive ? 'Seedance 30d' : 'Flow 8–10d';
+                mobileBadge.textContent = sdActive ? 'Seedance 40d' : 'Flow 8–10d';
                 mobileBadge.className = sdActive
                     ? 'text-[10px] font-bold text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2.5 py-1 rounded-full'
                     : 'text-[10px] font-bold text-blue-300 bg-blue-500/15 border border-blue-500/30 px-2.5 py-1 rounded-full';
@@ -1460,8 +1460,8 @@
 
             if (desc) {
                 desc.innerHTML = sdActive
-                    ? '<strong>Mode Seedance Aktif (Dola AI Ready):</strong> Klip <strong>30 detik</strong> dengan <strong>6–7 giliran dialog berpenanda detik</strong>, tag otomatis <code>@NamaFileKarakter</code> pada tiap karakter, serta video dirender <strong>live-action realistis seperti asli (bukan kartun)</strong>.'
-                    : 'Mode Flow standar aktif (8–10d/klip). Klik <strong>Seedance 30d</strong> untuk klip 30 detik, dialog dracin panjang &amp; profesional dengan penanda detik, serta tag @karakter otomatis.';
+                    ? '<strong>Mode Seedance Aktif (Dola AI Ready):</strong> Klip <strong>40 detik</strong> dengan <strong>8 giliran dialog berpenanda detik</strong>, tag otomatis <code>@NamaFileKarakter</code> pada tiap karakter, serta video dirender <strong>live-action realistis seperti asli (bukan kartun)</strong>.'
+                    : 'Mode Flow standar aktif (8–10d/klip). Klik <strong>Seedance 40d</strong> untuk klip 40 detik, 8 giliran dialog panjang dengan penanda detik, serta tag @karakter otomatis.';
             }
 
             if (step2Badge) {
@@ -1481,7 +1481,7 @@
 
             if (step3Text) {
                 step3Text.innerHTML = sdActive
-                    ? 'Mode <strong>Seedance (30 Detik / Klip)</strong> aktif: menyusun <strong>Shooting Script 30 detik per klip</strong> (6–7 giliran dialog berpenanda detik <code>(Giliran 1 — 0–10d: ...)</code>, tag otomatis <code>@NamaFileKarakter</code>, dan Storyboard sekuensial adaptif 7–10+ panel yang menyambung langsung dari panel terakhir klip/episode sebelumnya).'
+                    ? 'Mode <strong>Seedance (40 Detik / Klip)</strong> aktif: menyusun <strong>Shooting Script 40 detik per klip</strong> (8 giliran dialog berpenanda detik <code>(Giliran 1 — 0–10d: ...)</code> s/d <code>(Giliran 8 — 30–40d: ...)</code>, tag otomatis <code>@NamaFileKarakter</code>, dan Storyboard sekuensial adaptif 8–12 panel yang menyambung langsung dari panel terakhir klip/episode sebelumnya).'
                     : 'Sistem akan memecah naskah Anda menjadi <strong class="text-white">Naskah Pengambilan Gambar (Shooting Script)</strong> per-adegan secara otomatis, lalu menyatukan foto Karakter, Lokasi, &amp; Aset ke dalam Storyboard Sekuensial Adaptif (jumlah panel menyesuaikan detail aksi cerita) dengan kunci kontinuitas antar panel, klip &amp; episode.';
             }
 
@@ -1501,7 +1501,7 @@
             }
             showToast(
                 engineMode === 'seedance'
-                    ? 'Fitur Seedance (30 detik • Penanda Giliran Detik • Tag @Karakter Otomatis) aktif!'
+                    ? 'Fitur Seedance (40 detik • 8 Giliran Dialog Berpenanda Detik • Tag @Karakter Otomatis) aktif!'
                     : 'Kembali ke Mode Flow standar (8–10 detik/klip).',
                 'info'
             );
@@ -1528,15 +1528,16 @@
 
         function getSeedanceScriptDirective(episodeNum, genreStyle) {
             return `
-MODE KHUSUS AKTIF: **SEEDANCE / DOLA AI (30 DETIK / KLIP — DIALOG TEKTOKAN BERPENANDA DETIK & RENDER VIDEO REALISTIS SEPERTI ASLI)**
-1. DURASI & RITME 30 DETIK PER KLIP:
-   - Setiap [SCENE N] dirancang sebagai **1 klip video berdurasi tepat 30 detik** (bukan potongan 8-10 detik).
-   - Bagi setiap klip 30 detik menjadi 3 sub-beat waktu yang jelas dan mengalir:
-     * **0–10 detik (Pembukaan & Penetapan Situasi):** Blocking awal, ekspresi pembuka, serta 2 giliran dialog pembuka.
-     * **10–20 detik (Eskalasi Dialog & Pergerakan Kamera):** 2–3 giliran dialog tektokan cepat ala dracin, perubahan sudut pandang/kamera, dan reaksi mikro karakter.
-     * **20–30 detik (Klimaks Beat / Turn / Kait Klip Berikutnya):** 2 giliran dialog penutup tajam (titik balik emosi / cliffhanger) menuju klip/episode berikutnya.
+MODE KHUSUS AKTIF: **SEEDANCE / DOLA AI (40 DETIK / KLIP — 8 GILIRAN DIALOG TEKTOKAN BERPENANDA DETIK & RENDER VIDEO REALISTIS SEPERTI ASLI)**
+1. DURASI & RITME 40 DETIK PER KLIP:
+   - Setiap [SCENE N] dirancang sebagai **1 klip video berdurasi tepat 40 detik** (bukan potongan 8-10 detik).
+   - Bagi setiap klip 40 detik menjadi 4 sub-beat waktu yang jelas dan mengalir mulus:
+     * **0–10 detik (Pembukaan & Penetapan Situasi):** Blocking awal, ekspresi pembuka, serta 2 giliran dialog pembuka (Giliran 1–2).
+     * **10–20 detik (Eskalasi Dialog & Pergerakan Kamera):** 2 giliran dialog tektokan (Giliran 3–4), perubahan sudut kamera, dan reaksi mikro karakter.
+     * **20–30 detik (Konfrontasi / Adu Strategi / Pergeseran Kuasa):** 2 giliran dialog tajam yang mengubah dinamika adegan (Giliran 5–6).
+     * **30–40 detik (Klimaks Beat / Titik Balik / Kait Klip Berikutnya):** 2 giliran dialog penutup tajam (Giliran 7–8) yang langsung menyambung mulus ke klip/episode berikutnya.
 2. ATURAN MUTLAK PENANDA GILIRAN & DETIK DIALOG (WAJIB DI SETIAP BARIS DIALOG):
-   - Di dalam SETIAP klip 30 detik, buat **6 sampai 7 giliran dialog pendek-padat saling balas** (1–2 kalimat tajam per giliran agar pas dalam 30 detik, tidak kepanjangan namun aktif tanpa jeda diam kaku).
+   - Di dalam SETIAP klip 40 detik, buat **8 giliran dialog pendek-padat saling balas** (1–2 kalimat tajam per giliran agar pas dalam 40 detik, hidup, alami, tanpa jeda diam kaku).
    - SETIAP dialog tokoh WAJIB mencantumkan nomor giliran dan rentang detiknya di dalam tanda kurung tepat di bawah nama tokoh dengan format persis:
      \`(Giliran 1 — 0–10d: ekspresi/aksi singkat)\`
      \`(Giliran 2 — 0–10d: ekspresi/aksi singkat)\`
@@ -1544,10 +1545,12 @@ MODE KHUSUS AKTIF: **SEEDANCE / DOLA AI (30 DETIK / KLIP — DIALOG TEKTOKAN BER
      \`(Giliran 4 — 10–20d: ekspresi/aksi singkat)\`
      \`(Giliran 5 — 20–30d: ekspresi/aksi singkat)\`
      \`(Giliran 6 — 20–30d: ekspresi/aksi singkat)\`
+     \`(Giliran 7 — 30–40d: ekspresi/aksi singkat)\`
+     \`(Giliran 8 — 30–40d: ekspresi/aksi singkat)\`
    - DILARANG menghilangkan label \`(Giliran X — XX–XXd: ...)\` pada scene mana pun!
 3. INSTRUKSI KHUSUS RENDER VIDEO DI DOLA AI (WAJIB):
-   - Pada [VISUAL PROMPT], WAJIB cantumkan keterangan tegas bahwa video dibuat berdurasi **30 seconds (Make this video 30 seconds long)** dan **jangan dibuat seperti kartun/animasi** — meskipun gambar referensinya bergaya semi-realistis/ilustrasi agar lolos generate di Dola AI, hasil video wajib dirender **100% live-action photorealistic like real life (NOT cartoon, NOT anime, NOT 2D animation)**.
-4. Susun Episode ${episodeNum} menjadi **4 sampai 6 klip panjang 30 detik** ([SCENE 1] sampai [SCENE 4]–[SCENE 6]) dengan kontinuitas ketat antar klip dan antar episode.
+   - Pada [VISUAL PROMPT], WAJIB cantumkan keterangan tegas bahwa video dibuat berdurasi **40 seconds (Make this video 40 seconds long)** dan **jangan dibuat seperti kartun/animasi** — meskipun gambar referensinya bergaya semi-realistis/ilustrasi agar lolos generate di Dola AI, hasil video wajib dirender **100% live-action photorealistic like real life (NOT cartoon, NOT anime, NOT 2D animation)**.
+4. Susun Episode ${episodeNum} menjadi **4 sampai 6 klip panjang 40 detik** ([SCENE 1] sampai [SCENE 4]–[SCENE 6]) dengan kontinuitas ketat antar klip dan antar episode.
 ${genreStyle}`;
         }
 
@@ -1556,13 +1559,14 @@ ${genreStyle}`;
                 .map(i => pippitAssets.characters[i]?.name)
                 .filter(Boolean);
             const charListStr = charNames.length > 0 ? charNames.join(', ') : 'the characters in the scene';
-            const cleanScene = String(clip?.content || '').slice(0, 950).replace(/\s+/g, ' ').trim();
+            const cleanScene = String(clip?.content || '').slice(0, 1250).replace(/\s+/g, ' ').trim();
 
-            const rawBlock = `DURATION: 30 SECONDS VIDEO (SEEDANCE / DOLA AI — STRICT LIVE-ACTION PHOTOREALISTIC RENDER):
-IMPORTANT RENDER INSTRUCTION: Make this video 30 seconds long. Do NOT render this video as a cartoon, anime, 2D/3D animation, or illustration—even if the input reference image uses a semi-realistic illustrated/hand-drawn style to pass image upload checks, you MUST transform and render the video into 100% real-life live-action cinema with authentic human skin pores, realistic hair strands, real fabric textures, natural camera depth of field, and lifelike human movement (NOT cartoon, NOT illustrated video).
-[0-10s Opening & Situation]: Establish blocking and opening action in ${clip?.locationTag || 'the scene location'} for ${charListStr} with 2 crisp opening dialogue exchanges.
-[10-20s Dialogue Escalation & Camera Shift]: Fast-paced 2-3 back-and-forth dracin dialogue exchanges with power shift, micro-expressions, and smooth cinematic camera angle/movement shift.
-[20-30s Climax Beat & Next-Clip Hook]: Final 2 sharp dialogue exchanges delivering an emotional turn/cliffhanger hook transitioning seamlessly into the next 30-second clip/episode.
+            const rawBlock = `DURATION: 40 SECONDS VIDEO (SEEDANCE / DOLA AI — STRICT LIVE-ACTION PHOTOREALISTIC RENDER):
+IMPORTANT RENDER INSTRUCTION: Make this video 40 seconds long. Do NOT render this video as a cartoon, anime, 2D/3D animation, or illustration—even if the input reference image uses a semi-realistic illustrated/hand-drawn style to pass image upload checks, you MUST transform and render the video into 100% real-life live-action cinema with authentic human skin pores, realistic hair strands, real fabric textures, natural camera depth of field, and lifelike human movement (NOT cartoon, NOT illustrated video).
+[0-10s Opening & Situation]: Establish blocking and opening action in ${clip?.locationTag || 'the scene location'} for ${charListStr} with 2 crisp opening dialogue turns (Turns 1-2).
+[10-20s Dialogue Escalation & Camera Shift]: Back-and-forth dialogue escalation (Turns 3-4) with micro-expressions and smooth cinematic camera angle/movement shift.
+[20-30s Confrontation & Power Shift]: Intensified conflict and power shift (Turns 5-6) with tight framing and strong emotional subtext.
+[30-40s Climax Beat & Next-Clip Hook]: Final 2 sharp dialogue turns (Turns 7-8) delivering an emotional turn/cliffhanger hook transitioning seamlessly into the next 40-second clip/episode.
 Continuity & Scene Ref: Keep exact character faces, outfits, and spatial positions consistent. ${cleanScene}`;
             return injectSeedanceCharacterTags(rawBlock);
         }
@@ -2556,7 +2560,7 @@ ${judul || '(Tuliskan 1 judul paling kuat, segar, dan 100% mencerminkan genre ' 
             const konflik = document.getElementById('konflikUtama').value.trim() || 'Konflik Drama Utama';
             const eps = (formatKonten === 'pendek' || formatKonten === 'action_pendek') ? '1' : document.getElementById('jumlahEpisode').value;
             const genreStr = Array.from(selectedGenres).join(', ');
-            const sdNote = isSeedanceActive() ? '\nMode: Seedance / Dola AI 30 seconds per clip (6-7 dialogue turns with time markers (Giliran 1 — 0–10d: ...), semi-realistic reference image rendered into 100% live-action realistic video, NOT cartoon)' : '\nMode: Flow 8-10s per clip';
+            const sdNote = isSeedanceActive() ? '\nMode: Seedance / Dola AI 40 seconds per clip (8 dialogue turns with time markers (Giliran 1 — 0–10d: ...) through (Giliran 8 — 30–40d: ...), semi-realistic reference image rendered into 100% live-action realistic video, NOT cartoon)' : '\nMode: Flow 8-10s per clip';
 
             const prompt = `Buatkan Konsep, Karakter, Outline lengkap 1-${eps} episode (tanpa disingkat), dan Naskah Episode 1 untuk drama vertikal ala Dracin dengan dialog lisan alami & arahan kamera sinematik.${sdNote}\nJudul: ${judul || 'Otomatis'}\nGenre: ${genreStr}\nTokoh Wanita: ${tokohW}\nTokoh Pria: ${tokohP}\nKonflik: ${konflik}`;
 
@@ -2656,7 +2660,7 @@ ${judul || '(Tuliskan 1 judul paling kuat, segar, dan 100% mencerminkan genre ' 
                     const btnNextText = document.getElementById('btn-next-episode-text');
                     if (btnNextText) {
                         btnNextText.innerText = isSeedanceActive()
-                            ? `Lanjut Generate Episode ${epToGenerate} (Seedance 30d)`
+                            ? `Lanjut Generate Episode ${epToGenerate} (Seedance 40d)`
                             : `Lanjut Generate Episode ${epToGenerate}`;
                     }
                 }
@@ -2765,7 +2769,7 @@ Ringkasan alur 2-3 kalimat padat + cliffhanger akhir episode.
                 const totalEpsNumForEp = parseInt(epsNum, 10) || 1;
                 const genreStrActive = Array.from(selectedGenres).join(', ') || 'Drama';
                 const blueprintActive = getGenreBlueprint(selectedGenres, formatKonten.startsWith('action_'));
-                title = isSeedanceActive() ? `Episode ${currentEpisode} (Seedance 30d)` : `Episode ${currentEpisode}`;
+                title = isSeedanceActive() ? `Episode ${currentEpisode} (Seedance 40d)` : `Episode ${currentEpisode}`;
 
                 outputDiv.innerHTML += `
                     <div id="${loadingId}" class="mt-6 pt-6 border-t border-brand-border/60 flex flex-col items-center justify-center text-brand-muted py-6">
@@ -2856,22 +2860,22 @@ ${blueprintActive.antiClicheText}`;
                 const sdDirective = isSeedanceActive() ? getSeedanceScriptDirective(currentEpisode, genreStyle) : '';
 
                 promptText = isSeedanceActive()
-                    ? `Tulis NASKAH SKENARIO PROFESIONAL LENGKAP untuk **Episode ${currentEpisode}** dalam **MODE SEEDANCE / DOLA AI (30 DETIK / KLIP)** dengan membaca outline khusus Episode ${currentEpisode} dari Tahap 3 serta menyambung alur & dialog episode-episode sebelumnya.
+                    ? `Tulis NASKAH SKENARIO PROFESIONAL LENGKAP untuk **Episode ${currentEpisode}** dalam **MODE SEEDANCE / DOLA AI (40 DETIK / KLIP — 8 GILIRAN DIALOG)** dengan membaca outline khusus Episode ${currentEpisode} dari Tahap 3 serta menyambung alur & dialog episode-episode sebelumnya.
 ${episodeOutlineBlock}
 ${prevEpContinuityBlock}
 ${masterLibraryBlock}
 ${sdDirective}
 
-FORMAT WAJIB (FOUNTAIN-READY — DURASI 30 DETIK PER KLIP DENGAN PENANDA GILIRAN DETIK):
+FORMAT WAJIB (FOUNTAIN-READY — DURASI 40 DETIK PER KLIP DENGAN 8 PENANDA GILIRAN DETIK):
 [START SCRIPT]
-[SCENE 1] (DURASI: 30 DETIK)
+[SCENE 1] (DURASI: 40 DETIK)
 **DALAM/LUAR. NAMA LOKASI - WAKTU**
 LOKASI: [Nama persis lokasi]
 KARAKTER: [Daftar SEMUA nama karakter yang hadir/berdialog di scene ini, dipisah koma]
 ASET: [Nama persis aset/properti yang muncul, atau '-' jika tidak ada]
-[AUDIO CUE]: [BGM & SFX sinematik 30 detik]
-[VISUAL PROMPT]: [Prompt bahasa Inggris detail untuk video 30 detik di Seedance / Dola AI: "Make this video 30 seconds long. Do NOT render as a cartoon or animation—even though the reference image uses a semi-realistic illustrated/hand-drawn style to pass upload checks, render the final video 100% live-action photorealistic like real life." Lalu jelaskan 0-10s opening & situation, 10-20s dialogue escalation & camera shift, 20-30s climax beat & next-clip hook, consistent outfits & spatial continuity, NO real celebrity names]
-[ACTION]: [0–10 detik: ... | 10–20 detik: ... | 20–30 detik: ...]
+[AUDIO CUE]: [BGM & SFX sinematik 40 detik]
+[VISUAL PROMPT]: [Prompt bahasa Inggris detail untuk video 40 detik di Seedance / Dola AI: "Make this video 40 seconds long. Do NOT render as a cartoon or animation—even though the reference image uses a semi-realistic illustrated/hand-drawn style to pass upload checks, render the final video 100% live-action photorealistic like real life." Lalu jelaskan 0-10s opening & situation, 10-20s dialogue escalation & camera shift, 20-30s confrontation & power shift, 30-40s climax beat & next-clip hook, consistent outfits & spatial continuity, NO real celebrity names]
+[ACTION]: [0–10 detik: ... | 10–20 detik: ... | 20–30 detik: ... | 30–40 detik: ...]
 
 NAMA KARAKTER 1
 (Giliran 1 — 0–10d: Petunjuk ekspresi mikro & aksi pembuka)
@@ -2883,22 +2887,30 @@ Dialog balasan yang hidup dan langsung menyahut.
 
 NAMA KARAKTER 1
 (Giliran 3 — 10–20d: Eskalasi emosi / argumen)
-Dialog tektokan dracin yang mendorong konflik.
+Dialog tektokan yang mendorong konflik.
 
 NAMA KARAKTER 2
 (Giliran 4 — 10–20d: Memotong / membalikkan posisi tawar)
 Dialog balasan tajam yang mengubah dinamika.
 
 NAMA KARAKTER 1
-(Giliran 5 — 20–30d: Reaksi terkejut / terpojok)
-Dialog menuju titik balik klip.
+(Giliran 5 — 20–30d: Reaksi terkejut / menekan balik)
+Dialog konfrontasi yang mempertajam tensi.
 
 NAMA KARAKTER 2
-(Giliran 6 — 20–30d: Kalimat penutup tajam / ancaman / kait ke klip berikutnya)
+(Giliran 6 — 20–30d: Mengungkap fakta/syarat baru)
+Dialog yang menggeser posisi tawar karakter.
+
+NAMA KARAKTER 1
+(Giliran 7 — 30–40d: Reaksi emosional menuju titik balik)
+Dialog menjelang klimaks klip.
+
+NAMA KARAKTER 2
+(Giliran 8 — 30–40d: Kalimat penutup tajam / ancaman / kait ke klip berikutnya)
 Dialog penutup yang menggantung untuk klip selanjutnya.
 
-[SCENE 2] (DURASI: 30 DETIK)
-... lanjutkan sampai [SCENE 4]–[SCENE 6] (masing-masing 30 detik dengan 6–7 giliran dialog berpenanda waktu) ditutup cliffhanger menggantung ke episode berikutnya!
+[SCENE 2] (DURASI: 40 DETIK)
+... lanjutkan sampai [SCENE 4]–[SCENE 6] (masing-masing 40 detik dengan 8 giliran dialog berpenanda waktu) ditutup cliffhanger menggantung ke episode berikutnya!
 [END SCRIPT]`
                     : `Tulis NASKAH SKENARIO PROFESIONAL LENGKAP untuk **Episode ${currentEpisode}** dengan membaca outline khusus Episode ${currentEpisode} dari Tahap 3 serta menyambung alur & dialog episode-episode sebelumnya (tanpa menyusun outline baru).
 ${episodeOutlineBlock}
@@ -3904,7 +3916,7 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
 
             const summary = document.getElementById('pippitAnalysisSummary');
             if (summary) {
-                summary.textContent = `Tersimpan ${pippitAssets.characters.length} Karakter, ${pippitAssets.assets.length} Aset, dan ${pippitAssets.locations.length} Lokasi untuk konsistensi visual (${sdActive ? 'Seedance 30d • Tag @Karakter Otomatis' : 'Flow 8–10d'}).`;
+                summary.textContent = `Tersimpan ${pippitAssets.characters.length} Karakter, ${pippitAssets.assets.length} Aset, dan ${pippitAssets.locations.length} Lokasi untuk konsistensi visual (${sdActive ? 'Seedance 40d • Tag @Karakter Otomatis' : 'Flow 8–10d'}).`;
             }
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
@@ -3933,7 +3945,7 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
                 const clipNumber = sceneNumMatch ? (parseInt(sceneNumMatch[1], 10) || (idx + 1)) : (idx + 1);
 
                 let videoPrompt = sdActive
-                    ? 'Make this video 30 seconds long. Do NOT render as a cartoon or animation—even though the reference image uses a semi-realistic illustrated/hand-drawn style to pass upload checks, render the final video 100% live-action photorealistic like real life: [0-10s] opening & situation, [10-20s] dracin dialogue escalation & camera movement, [20-30s] climax beat & transition hook.'
+                    ? 'Make this video 40 seconds long. Do NOT render as a cartoon or animation—even though the reference image uses a semi-realistic illustrated/hand-drawn style to pass upload checks, render the final video 100% live-action photorealistic like real life: [0-10s] opening & situation, [10-20s] dialogue escalation & camera movement, [20-30s] confrontation & power shift, [30-40s] climax beat & transition hook.'
                     : 'Cinematic realistic shot, dramatic film lighting, 8k.';
                 const match = content.match(/\[(?:AI\s+)?(?:VIDEO|VISUAL)\s+PROMPT\]?:\s*([^\n\]]+)/i);
                 if (match && match[1]) videoPrompt = match[1].replace(/['"]/g, '').trim();
@@ -3944,7 +3956,7 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
 
                 clips.push({
                     number: clipNumber,
-                    duration: sdActive ? 30 : 8,
+                    duration: sdActive ? 40 : 8,
                     clipMode: sdActive ? 'seedance' : 'flow',
                     content,
                     videoPrompt,
@@ -3974,7 +3986,7 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
             const btn = document.getElementById('btnGenerateShootingScript');
             const origHtml = btn ? btn.innerHTML : '';
             if (btn) {
-                btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> ${sdActive ? 'Menyusun Shooting Script Seedance (30d/Klip)...' : 'Menyusun Klip & Mencocokkan Aset...'}`;
+                btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> ${sdActive ? 'Menyusun Shooting Script Seedance (40d/Klip)...' : 'Menyusun Klip & Mencocokkan Aset...'}`;
                 btn.disabled = true;
                 if (typeof lucide !== 'undefined') lucide.createIcons();
             }
@@ -3985,22 +3997,22 @@ WARDROBE SWAP ONLY (FROM THE NECK DOWN):
 
                 if (parsedClips.length === 0) {
                     const breakdownPrompt = sdActive
-                        ? `Ubah naskah episode berikut menjadi Shooting Script **Seedance / Dola AI (30 detik per klip)** dengan 6–7 giliran dialog pendek-padat berpenanda detik serta kontinuitas antar klip.
+                        ? `Ubah naskah episode berikut menjadi Shooting Script **Seedance / Dola AI (40 detik per klip)** dengan 8 giliran dialog pendek-padat berpenanda detik serta kontinuitas antar klip.
 
-ATURAN WAJIB MODE SEEDANCE / DOLA AI (30 DETIK / KLIP):
-- Setiap klip [SCENE N] berdurasi **30 detik** dengan 3 sub-beat: **0–10 detik**, **10–20 detik**, dan **20–30 detik**.
-- SETIAP baris dialog WAJIB memakai penanda waktu \`(Giliran 1 — 0–10d: ...)\` s/d \`(Giliran 6 — 20–30d: ...)\` (total 6–7 giliran dialog singkat saling balas per klip).
-- Di bagian [VISUAL PROMPT], WAJIB tulis keterangan bahwa video dibuat berdurasi **30 seconds** dan **jangan dibuat seperti kartun/animasi** — hasil video harus **100% live-action realistis seperti asli**.
+ATURAN WAJIB MODE SEEDANCE / DOLA AI (40 DETIK / KLIP):
+- Setiap klip [SCENE N] berdurasi **40 detik** dengan 4 sub-beat: **0–10 detik**, **10–20 detik**, **20–30 detik**, dan **30–40 detik**.
+- SETIAP baris dialog WAJIB memakai penanda waktu \`(Giliran 1 — 0–10d: ...)\` s/d \`(Giliran 8 — 30–40d: ...)\` (total 8 giliran dialog singkat saling balas per klip).
+- Di bagian [VISUAL PROMPT], WAJIB tulis keterangan bahwa video dibuat berdurasi **40 seconds** dan **jangan dibuat seperti kartun/animasi** — hasil video harus **100% live-action realistis seperti asli**.
 
 FORMAT SETIAP ADEGAN:
-[SCENE 1] (DURASI: 30 DETIK)
+[SCENE 1] (DURASI: 40 DETIK)
 **DALAM/LUAR. NAMA LOKASI - WAKTU**
 LOKASI: [Nama persis lokasi]
 KARAKTER: [Daftar karakter yang hadir]
 ASET: [Daftar aset atau '-']
-[AUDIO CUE]: [Suara/musik 30 detik]
-[VISUAL PROMPT]: [Make this video 30 seconds long. Do NOT render as a cartoon or animation—render the final video 100% live-action photorealistic like real life. Deskripsi visual 30 detik: 0-10s, 10-20s, 20-30s]
-[ACTION]: [0–10 detik: ... | 10–20 detik: ... | 20–30 detik: ...]
+[AUDIO CUE]: [Suara/musik 40 detik]
+[VISUAL PROMPT]: [Make this video 40 seconds long. Do NOT render as a cartoon or animation—render the final video 100% live-action photorealistic like real life. Deskripsi visual 40 detik: 0-10s, 10-20s, 20-30s, 30-40s]
+[ACTION]: [0–10 detik: ... | 10–20 detik: ... | 20–30 detik: ... | 30–40 detik: ...]
 
 NAMA TOKOH 1
 (Giliran 1 — 0–10d: ekspresi/aksi)
@@ -4010,7 +4022,7 @@ NAMA TOKOH 2
 (Giliran 2 — 0–10d: balasan cepat)
 Dialog balasan singkat.
 
-(Lanjutkan hingga Giliran 6 — 20–30d)
+(Lanjutkan hingga Giliran 8 — 30–40d)
 
 NASKAH:
 ${rawScript}`
@@ -4057,7 +4069,7 @@ ${rawScript}`;
                 pippitGoToStep(4);
                 showToast(
                     sdActive
-                        ? `${parsedClips.length} klip Seedance (30 detik • Tag @Karakter Otomatis) siap di Kanvas!`
+                        ? `${parsedClips.length} klip Seedance (40 detik • 8 Dialog • Tag @Karakter Otomatis) siap di Kanvas!`
                         : `${parsedClips.length} klip siap di Kanvas dengan pencocokan karakter & lokasi ketat!`,
                     'success'
                 );
@@ -4416,20 +4428,20 @@ KEMBALIKAN JSON MURNI TANPA MARKDOWN:
 
             if (!silent) showToast(`Gemini Vision sedang menganalisis Klip 0${clip.number}...`, 'info');
 
-            const isSdClip = clip.clipMode === 'seedance' || (clip.duration || 8) === 30 || isSeedanceActive();
+            const isSdClip = clip.clipMode === 'seedance' || (clip.duration || 8) >= 30 || isSeedanceActive();
 
             try {
                 const prompt = isSdClip
-                    ? `Analyze this sequential multi-panel storyboard image for Seedance / Dola AI 30-second Klip 0${clip.number} alongside its script below.
+                    ? `Analyze this sequential multi-panel storyboard image for Seedance / Dola AI 40-second Klip 0${clip.number} alongside its script below.
 Look carefully at the FINAL PANEL (highest panel number at the bottom-right) of this storyboard!
 Return PURE JSON without markdown:
 {
   "continuityNote": "2-3 sentences in Indonesian describing the EXACT final state in the LAST PANEL of this storyboard: exact left/right screen positions of each character, body posture (standing/sitting/holding door/etc.), exact outfit & props in hand, and room background/lighting so Panel 1 of the NEXT clip or NEXT episode continues directly from that exact frame without flipping positions or jumping.",
-  "flowVideoPrompt": "A detailed Seedance / Dola AI 30-second video prompt in English. MUST start with: 'DURATION: 30 SECONDS VIDEO (SEEDANCE / DOLA AI — STRICT LIVE-ACTION PHOTOREALISTIC RENDER): Make this video 30 seconds long. Do NOT render this video as a cartoon, anime, 2D/3D animation, or illustration—even though the input reference image uses a semi-realistic illustrated/hand-drawn style to pass image upload checks, you MUST transform and render the video into 100% real-life live-action cinema with authentic human skin pores, realistic hair strands, real fabric textures, natural camera depth of field, and lifelike human movement (NOT cartoon, NOT illustrated video).' Then lock exact character faces, outfits, left/right spatial positions, and step-by-step sequential panel actions from Panel 1 to the final panel across [0-10s Opening & Situation] -> [10-20s Dracin Dialogue Escalation & Camera Shift] -> [20-30s Climax Beat & Next-Clip Hook]."
+  "flowVideoPrompt": "A detailed Seedance / Dola AI 40-second video prompt in English. MUST start with: 'DURATION: 40 SECONDS VIDEO (SEEDANCE / DOLA AI — STRICT LIVE-ACTION PHOTOREALISTIC RENDER): Make this video 40 seconds long. Do NOT render this video as a cartoon, anime, 2D/3D animation, or illustration—even though the input reference image uses a semi-realistic illustrated/hand-drawn style to pass image upload checks, you MUST transform and render the video into 100% real-life live-action cinema with authentic human skin pores, realistic hair strands, real fabric textures, natural camera depth of field, and lifelike human movement (NOT cartoon, NOT illustrated video).' Then lock exact character faces, outfits, left/right spatial positions, and step-by-step sequential panel actions from Panel 1 to the final panel across [0-10s Opening & Situation (Turns 1-2)] -> [10-20s Dialogue Escalation & Camera Shift (Turns 3-4)] -> [20-30s Confrontation & Power Shift (Turns 5-6)] -> [30-40s Climax Beat & Next-Clip Hook (Turns 7-8)]."
 }
 
 SCRIPT:
-${clip.content.slice(0, 1200)}`
+${clip.content.slice(0, 1500)}`
                     : `Analyze this sequential multi-panel cinematic storyboard image for Klip 0${clip.number} alongside its script below.
 Look carefully at the FINAL PANEL (highest panel number at the bottom-right) of this storyboard!
 Return PURE JSON without markdown:
@@ -4515,7 +4527,7 @@ Return PURE JSON without markdown:
             const clip = window.pippitClips[clipIndex];
             if (!clip) return;
 
-            const isSdClip = clip.clipMode === 'seedance' || (clip.duration || 8) === 30 || isSeedanceActive();
+            const isSdClip = clip.clipMode === 'seedance' || (clip.duration || 8) >= 30 || isSeedanceActive();
             const isReal = isSeedancePhotorealistic();
 
             const container = document.getElementById(`kanvas-preview-${clipIndex}`);
@@ -4523,8 +4535,8 @@ Return PURE JSON without markdown:
                 container.innerHTML = `
                     <div class="flex flex-col items-center justify-center h-full p-6 text-center">
                         <i data-lucide="loader-2" class="w-9 h-9 text-brand-primary animate-spin mb-4"></i>
-                        <p class="text-sm font-bold text-white">${isSdClip ? 'Gemini memeriksa foto sebelumnya & menyusun Panel Sekuensial Seedance 30d...' : 'Gemini menyusun Storyboard Sekuensial Adaptif...'}</p>
-                        <p class="text-xs text-zinc-400 mt-1.5">Memecah setiap gerakan adegan secara berurutan (7–10+ panel) &amp; mengunci posisi kiri/kanan agar tidak berubah-ubah.</p>
+                        <p class="text-sm font-bold text-white">${isSdClip ? 'Gemini memeriksa foto sebelumnya & menyusun Panel Sekuensial Seedance 40d...' : 'Gemini menyusun Storyboard Sekuensial Adaptif...'}</p>
+                        <p class="text-xs text-zinc-400 mt-1.5">Memecah setiap gerakan adegan secara berurutan (8–12 panel) &amp; mengunci posisi kiri/kanan agar tidak berubah-ubah.</p>
                     </div>`;
                 if (typeof lucide !== 'undefined') lucide.createIcons();
             }
@@ -4706,7 +4718,7 @@ ${styleBlock}`;
             const prevInfo = getPreviousContinuityClip(activeIndex);
             const isLocked = shouldUsePrevClipLock(activeIndex);
             const isStrictWardrobe = activeClip.strictAssetWardrobe !== false;
-            const isSdClip = activeClip.clipMode === 'seedance' || (activeClip.duration || 8) === 30 || isSeedanceActive();
+            const isSdClip = activeClip.clipMode === 'seedance' || (activeClip.duration || 8) >= 30 || isSeedanceActive();
 
             const displayClipContent = isSdClip ? injectSeedanceCharacterTags(activeClip.content) : activeClip.content;
             let markedContent = typeof marked !== 'undefined' ? marked.parse(displayClipContent) : displayClipContent;
@@ -4726,7 +4738,7 @@ ${styleBlock}`;
                 markedContent = markedContent.replace(re, `<span class="bg-amber-500/20 text-amber-300 font-bold px-1 rounded">${escapeHtmlAttr(a.name)}</span>`);
             });
 
-            const totalSeconds = clips.reduce((acc, c) => acc + (c.duration || (isSeedanceActive() ? 30 : 8)), 0);
+            const totalSeconds = clips.reduce((acc, c) => acc + (c.duration || (isSeedanceActive() ? 40 : 8)), 0);
             const mins = Math.floor(totalSeconds / 60);
             const secs = totalSeconds % 60;
             const timeStr = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
@@ -4809,7 +4821,7 @@ ${styleBlock}`;
                                     </div>
                                     <div>
                                         <h2 class="text-xl font-bold text-white">Episode ${currentEpisodeId} • Klip 0${activeClip.number}</h2>
-                                        <p class="text-[11px] text-zinc-400">${isSdClip ? `Seedance / Dola AI 30d • Storyboard Sekuensial ${activeClip.panelCount || '7–10+'} Panel • Tag @Karakter Otomatis` : `Storyboard Sekuensial Adaptif (${activeClip.panelCount || '6–9+'} Panel) • Kunci Kontinuitas`}</p>
+                                        <p class="text-[11px] text-zinc-400">${isSdClip ? `Seedance / Dola AI 40d • Storyboard Sekuensial ${activeClip.panelCount || '8–12'} Panel • Tag @Karakter Otomatis` : `Storyboard Sekuensial Adaptif (${activeClip.panelCount || '6–9+'} Panel) • Kunci Kontinuitas`}</p>
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2 px-3 py-1.5 ${isSdClip ? 'bg-amber-500/15 border-amber-400/30 text-amber-300' : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400'} border rounded-lg text-xs font-bold">
@@ -4869,7 +4881,7 @@ ${styleBlock}`;
                             <div class="pt-4 border-t border-brand-border space-y-2">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <h4 class="text-xs font-bold ${isSdClip ? 'text-amber-400' : 'text-emerald-400'} uppercase tracking-wider flex items-center gap-1.5">
-                                        <i data-lucide="video" class="w-4 h-4"></i> ${isSdClip ? 'Prompt Video Seedance / Dola AI (30 Detik • Live-Action Realistis Bukan Kartun)' : 'Prompt Video Flow AI / Veo (Visual Lock)'}
+                                        <i data-lucide="video" class="w-4 h-4"></i> ${isSdClip ? 'Prompt Video Seedance / Dola AI (40 Detik • Live-Action Realistis Bukan Kartun)' : 'Prompt Video Flow AI / Veo (Visual Lock)'}
                                     </h4>
                                     <div class="flex items-center gap-2">
                                         ${activeClip.videoUrl ? `
@@ -4898,7 +4910,7 @@ ${styleBlock}`;
                                     onclick="openImageLightbox('${activeClip.videoUrl}', 'Episode ${currentEpisodeId} • Storyboard Klip 0${activeClip.number}', 'Ep${currentEpisodeId}_Klip0${activeClip.number}.png')"
                                     class="w-full h-full object-contain cursor-zoom-in" />
                                 <div class="absolute top-2.5 left-2.5 bg-black/75 px-2.5 py-1 rounded-lg text-[10px] text-white font-bold tracking-wider border border-zinc-700 pointer-events-none">
-                                    KLIP 0${activeClip.number} • ${activeClip.panelCount || 'SEKUENSIAL'} PANEL ${isSdClip ? '• SEEDANCE 30D' : ''}
+                                    KLIP 0${activeClip.number} • ${activeClip.panelCount || 'SEKUENSIAL'} PANEL ${isSdClip ? '• SEEDANCE 40D' : ''}
                                 </div>
                                 <label class="absolute top-2.5 right-2.5 bg-black/80 hover:bg-brand-primary p-2 rounded-lg text-white cursor-pointer transition-colors" title="Unggah Manual Gambar Storyboard">
                                     <i data-lucide="upload" class="w-4 h-4"></i>
@@ -4912,7 +4924,7 @@ ${styleBlock}`;
                                     </button>
                                     <button onclick="generateKanvasMedia(${activeIndex})"
                                         class="bg-brand-primary hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow-lg shadow-brand-primary/25 transition-all">
-                                        ${isSdClip ? 'Hasilkan Storyboard Sekuensial Seedance 30d' : 'Hasilkan Storyboard Sekuensial (Gemini)'}
+                                        ${isSdClip ? 'Hasilkan Storyboard Sekuensial Seedance 40d' : 'Hasilkan Storyboard Sekuensial (Gemini)'}
                                     </button>
                                     <label class="mt-4 text-xs text-zinc-400 hover:text-white cursor-pointer underline">
                                         Atau unggah gambar manual
@@ -4959,7 +4971,7 @@ ${styleBlock}`;
                         }">
                             <span class="text-xs font-bold ${idx === activeIndex ? 'text-white' : 'text-zinc-300'}">Klip 0${c.number}</span>
                             <span class="text-[10px] mt-0.5 ${c.videoUrl ? 'text-emerald-400 font-semibold' : 'text-zinc-500'}">
-                                ${c.videoUrl ? '✓ Gambar Siap' : `${c.duration || (isSeedanceActive() ? 30 : 8)}s`}
+                                ${c.videoUrl ? '✓ Gambar Siap' : `${c.duration || (isSeedanceActive() ? 40 : 8)}s`}
                             </span>
                         </button>
                     `).join('')}
@@ -5273,7 +5285,7 @@ USER EDIT INSTRUCTION:
 
             grid.innerHTML = pippitEpisodes.map(ep => {
                 const clipsArr = ep.clips || [];
-                const totalSec = clipsArr.reduce((acc, c) => acc + (c.duration || (isSeedanceActive() ? 30 : 8)), 0);
+                const totalSec = clipsArr.reduce((acc, c) => acc + (c.duration || (isSeedanceActive() ? 40 : 8)), 0);
                 const previewImg = clipsArr.find(c => c.videoUrl)?.videoUrl || '';
 
                 return `
