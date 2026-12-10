@@ -2246,63 +2246,196 @@ Continuity & Scene Ref: Keep exact character faces, outfits, and spatial positio
             updateFormatUI(false);
         }
 
-        function getGenreStyleGuide(selectedSet) {
+        function getGenreBlueprint(selectedSet, isAction = false) {
             const genres = Array.from(selectedSet || []);
             const list = genres.join(' ').toLowerCase();
             const guide = [];
+            let defaultFemale = 'Protagonis wanita dengan karakter kuat & latar belakang unik sesuai genre';
+            let defaultMale = 'Tokoh utama pria dengan motivasi kontras & rahasia relevan sesuai genre';
+            let defaultConflict = 'Konflik utama yang orisinal, berisiko tinggi, dan 100% selaras dengan genre aktif';
+            let actStructure = 'Babak 1 (Setup & Inciting Incident yang langsung mengikat), Babak 2 (Eskalasi rintangan, dilema, dan pergeseran dinamika karakter), Babak 3 (Klimaks puncak yang membayar semua setup & resolusi memuaskan)';
+            const antiCliche = [
+                'DILARANG memaksakan klise "CEO dingin/pernikahan kontrak/pelakor" jika genre tersebut TIDAK dipilih oleh pengguna.',
+                'DILARANG mengulang pola adegan, lokasi, atau argumen yang sama persis dari episode sebelumnya—setiap episode WAJIB membawa informasi baru, keputusan baru, atau konsekuensi baru.'
+            ];
 
-            if (/romansa|benci jadi cinta|sahabat|cinta|komedi|perjodohan|kawin/.test(list)) {
-                guide.push('- GAYA ROMANSA: Tampilkan tensi emosional intens, tarik-ulur perasaan, dan gengsi yang perlahan luluh.');
+            if (/horor|misteri|hantu|kutukan|supranatural/.test(list)) {
+                guide.push('- GAYA HOROR & MISTERI: Bangun teror perlahan lewat atmosfer mencekam, kejanggalan kecil, petunjuk tersembunyi (foreshadowing), suara samar, dan ketegangan psikologis. Hindari jumpscare murahan tanpa makna cerita.');
+                defaultFemale = 'Peneliti/penghuni baru yang peka terhadap kejanggalan dan keras kepala mencari kebenaran';
+                defaultMale = 'Warga lokal/penjaga misterius yang menyimpan rahasia masa lalu tempat tersebut';
+                defaultConflict = 'Serangkaian kejadian ganjil dan rahasia kelam yang mengancam keselamatan jika misteri tidak dipecahkan tepat waktu';
+                actStructure = 'Babak 1 (Kedatangan & pertanda ganjil pertama), Babak 2 (Penyelidikan petunjuk, teror makin intens, dan pengkhianatan/fakta kelam), Babak 3 (Konfrontasi sumber teror & konsekuensi akhirnya)';
             }
-            if (/ceo|keluarga kaya|harta|bos undercover|artis/.test(list)) {
-                guide.push('- GAYA KORPORAT & ELIT: Bahasa percaya diri, berwibawa, dingin, menunjukkan dominasi lewat kuasa bisnis dan status sosial.');
+            if (/thriller|psikopat|kriminal|detektif/.test(list)) {
+                guide.push('- GAYA THRILLER & KRIMINAL: Permainan taktik kucing-tikus, petunjuk logis, jebakan psikologis, kecurigaan berlapis, dan batas waktu yang mencekik (ticking clock).');
+                defaultFemale = 'Saksi kunci/investigator cerdas yang mulai menyadari pola berbahaya di sekitarnya';
+                defaultMale = 'Sosok karismatik dengan motif tersembunyi atau sekutu tak terduga yang sulit ditebak';
+                defaultConflict = 'Permainan kecerdasan hidup-mati untuk membongkar pelaku sebelum korban berikutnya jatuh';
             }
-            if (/pelakor|perselingkuhan|mertua|kdrt|kontrak/.test(list)) {
-                guide.push('- GAYA MAKJANG & RUMAH TANGGA: Tensi tinggi, sindiran tajam, manipulasi bermuka dua, adu argumen cepat yang memancing emosi penonton.');
-            }
-            if (/balas dendam|menantu terbuang|menyamar|identitas|amnesia/.test(list)) {
-                guide.push('- GAYA BALAS DENDAM & UNDERCOVER: Di awal sabar dan direndahkan, namun saat identitas terbongkar balasannya dingin, telak, dan membalikkan keadaan.');
+            if (/komedi|romcom|lucu/.test(list)) {
+                guide.push('- GAYA KOMEDI: Timing dialog cepat (setup-punchline alami), salah paham situasional yang kocak, kontras kepribadian tajam, dan ekspresi reaksi komedik tanpa terkesan lebay/slapstick murahan.');
+                defaultFemale = 'Wanita ekspresif, ceplas-ceplos, dan penuh akal yang sering terjebak situasi kocak';
+                defaultMale = 'Pria perfeksionis atau kaku yang rencananya selalu kacau setiap bertemu tokoh utama';
+                defaultConflict = 'Salah paham beruntun dan kerja sama terpaksa yang memicu kekacauan sekaligus benih perasaan';
             }
             if (/religi|islami/.test(list)) {
-                guide.push('- GAYA RELIGI: Tutur kata santun, teguh pada prinsip, tanpa ceramah panjang—tunjukkan nilai moral lewat tindakan nyata.');
+                guide.push('- GAYA RELIGI & ISLAMI: Tutur kata santun dan membumi, ujian iman & integritas nyata, konflik batin mendalam, tanpa ceramah panjang yang menggurui—tunjukkan keteladanan lewat sikap dan pengorbanan.');
+                defaultFemale = 'Wanita berprinsip teguh yang diuji kesabaran dan keteguhan hatinya oleh keadaan';
+                defaultMale = 'Pria yang berjuang memperbaiki diri dan membuktikan ketulusan lewat tindakan nyata';
+                defaultConflict = 'Ujian amanah, fitnah, dan pilihan sulit antara prinsip iman dengan tekanan duniawi';
             }
-            if (/aksi|mafia|thriller|psikopat|medis|militer|sci-fi|bencana|zombie|monster/.test(list)) {
-                guide.push('- GAYA AKSI & THRILLER: Tempo cepat, suasana penuh ancaman nyata, langkah taktis hidup-mati, dan visual sinematik berskala besar.');
+            if (/medis|dokter|rumah sakit/.test(list)) {
+                guide.push('- GAYA MEDIS: Tekanan ruang gawat darurat/operasi yang autentik, dilema etika dokter, konflik manajemen rumah sakit vs keselamatan pasien, dan empati manusiawi.');
+                defaultFemale = 'Dokter muda/perawat berdedikasi tinggi yang berani menantang prosedur korup demi pasien';
+                defaultMale = 'Dokter bedah senior/direktur medis perfeksionis yang menyimpan trauma kasus masa lalu';
+                defaultConflict = 'Kasus medis kritis yang membuka konspirasi malapraktik dan pertaruhan nyawa pasien';
             }
-            if (/horor|misteri|vampir|reinkarnasi|wuxia|xianxia|sihir|fantasi/.test(list)) {
-                guide.push('- GAYA FANTASI & MISTIS: Sertakan elemen supernatural, aura kekuatan, atau pengetahuan masa depan (untuk reinkarnasi/time-travel).');
+            if (/aksi|mafia|militer|sci-fi|bencana|zombie|monster/.test(list) || isAction) {
+                guide.push('- GAYA AKSI & SPECULATIVE: Tempo cepat, ancaman fisik nyata, koreografi aksi jelas dan taktis, ruang sempit/skala sinematik besar, serta keputusan strategis hidup-mati.');
+                defaultFemale = 'Agen/penyintas tangguh dengan kecerdasan taktis di situasi krisis';
+                defaultMale = 'Mantan prajurit/pemimpin lapangan dingin yang memikul misi berisiko tinggi';
+                defaultConflict = 'Misi penyelamatan/bertahan hidup di tengah ancaman bersenjata, pengkhianatan internal, dan waktu yang menipis';
             }
-            return guide.join('\n') || '- GAYA DRAMA VERTIKAL / DRACIN: Pacing cepat, emosional, dialog lisan natural & tajam, serta cliffhanger kuat di setiap akhir episode.';
+            if (/vampir|reinkarnasi|wuxia|xianxia|sihir|fantasi|time-travel/.test(list)) {
+                guide.push('- GAYA FANTASI / REINKARNASI / WUXIA: Tetapkan aturan kekuatan atau dunia yang konsisten sejak Episode 1, tampilkan konsekuensi nyata dari kekuatan/pengetahuan masa depan, dan visual magis yang terukur.');
+            }
+            if (/romansa|benci jadi cinta|sahabat|cinta|perjodohan|kawin/.test(list)) {
+                guide.push('- GAYA ROMANSA: Bangun chemistry lewat detail kecil, ketegangan emosional yang terasa tulus, tarik-ulur gengsi vs kerentanan, dan momen tatapan/jeda bermakna.');
+            }
+            if (/ceo|keluarga kaya|harta|bos undercover|artis/.test(list)) {
+                guide.push('- GAYA KORPORAT & ELIT: Dialog percaya diri, elegan, berwibawa; konflik melibatkan status sosial, reputasi, kendali aset/perusahaan, dan pergeseran kuasa yang tajam.');
+                if (!/horor|thriller|komedi|religi|medis|aksi/.test(list)) {
+                    defaultMale = 'Pria elit/pewaris berwibawa dengan karakter dingin yang menyimpan sisi tersembunyi';
+                }
+            }
+            if (/pelakor|perselingkuhan|mertua|kdrt|kontrak/.test(list)) {
+                guide.push('- GAYA DRAMA RUMAH TANGGA / MAKJANG: Tensi emosional tinggi, sindiran tajam bermuka dua, pengumpulan bukti diam-diam, dan momen konfrontasi yang memuaskan penonton.');
+            }
+            if (/balas dendam|menantu terbuang|menyamar|identitas|amnesia/.test(list)) {
+                guide.push('- GAYA BALAS DENDAM & IDENTITAS RAHASIA: Bangun alasan dendam yang kuat dan adil; biarkan rencana pembalasan berjalan bertahap dengan kecerdasan strategi, bukan sekadar teriak-teriak.');
+            }
+
+            if (guide.length === 0) {
+                guide.push('- GAYA DRAMA SINEMATIK VERTIKAL: Pacing padat, karakter memiliki tujuan jelas di tiap adegan, dialog lisan natural & tajam, serta cliffhanger kuat yang logis di setiap akhir episode.');
+            }
+
+            return {
+                guideText: guide.join('\n'),
+                antiClicheText: antiCliche.map(x => `- ${x}`).join('\n'),
+                defaultFemale,
+                defaultMale,
+                defaultConflict,
+                actStructure
+            };
+        }
+
+        function getGenreStyleGuide(selectedSet) {
+            return getGenreBlueprint(selectedSet, false).guideText;
         }
 
         // =========================================================================
         // 5. STORY GENERATION (STAGE 1, 2, 3 WITH AUTO-BATCHING, & EPISODE 1..N)
         // =========================================================================
+        function stripVisualPromptsForContext(epText) {
+            return String(epText || '')
+                .replace(/\r/g, '')
+                .replace(/^\[VISUAL PROMPT\]:.*$/gim, '')
+                .replace(/^\[AUDIO CUE\]:.*$/gim, '')
+                .replace(/\n{3,}/g, '\n\n')
+                .trim();
+        }
+
+        function extractEpisodeOutline(stage3Text, epNumber) {
+            if (!stage3Text || !epNumber) return '';
+            const text = String(stage3Text).replace(/\r/g, '');
+            const startRegex = new RegExp(`(?:^|\\n)\\s*(?:#{1,4}\\s*|[-*]\\s*)?(?:\\*\\*)?Episode\\s*${epNumber}\\s*(?:[:\\-–—.]|\\*\\*)`, 'i');
+            const startMatch = startRegex.exec(text);
+            if (!startMatch) return '';
+            const startIdx = startMatch.index + (startMatch[0].startsWith('\n') ? 1 : 0);
+            const rest = text.slice(startIdx);
+            const nextRegex = new RegExp(`\\n\\s*(?:#{1,4}\\s*|[-*]\\s*)?(?:\\*\\*)?Episode\\s*${epNumber + 1}\\s*(?:[:\\-–—.]|\\*\\*)`, 'i');
+            const nextMatch = nextRegex.exec(rest);
+            return (nextMatch ? rest.slice(0, nextMatch.index) : rest).trim().slice(0, 1400);
+        }
+
+        function extractLastSceneBlock(epText) {
+            const clean = stripVisualPromptsForContext(epText);
+            if (!clean) return '';
+            const sceneMatches = Array.from(clean.matchAll(/\[SCENE\s*\d+\]/gi));
+            if (sceneMatches.length > 0) {
+                const lastIdx = sceneMatches[sceneMatches.length - 1].index;
+                return clean.slice(lastIdx).replace(/\[END SCRIPT\]/gi, '').trim().slice(-2200);
+            }
+            return clean.slice(-1800).trim();
+        }
+
         function buildFullEpisodeContinuityLedger(episodeModelTexts) {
             if (!Array.isArray(episodeModelTexts) || episodeModelTexts.length === 0) return '';
             const entries = episodeModelTexts.map((epText, idx) => {
                 const epNum = idx + 1;
-                const clean = String(epText || '').replace(/\r/g, '');
-                const sceneMatches = Array.from(clean.matchAll(/\[SCENE\s*(\d+)\][^\n]*\n([^\n]+)/gi));
-                const sceneSummary = sceneMatches.slice(0, 12).map(m => `S${m[1]}: ${m[2].replace(/[*_]/g, '').trim()}`).join(' | ');
-                const tailLines = clean.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('[')).slice(-8).join(' / ');
-                return `[RINGKASAN EPISODE ${epNum}]\n- Rangkaian Adegan: ${sceneSummary || clean.slice(0, 350).replace(/\s+/g, ' ')}\n- Kejadian & Dialog Penutup Ep ${epNum}: ${tailLines.slice(-450)}`;
+                const clean = stripVisualPromptsForContext(epText);
+                const sceneChunks = clean.split(/(?=\[SCENE\s*\d+\])/i).filter(c => /\[SCENE\s*\d+\]/i.test(c));
+                const sceneNotes = sceneChunks.slice(0, 12).map((chunk, sIdx) => {
+                    const numMatch = chunk.match(/\[SCENE\s*(\d+)\]/i);
+                    const sNum = numMatch ? numMatch[1] : (sIdx + 1);
+                    const locMatch = chunk.match(/LOKASI\s*:\s*([^\n]+)/i);
+                    const actionMatch = chunk.match(/\[ACTION\]\s*:\s*([^\n]+)/i);
+                    const dialogueLines = chunk
+                        .split('\n')
+                        .map(l => l.trim())
+                        .filter(l => l && !l.startsWith('[') && !/^(?:\*\*)?(?:DALAM|LUAR|LOKASI|KARAKTER|ASET)\b/i.test(l) && !l.startsWith('(') && !/^[A-Z0-9\s._-]{2,35}$/.test(l))
+                        .slice(0, 2)
+                        .join(' / ');
+                    const locStr = locMatch ? locMatch[1].trim() : '';
+                    const actStr = actionMatch ? actionMatch[1].trim().slice(0, 140) : '';
+                    const dlgStr = dialogueLines ? `Dialog: "${dialogueLines.slice(0, 160)}"` : '';
+                    return `  * S${sNum}${locStr ? ` (${locStr})` : ''}: ${actStr}${actStr && dlgStr ? ' | ' : ''}${dlgStr}`;
+                });
+                const lastScene = extractLastSceneBlock(epText);
+                const closingSnippet = lastScene.split('\n').filter(Boolean).slice(-6).join(' | ').slice(0, 420);
+                return `[REKAM JEJAK EPISODE ${epNum}]\n${sceneNotes.join('\n') || '  * ' + clean.slice(0, 350).replace(/\s+/g, ' ')}\n- Kondisi Akhir Ep ${epNum}: ${closingSnippet}`;
             });
-            return `\nREKAM JEJAK KRONOLOGIS LENGKAP EPISODE 1 s/d ${episodeModelTexts.length} (JANGAN MELOMPAT ATAU BERTENTANGAN DENGAN KEJADIAN BERIKUT):\n"""\n${entries.join('\n\n')}\n"""\n`;
+            return `\nREKAM JEJAK KRONOLOGIS & FAKTA CERITA EPISODE 1 s/d ${episodeModelTexts.length} (WAJIB DIPATUHI — DILARANG BERTENTANGAN ATAU MENGULANG KONFLIK YANG SUDAH TERJADI):\n"""\n${entries.join('\n\n')}\n"""\n`;
+        }
+
+        function buildCompactEpisodeHistory(fullHistory, nextEpPrompt) {
+            // Keep Stage 1 (Pitch Deck), Stage 2 (Character/Location Bible), Stage 3 (Outline) intact
+            const foundation = fullHistory.slice(0, 6);
+            const episodeMsgs = fullHistory.slice(6);
+            const compact = [...foundation];
+
+            // Include ONLY the immediately preceding episode (cleaned of verbose English visual prompts)
+            // so Gemini focuses sharply on exact dialogue, blocking, and continuity without context dilution.
+            if (episodeMsgs.length >= 2) {
+                const prevUserMsg = episodeMsgs[episodeMsgs.length - 2];
+                const prevModelMsg = episodeMsgs[episodeMsgs.length - 1];
+                const prevEpNum = Math.floor(episodeMsgs.length / 2);
+                const cleanPrevScript = stripVisualPromptsForContext(prevModelMsg?.parts?.[0]?.text || '');
+                if (prevUserMsg && cleanPrevScript) {
+                    compact.push({ role: 'user', parts: [{ text: `[Konteks Naskah Episode ${prevEpNum} sebelumnya untuk referensi kontinuitas dialog & aksi]` }] });
+                    compact.push({ role: 'model', parts: [{ text: cleanPrevScript.slice(0, 9000) }] });
+                }
+            }
+
+            compact.push({ role: 'user', parts: [{ text: nextEpPrompt }] });
+            return compact;
         }
 
         async function generateStoryDirectly() {
             const judul = document.getElementById('judulInput').value.trim();
             const formatKonten = document.getElementById('formatKonten').value;
-            const tokohW = document.getElementById('tokohWanita').value.trim() || 'Wanita protagonis tangguh';
-            const tokohP = document.getElementById('tokohPria').value.trim() || 'Pria CEO dingin misterius';
-            const konflik = document.getElementById('konflikUtama').value.trim() || 'Pengkhianatan, identitas rahasia, dan pembalikan nasib dramatis';
+            const isAction = formatKonten.startsWith('action_');
+            const isPendek = formatKonten === 'pendek' || formatKonten === 'action_pendek';
+            const genreStr = Array.from(selectedGenres).join(', ') || 'Romansa, Drama';
+            const blueprint = getGenreBlueprint(selectedGenres, isAction);
+            const genreStyle = blueprint.guideText;
+            const tokohW = document.getElementById('tokohWanita').value.trim() || blueprint.defaultFemale;
+            const tokohP = document.getElementById('tokohPria').value.trim() || blueprint.defaultMale;
+            const konflik = document.getElementById('konflikUtama').value.trim() || blueprint.defaultConflict;
             const ending = document.getElementById('endingStyle').value;
             const style = document.getElementById('gayaCerita').value;
             const twist = document.getElementById('plotTwist').value;
             const bahasa = document.getElementById('bahasaOutput').value;
-            const genreStr = Array.from(selectedGenres).join(', ') || 'Romansa, Drama';
-            const genreStyle = getGenreStyleGuide(selectedGenres);
 
             document.getElementById('outputTitleDisplay').innerText = judul || 'Hasil Cerita';
             document.getElementById('emptyState').classList.add('hidden');
@@ -2315,40 +2448,39 @@ Continuity & Scene Ref: Keep exact character faces, outfits, and spatial positio
             btnGenerate.disabled = true;
             btnGenerate.classList.add('opacity-50');
 
-            const isAction = formatKonten.startsWith('action_');
-            const isPendek = formatKonten === 'pendek' || formatKonten === 'action_pendek';
-
             const pacingInstruction = isPendek
                 ? 'PENTING: Ini KONTEN VIDEO PENDEK (1 Episode Selesai). Adegan 1 WAJIB langsung masuk klimaks/konflik utama tanpa basa-basi.'
-                : 'PENTING: Bangun eskalasi cerita secara bertahap (Multi-Episode) dengan hook kuat dan cliffhanger tajam di setiap episode.';
+                : 'PENTING: Bangun eskalasi cerita secara bertahap (Multi-Episode) dengan hook kuat, progresi plot nyata di tiap episode, dan cliffhanger tajam yang logis.';
 
             const baseRole = isAction
-                ? 'Anda adalah Showrunner, Penulis Skenario Utama, dan Sutradara Film Action & VFX Blockbuster Hollywood/Asia kelas dunia.'
-                : 'Anda adalah Showrunner, Penulis Skenario Utama, dan Sutradara Profesional Spesialis Micro-Drama Vertikal & Dracin (C-Drama / Short Drama) Viral seperti produksi Tencent WeTV, Douyin, dan ReelShort. Anda memahami ritme emosi cepat, adu gengsi/kuasa, pembalikan fakta di menit akhir, serta dialog lisan yang hidup seperti orang sungguhan mengobrol.';
+                ? 'Anda adalah Showrunner, Penulis Skenario Utama, dan Sutradara Film Action & VFX Blockbuster kelas dunia.'
+                : `Anda adalah Showrunner, Penulis Skenario Senior, dan Sutradara Film/Series Vertikal Profesional kelas festival & platform streaming top. Anda ahli menyesuaikan 100% tone, atmosfer, struktur cerita, dan gaya dialog agar SEPENUHNYA AUTENTIK dengan genre "${genreStr}" (tidak pernah terjebak klise generik yang tidak sesuai genre).`;
 
             const tokohBlock = isAction
                 ? '- Protagonis Utama: Tentukan otomatis sesuai genre aksi & konflik\n'
                 : `- Tokoh Wanita: ${tokohW}\n- Tokoh Pria: ${tokohP}\n`;
 
-            const dracinCraftBlock = `PEDOMAN PRODUKSI DRACIN / SHORT DRAMA BERKUALITAS:
-- ALUR & BEAT PENONTON: Bangun hook pembuka yang langsung memancing rasa ingin tahu, eskalasi konflik yang membuat penonton gemas atau terkesima, dan penutup adegan/episode yang menggantung (cliffhanger / reversal) secara wajar dan masuk akal.
-- DIALOG LISAN ALAMI (BUKAN BAHASA TERJEMAHAN KAKU): Tulis dialog seperti orang asli berbicara sehari-hari dengan karakter peran masing-masing. Hindari kalimat kaku, literal/terjemahan canggung, atau dialog panjang seperti pidato/membaca sinopsis. Gunakan kalimat pendek-tajam, interupsi wajar, jeda reaksi, sindiran halus/pedas sesuai karakter, dan interaksi dua arah yang saling menyahut.
-- KAMERA, ANGLE & VISUAL DRACIN: Padukan shot yang bervariasi sesuai emosi—Extreme Close-Up, Over-the-Shoulder saat adu argumen/tatap muka, Low Angle saat tokoh dominan menekan lawan bicara, Tracking/Dolly masuk perlahan saat rahasia mulai terbuka, serta pencahayaan dan komposisi yang mendukung suasana.`;
+            const dracinCraftBlock = `PEDOMAN PENYUTRADARAAN STORYBOARD PROFESIONAL:
+- ALUR & BEAT PENONTON: Bangun hook pembuka yang langsung memancing rasa ingin tahu, eskalasi konflik yang membuat penonton terus penasaran, dan penutup adegan/episode yang menggantung (cliffhanger / reversal) secara wajar dan masuk akal.
+- DIALOG LISAN ALAMI & SUBTEKS: Tulis dialog seperti manusia sungguhan berbicara sesuai latar belakang karakter dan genre "${genreStr}". Hindari kalimat kaku, literal/terjemahan canggung, atau eksposisi panjang seperti membaca sinopsis. Gunakan kalimat pendek-tajam, interupsi alami, jeda reaksi, dan interaksi dua arah yang saling menyahut.
+- KAMERA, ANGLE & VISUAL STORYBOARD: Padukan shot yang bervariasi sesuai emosi & genre—Extreme Close-Up, Over-the-Shoulder saat tatap muka, Low/High Angle untuk dinamika kuasa, Tracking/Dolly Shot, serta pencahayaan dan komposisi ruang yang sinematik.`;
 
             const systemPrompt = `${baseRole}
 
 STANDAR PENYUTRADARAAN PROFESIONAL (WAJIB DITERAPKAN):
-1. KEDALAMAN DRAMATIK & SUBTEKS: Setiap adegan memiliki tujuan dramatik (beat), konflik batin, ironi dramatis, dan perubahan dinamika kekuasaan (power shift) antar tokoh.
-2. SHOW, DON'T TELL: Emosi disampaikan lewat bahasa tubuh mikro (rahang mengeras, tangan gemetar menahan amarah, tatapan dingin menusuk, langkah terhenti), bukan dialog klise yang menjelaskan perasaan sendiri.
-3. NAMA & VISUAL REALISTIS: Gunakan nama fiktif khas Indonesia modern yang berkelas dan tidak pasaran (dilarang nama artis sungguhan). Visual karakter Asia/Indonesia fotogenik dan realistis.
-4. ${dracinCraftBlock}
-5. ${pacingInstruction}
+1. KEDALAMAN DRAMATIK & SUBTEKS: Setiap adegan memiliki tujuan dramatik (scene objective), konflik batin, ironi dramatis, dan perubahan situasi nyata (turn).
+2. SHOW, DON'T TELL: Emosi disampaikan lewat bahasa tubuh mikro (rahang mengeras, tangan gemetar, tatapan menghindar, langkah terhenti, hening sejenak), bukan dialog klise yang menjelaskan perasaan sendiri.
+3. NAMA & VISUAL REALISTIS: Gunakan nama fiktif khas Indonesia modern yang berkelas, beragam, dan tidak pasaran (dilarang nama artis sungguhan). Visual karakter Asia/Indonesia fotogenik dan realistis.
+4. ATURAN ANTI-KLISE & KESETIAAN GENRE:
+${blueprint.antiClicheText}
+5. ${dracinCraftBlock}
+6. ${pacingInstruction}
 
-PANDUAN GENRE AKTIF:
+PANDUAN GENRE AKTIF (${genreStr}):
 ${genreStyle}
 
 PARAMETER CERITA:
-- Judul: ${judul || 'Tentukan otomatis judul yang sangat memikat & berkelas'}
+- Judul: ${judul || 'Tentukan otomatis judul yang sangat memikat, segar, dan khas genre ini'}
 - Genre: ${genreStr}
 ${tokohBlock}- Konflik Utama: ${konflik}
 - Ending Target: ${ending}
@@ -2359,16 +2491,16 @@ Tugas Anda di TAHAP 1 ini HANYALAH menyusun Master Pitch Deck (Konsep Dasar). JA
 FORMAT KELUARAN WAJIB DALAM BAHASA ${bahasa.toUpperCase()}:
 
 ## 📖 JUDUL CERITA
-${judul || '(Tuliskan 1 judul paling dramatis, elegan, dan click-worthy)'}
+${judul || '(Tuliskan 1 judul paling kuat, segar, dan 100% mencerminkan genre ' + genreStr + ')'}
 
 ## 🪝 HOOK PEMBUKA (3 DETIK PERTAMA)
 (1-2 kalimat pembuka dengan visual & konflik mengejutkan yang langsung mengunci perhatian penonton)
 
 ## 📖 SINOPSIS CERITA (3-ACT STRUCTURE)
-(Susun secara profesional: Babak 1 Pengenalan & Pemicu Konflik, Babak 2 Eskalasi Pengkhianatan & Pembalikan Keadaan, Babak 3 Klimaks Puncak & Resolusi)
+(Susun secara profesional sesuai genre ${genreStr}: ${blueprint.actStructure})
 
-## 💡 TEMA & TONE VISUAL SUTRADARA
-(Sebutkan 3-5 tema utama, atmosfer sinematografi, dan gaya penyutradaraan)`;
+## 💡 TEMA, PALET VISUAL & TONE SUTRADARA
+(Sebutkan 3-5 tema utama, atmosfer sinematografi, pencahayaan, dan gaya penyutradaraan khas genre ${genreStr})`;
 
             currentEpisode = 0;
             cDramaCurrentId = Date.now().toString();
@@ -2611,6 +2743,8 @@ ATURAN MUTLAK OUTLINE (WAJIB DIPATUHI 100%):
 1. DILARANG KERAS menyingkat, melompati, atau menggabungkan rentang episode (CONTOH SALAH: "Episode 30-40", "Episode 41-50", atau "dst.").
 2. Anda WAJIB menuliskan SETIAP NOMOR EPISODE SATU PER SATU secara terpisah dan lengkap dari **Episode 1** sampai **Episode ${totalEps}** (total tepat ${totalEps} entri episode).
 3. Pastikan alur eskalasi konflik mengalir bertahap menuju puncak dan berakhir dengan **${endingTarget}** di Episode ${totalEps}.
+4. KONTINUITAS & ANTI-MONOTON: Setiap episode WAJIB punya perkembangan plot baru (sebab-akibat langsung dari cliffhanger episode sebelumnya), variasi lokasi, dan 100% setia pada genre aktif:
+${genreStyle}
 
 FORMAT KELUARAN:
 ## ⚔️ KONFLIK & DINAMIKA HUBUNGAN
@@ -2626,7 +2760,11 @@ Ringkasan alur 2-3 kalimat padat + cliffhanger akhir episode.
 
 (Lanjutkan SATU PER SATU tanpa digabung hingga **Episode ${totalEps}**).`;
             } else if (type === 'next_episode') {
-                currentEpisode++;
+                const expectedEp = Math.max(1, Math.floor((chatHistory.length - 6) / 2) + 1);
+                currentEpisode = expectedEp;
+                const totalEpsNumForEp = parseInt(epsNum, 10) || 1;
+                const genreStrActive = Array.from(selectedGenres).join(', ') || 'Drama';
+                const blueprintActive = getGenreBlueprint(selectedGenres, formatKonten.startsWith('action_'));
                 title = isSeedanceActive() ? `Episode ${currentEpisode} (Seedance 30d)` : `Episode ${currentEpisode}`;
 
                 outputDiv.innerHTML += `
@@ -2644,7 +2782,7 @@ Ringkasan alur 2-3 kalimat padat + cliffhanger akhir episode.
                 if (currentEpisode > 1) {
                     const prevCount = currentEpisode - 1;
                     if (statusEl) {
-                        statusEl.textContent = `Membaca kronologi lengkap Episode 1–${prevCount} serta rencana outline Episode ${currentEpisode}...`;
+                        statusEl.textContent = `Menyelaraskan kontinuitas Episode 1–${prevCount} & outline Episode ${currentEpisode}...`;
                     }
 
                     const allModelTexts = chatHistory
@@ -2661,14 +2799,20 @@ Ringkasan alur 2-3 kalimat padat + cliffhanger akhir episode.
                 let episodeOutlineBlock = '';
                 const stage3ModelText = chatHistory.filter(m => m.role === 'model')[2]?.parts?.[0]?.text || '';
                 if (stage3ModelText) {
-                    const epPattern = new RegExp(`(?:\\*\\*)?Episode\\s*${currentEpisode}\\b[\\s\\S]*?(?=(?:\\*\\*)?Episode\\s*${currentEpisode + 1}\\b|$)`, 'i');
-                    const epMatch = stage3ModelText.match(epPattern);
-                    if (epMatch && epMatch[0]) {
+                    const currEpOutline = extractEpisodeOutline(stage3ModelText, currentEpisode);
+                    const nextEpOutline = currentEpisode < totalEpsNumForEp
+                        ? extractEpisodeOutline(stage3ModelText, currentEpisode + 1)
+                        : '';
+                    if (currEpOutline) {
                         episodeOutlineBlock = `
-OUTLINE TAHAP 3 KHUSUS EPISODE ${currentEpisode} (Wajib ikuti rencana episode ini):
+OUTLINE TAHAP 3 KHUSUS EPISODE ${currentEpisode} (WAJIB DIJADIKAN PANDUAN UTAMA — JANGAN MELENCENG):
 """
-${epMatch[0].trim()}
+${currEpOutline}
 """
+${nextEpOutline ? `PRATINJAU OUTLINE EPISODE ${currentEpisode + 1} (JANGAN TULIS EP ${currentEpisode + 1} DULU, TAPI PASTIKAN CLIFFHANGER AKHIR EPISODE ${currentEpisode} LANGSUNG MENGARAH MULUS KE AWAL EPISODE ${currentEpisode + 1}):
+"""
+${nextEpOutline}
+"""` : `CATATAN FINAL: Ini adalah EPISODE TERAKHIR (Episode ${currentEpisode} dari ${totalEpsNumForEp}). Selesaikan seluruh konflik utama dan tutup cerita secara tuntas sesuai target ending!`}
 `;
                     }
                 }
@@ -2677,16 +2821,25 @@ ${epMatch[0].trim()}
                 if (currentEpisode > 1) {
                     const modelMsgs = chatHistory.filter(m => m.role === 'model');
                     const lastModelText = modelMsgs[modelMsgs.length - 1]?.parts?.[0]?.text || '';
-                    const tailExcerpt = lastModelText.slice(-1800).trim();
+                    const lastSceneFull = extractLastSceneBlock(lastModelText);
                     prevEpContinuityBlock = `
 ${crossEpisodeSummaryBlock}
-KONDISI TERAKHIR & KALIMAT/KEJADIAN PENUTUP EPISODE ${currentEpisode - 1}:
+ADEGAN & DIALOG TERAKHIR EPISODE ${currentEpisode - 1} (TITIK SAMBUNG WAJIB):
 """
-${tailExcerpt}
+${lastSceneFull}
 """
-ATURAN PENYAMBUNGAN ANTAR EPISODE (WAJIB DIPATUHI):
-- [SCENE 1] Episode ${currentEpisode} WAJIB melanjutkan langsung detik/situasi, emosi, dan benang merah kalimat/keputusan di akhir Episode ${currentEpisode - 1} tanpa lompatan waktu atau lompatan topik yang aneh.
-- Pertahankan konsistensi janji, rahasia, posisi/status tokoh, dan gaya dialog Dracin dari Episode 1 sampai Episode ${currentEpisode - 1}.`;
+ATURAN KONTINUITAS SUTRADARA (WAJIB DIPATUHI 100%):
+- [SCENE 1] Episode ${currentEpisode} WAJIB menyambung langsung secara logis dari detik/reaksi, posisi fisik, pakaian, lokasi, dan kalimat terakhir pada Episode ${currentEpisode - 1} (kecuali Outline Episode ${currentEpisode} secara eksplisit meminta lompatan waktu, dan tetap harus dijelaskan secara natural di awal adegan).
+- DILARANG mengulang percakapan, ancaman, atau pengungkapan rahasia yang SUDAH terjadi di Episode 1–${currentEpisode - 1}.
+- Pertahankan 100% konsistensi fakta: siapa sudah tahu rahasia apa, status hubungan terkini, cedera/barang bukti, dan gaya bicara masing-masing tokoh.
+- Setiap adegan harus terasa seperti sutradara profesional yang menjaga kesinambungan (story continuity) lintas episode & setia pada genre ${genreStrActive}.
+${blueprintActive.antiClicheText}`;
+                } else {
+                    prevEpContinuityBlock = `
+ATURAN SUTRADARA EPISODE 1:
+- Buka langsung dengan visual hook kuat yang autentik dengan genre ${genreStrActive}.
+- Perkenalkan konflik pemicu secara organik lewat aksi & dialog hidup (Show, Don't Tell), bukan narasi eksposisi kaku.
+${blueprintActive.antiClicheText}`;
                 }
 
                 let masterLibraryBlock = '';
@@ -2818,6 +2971,8 @@ ATURAN MUTLAK:
 - DILARANG KERAS menggabungkan atau menyingkat episode (tidak boleh ada "Episode X-Y").
 - Tulis SATU PER SATU secara lengkap mulai dari **Episode 1** sampai **Episode ${endEp}**.
 - JANGAN menamatkan cerita dulu karena masih ada lanjutannya sampai Episode ${totalEpsNum}.
+- Setiap episode WAJIB melanjutkan langsung cliffhanger episode sebelumnya dengan perkembangan baru & 100% sesuai genre aktif:
+${genreStyle}
 
 FORMAT:
 ## ⚔️ KONFLIK & DINAMIKA HUBUNGAN
@@ -2859,6 +3014,9 @@ FORMAT SETIAP EPISODE:
                     }
 
                     resultText = accumulatedParts.join('\n\n');
+                } else if (type === 'next_episode') {
+                    const compactHistory = buildCompactEpisodeHistory(chatHistory.slice(0, -1), promptText);
+                    resultText = await callGeminiText(compactHistory, { temperature: 0.65, maxOutputTokens: 8192 });
                 } else {
                     resultText = await callGeminiText(chatHistory, { temperature: 0.72, maxOutputTokens: 8192 });
                 }
