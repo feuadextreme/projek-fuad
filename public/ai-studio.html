@@ -4478,7 +4478,7 @@ ${clip.content.slice(0, 1000)}`;
         };
 
         async function planSequentialStoryboardBeats(clip, prevInfo, isSdClip) {
-            const targetPanelsHint = isSdClip ? '8 to 10 sequential micro-action panels' : '6 to 9 sequential micro-action panels';
+            const targetPanelsHint = isSdClip ? '8 to 12 sequential micro-action panels covering all 4 time beats (0-10s, 10-20s, 20-30s, 30-40s)' : '6 to 9 sequential micro-action panels';
             const prevStateText = (prevInfo && prevInfo.clip?.videoUrl)
                 ? `PREVIOUS CLIP (${prevInfo.label}) FINAL PANEL STATE:\n"${prevInfo.clip.continuityNote || 'Continue directly from the last panel of the attached previous storyboard image.'}"\nCRITICAL: Panel 1 of this new storyboard MUST start seamlessly from the EXACT ending pose, left/right screen positions, clothing, and action of the FINAL PANEL of ${prevInfo.label}!`
                 : `This is the opening clip. Establish clear left/right screen positions for each character in Panel 1 and keep those exact left/right spatial positions consistent across every subsequent panel.`;
@@ -4494,7 +4494,7 @@ STRICT SEQUENTIAL & SPATIAL CONSISTENCY RULES:
 
 SCENE SCRIPT:
 """
-${clip.content.slice(0, 1800)}
+${clip.content.slice(0, 2600)}
 """
 
 Return PURE JSON without markdown:
@@ -4631,7 +4631,7 @@ EPISODE / SCENE TRANSITION CONTINUITY NOTE:
 - Keep the setting/background, lighting, and left/right character positions identical across all ${panelCount} panels, with clean thin black borders and small white sequential numbers "1" through "${panelCount}" in the corner of each panel, NO speech bubbles, NO subtitle text.`
                     : `STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, authentic lighting, consistent color grading and identical left/right spatial positions across all ${panelCount} panels, clean thin black borders with small white numbers "1" through "${panelCount}", NO speech bubbles, NO subtitle text.`;
 
-                const storyboardPrompt = `Create a 9:16 vertical ${panelCount}-PANEL SEQUENTIAL STORYBOARD COLLAGE (reading strictly left-to-right, top-to-bottom from Panel 1 to Panel ${panelCount}) for ${isSdClip ? 'a 30-second Seedance / Dola AI drama clip' : 'a realistic Indonesian drama film'}.
+                const storyboardPrompt = `Create a 9:16 vertical ${panelCount}-PANEL SEQUENTIAL STORYBOARD COLLAGE (reading strictly left-to-right, top-to-bottom from Panel 1 to Panel ${panelCount}) for ${isSdClip ? 'a 40-second Seedance / Dola AI drama clip' : 'a realistic Indonesian drama film'}.
 
 DYNAMIC ${panelCount}-PANEL SEQUENTIAL GRID LAYOUT (adapted to the story beats—NOT limited to 5 panels):
 - Arrange ${panelCount} rectangular panels cleanly in sequential order (rows of 2 panels top-to-bottom) separated by thin solid black borders, with small crisp white numbers "1", "2", ..., "${panelCount}" in the corner of each panel, NO speech bubbles, NO subtitle text.
