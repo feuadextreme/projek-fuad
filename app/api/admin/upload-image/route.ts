@@ -35,6 +35,7 @@ export async function POST(req: NextRequest) {
         Key: key,
         Body: buffer,
         ContentType: file.type || "image/jpeg",
+        CacheControl: "public, max-age=31536000, immutable",
       }),
     );
 

@@ -35,6 +35,7 @@ export async function POST(req: NextRequest) {
         Key: key,
         Body: buffer,
         ContentType: file.type || "video/mp4",
+        CacheControl: "public, max-age=31536000, immutable",
       }),
     );
 
