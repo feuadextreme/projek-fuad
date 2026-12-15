@@ -105,7 +105,7 @@
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">💰 Estimasi Bagi Hasil (<span id="earn-month-label">Bulan Ini</span>)</p>
             <p id="earn-month-rp" class="text-2xl font-extrabold text-white mt-1">Menunggu rekap</p>
-            <p id="earn-month-sub" class="text-[11px] text-zinc-400 mt-0.5">Diperbarui berkala oleh admin dari total bersih AdMob &amp; VIP.</p>
+            <p id="earn-month-sub" class="text-[11px] text-zinc-400 mt-0.5">Estimasi diperbarui setiap hari (±00:00 WIB) mengikuti laporan resmi AdMob &amp; VIP.</p>
           </div>
           <span id="earn-pool-badge" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">30% Share</span>
         </div>
@@ -175,10 +175,13 @@
       </section>
 
       <!-- Transparency Note -->
-      <footer class="bg-zinc-900/50 border border-zinc-800/80 rounded-2xl p-4 text-xs text-zinc-400 leading-relaxed">
-        <p class="font-semibold text-zinc-300 mb-1">ℹ️ Informasi Sistem Bagi Hasil (<span id="footer-pool-pct">30</span>% Creator Pool)</p>
+      <footer class="bg-zinc-900/50 border border-zinc-800/80 rounded-2xl p-4 text-xs text-zinc-400 leading-relaxed space-y-1.5">
+        <p class="font-semibold text-zinc-300">ℹ️ Informasi Sistem Bagi Hasil (<span id="footer-pool-pct">30</span>% Creator Pool) &amp; Anti-Spam</p>
         <p>
-          Pembagian hasil resmi dihitung setiap akhir bulan berdasarkan <strong>porsi kontribusi Views</strong> dramamu dari <strong><span id="footer-pool-pct2">30</span>% total pendapatan bersih iklan AdMob &amp; langganan VIP</strong> Drama Lokal TV (sehingga penonton VIP maupun penonton iklan sama-sama terhitung adil). Minimal pencairan Rp 50.000/bulan.
+          • Estimasi bagi hasil diperbarui setiap hari (<strong>±00:00 WIB</strong>) mengikuti laporan resmi AdMob &amp; langganan VIP. Pencairan minimal <strong>Rp 50.000/bulan</strong>.
+        </p>
+        <p>
+          • <strong>Sistem Anti-Curang Aktif:</strong> 1 akun/perangkat hanya dihitung maksimal <strong>1 view valid per episode per 24 jam</strong>, dan rasio views terhadap tayangan iklan dipantau otomatis untuk menjaga keadilan semua kreator.
         </p>
       </footer>
     </main>
@@ -347,16 +350,15 @@
       document.getElementById('earn-prev-label').innerText = dashboardData.prevMonth || '-';
       document.getElementById('earn-pool-badge').innerText = `${earnM.poolPct ?? 30}% Share`;
       document.getElementById('footer-pool-pct').innerText = String(earnM.poolPct ?? 30);
-      document.getElementById('footer-pool-pct2').innerText = String(earnM.poolPct ?? 30);
 
       if (earnM.configured) {
         document.getElementById('earn-month-rp').innerText = fmtRp(earnM.amountRp);
         document.getElementById('earn-month-sub').innerText = earnM.updatedAt
-          ? `Terakhir diperbarui admin: ${new Date(earnM.updatedAt).toLocaleString('id-ID')}`
-          : 'Berdasarkan porsi kontribusi dramamu bulan ini.';
+          ? `Diperbarui tiap hari (±00:00 WIB) • Update terakhir: ${new Date(earnM.updatedAt).toLocaleString('id-ID')}`
+          : 'Diperbarui tiap hari (±00:00 WIB) mengikuti laporan resmi AdMob & VIP.';
       } else {
         document.getElementById('earn-month-rp').innerText = 'Menunggu rekap';
-        document.getElementById('earn-month-sub').innerText = 'Admin belum menginput rekap pendapatan bulan ini.';
+        document.getElementById('earn-month-sub').innerText = 'Estimasi diperbarui setiap hari (±00:00 WIB) setelah rekap AdMob & VIP masuk.';
       }
       document.getElementById('earn-prev-rp').innerText = earnP.configured ? fmtRp(earnP.amountRp) : 'Belum ada rekap';
 
