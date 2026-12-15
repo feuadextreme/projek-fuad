@@ -81,6 +81,14 @@ export const dramaAdImpressions = sqliteTable('drama_ad_impressions', {
   createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
 });
 
+export const partnerMonthlyRevenues = sqliteTable('partner_monthly_revenues', {
+  month: text('month').primaryKey(), // YYYY-MM
+  totalRevenueRp: integer('total_revenue_rp').default(0),
+  creatorPoolPct: real('creator_pool_pct').default(30),
+  basis: text('basis').default('views'), // views | ads
+  updatedAt: integer('updated_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
+});
+
 export const episodes = sqliteTable('episodes', {
   id: text('id').primaryKey(),
   dramaId: text('drama_id').notNull().references(() => dramas.id),

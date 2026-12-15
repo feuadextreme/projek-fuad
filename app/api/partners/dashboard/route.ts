@@ -1,6 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '../../../db';
-import { creatorPartners, dramas, dramaAdImpressions, userInteractions } from '../../../db/schema';
+import {
+  creatorPartners,
+  dramas,
+  episodes,
+  dramaLikes,
+  dramaComments,
+  dramaAdImpressions,
+  userInteractions,
+  partnerMonthlyRevenues,
+} from '../../../db/schema';
 import { eq } from 'drizzle-orm';
 
 export const dynamic = 'force-dynamic';
@@ -12,6 +21,17 @@ function toMs(t: any): number {
   const parsed = new Date(t).getTime();
   return Number.isFinite(parsed) ? parsed : 0;
 }
+
+// Local date key YYYY-MM-DD (WIB UTC+7)
+function toWibDateKey(ms: number): string {
+  const wib = new Date(ms + 7 * 3600 * 1000);
+  const y = wib.getUTCFullYear();
+  const m = String(wib.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(wib.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+const MONTH_SHORT_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
 export async function GET(request: NextRequest) {
   try {
@@ -33,9 +53,23 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Dashboard kreator tidak ditemukan atau link salah' }, { status: 404 });
     }
 
-    const now = new Date();
-    let targetYear = now.getFullYear();
-    let targetMonth = now.getMonth();
+    const nowMs = Date.now();
+    const nowWib = new Date(nowMs + 7 * 3600 * 1000);
+    const todayKey = toWibDateKey(nowMs);
+
+    // Build last 14 days keys (WIB)
+    const last14Keys: { key: string; label: string }[] = [];
+    for (let i = 13; i >= 0; i--) {
+      const ms = nowMs - i * 86400 * 1000;
+      const key = toWibDateKey(ms);
+      const [, mm, dd] = key.split('-');
+      last14Keys.push({ key, label: `${dd} ${MONTH_SHORT_ID[Number(mm) - 1] || mm}` });
+    }
+    const last7Set = new Set(last14Keys.slice(-7).map((x) => x.key));
+
+    // Selected month range
+    let targetYear = nowWib.getUTCFullYear();
+    let targetMonth = nowWib.getUTCMonth();
     if (monthParam && /^\d{4}-\d{2}$/.test(monthParam)) {
       const [y, m] = monthParam.split('-').map(Number);
       if (y >= 2020 && m >= 1 && m <= 12) {
@@ -43,61 +77,123 @@ export async function GET(request: NextRequest) {
         targetMonth = m - 1;
       }
     }
-    const periodStart = new Date(targetYear, targetMonth, 1).getTime();
-    const periodEnd = new Date(targetYear, targetMonth + 1, 1).getTime();
+    const periodStart = new Date(Date.UTC(targetYear, targetMonth, 1) - 7 * 3600 * 1000).getTime();
+    const periodEnd = new Date(Date.UTC(targetYear, targetMonth + 1, 1) - 7 * 3600 * 1000).getTime();
+    const prevMonthDate = new Date(Date.UTC(targetYear, targetMonth - 1, 1));
+    const prevYear = prevMonthDate.getUTCFullYear();
+    const prevMonth = prevMonthDate.getUTCMonth();
+    const prevMonthStart = new Date(Date.UTC(prevYear, prevMonth, 1) - 7 * 3600 * 1000).getTime();
+    const prevMonthEnd = periodStart;
     const activeMonthStr = `${targetYear}-${String(targetMonth + 1).padStart(2, '0')}`;
+    const prevMonthStr = `${prevYear}-${String(prevMonth + 1).padStart(2, '0')}`;
 
-    const [allDramas, allInteractions, allAdImpressions] = await Promise.all([
+    const [allDramas, allEpisodes, allInteractions, allAdImpressions, allLikes, allComments, revMonthRow, revPrevMonthRow] = await Promise.all([
       db.select().from(dramas),
+      db.select({ id: episodes.id, dramaId: episodes.dramaId, epNumber: episodes.epNumber, title: episodes.title, views: episodes.views }).from(episodes),
       db.select().from(userInteractions),
       db.select().from(dramaAdImpressions),
+      db.select({ dramaId: dramaLikes.dramaId }).from(dramaLikes),
+      db.select({ dramaId: dramaComments.dramaId }).from(dramaComments),
+      db.select().from(partnerMonthlyRevenues).where(eq(partnerMonthlyRevenues.month, activeMonthStr)).get(),
+      db.select().from(partnerMonthlyRevenues).where(eq(partnerMonthlyRevenues.month, prevMonthStr)).get(),
     ]);
 
-    const monthViewsMap: Record<string, number> = {};
+    const myDramaIdSet = new Set(allDramas.filter((d) => d.partnerId === partner.id).map((d) => d.id));
+
+    // Count likes & comments per drama
+    const likesMap: Record<string, number> = {};
+    for (const l of allLikes) {
+      if (l.dramaId) likesMap[l.dramaId] = (likesMap[l.dramaId] || 0) + 1;
+    }
+    const commentsMap: Record<string, number> = {};
+    for (const c of allComments) {
+      if (c.dramaId) commentsMap[c.dramaId] = (commentsMap[c.dramaId] || 0) + 1;
+    }
+
+    // Group episodes per drama
+    const epByDrama: Record<string, { epNumber: number; title: string; views: number }[]> = {};
+    for (const ep of allEpisodes) {
+      if (!myDramaIdSet.has(ep.dramaId)) continue;
+      if (!epByDrama[ep.dramaId]) epByDrama[ep.dramaId] = [];
+      epByDrama[ep.dramaId].push({
+        epNumber: ep.epNumber,
+        title: ep.title || `Episode ${ep.epNumber}`,
+        views: Number(ep.views || 0),
+      });
+    }
+    for (const k of Object.keys(epByDrama)) {
+      epByDrama[k].sort((a, b) => a.epNumber - b.epNumber);
+    }
+
+    // Count views across periods + 14-day daily chart for this partner
+    const viewsTodayMap: Record<string, number> = {};
+    const views7dMap: Record<string, number> = {};
+    const viewsMonthMap: Record<string, number> = {};
+    const viewsLastMonthMap: Record<string, number> = {};
+    const dailyViewsPartner: Record<string, number> = {};
+    const dailyAdsPartner: Record<string, number> = {};
+
     for (const inter of allInteractions) {
-      if (inter.interactionType === 'VIEW_EPISODE' && inter.dramaId) {
-        const ms = toMs(inter.createdAt);
-        if (ms >= periodStart && ms < periodEnd) {
-          monthViewsMap[inter.dramaId] = (monthViewsMap[inter.dramaId] || 0) + 1;
-        }
+      if (inter.interactionType !== 'VIEW_EPISODE' || !inter.dramaId) continue;
+      const ms = toMs(inter.createdAt);
+      if (!ms) continue;
+      const dKey = toWibDateKey(ms);
+
+      if (dKey === todayKey) viewsTodayMap[inter.dramaId] = (viewsTodayMap[inter.dramaId] || 0) + 1;
+      if (last7Set.has(dKey)) views7dMap[inter.dramaId] = (views7dMap[inter.dramaId] || 0) + 1;
+      if (ms >= periodStart && ms < periodEnd) viewsMonthMap[inter.dramaId] = (viewsMonthMap[inter.dramaId] || 0) + 1;
+      if (ms >= prevMonthStart && ms < prevMonthEnd) viewsLastMonthMap[inter.dramaId] = (viewsLastMonthMap[inter.dramaId] || 0) + 1;
+
+      if (myDramaIdSet.has(inter.dramaId)) {
+        dailyViewsPartner[dKey] = (dailyViewsPartner[dKey] || 0) + 1;
       }
     }
 
     type AdCounts = { rewarded: number; interstitial: number; banner: number; total: number };
     const makeCounts = (): AdCounts => ({ rewarded: 0, interstitial: 0, banner: 0, total: 0 });
-    const adsAllMap: Record<string, AdCounts> = {};
+    const addAd = (map: Record<string, AdCounts>, id: string, adType: string) => {
+      if (!map[id]) map[id] = makeCounts();
+      if (adType === 'interstitial') map[id].interstitial += 1;
+      else if (adType === 'banner') map[id].banner += 1;
+      else map[id].rewarded += 1;
+      map[id].total += 1;
+    };
+
+    const adsTodayMap: Record<string, AdCounts> = {};
+    const ads7dMap: Record<string, AdCounts> = {};
     const adsMonthMap: Record<string, AdCounts> = {};
+    const adsLastMonthMap: Record<string, AdCounts> = {};
+    const adsAllMap: Record<string, AdCounts> = {};
 
     for (const imp of allAdImpressions) {
       if (!imp.dramaId) continue;
-      if (!adsAllMap[imp.dramaId]) adsAllMap[imp.dramaId] = makeCounts();
       const t = (imp.adType || 'rewarded').toLowerCase();
-      if (t === 'interstitial') adsAllMap[imp.dramaId].interstitial += 1;
-      else if (t === 'banner') adsAllMap[imp.dramaId].banner += 1;
-      else adsAllMap[imp.dramaId].rewarded += 1;
-      adsAllMap[imp.dramaId].total += 1;
+      addAd(adsAllMap, imp.dramaId, t);
 
       const ms = toMs(imp.createdAt);
-      if (ms >= periodStart && ms < periodEnd) {
-        if (!adsMonthMap[imp.dramaId]) adsMonthMap[imp.dramaId] = makeCounts();
-        if (t === 'interstitial') adsMonthMap[imp.dramaId].interstitial += 1;
-        else if (t === 'banner') adsMonthMap[imp.dramaId].banner += 1;
-        else adsMonthMap[imp.dramaId].rewarded += 1;
-        adsMonthMap[imp.dramaId].total += 1;
+      if (!ms) continue;
+      const dKey = toWibDateKey(ms);
+      if (dKey === todayKey) addAd(adsTodayMap, imp.dramaId, t);
+      if (last7Set.has(dKey)) addAd(ads7dMap, imp.dramaId, t);
+      if (ms >= periodStart && ms < periodEnd) addAd(adsMonthMap, imp.dramaId, t);
+      if (ms >= prevMonthStart && ms < prevMonthEnd) addAd(adsLastMonthMap, imp.dramaId, t);
+
+      if (myDramaIdSet.has(imp.dramaId)) {
+        dailyAdsPartner[dKey] = (dailyAdsPartner[dKey] || 0) + 1;
       }
     }
 
-    // Compute global totals (only to calculate percentage share; never expose other creators' details)
-    let globalViewsMonth = 0;
-    let globalViewsAll = 0;
-    let globalAdsMonth = 0;
-    let globalAdsAll = 0;
-
+    // Global totals for % contribution
+    let gViewsToday = 0, gViews7d = 0, gViewsMonth = 0, gViewsLastMonth = 0, gViewsAll = 0;
+    let gAdsMonth = 0, gAdsLastMonth = 0;
     for (const d of allDramas) {
-      globalViewsAll += Number(d.views || 0);
-      globalViewsMonth += monthViewsMap[d.id] || 0;
-      globalAdsAll += adsAllMap[d.id]?.total || 0;
-      globalAdsMonth += adsMonthMap[d.id]?.total || 0;
+      gViewsToday += viewsTodayMap[d.id] || 0;
+      gViews7d += views7dMap[d.id] || 0;
+      gViewsMonth += viewsMonthMap[d.id] || 0;
+      gViewsLastMonth += viewsLastMonthMap[d.id] || 0;
+      gViewsAll += Number(d.views || 0);
+      gAdsMonth += adsMonthMap[d.id]?.total || 0;
+      gAdsLastMonth += adsLastMonthMap[d.id]?.total || 0;
     }
 
     const myDramas = allDramas
@@ -109,37 +205,107 @@ export async function GET(request: NextRequest) {
         genre: d.genre,
         status: d.status,
         seriesStatus: d.seriesStatus,
-        totalEpisodes: d.totalEpisodes || 0,
-        viewsMonth: monthViewsMap[d.id] || 0,
+        totalEpisodes: d.totalEpisodes || (epByDrama[d.id]?.length || 0),
+        likes: likesMap[d.id] || 0,
+        comments: commentsMap[d.id] || 0,
+        viewsToday: viewsTodayMap[d.id] || 0,
+        views7d: views7dMap[d.id] || 0,
+        viewsMonth: viewsMonthMap[d.id] || 0,
+        viewsLastMonth: viewsLastMonthMap[d.id] || 0,
         viewsAllTime: Number(d.views || 0),
+        adsToday: adsTodayMap[d.id] || makeCounts(),
+        ads7d: ads7dMap[d.id] || makeCounts(),
         adsMonth: adsMonthMap[d.id] || makeCounts(),
+        adsLastMonth: adsLastMonthMap[d.id] || makeCounts(),
         adsAll: adsAllMap[d.id] || makeCounts(),
+        episodes: epByDrama[d.id] || [],
       }));
 
-    const myViewsMonth = myDramas.reduce((s, d) => s + d.viewsMonth, 0);
-    const myViewsAll = myDramas.reduce((s, d) => s + d.viewsAllTime, 0);
-    const myAdsMonth = myDramas.reduce((s, d) => s + d.adsMonth.total, 0);
-    const myAdsAll = myDramas.reduce((s, d) => s + d.adsAll.total, 0);
+    const sum = (fn: (d: (typeof myDramas)[number]) => number) => myDramas.reduce((acc, d) => acc + fn(d), 0);
+    const myViewsToday = sum((d) => d.viewsToday);
+    const myViews7d = sum((d) => d.views7d);
+    const myViewsMonth = sum((d) => d.viewsMonth);
+    const myViewsLastMonth = sum((d) => d.viewsLastMonth);
+    const myViewsAll = sum((d) => d.viewsAllTime);
+    const myAdsToday = sum((d) => d.adsToday.total);
+    const myAds7d = sum((d) => d.ads7d.total);
+    const myAdsMonth = sum((d) => d.adsMonth.total);
+    const myAdsLastMonth = sum((d) => d.adsLastMonth.total);
+    const myAdsAll = sum((d) => d.adsAll.total);
+    const totalLikes = sum((d) => d.likes);
+    const totalComments = sum((d) => d.comments);
+
+    const pct = (part: number, total: number) => (total > 0 ? Number(((part / total) * 100).toFixed(1)) : 0);
+
+    const calcPayout = (
+      revRow: typeof revMonthRow | undefined,
+      myViews: number,
+      gViews: number,
+      myAds: number,
+      gAds: number
+    ) => {
+      if (!revRow || !revRow.totalRevenueRp) {
+        return { configured: false, amountRp: 0, poolPct: revRow?.creatorPoolPct ?? 30, updatedAt: null };
+      }
+      const poolPct = Number(revRow.creatorPoolPct ?? 30);
+      const poolRp = Number(revRow.totalRevenueRp || 0) * (poolPct / 100);
+      const useAds = revRow.basis === 'ads';
+      const num = useAds ? myAds : myViews;
+      const den = useAds ? gAds : gViews;
+      const amountRp = den > 0 ? Math.round(poolRp * (num / den)) : 0;
+      return {
+        configured: true,
+        amountRp,
+        poolPct,
+        updatedAt: revRow.updatedAt ? new Date(revRow.updatedAt).toISOString() : null,
+      };
+    };
+
+    const earningsMonth = calcPayout(revMonthRow, myViewsMonth, gViewsMonth, myAdsMonth, gAdsMonth);
+    const earningsLastMonth = calcPayout(revPrevMonthRow, myViewsLastMonth, gViewsLastMonth, myAdsLastMonth, gAdsLastMonth);
+
+    const dailySeries = last14Keys.map(({ key, label }) => ({
+      date: key,
+      label,
+      views: dailyViewsPartner[key] || 0,
+      ads: dailyAdsPartner[key] || 0,
+    }));
 
     return NextResponse.json({
       month: activeMonthStr,
+      prevMonth: prevMonthStr,
+      today: todayKey,
       partner: {
         name: partner.name,
         channelName: partner.channelName,
         channelUrl: partner.channelUrl,
         notes: partner.notes,
       },
+      earnings: {
+        month: earningsMonth,
+        lastMonth: earningsLastMonth,
+      },
       stats: {
         dramaCount: myDramas.length,
+        viewsToday: myViewsToday,
+        views7d: myViews7d,
         viewsMonth: myViewsMonth,
+        viewsLastMonth: myViewsLastMonth,
         viewsAllTime: myViewsAll,
+        adsToday: myAdsToday,
+        ads7d: myAds7d,
         adsMonth: myAdsMonth,
+        adsLastMonth: myAdsLastMonth,
         adsAllTime: myAdsAll,
-        viewsSharePctMonth: globalViewsMonth > 0 ? Number(((myViewsMonth / globalViewsMonth) * 100).toFixed(1)) : 0,
-        viewsSharePctAllTime: globalViewsAll > 0 ? Number(((myViewsAll / globalViewsAll) * 100).toFixed(1)) : 0,
-        adsSharePctMonth: globalAdsMonth > 0 ? Number(((myAdsMonth / globalAdsMonth) * 100).toFixed(1)) : 0,
-        adsSharePctAllTime: globalAdsAll > 0 ? Number(((myAdsAll / globalAdsAll) * 100).toFixed(1)) : 0,
+        totalLikes,
+        totalComments,
+        viewsSharePctToday: pct(myViewsToday, gViewsToday),
+        viewsSharePct7d: pct(myViews7d, gViews7d),
+        viewsSharePctMonth: pct(myViewsMonth, gViewsMonth),
+        viewsSharePctLastMonth: pct(myViewsLastMonth, gViewsLastMonth),
+        viewsSharePctAllTime: pct(myViewsAll, gViewsAll),
       },
+      dailySeries,
       dramas: myDramas,
     });
   } catch (error) {

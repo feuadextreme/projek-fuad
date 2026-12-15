@@ -436,6 +436,13 @@ try {
       created_at INTEGER
     );
     CREATE INDEX IF NOT EXISTS idx_drama_ad_impressions_drama_time ON drama_ad_impressions(drama_id, created_at);
+    CREATE TABLE IF NOT EXISTS partner_monthly_revenues (
+      month TEXT PRIMARY KEY,
+      total_revenue_rp INTEGER DEFAULT 0,
+      creator_pool_pct REAL DEFAULT 30,
+      basis TEXT DEFAULT 'views',
+      updated_at INTEGER
+    );
   `);
 } catch (e) {
   console.error("Failed to create creator_partners / drama_ad_impressions tables:", e);

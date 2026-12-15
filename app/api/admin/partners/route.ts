@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '../../../db';
-import { creatorPartners, dramas, dramaAdImpressions, userInteractions } from '../../../db/schema';
+import { creatorPartners, dramas, dramaAdImpressions, userInteractions, partnerMonthlyRevenues } from '../../../db/schema';
 import { desc, eq } from 'drizzle-orm';
 import crypto from 'crypto';
 
@@ -33,11 +33,12 @@ export async function GET(request: NextRequest) {
     const periodEnd = new Date(targetYear, targetMonth + 1, 1).getTime();
     const activeMonthStr = `${targetYear}-${String(targetMonth + 1).padStart(2, '0')}`;
 
-    const [allPartners, allDramas, allInteractions, allAdImpressions] = await Promise.all([
+    const [allPartners, allDramas, allInteractions, allAdImpressions, savedRevenueRow] = await Promise.all([
       db.select().from(creatorPartners).orderBy(desc(creatorPartners.createdAt)),
       db.select().from(dramas),
       db.select().from(userInteractions),
       db.select().from(dramaAdImpressions),
+      db.select().from(partnerMonthlyRevenues).where(eq(partnerMonthlyRevenues.month, activeMonthStr)).get(),
     ]);
 
     // Ensure every partner has a secure random accessToken for read-only creator dashboard
@@ -117,6 +118,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       month: activeMonthStr,
+      savedRevenue: savedRevenueRow || null,
       partners: allPartners,
       dramas: enrichedDramas,
       summary: {
