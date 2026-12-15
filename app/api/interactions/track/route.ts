@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '../../../db';
 import { userInteractions, dramas, episodes, movies, movieEpisodes } from '../../../db/schema';
-import { eq, sql } from 'drizzle-orm';
+import { eq, and, sql } from 'drizzle-orm';
 import crypto from 'crypto';
 
 export async function POST(request: NextRequest) {
@@ -42,9 +42,16 @@ export async function POST(request: NextRequest) {
             .set({ views: sql`COALESCE(${dramas.views}, 0) + 1` })
             .where(eq(dramas.id, dramaId));
           if (episodeId) {
-            await db.update(episodes)
-              .set({ views: sql`COALESCE(${episodes.views}, 0) + 1` })
-              .where(eq(episodes.id, episodeId));
+            const epIdStr = String(episodeId);
+            if (/^\d+$/.test(epIdStr)) {
+              await db.update(episodes)
+                .set({ views: sql`COALESCE(${episodes.views}, 0) + 1` })
+                .where(and(eq(episodes.dramaId, dramaId), eq(episodes.epNumber, Number(epIdStr))));
+            } else {
+              await db.update(episodes)
+                .set({ views: sql`COALESCE(${episodes.views}, 0) + 1` })
+                .where(eq(episodes.id, epIdStr));
+            }
           }
         }
       } catch (e) {

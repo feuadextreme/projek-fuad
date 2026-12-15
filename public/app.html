@@ -4073,6 +4073,7 @@
                     const json = await fetchWithCache(`/api/admin/dramas/${drama.id}/episodes`, 600000); // 10 min cache
                     if (json && json.data) {
                         drama.episodes = json.data.map(ep => ({
+                            id: ep.id,
                             ep: ep.epNumber,
                             title: ep.title,
                             free: ep.isFreeDefault,
@@ -4907,7 +4908,7 @@
             if (window.viewTimer) clearTimeout(window.viewTimer);
             window.viewStartTime = Date.now();
             window.viewTimer = setTimeout(() => {
-                if (drama) trackInteraction(drama.id, 'VIEW_EPISODE', 1.0, epData ? epData.id : null);
+                if (drama) trackInteraction(drama.id, 'VIEW_EPISODE', 1.0, epData ? (epData.id || String(epData.ep)) : null);
             }, 5000); // Track after 5s of watching
 
             document.getElementById('player-scene-desc').innerText = `"${drama.synopsis || 'Tonton drama selengkapnya sekarang!'}"`;
@@ -8680,7 +8681,7 @@
                 } catch (e) {}
             };
 
-            // Heatbeat
+            // Heartbeat
             setInterval(async () => {
                 try {
                     let userId = null, userName = null, userAvatar = null;

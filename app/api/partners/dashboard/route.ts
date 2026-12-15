@@ -110,15 +110,27 @@ export async function GET(request: NextRequest) {
       if (c.dramaId) commentsMap[c.dramaId] = (commentsMap[c.dramaId] || 0) + 1;
     }
 
+    // Count views per episode from user_interactions (supports both episode.id and numeric epNumber)
+    const epViewsFromInteractions: Record<string, number> = {};
+    for (const inter of allInteractions) {
+      if (inter.interactionType === 'VIEW_EPISODE' && inter.dramaId && inter.episodeId && myDramaIdSet.has(inter.dramaId)) {
+        const key = `${inter.dramaId}::${String(inter.episodeId)}`;
+        epViewsFromInteractions[key] = (epViewsFromInteractions[key] || 0) + 1;
+      }
+    }
+
     // Group episodes per drama
     const epByDrama: Record<string, { epNumber: number; title: string; views: number }[]> = {};
     for (const ep of allEpisodes) {
       if (!myDramaIdSet.has(ep.dramaId)) continue;
       if (!epByDrama[ep.dramaId]) epByDrama[ep.dramaId] = [];
+      const fromId = epViewsFromInteractions[`${ep.dramaId}::${ep.id}`] || 0;
+      const fromNum = epViewsFromInteractions[`${ep.dramaId}::${ep.epNumber}`] || 0;
+      const bestViews = Math.max(Number(ep.views || 0), fromId + fromNum);
       epByDrama[ep.dramaId].push({
         epNumber: ep.epNumber,
         title: ep.title || `Episode ${ep.epNumber}`,
-        views: Number(ep.views || 0),
+        views: bestViews,
       });
     }
     for (const k of Object.keys(epByDrama)) {
