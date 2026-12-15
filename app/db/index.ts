@@ -413,6 +413,7 @@ try { sqlite.exec(`ALTER TABLE users ADD COLUMN ai_expiry_date INTEGER`); } catc
 
 // Auto-migrate Creator Partners & Drama Ad Impressions
 try { sqlite.exec(`ALTER TABLE dramas ADD COLUMN partner_id TEXT`); } catch(e) {}
+try { sqlite.exec(`ALTER TABLE creator_partners ADD COLUMN access_token TEXT`); } catch(e) {}
 try {
   sqlite.exec(`
     CREATE TABLE IF NOT EXISTS creator_partners (
@@ -423,6 +424,7 @@ try {
       contact TEXT,
       bank_info TEXT,
       notes TEXT,
+      access_token TEXT,
       created_at INTEGER
     );
     CREATE TABLE IF NOT EXISTS drama_ad_impressions (

@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '../../../db';
 import { creatorPartners, dramas, dramaAdImpressions, userInteractions } from '../../../db/schema';
-import { desc } from 'drizzle-orm';
+import { desc, eq } from 'drizzle-orm';
+import crypto from 'crypto';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,6 +39,15 @@ export async function GET(request: NextRequest) {
       db.select().from(userInteractions),
       db.select().from(dramaAdImpressions),
     ]);
+
+    // Ensure every partner has a secure random accessToken for read-only creator dashboard
+    for (const p of allPartners) {
+      if (!p.accessToken) {
+        const tok = crypto.randomBytes(12).toString('hex');
+        p.accessToken = tok;
+        await db.update(creatorPartners).set({ accessToken: tok }).where(eq(creatorPartners.id, p.id));
+      }
+    }
 
     const monthViewsMap: Record<string, number> = {};
     for (const inter of allInteractions) {
@@ -138,6 +148,7 @@ export async function POST(request: NextRequest) {
       contact: String(body.contact || '').trim() || null,
       bankInfo: String(body.bankInfo || '').trim() || null,
       notes: String(body.notes || '').trim() || null,
+      accessToken: crypto.randomBytes(12).toString('hex'),
       createdAt: new Date(),
     };
 

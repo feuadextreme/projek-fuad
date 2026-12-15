@@ -68,6 +68,7 @@ export const creatorPartners = sqliteTable('creator_partners', {
   contact: text('contact'),
   bankInfo: text('bank_info'),
   notes: text('notes'),
+  accessToken: text('access_token'),
   createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
 });
 
