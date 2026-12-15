@@ -130,7 +130,8 @@ export async function POST(request: NextRequest) {
       type: body.type || 'MOVIE',
       region: body.region || 'BARAT',
       seriesStatus: body.seriesStatus || 'ONGOING',
-      releaseYear: body.releaseYear ? parseInt(body.releaseYear) : null
+      releaseYear: body.releaseYear ? parseInt(body.releaseYear) : null,
+      partnerId: body.partnerId || null
     };
     
     await db.insert(dramas).values(newDrama);

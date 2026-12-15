@@ -8662,6 +8662,22 @@
                 if (!stats[today]) stats[today] = { reward: 0, interstitial: 0, banner: 0, dramas: '' };
                 stats[today][type] = (stats[today][type] || 0) + 1;
                 localStorage.setItem('mdtv_daily_stats', JSON.stringify(stats));
+
+                // Laporkan tayangan iklan per drama untuk fitur Partner Kreator & Bagi Hasil
+                try {
+                    const activeDramaId = (typeof state !== 'undefined' && state.currentSelectedDrama && state.currentSelectedDrama.id) ? state.currentSelectedDrama.id : null;
+                    if (activeDramaId) {
+                        const adTypeNormalized = type === 'reward' ? 'rewarded' : type;
+                        const uid = (typeof getUserId === 'function') ? getUserId() : (localStorage.getItem('mdtv_guest_id') || null);
+                        const epNum = (typeof state !== 'undefined' && state.currentPlayerEpisode) ? String(state.currentPlayerEpisode) : null;
+                        const endpoint = (typeof API_BASE !== 'undefined' && API_BASE) ? `${API_BASE}/api/partners/track-ad` : '/api/partners/track-ad';
+                        fetch(endpoint, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ dramaId: activeDramaId, episodeId: epNum, userId: uid, adType: adTypeNormalized })
+                        }).catch(() => {});
+                    }
+                } catch (e) {}
             };
 
             // Heatbeat

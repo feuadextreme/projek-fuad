@@ -57,6 +57,27 @@ export const dramas = sqliteTable('dramas', {
   region: text('region').default('BARAT'),
   type: text('type').default('MOVIE'),
   seriesStatus: text('series_status').default('ONGOING'), // ONGOING, COMPLETED
+  partnerId: text('partner_id'),
+});
+
+export const creatorPartners = sqliteTable('creator_partners', {
+  id: text('id').primaryKey(),
+  name: text('name').notNull(),
+  channelName: text('channel_name'),
+  channelUrl: text('channel_url'),
+  contact: text('contact'),
+  bankInfo: text('bank_info'),
+  notes: text('notes'),
+  createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
+});
+
+export const dramaAdImpressions = sqliteTable('drama_ad_impressions', {
+  id: text('id').primaryKey(),
+  dramaId: text('drama_id').notNull(),
+  episodeId: text('episode_id'),
+  userId: text('user_id'),
+  adType: text('ad_type').notNull(), // rewarded, interstitial, banner
+  createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
 });
 
 export const episodes = sqliteTable('episodes', {

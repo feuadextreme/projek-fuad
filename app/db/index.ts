@@ -411,6 +411,34 @@ try { sqlite.exec(`ALTER TABLE referrals ADD COLUMN claimed_day_30 INTEGER DEFAU
 try { sqlite.exec(`ALTER TABLE users ADD COLUMN ai_plan TEXT DEFAULT 'none'`); } catch(e) {}
 try { sqlite.exec(`ALTER TABLE users ADD COLUMN ai_expiry_date INTEGER`); } catch(e) {}
 
+// Auto-migrate Creator Partners & Drama Ad Impressions
+try { sqlite.exec(`ALTER TABLE dramas ADD COLUMN partner_id TEXT`); } catch(e) {}
+try {
+  sqlite.exec(`
+    CREATE TABLE IF NOT EXISTS creator_partners (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      channel_name TEXT,
+      channel_url TEXT,
+      contact TEXT,
+      bank_info TEXT,
+      notes TEXT,
+      created_at INTEGER
+    );
+    CREATE TABLE IF NOT EXISTS drama_ad_impressions (
+      id TEXT PRIMARY KEY,
+      drama_id TEXT NOT NULL,
+      episode_id TEXT,
+      user_id TEXT,
+      ad_type TEXT NOT NULL,
+      created_at INTEGER
+    );
+    CREATE INDEX IF NOT EXISTS idx_drama_ad_impressions_drama_time ON drama_ad_impressions(drama_id, created_at);
+  `);
+} catch (e) {
+  console.error("Failed to create creator_partners / drama_ad_impressions tables:", e);
+}
+
 // Auto-migrate active_sessions new schema and user_activity_logs
 try {
   sqlite.exec(`

@@ -202,6 +202,15 @@
         </a>
         <a
           href="#"
+          onclick="switchTab('partners')"
+          id="nav-partners"
+          class="sidebar-link flex items-center gap-3 px-6 py-3 text-sm font-medium hover:text-white transition-colors text-zinc-400"
+        >
+          <i data-lucide="handshake" class="w-5 h-5"></i>
+          Partner Kreator
+        </a>
+        <a
+          href="#"
           onclick="switchTab('claims')"
           id="nav-claims"
           class="sidebar-link flex items-center gap-3 px-6 py-3 text-sm font-medium hover:text-white transition-colors text-zinc-400"
@@ -1667,6 +1676,195 @@
               >
                 Simpan Pengaturan
               </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Partner Kreator & Bagi Hasil Section -->
+      <div
+        id="view-partners"
+        class="hidden fade-in space-y-6 pb-24 max-h-none"
+      >
+        <div class="flex flex-wrap justify-between items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-bold flex items-center gap-2">
+              🤝 Partner Kreator & Bagi Hasil
+            </h2>
+            <p class="text-xs text-zinc-400 mt-1">
+              Kelola kerja sama kreator, tandai pemilik tiap drama, pantau views &amp; iklan muncul, dan hitung bagi hasil otomatis tanpa risiko boncos.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              onclick="loadPartnersData()"
+              class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 transition-colors"
+            >
+              🔄 Refresh
+            </button>
+            <button
+              onclick="openPartnerFormModal()"
+              class="px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-xs font-bold text-white transition-colors shadow-lg shadow-pink-600/20"
+            >
+              + Tambah Partner Kreator
+            </button>
+          </div>
+        </div>
+
+        <!-- Kalkulator Bagi Hasil & Filter -->
+        <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-5 space-y-4">
+          <div class="flex flex-wrap items-end gap-4">
+            <div class="flex-1 min-w-[180px]">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Total Pendapatan AdMob + VIP (Rp)</label>
+              <input
+                type="number"
+                id="partner-total-revenue"
+                value="1000000"
+                min="0"
+                step="10000"
+                oninput="renderPartnersView()"
+                class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-emerald-400 focus:outline-none focus:border-pink-500"
+                placeholder="Contoh: 1000000"
+              />
+            </div>
+            <div class="w-36">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Kolam Kreator (%)</label>
+              <input
+                type="number"
+                id="partner-pool-pct"
+                value="40"
+                min="0"
+                max="100"
+                oninput="renderPartnersView()"
+                class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-pink-500"
+              />
+            </div>
+            <div class="w-44">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Dasar Bagi Hasil</label>
+              <select
+                id="partner-calc-basis"
+                onchange="renderPartnersView()"
+                class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs font-semibold text-white focus:outline-none focus:border-pink-500"
+              >
+                <option value="views">Berdasarkan Views</option>
+                <option value="ads">Berdasarkan Iklan Muncul</option>
+              </select>
+            </div>
+            <div class="w-40">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Periode Data</label>
+              <select
+                id="partner-period-mode"
+                onchange="renderPartnersView()"
+                class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs font-semibold text-white focus:outline-none focus:border-pink-500"
+              >
+                <option value="month">Bulan Dipilih</option>
+                <option value="all">Semua Waktu</option>
+              </select>
+            </div>
+            <div class="w-40">
+              <label class="block text-xs font-semibold text-zinc-400 mb-1">Pilih Bulan</label>
+              <input
+                type="month"
+                id="partner-month-picker"
+                onchange="loadPartnersData()"
+                class="w-full bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-pink-500"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+            <div class="bg-zinc-950/80 border border-zinc-800 rounded-xl p-3.5">
+              <p class="text-[11px] text-zinc-400">Total Views (Periode)</p>
+              <p id="partner-sum-views" class="text-xl font-bold text-white mt-1">0</p>
+            </div>
+            <div class="bg-zinc-950/80 border border-zinc-800 rounded-xl p-3.5">
+              <p class="text-[11px] text-zinc-400">Total Iklan Muncul</p>
+              <p id="partner-sum-ads" class="text-xl font-bold text-amber-400 mt-1">0</p>
+            </div>
+            <div class="bg-zinc-950/80 border border-emerald-900/60 rounded-xl p-3.5">
+              <p class="text-[11px] text-emerald-400">Hak Bersih Kamu (App + Original)</p>
+              <p id="partner-sum-owner" class="text-xl font-bold text-emerald-400 mt-1">Rp 0</p>
+            </div>
+            <div class="bg-zinc-950/80 border border-pink-900/60 rounded-xl p-3.5">
+              <p class="text-[11px] text-pink-400">Total Hak Semua Partner</p>
+              <p id="partner-sum-creators" class="text-xl font-bold text-pink-400 mt-1">Rp 0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daftar Kartu Per Partner Kreator -->
+        <div class="space-y-4">
+          <h3 class="text-base font-bold text-zinc-200">📊 Rincian Per Kreator Partner &amp; Original</h3>
+          <div id="partners-cards-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="col-span-full text-center py-8 text-zinc-500 text-sm">Memuat data partner kreator...</div>
+          </div>
+        </div>
+
+        <!-- Tabel Atur Pemilik Setiap Drama -->
+        <div class="bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden">
+          <div class="p-4 border-b border-zinc-800 flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <h3 class="text-base font-bold text-white">🎬 Atur Pemilik Setiap Drama</h3>
+              <p class="text-xs text-zinc-400">Pilih drama ini milik siapa — perubahan langsung tersimpan otomatis.</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-zinc-950 text-zinc-400 uppercase text-[11px]">
+                <tr>
+                  <th class="p-3.5">Drama</th>
+                  <th class="p-3.5 text-center">Views</th>
+                  <th class="p-3.5 text-center">Iklan Muncul (R / I / B)</th>
+                  <th class="p-3.5 text-center">Kontribusi (%)</th>
+                  <th class="p-3.5">Pemilik Drama</th>
+                </tr>
+              </thead>
+              <tbody id="partners-drama-assign-tbody" class="divide-y divide-zinc-800/80">
+                <tr><td colspan="5" class="text-center py-6 text-zinc-500">Memuat daftar drama...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Modal Tambah / Edit Partner Kreator -->
+        <div id="partner-form-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div class="bg-zinc-900 border border-zinc-700 rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl">
+            <div class="flex justify-between items-center">
+              <h3 id="partner-modal-title" class="text-lg font-bold text-white">Tambah Partner Kreator</h3>
+              <button onclick="closePartnerFormModal()" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+            </div>
+            <input type="hidden" id="partner-edit-id" value="" />
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1">Nama Kreator *</label>
+                <input type="text" id="partner-input-name" placeholder="Contoh: Budi Santoso" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-500" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-medium text-zinc-400 mb-1">Nama Channel (FB / YouTube)</label>
+                  <input type="text" id="partner-input-channel" placeholder="Contoh: @BudiDramaAI" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-zinc-400 mb-1">No. WhatsApp / Kontak</label>
+                  <input type="text" id="partner-input-contact" placeholder="Contoh: 08123456789" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-500" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1">Link Channel FB / YouTube</label>
+                <input type="text" id="partner-input-url" placeholder="https://youtube.com/..." class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1">Rekening Bank / E-Wallet (untuk Transfer Bagi Hasil)</label>
+                <input type="text" id="partner-input-bank" placeholder="Contoh: BCA 1234567890 a.n. Budi / DANA 0812..." class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1">Catatan Kesepakatan / Izin</label>
+                <textarea id="partner-input-notes" rows="2" placeholder="Non-eksklusif, disetujui via WA tgl ..." class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-pink-500"></textarea>
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button onclick="closePartnerFormModal()" class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-300">Batal</button>
+              <button onclick="savePartnerForm()" class="px-5 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-xs font-bold text-white">Simpan Partner</button>
             </div>
           </div>
         </div>
@@ -4872,6 +5070,7 @@
         window.switchTab = function(tabId) {
             if(tabId === 'referral-claims') loadReferralClaims();
             if(tabId === 'active-users' && typeof fetchActiveUsers === 'function') fetchActiveUsers();
+            if(tabId === 'partners' && typeof loadPartnersData === 'function') loadPartnersData();
             
             // hide all views first, then show the requested one, also update nav
             document.querySelectorAll('[id^="view-"]').forEach(el => {
@@ -4890,7 +5089,8 @@
                 'referral-claims': 'Klaim Ajak Teman',
                 'dashboard': 'Dashboard Analitik',
                 'claims': 'Klaim Hadiah Lomba',
-                'active-users': 'Pengguna Aktif (Real-Time)'
+                'active-users': 'Pengguna Aktif (Real-Time)',
+                'partners': 'Partner Kreator & Bagi Hasil'
                 // add others as needed or let original script handle it
             };
             if(titles[tabId] && document.getElementById('page-title')) {
@@ -4971,6 +5171,368 @@
           fetchActiveUsers();
         }
       }, 10000); // 10 detik sekali
+
+      // ================= PARTNER KREATOR & BAGI HASIL =================
+      let partnersCache = { month: '', partners: [], dramas: [], summary: {} };
+
+      function formatIDRPartner(num) {
+        return 'Rp ' + Math.round(Number(num || 0)).toLocaleString('id-ID');
+      }
+
+      function escapeHtmlPartner(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      async function loadPartnersData() {
+        try {
+          const monthPicker = document.getElementById('partner-month-picker');
+          if (monthPicker && !monthPicker.value) {
+            const now = new Date();
+            monthPicker.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+          }
+          const monthQuery = monthPicker && monthPicker.value ? `?month=${encodeURIComponent(monthPicker.value)}` : '';
+          const res = await fetch(`/api/admin/partners${monthQuery}`);
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Gagal memuat data');
+          partnersCache = data;
+          renderPartnersView();
+        } catch (err) {
+          console.error('loadPartnersData error:', err);
+          const container = document.getElementById('partners-cards-container');
+          if (container) {
+            container.innerHTML = `<div class="col-span-full text-center py-8 text-red-400 text-sm">Gagal memuat data partner: ${escapeHtmlPartner(err.message)}</div>`;
+          }
+        }
+      }
+
+      function renderPartnersView() {
+        const totalRevenue = Math.max(0, Number(document.getElementById('partner-total-revenue')?.value || 0));
+        const poolPct = Math.min(100, Math.max(0, Number(document.getElementById('partner-pool-pct')?.value || 40)));
+        const basis = document.getElementById('partner-calc-basis')?.value || 'views';
+        const period = document.getElementById('partner-period-mode')?.value || 'month';
+
+        const creatorPoolRp = totalRevenue * (poolPct / 100);
+        const appShareRp = totalRevenue - creatorPoolRp;
+
+        const dramasList = partnersCache.dramas || [];
+        const partnersList = partnersCache.partners || [];
+
+        const getViews = (d) => (period === 'month' ? Number(d.viewsMonth || 0) : Number(d.viewsAllTime || 0));
+        const getAdsObj = (d) => (period === 'month' ? (d.adsMonth || { rewarded: 0, interstitial: 0, banner: 0, total: 0 }) : (d.adsAll || { rewarded: 0, interstitial: 0, banner: 0, total: 0 }));
+        const getMetric = (d) => (basis === 'ads' ? Number(getAdsObj(d).total || 0) : getViews(d));
+
+        const totalViewsAll = dramasList.reduce((acc, d) => acc + getViews(d), 0);
+        const totalAdsAll = dramasList.reduce((acc, d) => acc + Number(getAdsObj(d).total || 0), 0);
+        const totalMetricAll = basis === 'ads' ? totalAdsAll : totalViewsAll;
+
+        // Group dramas by owner ('original' or partnerId)
+        const groupMap = { original: [] };
+        partnersList.forEach(p => { groupMap[p.id] = []; });
+        dramasList.forEach(d => {
+          const key = (d.partnerId && groupMap[d.partnerId]) ? d.partnerId : 'original';
+          groupMap[key].push(d);
+        });
+
+        let totalExternalCreatorsRp = 0;
+        let originalContentRp = 0;
+
+        // Build cards (Partners first, then Original)
+        const cardsHtml = [];
+
+        partnersList.forEach(p => {
+          const pDramas = groupMap[p.id] || [];
+          const pViews = pDramas.reduce((s, d) => s + getViews(d), 0);
+          const pAdsR = pDramas.reduce((s, d) => s + Number(getAdsObj(d).rewarded || 0), 0);
+          const pAdsI = pDramas.reduce((s, d) => s + Number(getAdsObj(d).interstitial || 0), 0);
+          const pAdsB = pDramas.reduce((s, d) => s + Number(getAdsObj(d).banner || 0), 0);
+          const pAdsTotal = pAdsR + pAdsI + pAdsB;
+          const pMetric = basis === 'ads' ? pAdsTotal : pViews;
+          const sharePct = totalMetricAll > 0 ? (pMetric / totalMetricAll) * 100 : 0;
+          const payoutRp = totalMetricAll > 0 ? creatorPoolRp * (pMetric / totalMetricAll) : 0;
+          totalExternalCreatorsRp += payoutRp;
+
+          const dramaRows = pDramas.length === 0
+            ? `<p class="text-xs text-zinc-500 italic py-2">Belum ada drama yang ditautkan ke kreator ini. Pilih di tabel bawah.</p>`
+            : pDramas.map(d => {
+                const dv = getViews(d);
+                const da = getAdsObj(d);
+                return `
+                  <div class="flex items-center justify-between gap-2 bg-zinc-950/70 border border-zinc-800/80 rounded-xl px-3 py-2">
+                    <div class="min-w-0">
+                      <p class="text-xs font-semibold text-white truncate">${escapeHtmlPartner(d.title)}</p>
+                      <p class="text-[11px] text-zinc-400">👁 ${dv.toLocaleString('id-ID')} views • 📺 ${da.total.toLocaleString('id-ID')} iklan (R:${da.rewarded} / I:${da.interstitial} / B:${da.banner})</p>
+                    </div>
+                    <button onclick="assignDramaOwner('${d.id}', 'original')" class="shrink-0 text-[10px] px-2 py-1 rounded-lg bg-zinc-800 hover:bg-red-900/60 text-zinc-300 hover:text-red-300 transition-colors" title="Lepas ke Original">Lepas</button>
+                  </div>
+                `;
+              }).join('');
+
+          cardsHtml.push(`
+            <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex justify-between items-start gap-2">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h4 class="text-base font-bold text-white">${escapeHtmlPartner(p.name)}</h4>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30">${pDramas.length} Drama</span>
+                    </div>
+                    <div class="text-xs text-zinc-400 mt-1 space-y-0.5">
+                      ${p.channelName ? `<p>📺 Channel: ${p.channelUrl ? `<a href="${escapeHtmlPartner(p.channelUrl)}" target="_blank" class="text-pink-400 hover:underline">${escapeHtmlPartner(p.channelName)}</a>` : escapeHtmlPartner(p.channelName)}</p>` : ''}
+                      ${p.contact ? `<p>📱 Kontak: <span class="text-zinc-200">${escapeHtmlPartner(p.contact)}</span></p>` : ''}
+                      ${p.bankInfo ? `<p>💳 Rekening: <span class="text-emerald-300">${escapeHtmlPartner(p.bankInfo)}</span></p>` : ''}
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="openPartnerFormModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] text-zinc-200">Edit</button>
+                    <button onclick="deletePartner('${p.id}', '${escapeHtmlPartner(p.name).replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-red-950/60 hover:bg-red-900/70 text-[11px] text-red-300">Hapus</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="bg-zinc-950 rounded-xl p-2.5 border border-zinc-800/80">
+                    <p class="text-[10px] text-zinc-400">Views</p>
+                    <p class="text-sm font-bold text-white">${pViews.toLocaleString('id-ID')}</p>
+                  </div>
+                  <div class="bg-zinc-950 rounded-xl p-2.5 border border-zinc-800/80">
+                    <p class="text-[10px] text-zinc-400">Iklan Muncul</p>
+                    <p class="text-sm font-bold text-amber-400">${pAdsTotal.toLocaleString('id-ID')}</p>
+                  </div>
+                  <div class="bg-zinc-950 rounded-xl p-2.5 border border-pink-900/50">
+                    <p class="text-[10px] text-pink-300">Kontribusi (${sharePct.toFixed(1)}%)</p>
+                    <p class="text-sm font-bold text-pink-400">${formatIDRPartner(payoutRp)}</p>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <p class="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">Drama Milik ${escapeHtmlPartner(p.name)}:</p>
+                  ${dramaRows}
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-zinc-800 flex justify-between items-center gap-2">
+                <span class="text-[10px] text-zinc-500 truncate">${escapeHtmlPartner(p.notes || 'Kerja sama non-eksklusif')}</span>
+                <button onclick="copyPartnerReport('${p.id}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition-colors">
+                  📋 Salin Laporan WA
+                </button>
+              </div>
+            </div>
+          `);
+        });
+
+        // Original (Owner) card
+        const origDramas = groupMap.original || [];
+        const oViews = origDramas.reduce((s, d) => s + getViews(d), 0);
+        const oAdsTotal = origDramas.reduce((s, d) => s + Number(getAdsObj(d).total || 0), 0);
+        const oMetric = basis === 'ads' ? oAdsTotal : oViews;
+        const oSharePct = totalMetricAll > 0 ? (oMetric / totalMetricAll) * 100 : 100;
+        originalContentRp = totalMetricAll > 0 ? creatorPoolRp * (oMetric / totalMetricAll) : creatorPoolRp;
+
+        cardsHtml.push(`
+          <div class="bg-zinc-900/90 border border-emerald-800/50 rounded-2xl p-5 space-y-3">
+            <div class="flex justify-between items-center">
+              <div>
+                <h4 class="text-base font-bold text-emerald-400">👑 Original (Drama Milik Sendiri)</h4>
+                <p class="text-xs text-zinc-400 mt-0.5">${origDramas.length} drama milik kamu sendiri • Jatah Aplikasi (${100 - poolPct}%): <strong class="text-white">${formatIDRPartner(appShareRp)}</strong></p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${oSharePct.toFixed(1)}% Konten</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="bg-zinc-950 rounded-xl p-2.5 border border-zinc-800">
+                <p class="text-[10px] text-zinc-400">Views Original</p>
+                <p class="text-sm font-bold text-white">${oViews.toLocaleString('id-ID')}</p>
+              </div>
+              <div class="bg-zinc-950 rounded-xl p-2.5 border border-zinc-800">
+                <p class="text-[10px] text-zinc-400">Iklan Muncul</p>
+                <p class="text-sm font-bold text-amber-400">${oAdsTotal.toLocaleString('id-ID')}</p>
+              </div>
+              <div class="bg-zinc-950 rounded-xl p-2.5 border border-emerald-900/50">
+                <p class="text-[10px] text-emerald-300">Porsi Kontenmu</p>
+                <p class="text-sm font-bold text-emerald-400">${formatIDRPartner(originalContentRp)}</p>
+              </div>
+            </div>
+            <p class="text-[11px] text-zinc-400">Total bersih masuk ke kamu bulan ini: <strong class="text-emerald-400">${formatIDRPartner(appShareRp + originalContentRp)}</strong> (Jatah Aplikasi ${100 - poolPct}% + Porsi Drama Originalmu).</p>
+          </div>
+        `);
+
+        document.getElementById('partner-sum-views').innerText = totalViewsAll.toLocaleString('id-ID');
+        document.getElementById('partner-sum-ads').innerText = totalAdsAll.toLocaleString('id-ID');
+        document.getElementById('partner-sum-owner').innerText = formatIDRPartner(appShareRp + originalContentRp);
+        document.getElementById('partner-sum-creators').innerText = formatIDRPartner(totalExternalCreatorsRp);
+        document.getElementById('partners-cards-container').innerHTML = cardsHtml.join('');
+
+        // Render drama ownership assignment table
+        const tbody = document.getElementById('partners-drama-assign-tbody');
+        if (tbody) {
+          if (dramasList.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" class="text-center py-6 text-zinc-500">Belum ada drama di database.</td></tr>`;
+          } else {
+            tbody.innerHTML = dramasList.map(d => {
+              const dv = getViews(d);
+              const da = getAdsObj(d);
+              const dm = getMetric(d);
+              const pct = totalMetricAll > 0 ? ((dm / totalMetricAll) * 100).toFixed(1) : '0.0';
+              const options = [
+                `<option value="original" ${!d.partnerId ? 'selected' : ''}>👑 Original (Milik Sendiri)</option>`,
+                ...partnersList.map(p => `<option value="${p.id}" ${d.partnerId === p.id ? 'selected' : ''}>🤝 ${escapeHtmlPartner(p.name)}${p.channelName ? ' (' + escapeHtmlPartner(p.channelName) + ')' : ''}</option>`)
+              ].join('');
+              return `
+                <tr class="hover:bg-zinc-800/40 transition-colors">
+                  <td class="p-3.5">
+                    <div class="flex items-center gap-3">
+                      <img src="${escapeHtmlPartner(d.cover || '')}" onerror="this.style.display='none'" class="w-9 h-12 rounded-lg object-cover bg-zinc-800 shrink-0" />
+                      <div class="min-w-0">
+                        <p class="font-semibold text-white truncate max-w-[240px]">${escapeHtmlPartner(d.title)}</p>
+                        <p class="text-[11px] text-zinc-400">${escapeHtmlPartner(d.genre || '-')} • ${d.totalEpisodes || 0} Eps</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="p-3.5 text-center font-bold text-white">${dv.toLocaleString('id-ID')}</td>
+                  <td class="p-3.5 text-center font-mono text-[11px]">
+                    <span class="text-amber-400 font-bold">${da.total.toLocaleString('id-ID')}</span>
+                    <span class="text-zinc-500 ml-1">(R:${da.rewarded} / I:${da.interstitial} / B:${da.banner})</span>
+                  </td>
+                  <td class="p-3.5 text-center font-bold text-pink-400">${pct}%</td>
+                  <td class="p-3.5">
+                    <select onchange="assignDramaOwner('${d.id}', this.value)" class="w-full max-w-[260px] bg-zinc-950 border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-pink-500">
+                      ${options}
+                    </select>
+                  </td>
+                </tr>
+              `;
+            }).join('');
+          }
+        }
+      }
+
+      function openPartnerFormModal(editId) {
+        const modal = document.getElementById('partner-form-modal');
+        const title = document.getElementById('partner-modal-title');
+        document.getElementById('partner-edit-id').value = editId || '';
+        if (editId) {
+          const p = (partnersCache.partners || []).find(x => x.id === editId);
+          title.innerText = 'Edit Partner Kreator';
+          document.getElementById('partner-input-name').value = p?.name || '';
+          document.getElementById('partner-input-channel').value = p?.channelName || '';
+          document.getElementById('partner-input-url').value = p?.channelUrl || '';
+          document.getElementById('partner-input-contact').value = p?.contact || '';
+          document.getElementById('partner-input-bank').value = p?.bankInfo || '';
+          document.getElementById('partner-input-notes').value = p?.notes || '';
+        } else {
+          title.innerText = 'Tambah Partner Kreator';
+          ['partner-input-name', 'partner-input-channel', 'partner-input-url', 'partner-input-contact', 'partner-input-bank', 'partner-input-notes'].forEach(id => {
+            document.getElementById(id).value = '';
+          });
+        }
+        modal.classList.remove('hidden');
+      }
+
+      function closePartnerFormModal() {
+        document.getElementById('partner-form-modal')?.classList.add('hidden');
+      }
+
+      async function savePartnerForm() {
+        const editId = document.getElementById('partner-edit-id').value;
+        const payload = {
+          name: document.getElementById('partner-input-name').value.trim(),
+          channelName: document.getElementById('partner-input-channel').value.trim(),
+          channelUrl: document.getElementById('partner-input-url').value.trim(),
+          contact: document.getElementById('partner-input-contact').value.trim(),
+          bankInfo: document.getElementById('partner-input-bank').value.trim(),
+          notes: document.getElementById('partner-input-notes').value.trim(),
+        };
+        if (!payload.name) {
+          alert('Nama kreator wajib diisi!');
+          return;
+        }
+        try {
+          const url = editId ? `/api/admin/partners/${editId}` : '/api/admin/partners';
+          const method = editId ? 'PUT' : 'POST';
+          const res = await fetch(url, {
+            method,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Gagal menyimpan');
+          closePartnerFormModal();
+          await loadPartnersData();
+        } catch (err) {
+          alert('Error: ' + err.message);
+        }
+      }
+
+      async function deletePartner(partnerId, partnerName) {
+        if (!confirm(`Hapus partner "${partnerName}"?\n(Tenang, semua dramanya tidak dihapus dan otomatis kembali jadi Original.)`)) return;
+        try {
+          const res = await fetch(`/api/admin/partners/${partnerId}`, { method: 'DELETE' });
+          if (!res.ok) throw new Error('Gagal menghapus partner');
+          await loadPartnersData();
+        } catch (err) {
+          alert('Error: ' + err.message);
+        }
+      }
+
+      async function assignDramaOwner(dramaId, partnerId) {
+        try {
+          const res = await fetch(`/api/admin/partners/${encodeURIComponent(partnerId || 'original')}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ assignDramaId: dramaId }),
+          });
+          if (!res.ok) throw new Error('Gagal memperbarui pemilik drama');
+          await loadPartnersData();
+        } catch (err) {
+          alert('Error: ' + err.message);
+        }
+      }
+
+      function copyPartnerReport(partnerId) {
+        const p = (partnersCache.partners || []).find(x => x.id === partnerId);
+        if (!p) return;
+        const totalRevenue = Math.max(0, Number(document.getElementById('partner-total-revenue')?.value || 0));
+        const poolPct = Math.min(100, Math.max(0, Number(document.getElementById('partner-pool-pct')?.value || 40)));
+        const basis = document.getElementById('partner-calc-basis')?.value || 'views';
+        const period = document.getElementById('partner-period-mode')?.value || 'month';
+        const monthLabel = period === 'month' ? (partnersCache.month || 'Bulan Ini') : 'Semua Waktu';
+
+        const dramasList = partnersCache.dramas || [];
+        const getViews = (d) => (period === 'month' ? Number(d.viewsMonth || 0) : Number(d.viewsAllTime || 0));
+        const getAdsTotal = (d) => (period === 'month' ? Number(d.adsMonth?.total || 0) : Number(d.adsAll?.total || 0));
+        const getMetric = (d) => (basis === 'ads' ? getAdsTotal(d) : getViews(d));
+
+        const totalMetricAll = dramasList.reduce((acc, d) => acc + getMetric(d), 0);
+        const pDramas = dramasList.filter(d => d.partnerId === partnerId);
+        const pViews = pDramas.reduce((s, d) => s + getViews(d), 0);
+        const pAds = pDramas.reduce((s, d) => s + getAdsTotal(d), 0);
+        const pMetric = basis === 'ads' ? pAds : pViews;
+        const sharePct = totalMetricAll > 0 ? (pMetric / totalMetricAll) * 100 : 0;
+        const payoutRp = totalMetricAll > 0 ? (totalRevenue * (poolPct / 100)) * (pMetric / totalMetricAll) : 0;
+
+        const listText = pDramas.map((d, i) => `${i + 1}. ${d.title} — ${getViews(d).toLocaleString('id-ID')} views | ${getAdsTotal(d).toLocaleString('id-ID')} iklan`).join('\n');
+        const report =
+`Halo Kak ${p.name}! Berikut laporan performa & bagi hasil Drama Lokal TV (${monthLabel}):
+
+🎬 Drama Tayang (${pDramas.length}):
+${listText || '-'}
+
+📊 Total Performa:
+• Total Views: ${pViews.toLocaleString('id-ID')}
+• Total Iklan Muncul: ${pAds.toLocaleString('id-ID')}
+• Porsi Kontribusi: ${sharePct.toFixed(1)}% (dari Kolam Kreator ${poolPct}%)
+• Estimasi Bagi Hasil: ${formatIDRPartner(payoutRp)}
+
+Terima kasih sudah bekerja sama dengan Drama Lokal TV! 🙏🚀`;
+
+        navigator.clipboard.writeText(report).then(() => {
+          alert('✅ Laporan WA berhasil disalin! Tinggal tempel (Ctrl+V) di WhatsApp kreator.');
+        }).catch(() => {
+          prompt('Salin laporan ini:', report);
+        });
+      }
 
     </script>
 </body>
