@@ -757,6 +757,7 @@
                   <th scope="col" class="px-6 py-4 font-medium">Total Eps</th>
                   <th scope="col" class="px-6 py-4 font-medium">Status</th>
                   <th scope="col" class="px-6 py-4 font-medium">Total Views</th>
+                  <th scope="col" class="px-6 py-4 font-medium">Jam Tonton</th>
                   <th scope="col" class="px-6 py-4 font-medium text-right">
                     Aksi
                   </th>
@@ -2655,6 +2656,7 @@
             eps: d.totalEpisodes || 0,
             status: d.status,
             viewCount: d.viewsThisMonth || 0,
+            watchSeconds: Number(d.watchSeconds || 0),
             releaseYear: d.releaseYear,
             type: d.type,
             region: d.region,
@@ -3091,6 +3093,23 @@
       }
 
       // ---- DRAMA LOGIC ----
+      function formatDramaWatchHours(totalSec) {
+        const sec = Math.max(0, Math.round(Number(totalSec || 0)));
+        const hours = sec / 3600;
+        const hrsFloor = Math.floor(sec / 3600);
+        const minsRem = Math.floor((sec % 3600) / 60);
+        if (sec === 0) {
+          return { main: "0 Jam", sub: "0 menit" };
+        }
+        if (sec < 60) {
+          return { main: `${sec} Detik`, sub: "0,0 Jam" };
+        }
+        if (sec < 3600) {
+          return { main: `${minsRem} Menit`, sub: `${hours.toFixed(2).replace(".", ",")} Jam` };
+        }
+        return { main: `${hours.toFixed(1).replace(".", ",")} Jam`, sub: `${hrsFloor}j ${minsRem}m` };
+      }
+
       function renderDramas() {
         const tbody = document.getElementById("drama-tbody");
         tbody.innerHTML = "";
@@ -3127,6 +3146,19 @@
                             <i data-lucide="eye" class="w-4 h-4 text-pink-500"></i>
                             <span class="font-medium">${(drama.viewCount || 0).toLocaleString("id-ID")}</span>
                         </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        ${(() => {
+                          const wt = formatDramaWatchHours(drama.watchSeconds || 0);
+                          return `
+                            <div class="flex items-center gap-1.5 text-amber-300" title="${(drama.watchSeconds || 0).toLocaleString("id-ID")} detik total tontonan">
+                                <i data-lucide="clock" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                                <div>
+                                    <span class="font-bold block leading-tight">${wt.main}</span>
+                                    <span class="text-[10px] text-zinc-500 block">${wt.sub}</span>
+                                </div>
+                            </div>`;
+                        })()}
                     </td>
                     <td class="px-6 py-4 text-right flex justify-end gap-2">
                         <button onclick="openEpisodeModal('${drama.id}')" class="p-1.5 text-zinc-400 hover:text-white bg-zinc-800 hover:bg-zinc-700 rounded-lg transition-colors" title="Kelola Episode">

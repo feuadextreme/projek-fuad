@@ -285,7 +285,8 @@
                             </div>
                             <p id="seedanceModeDesc" class="text-[11px] text-brand-muted mt-1 leading-relaxed">
                                 Mode Flow standar aktif (8–10d/klip). Klik <strong>Seedance 40d</strong> untuk klip 40
-                                detik, 8 giliran dialog panjang &amp; profesional dengan penanda detik, serta tag @karakter
+                                detik, 8 giliran dialog panjang &amp; profesional dengan penanda detik, serta tag
+                                @karakter
                                 otomatis.
                             </p>
                         </div>
@@ -1368,18 +1369,31 @@
             if (chars.length === 0) return text;
 
             return String(text).split('\n').map(line => {
-                // Jangan ubah baris header KARAKTER:
-                if (/^\s*\*{0,2}KARAKTER\s*:/i.test(line)) return line;
-                let updatedLine = line;
-                chars.forEach(c => {
-                    const tag = getCharacterFileTag(c);
-                    if (!tag) return;
-                    const escapedName = c.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-                    // Cocokkan nama karakter berdiri sendiri (termasuk apostrof seperti ELANG's) dan belum diikuti @tag
-                    const re = new RegExp(`(?<![@\\w])(${escapedName})(?:['’]s)?(?!\\s*@)(?![\\w])`, 'gi');
-                    updatedLine = updatedLine.replace(re, (match) => `${match} ${tag}`);
-                });
-                return updatedLine;
+                // Jangan ubah baris header KARAKTER: atau ASET:
+                if (/^\s*\*{0,2}(?:KARAKTER|ASET)\s*:/i.test(line)) return line;
+
+                // Pisahkan bagian di dalam tanda kutip dialog ("..." / “...”) agar:
+                // 1) Di dalam dialog TIDAK ada tag @Nama_character
+                // 2) Tanda baca (. , ? ! ; :) di dalam dialog menempel langsung dengan kata berikutnya tanpa spasi
+                const segments = line.split(/("[^"]*"|“[^”]*”)/g);
+                return segments.map((seg, idx) => {
+                    if (idx % 2 === 1) {
+                        // Ini teks di dalam dialog ("...") -> hapus @tag jika ada & rapatkan spasi setelah tanda baca
+                        return seg
+                            .replace(/\s*@[A-Za-z0-9_]+_character\b/gi, '')
+                            .replace(/([.,?!;:])\s+/g, '$1');
+                    }
+                    // Di luar dialog -> sisipkan @Nama_character seperti biasa
+                    let updatedSeg = seg;
+                    chars.forEach(c => {
+                        const tag = getCharacterFileTag(c);
+                        if (!tag) return;
+                        const escapedName = c.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                        const re = new RegExp(`(?<![@\\w])(${escapedName})(?:['’]s)?(?!\\s*@)(?![\\w])`, 'gi');
+                        updatedSeg = updatedSeg.replace(re, (match) => `${match} ${tag}`);
+                    });
+                    return updatedSeg;
+                }).join('');
             }).join('\n');
         }
 
@@ -1536,8 +1550,10 @@ MODE KHUSUS AKTIF: **SEEDANCE / DOLA AI (40 DETIK / KLIP — 8 GILIRAN DIALOG TE
      * **10–20 detik (Eskalasi Dialog & Pergerakan Kamera):** 2 giliran dialog tektokan (Giliran 3–4), perubahan sudut kamera, dan reaksi mikro karakter.
      * **20–30 detik (Konfrontasi / Adu Strategi / Pergeseran Kuasa):** 2 giliran dialog tajam yang mengubah dinamika adegan (Giliran 5–6).
      * **30–40 detik (Klimaks Beat / Titik Balik / Kait Klip Berikutnya):** 2 giliran dialog penutup tajam (Giliran 7–8) yang langsung menyambung mulus ke klip/episode berikutnya.
-2. ATURAN MUTLAK PENANDA GILIRAN & DETIK DIALOG (WAJIB DI SETIAP BARIS DIALOG):
-   - Di dalam SETIAP klip 40 detik, buat **8 giliran dialog pendek-padat saling balas** (1–2 kalimat tajam per giliran agar pas dalam 40 detik, hidup, alami, tanpa jeda diam kaku).
+2. ATURAN MUTLAK PENANDA GILIRAN, PANJANG KATA & DETIK DIALOG (WAJIB DI SETIAP BARIS DIALOG):
+   - Di dalam SETIAP klip 40 detik, buat **8 giliran dialog tektokan super singkat-padat** (2 giliran per 10 detik).
+   - **BATAS PANJANG WAJIB ANTI-TERPOTONG:** SETIAP 1 giliran dialog WAJIB **1 kalimat pendek saja, MAKSIMAL 7–12 KATA** (±3–4 detik ucap, sehingga 2 giliran pas selesai tuntas dalam 10 detik tanpa pernah terpotong durasi!). DILARANG KERAS menulis 2 kalimat panjang atau >14 kata dalam 1 giliran! (Contoh pas: *"Eh, bebek siapa nih yang pup di jalan?!"* — 8 kata; *"Loh, Masnya jalan liat bawah dong, jangan HP mulu!"* — 9 kata).
+   - **WAJIB BAHASA OBROLAN REAL-LIFE INDONESIA (ANTI-KAKU / ANTI-KAMUS KBBI):** Tulis dialog persis seperti orang Indonesia ngobrol sehari-hari di dunia nyata (pakai *gak/nggak, udah, aja, sih, kok, nih, tuh, banget, gimana, aduh, lho, ya ampun*). DILARANG KERAS pakai kata baku kaku/aneh seperti *"buang hajat"*, *"jalur pejalan kaki"*, *"hewan peliharaan"*, *"saya tidak dapat"*, *"apakah Anda"*, atau bahasa terjemahan kaku!
    - SETIAP dialog tokoh WAJIB mencantumkan nomor giliran dan rentang detiknya di dalam tanda kurung tepat di bawah nama tokoh dengan format persis:
      \`(Giliran 1 — 0–10d: ekspresi/aksi singkat)\`
      \`(Giliran 2 — 0–10d: ekspresi/aksi singkat)\`
@@ -1554,22 +1570,204 @@ MODE KHUSUS AKTIF: **SEEDANCE / DOLA AI (40 DETIK / KLIP — 8 GILIRAN DIALOG TE
 ${genreStyle}`;
         }
 
+        function getSeedancePartTag(clip, partIdx) {
+            const ranges = ['0-10d', '10-20d', '20-30d', '30-40d'];
+            const epNum = typeof currentEpisodeId !== 'undefined' ? currentEpisodeId : 1;
+            const clipNum = String(clip?.number || 1).padStart(2, '0');
+            return `@Ep${epNum}_Klip${clipNum}_Video${partIdx + 1}_${ranges[partIdx] || '0-10d'}`;
+        }
+
+        // Sisipkan tag @Ep1_Klip01_Video1_0-10d .. Video4_30-40d tepat di atas tiap segmen dialog (0-10d, 10-20d, 20-30d, 30-40d) di Naskah Klip
+        function injectSeedanceStoryboardTagsIntoScript(scriptText, clip) {
+            if (!scriptText) return '';
+            const lines = String(scriptText).split('\n');
+            const segs = [
+                { idx: 0, regex: /\((?:Giliran\s*1\b[^)]*|[^)]*0\s*[-–]\s*10\s*d[^)]*)\)/i, inserted: false },
+                { idx: 1, regex: /\((?:Giliran\s*3\b[^)]*|[^)]*10\s*[-–]\s*20\s*d[^)]*)\)/i, inserted: false },
+                { idx: 2, regex: /\((?:Giliran\s*5\b[^)]*|[^)]*20\s*[-–]\s*30\s*d[^)]*)\)/i, inserted: false },
+                { idx: 3, regex: /\((?:Giliran\s*7\b[^)]*|[^)]*30\s*[-–]\s*40\s*d[^)]*)\)/i, inserted: false },
+            ];
+            const out = [];
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                const nextLine = lines[i + 1] || '';
+                // Cek apakah baris berikutnya adalah penanda Giliran / detik (artinya baris ini adalah nama karakter di atas dialog)
+                let matchedSeg = null;
+                for (const s of segs) {
+                    if (!s.inserted && (s.regex.test(nextLine) || s.regex.test(line))) {
+                        // Jika regex cocok di nextLine dan baris ini adalah nama karakter (bukan kosong/header), sisipkan tepat di atas baris ini
+                        if (s.regex.test(nextLine) && line.trim() && !/^\[/.test(line.trim())) {
+                            matchedSeg = s;
+                            break;
+                        }
+                        if (s.regex.test(line)) {
+                            matchedSeg = s;
+                            break;
+                        }
+                    }
+                }
+                if (matchedSeg) {
+                    matchedSeg.inserted = true;
+                    const tag = getSeedancePartTag(clip, matchedSeg.idx);
+                    if (!line.includes(tag)) {
+                        out.push(`\n${tag}`);
+                    }
+                }
+                out.push(line);
+            }
+            return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+        }
+
         function buildSeedancePromptBlock(clip, refs) {
             const charNames = (refs?.characters || [])
                 .map(i => pippitAssets.characters[i]?.name)
                 .filter(Boolean);
             const charListStr = charNames.length > 0 ? charNames.join(', ') : 'the characters in the scene';
             const cleanScene = String(clip?.content || '').slice(0, 1250).replace(/\s+/g, ' ').trim();
+            const t1 = getSeedancePartTag(clip, 0);
+            const t2 = getSeedancePartTag(clip, 1);
+            const t3 = getSeedancePartTag(clip, 2);
+            const t4 = getSeedancePartTag(clip, 3);
 
             const rawBlock = `DURATION: 40 SECONDS VIDEO (SEEDANCE / DOLA AI — STRICT LIVE-ACTION PHOTOREALISTIC RENDER):
 IMPORTANT RENDER INSTRUCTION: Make this video 40 seconds long. Do NOT render this video as a cartoon, anime, 2D/3D animation, or illustration—even if the input reference image uses a semi-realistic illustrated/hand-drawn style to pass image upload checks, you MUST transform and render the video into 100% real-life live-action cinema with authentic human skin pores, realistic hair strands, real fabric textures, natural camera depth of field, and lifelike human movement (NOT cartoon, NOT illustrated video).
-[0-10s Opening & Situation]: Establish blocking and opening action in ${clip?.locationTag || 'the scene location'} for ${charListStr} with 2 crisp opening dialogue turns (Turns 1-2).
-[10-20s Dialogue Escalation & Camera Shift]: Back-and-forth dialogue escalation (Turns 3-4) with micro-expressions and smooth cinematic camera angle/movement shift.
-[20-30s Confrontation & Power Shift]: Intensified conflict and power shift (Turns 5-6) with tight framing and strong emotional subtext.
-[30-40s Climax Beat & Next-Clip Hook]: Final 2 sharp dialogue turns (Turns 7-8) delivering an emotional turn/cliffhanger hook transitioning seamlessly into the next 40-second clip/episode.
+
+${t1}
+[0-10s Opening & Situation]: Follow ${t1} (Panels 1-3). Establish blocking and opening action in ${clip?.locationTag || 'the scene location'} for ${charListStr} with 2 crisp opening dialogue turns (Turns 1-2).
+
+${t2}
+[10-20s Dialogue Escalation & Camera Shift]: Follow ${t2} (Panels 4-6). Back-and-forth dialogue escalation (Turns 3-4) with micro-expressions and smooth cinematic camera angle/movement shift.
+
+${t3}
+[20-30s Confrontation & Power Shift]: Follow ${t3} (Panels 7-9). Intensified conflict and power shift (Turns 5-6) with tight framing and strong emotional subtext.
+
+${t4}
+[30-40s Climax Beat & Next-Clip Hook]: Follow ${t4} (Panels 10-12). Final 2 sharp dialogue turns (Turns 7-8) delivering an emotional turn/cliffhanger hook transitioning seamlessly into the next 40-second clip/episode.
+
 Continuity & Scene Ref: Keep exact character faces, outfits, and spatial positions consistent. ${cleanScene}`;
             return injectSeedanceCharacterTags(rawBlock);
         }
+
+        // Auto-slice 1 storyboard image (4 rows x 3 cols = 12 panels, or 4 rows x 2 cols = 8 panels) into 4 clean horizontal images
+        function sliceStoryboardInto4Parts(imageUrl) {
+            return new Promise((resolve) => {
+                if (!imageUrl) return resolve(null);
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    try {
+                        const w = img.naturalWidth || img.width;
+                        const h = img.naturalHeight || img.height;
+                        if (!w || !h) return resolve(null);
+                        const rowH = Math.floor(h / 4);
+                        const parts = [];
+                        for (let r = 0; r < 4; r++) {
+                            const sy = r * rowH;
+                            const sh = (r === 3) ? (h - sy) : rowH;
+                            const canvas = document.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = sh;
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, sy, w, sh, 0, 0, w, sh);
+                            parts.push(canvas.toDataURL('image/png'));
+                        }
+                        resolve(parts);
+                    } catch (err) {
+                        console.warn('Auto-slice canvas error:', err);
+                        resolve(null);
+                    }
+                };
+                img.onerror = () => resolve(null);
+                img.src = imageUrl;
+            });
+        }
+
+        // Extract specific 10-second sub-beat prompt (Part 1: 0-10s, Part 2: 10-20s, Part 3: 20-30s, Part 4: 30-40s)
+        function buildSeedance10sPartPrompt(clip, partIdx, refs) {
+            const meta = [
+                { num: 1, range: '0-10s', label: 'Video 1 (0–10 Detik • Panel 1–3)', panelStart: 1, panelEnd: 3, turns: [1, 2], secRegex: /\b(?:0\s*[-–]\s*10|0\s*[-–]\s*5|5\s*[-–]\s*10|00:0[0-9])\b/i },
+                { num: 2, range: '10-20s', label: 'Video 2 (10–20 Detik • Panel 4–6)', panelStart: 4, panelEnd: 6, turns: [3, 4], secRegex: /\b(?:10\s*[-–]\s*20|10\s*[-–]\s*15|15\s*[-–]\s*20|00:1[0-9])\b/i },
+                { num: 3, range: '20-30s', label: 'Video 3 (20–30 Detik • Panel 7–9)', panelStart: 7, panelEnd: 9, turns: [5, 6], secRegex: /\b(?:20\s*[-–]\s*30|20\s*[-–]\s*25|25\s*[-–]\s*30|00:2[0-9])\b/i },
+                { num: 4, range: '30-40s', label: 'Video 4 (30–40 Detik • Panel 10–12)', panelStart: 10, panelEnd: 12, turns: [7, 8], secRegex: /\b(?:30\s*[-–]\s*40|30\s*[-–]\s*35|35\s*[-–]\s*40|00:3[0-9]|00:40)\b/i },
+            ][partIdx] || { num: 1, range: '0-10s', label: 'Video 1', panelStart: 1, panelEnd: 3, turns: [1, 2], secRegex: /0-10/i };
+
+            const charNames = (refs?.characters || [])
+                .map(i => pippitAssets.characters[i]?.name)
+                .filter(Boolean);
+            const charListStr = charNames.length > 0 ? charNames.join(', ') : 'the characters in the scene';
+
+            // Extract panel actions for this row if beatPanels exists
+            let panelActionsStr = '';
+            if (Array.isArray(clip?.beatPanels) && clip.beatPanels.length >= meta.panelEnd) {
+                const rowPanels = clip.beatPanels.slice(meta.panelStart - 1, meta.panelEnd);
+                panelActionsStr = rowPanels.map(p => `Panel ${p.panel} (${p.shotType || 'Shot'}): ${p.action}`).join(' -> ');
+            }
+
+            // Extract matching lines/dialogues for this 10-second slice from clip.content
+            const rawLines = String(clip?.content || '').split('\n').map(l => l.trim()).filter(Boolean);
+            const matchedLines = rawLines.filter(l => meta.secRegex.test(l));
+            // Also grab dialogue lines roughly corresponding to turns [partIdx*2, partIdx*2+1] if no timestamp matched
+            let sliceScript = matchedLines.join('\n');
+            if (!sliceScript) {
+                const dialogueLines = rawLines.filter(l => /^[A-Z0-9\s._@()-]{2,28}:\s*.+/.test(l) && !/^\[(VISUAL|AUDIO|ACTION|SCENE|CAMERA)/i.test(l));
+                const picked = dialogueLines.slice(partIdx * 2, partIdx * 2 + 2);
+                sliceScript = picked.length > 0 ? picked.join('\n') : rawLines.slice(Math.floor((rawLines.length * partIdx) / 4), Math.ceil((rawLines.length * (partIdx + 1)) / 4)).join('\n');
+            }
+
+            const partTag = getSeedancePartTag(clip, partIdx);
+            const continuityRule = partIdx === 0
+                ? `Start cleanly from Panel 1 of ${partTag} (the attached 3-panel horizontal strip) and animate smoothly left-to-right through Panel 2 to Panel 3.`
+                : `CRITICAL CONTINUITY: This is Part ${meta.num} (${meta.range}) continuing directly after Part ${meta.num - 1}. DO NOT repeat earlier opening scenes! Animate ONLY ${partTag} strictly left-to-right (Panel ${meta.panelStart} -> Panel ${meta.panelStart + 1} -> Panel ${meta.panelEnd}).`;
+
+            const promptText = `DURATION: 10 SECONDS VIDEO — PART ${meta.num}/4 (${meta.range}) [LIVE-ACTION PHOTOREALISTIC CINEMA]:
+VISUAL STORYBOARD REF: ${partTag}
+RENDER RULE: Transform ${partTag} into 100% real-life live-action Indonesian cinema (NOT cartoon, NOT anime, NOT illustrated). Natural skin texture, realistic eye movement, lifelike lip-sync, cinematic 35mm depth of field.
+${continuityRule}
+CHARACTERS & LOCATION: ${charListStr} in ${clip?.locationTag || 'the exact scene location'} (keep identical faces, outfits, and left/right positions).
+${panelActionsStr ? `STEP-BY-STEP VISUAL BEATS (${partTag}):\n${panelActionsStr}\n` : ''}
+${partTag}
+DIALOGUE & ACTION FOR ${meta.range}:
+${sliceScript || '(Follow exact facial expressions and dialogue action from the 3 panels left-to-right.)'}`;
+
+            return injectSeedanceCharacterTags(promptText);
+        }
+
+        window.triggerAutoSliceClip = async function (clipIndex) {
+            const clip = window.pippitClips[clipIndex];
+            if (!clip || !clip.videoUrl) return;
+            showToast('Memotong storyboard jadi 4 bagian (Video 1–4)...', 'info');
+            const parts = await sliceStoryboardInto4Parts(clip.videoUrl);
+            if (!parts || parts.length !== 4) {
+                showToast('Gagal memotong gambar storyboard. Coba unggah/generate ulang.', 'error');
+                return;
+            }
+            clip.slicedParts = parts;
+            await savePippitEpisodes();
+            renderKanvasPippit();
+            showToast('Berhasil! 4 gambar terpisah (Video 1–4) + 4 prompt 10 detik siap dipakai!', 'success');
+        };
+
+        window.downloadSlicedPart = function (clipIndex, partIdx) {
+            const clip = window.pippitClips[clipIndex];
+            const dataUrl = clip?.slicedParts?.[partIdx];
+            if (!dataUrl) return;
+            const fileBase = getSeedancePartTag(clip, partIdx).replace(/^@/, '');
+            const a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = `${fileBase}.png`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        };
+
+        window.downloadAllSlicedParts = function (clipIndex) {
+            const clip = window.pippitClips[clipIndex];
+            if (!clip?.slicedParts || clip.slicedParts.length !== 4) return;
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => window.downloadSlicedPart(clipIndex, i), i * 350);
+            }
+            showToast('Mengunduh semua 4 gambar potongan (Video 1–4)...', 'success');
+        };
 
         // =========================================================================
         // 3. STATE MANAGEMENT & PERSISTENCE (INDEXEDDB + BACKUP JSON)
@@ -2495,7 +2693,7 @@ Tugas Anda di TAHAP 1 ini HANYALAH menyusun Master Pitch Deck (Konsep Dasar). JA
 FORMAT KELUARAN WAJIB DALAM BAHASA ${bahasa.toUpperCase()}:
 
 ## 📖 JUDUL CERITA
-${judul || '(Tuliskan 1 judul paling kuat, segar, dan 100% mencerminkan genre ' + genreStr + ')'}
+${judul || '(Tuliskan TEPAT 1 judul tunggal yang menarik, keren, komersial, dan elegan seperti judul series Netflix/WeTV/DramaBox — panjang 3–7 kata mengalir. DILARANG KERAS memakai tanda titik dua ":", tanda kurung "(...)", tanda kutip, subjudul, atau membuat 2 judul! DILARANG alay/norak. Langsung tulis 1 kalimat judul yang kuat dan 100% mencerminkan genre ' + genreStr + ')'}
 
 ## 🪝 HOOK PEMBUKA (3 DETIK PERTAMA)
 (1-2 kalimat pembuka dengan visual & konflik mengejutkan yang langsung mengunci perhatian penonton)
@@ -2837,12 +3035,14 @@ ATURAN KONTINUITAS SUTRADARA (WAJIB DIPATUHI 100%):
 - DILARANG mengulang percakapan, ancaman, atau pengungkapan rahasia yang SUDAH terjadi di Episode 1–${currentEpisode - 1}.
 - Pertahankan 100% konsistensi fakta: siapa sudah tahu rahasia apa, status hubungan terkini, cedera/barang bukti, dan gaya bicara masing-masing tokoh.
 - Setiap adegan harus terasa seperti sutradara profesional yang menjaga kesinambungan (story continuity) lintas episode & setia pada genre ${genreStrActive}.
+- ATURAN BAHASA DIALOG REAL-LIFE (WAJIB): Semua dialog WAJIB memakai bahasa percakapan sehari-hari orang Indonesia yang natural & hidup (pakai *gak/nggak, udah, aja, sih, kok, deh, nih, tuh, banget, gimana, aduh, lho*). DILARANG KERAS memakai bahasa baku kaku/KBBI/terjemahan seperti *"buang hajat"*, *"jalur pejalan kaki"*, *"hewan peliharaan"*, *"saya tidak dapat"*, *"sungguh keterlaluan sekali"*. Sesuaikan panggilan (*aku/kamu, gue/lo, Mas/Mbak, Kak, Pak/Bu*) secara alami sesuai latar & karakter tokoh!
 ${blueprintActive.antiClicheText}`;
                 } else {
                     prevEpContinuityBlock = `
 ATURAN SUTRADARA EPISODE 1:
 - Buka langsung dengan visual hook kuat yang autentik dengan genre ${genreStrActive}.
 - Perkenalkan konflik pemicu secara organik lewat aksi & dialog hidup (Show, Don't Tell), bukan narasi eksposisi kaku.
+- ATURAN BAHASA DIALOG REAL-LIFE (WAJIB): Semua dialog WAJIB memakai bahasa percakapan sehari-hari orang Indonesia yang natural & hidup (pakai *gak/nggak, udah, aja, sih, kok, deh, nih, tuh, banget, gimana, aduh, lho*). DILARANG KERAS memakai bahasa baku kaku/KBBI/terjemahan seperti *"buang hajat"*, *"jalur pejalan kaki"*, *"hewan peliharaan"*, *"saya tidak dapat"*, *"sungguh keterlaluan sekali"*. Sesuaikan panggilan (*aku/kamu, gue/lo, Mas/Mbak, Kak, Pak/Bu*) secara alami sesuai latar & karakter tokoh!
 ${blueprintActive.antiClicheText}`;
                 }
 
@@ -2879,11 +3079,11 @@ ASET: [Nama persis aset/properti yang muncul, atau '-' jika tidak ada]
 
 NAMA KARAKTER 1
 (Giliran 1 — 0–10d: Petunjuk ekspresi mikro & aksi pembuka)
-Dialog singkat-padat pembuka (1–2 kalimat tajam).
+Dialog pembuka natural super ringkas (1 kalimat saja, maks 7–12 kata agar tidak terpotong).
 
 NAMA KARAKTER 2
 (Giliran 2 — 0–10d: Balasan cepat & reaksi wajah)
-Dialog balasan yang hidup dan langsung menyahut.
+Dialog balasan natural yang langsung menyahut (1 kalimat saja, maks 7–12 kata).
 
 NAMA KARAKTER 1
 (Giliran 3 — 10–20d: Eskalasi emosi / argumen)
@@ -4478,19 +4678,21 @@ ${clip.content.slice(0, 1000)}`;
         };
 
         async function planSequentialStoryboardBeats(clip, prevInfo, isSdClip) {
-            const targetPanelsHint = isSdClip ? '8 to 12 sequential micro-action panels covering all 4 time beats (0-10s, 10-20s, 20-30s, 30-40s)' : '6 to 9 sequential micro-action panels';
+            const targetPanelsHint = isSdClip
+                ? 'EXACTLY 12 sequential micro-action panels arranged in 4 equal rows of 3 panels: Row 1 (Panels 1-3) = Video 1 (0-10s), Row 2 (Panels 4-6) = Video 2 (10-20s), Row 3 (Panels 7-9) = Video 3 (20-30s), Row 4 (Panels 10-12) = Video 4 (30-40s)'
+                : '6 to 9 sequential micro-action panels';
             const prevStateText = (prevInfo && prevInfo.clip?.videoUrl)
                 ? `PREVIOUS CLIP (${prevInfo.label}) FINAL PANEL STATE:\n"${prevInfo.clip.continuityNote || 'Continue directly from the last panel of the attached previous storyboard image.'}"\nCRITICAL: Panel 1 of this new storyboard MUST start seamlessly from the EXACT ending pose, left/right screen positions, clothing, and action of the FINAL PANEL of ${prevInfo.label}!`
                 : `This is the opening clip. Establish clear left/right screen positions for each character in Panel 1 and keep those exact left/right spatial positions consistent across every subsequent panel.`;
 
-            const beatPrompt = `You are a master Film Storyboard Director. Break down this scene script into a detailed, step-by-step chronological sequence of ${targetPanelsHint} (adapt the exact panel count to fit every micro-action in the story—do NOT artificially limit to 5 panels!).
+            const beatPrompt = `You are a master Film Storyboard Director. Break down this scene script into a detailed, step-by-step chronological sequence of ${targetPanelsHint}.
 
 ${prevStateText}
 
 STRICT SEQUENTIAL & SPATIAL CONSISTENCY RULES:
-1. Break physical movements into clear consecutive micro-steps (for example: Panel 1 reaching for door handle -> Panel 2 opening the door -> Panel 3 stepping inside -> Panel 4 close-up reaction -> Panel 5 dialogue exchange -> Panel 6 stepping closer -> Panel 7 confrontation/gesture -> Panel 8 cliffhanger ending pose).
+1. Break physical movements into clear consecutive micro-steps so every 10-second row has 3 clear visual beats (Start -> Action/Dialogue -> Reaction/Transition), flowing seamlessly from Panel 1 to Panel ${isSdClip ? '12' : 'N'} without EVER repeating an earlier action.
 2. LOCK LEFT/RIGHT SCREEN POSITIONS: Keep each character on the exact same side of the frame (left vs right) and in the exact same room layout across ALL panels unless a panel explicitly shows them walking across the room.
-3. Every single panel must flow smoothly in chronological order from Panel 1 to Panel N so an AI video generator (Seedance / Flow) can see the exact step-by-step motion path.
+3. Every single panel must flow smoothly in chronological order from Panel 1 to Panel ${isSdClip ? '12' : 'N'} so an AI video generator (Seedance / Flow) can animate each row as a distinct 10-second video clip.
 
 SCENE SCRIPT:
 """
@@ -4499,7 +4701,7 @@ ${clip.content.slice(0, 2600)}
 
 Return PURE JSON without markdown:
 {
-  "panelCount": 8,
+  "panelCount": ${isSdClip ? 12 : 8},
   "spatialLockSummary": "1 sentence locking left/right positions and room layout across all panels",
   "panels": [
     {"panel": 1, "shotType": "Medium Shot", "action": "Exact step-by-step visual description of Panel 1..."}
@@ -4604,13 +4806,14 @@ EPISODE / SCENE TRANSITION CONTINUITY NOTE:
                 }
 
                 const beatPlan = await planSequentialStoryboardBeats(clip, useLock ? prevInfo : null, isSdClip);
-                const panelCount = beatPlan?.panels?.length || (isSdClip ? 8 : 7);
+                const panelCount = isSdClip ? 12 : (beatPlan?.panels?.length || 7);
                 clip.panelCount = panelCount;
+                clip.beatPanels = Array.isArray(beatPlan?.panels) ? beatPlan.panels : null;
 
                 const sequentialPanelListText = beatPlan?.panels
-                    ? beatPlan.panels.map(p => `- Panel ${p.panel} [${p.shotType || 'Cinematic Shot'}]: ${p.action}`).join('\n')
+                    ? beatPlan.panels.slice(0, panelCount).map(p => `- Panel ${p.panel} [${p.shotType || 'Cinematic Shot'}]: ${p.action}`).join('\n')
                     : (isSdClip
-                        ? `- Panel 1: Opening reaction & initial posture continuing directly from previous beat\n- Panel 2: Character reaches for/interacts with object or door\n- Panel 3: Door opens / character steps forward into frame\n- Panel 4: Medium two-shot establishing exact left/right positions\n- Panel 5: Close-up intense dialogue & micro-expression\n- Panel 6: Counter-reaction & power shift gesture\n- Panel 7: Escalating confrontation blocking\n- Panel 8: Dramatic cliffhanger ending pose leading into next clip`
+                        ? `- Panel 1 [Row 1 / 0-10s]: Opening reaction & initial posture continuing directly from previous beat\n- Panel 2 [Row 1 / 0-10s]: Character speaks opening dialogue & starts physical movement\n- Panel 3 [Row 1 / 0-10s]: Immediate counter-reaction closing first 10s beat\n- Panel 4 [Row 2 / 10-20s]: Camera shifts angle, dialogue escalation begins\n- Panel 5 [Row 2 / 10-20s]: Close-up intense micro-expression & gesture\n- Panel 6 [Row 2 / 10-20s]: Other character responds with sharper stance\n- Panel 7 [Row 3 / 20-30s]: Confrontation intensifies, stepping closer / revealing key prop\n- Panel 8 [Row 3 / 20-30s]: Emotional shock / power shift close-up\n- Panel 9 [Row 3 / 20-30s]: Tense two-shot holding the dramatic turn\n- Panel 10 [Row 4 / 30-40s]: Climax line delivery with strong body language\n- Panel 11 [Row 4 / 30-40s]: Final emotional reaction / decisive action\n- Panel 12 [Row 4 / 30-40s]: Dramatic cliffhanger ending pose leading into next clip`
                         : `- Panel 1: Opening posture & immediate action\n- Panel 2: Step-by-step physical movement progression\n- Panel 3: Wide two-shot locking left/right character positions\n- Panel 4: Close-up emotional expression\n- Panel 5: Reaction & counter-action\n- Panel 6: Final beat pose leading into next clip`);
 
                 const strictWardrobe = clip.strictAssetWardrobe !== false;
@@ -4625,16 +4828,27 @@ EPISODE / SCENE TRANSITION CONTINUITY NOTE:
 - IF ANY TEXT in the scene script mentions a different outfit or clothing color than what the character is wearing in their attached MASTER CHARACTER REFERENCE SHEET, IGNORE THE SCRIPT'S CLOTHING DESCRIPTION AND STRICTLY DRAW THE EXACT OUTFIT SHOWN IN THE MASTER CHARACTER REFERENCE SHEET!`
                     : `Keep character identity, left/right screen positions, and room details 100% consistent across every single panel from Panel 1 to Panel ${panelCount}.`;
 
+                const targetAspect = isSdClip ? '3:4' : '9:16';
+                const gridLayoutRule = isSdClip
+                    ? `STRICT UNIFORM 4-ROW × 3-COLUMN GRID (12 EQUAL PANELS — ZERO OUTER MARGINS FOR CLEAN AUTO-SLICING):
+- Canvas ratio is 3:4 (wider & sharper so all 12 panels are large, crisp, and crystal clear).
+- Divide the ENTIRE image edge-to-edge into EXACTLY 4 EQUAL HORIZONTAL ROWS (each row = 25% height) and 3 EQUAL COLUMNS per row (12 equal square panels total), separated ONLY by thin uniform solid black grid lines (no big white outer border, no title banner at top/bottom!).
+- Row 1 (top 25%): Panels 1, 2, 3 (Video 1: 0-10s).
+- Row 2 (25%-50%): Panels 4, 5, 6 (Video 2: 10-20s).
+- Row 3 (50%-75%): Panels 7, 8, 9 (Video 3: 20-30s).
+- Row 4 (bottom 25%): Panels 10, 11, 12 (Video 4: 30-40s).
+- Place small crisp white numbers "1" through "12" in the top-left corner of each panel, NO speech bubbles, NO subtitle text.`
+                    : `- Arrange ${panelCount} rectangular panels cleanly in sequential order (rows of 2 panels top-to-bottom) separated by thin solid black borders, with small crisp white numbers "1", "2", ..., "${panelCount}" in the corner of each panel, NO speech bubbles, NO subtitle text.`;
+
                 const styleBlock = (isSdClip && !isReal)
-                    ? `STYLE (SEEDANCE / DOLA AI SEQUENTIAL SEMI-REALISTIC STORYBOARD — NEAR REAL-LIFE):
-- 9:16 vertical ${panelCount}-PANEL SEQUENTIAL STORYBOARD COLLAGE rendered in a POLISHED SEMI-REALISTIC DIGITAL PAINTING / NEAR-REALISTIC CONCEPT ILLUSTRATION style (very close to real-life photography in proportions, lighting, depth, and facial realism, with subtle painterly finish so it passes Dola AI image upload checks—NOT a rough pencil/ink sketch, NOT a flat cartoon, NOT anime).
-- Keep the setting/background, lighting, and left/right character positions identical across all ${panelCount} panels, with clean thin black borders and small white sequential numbers "1" through "${panelCount}" in the corner of each panel, NO speech bubbles, NO subtitle text.`
+                    ? `STYLE (SEEDANCE / DOLA AI 12-PANEL 3:4 SEQUENTIAL SEMI-REALISTIC STORYBOARD — NEAR REAL-LIFE):
+- 3:4 high-clarity 12-PANEL (4 rows × 3 columns) SEQUENTIAL STORYBOARD COLLAGE rendered in a POLISHED SEMI-REALISTIC DIGITAL PAINTING / NEAR-REALISTIC CONCEPT ILLUSTRATION style (very close to real-life photography in proportions, lighting, depth, and facial realism, with subtle painterly finish so it passes Dola AI image upload checks—NOT a rough pencil/ink sketch, NOT a flat cartoon, NOT anime).
+- Keep the setting/background, lighting, and left/right character positions identical across all 12 panels, with thin black grid borders and small white sequential numbers "1" through "12" in the corner of each panel, NO speech bubbles, NO subtitle text.`
                     : `STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, authentic lighting, consistent color grading and identical left/right spatial positions across all ${panelCount} panels, clean thin black borders with small white numbers "1" through "${panelCount}", NO speech bubbles, NO subtitle text.`;
 
-                const storyboardPrompt = `Create a 9:16 vertical ${panelCount}-PANEL SEQUENTIAL STORYBOARD COLLAGE (reading strictly left-to-right, top-to-bottom from Panel 1 to Panel ${panelCount}) for ${isSdClip ? 'a 40-second Seedance / Dola AI drama clip' : 'a realistic Indonesian drama film'}.
+                const storyboardPrompt = `Create a ${targetAspect} ${panelCount}-PANEL SEQUENTIAL STORYBOARD COLLAGE (reading strictly left-to-right, top-to-bottom from Panel 1 to Panel ${panelCount}) for ${isSdClip ? 'a 40-second Seedance / Dola AI drama clip (4 rows = 4 x 10s sub-videos)' : 'a realistic Indonesian drama film'}.
 
-DYNAMIC ${panelCount}-PANEL SEQUENTIAL GRID LAYOUT (adapted to the story beats—NOT limited to 5 panels):
-- Arrange ${panelCount} rectangular panels cleanly in sequential order (rows of 2 panels top-to-bottom) separated by thin solid black borders, with small crisp white numbers "1", "2", ..., "${panelCount}" in the corner of each panel, NO speech bubbles, NO subtitle text.
+${gridLayoutRule}
 - Spatial Lock: ${beatPlan?.spatialLockSummary || 'Keep each character on the exact same left/right side of the frame and keep the background room layout identical across every panel.'}
 
 ${strictAssetRule}
@@ -4654,15 +4868,20 @@ ${cleanedScriptForStoryboard}
 ${styleBlock}`;
 
                 const imageUrl = await callGeminiImage(storyboardPrompt, {
-                    aspectRatio: '9:16',
+                    aspectRatio: targetAspect,
                     referenceImages
                 });
 
                 clip.videoUrl = imageUrl;
                 clip.superPrompt = storyboardPrompt;
+                if (isSdClip) {
+                    clip.slicedParts = await sliceStoryboardInto4Parts(imageUrl);
+                } else {
+                    clip.slicedParts = null;
+                }
                 await savePippitEpisodes();
                 renderKanvasPippit();
-                showToast(`Storyboard Sekuensial ${panelCount}-Panel Klip 0${clip.number} selesai! Menganalisis posisi & Prompt Video...`, 'success');
+                showToast(`Storyboard Sekuensial ${panelCount}-Panel (${targetAspect}) Klip 0${clip.number} selesai${isSdClip ? ' & otomatis dipotong jadi 4 bagian (Video 1–4)!' : '!'} Menganalisis posisi & Prompt Video...`, 'success');
 
                 await window.analyzeStoryboardForFlowAI(clipIndex, true);
             } catch (err) {
@@ -4720,8 +4939,12 @@ ${styleBlock}`;
             const isStrictWardrobe = activeClip.strictAssetWardrobe !== false;
             const isSdClip = activeClip.clipMode === 'seedance' || (activeClip.duration || 8) >= 30 || isSeedanceActive();
 
-            const displayClipContent = isSdClip ? injectSeedanceCharacterTags(activeClip.content) : activeClip.content;
+            const displayClipContent = isSdClip
+                ? injectSeedanceStoryboardTagsIntoScript(injectSeedanceCharacterTags(activeClip.content), activeClip)
+                : activeClip.content;
+            window._activeDisplayClipContent = displayClipContent;
             let markedContent = typeof marked !== 'undefined' ? marked.parse(displayClipContent) : displayClipContent;
+            markedContent = markedContent.replace(/(@Ep\d+_Klip\d+_Video\d+_\d+-\d+d)/g, `<span class="inline-block bg-pink-600/25 border border-pink-500/40 text-pink-300 font-mono font-bold text-xs px-2 py-0.5 rounded-md my-1">$1</span>`);
             (pippitAssets.characters || []).forEach(c => {
                 if (!c.name) return;
                 const re = new RegExp(c.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
@@ -4875,7 +5098,16 @@ ${styleBlock}`;
                             </div>
 
                             <!-- Naskah Klip -->
-                            <div class="prose prose-invert prose-sm max-w-none text-zinc-200 leading-relaxed whitespace-pre-wrap">${markedContent}</div>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">Naskah &amp; Dialog Klip${isSdClip ? ' (Otomatis Tag @Storyboard Per 10 Detik)' : ''}</span>
+                                    <button onclick="if(copyTextToClipboard(window._activeDisplayClipContent || '')) showToast('Naskah + tag @Storyboard disalin!', 'success');"
+                                        class="text-[11px] bg-pink-500/15 hover:bg-pink-500/25 border border-pink-500/35 text-pink-300 px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 transition-all">
+                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Naskah
+                                    </button>
+                                </div>
+                                <div class="prose prose-invert prose-sm max-w-none text-zinc-200 leading-relaxed whitespace-pre-wrap">${markedContent}</div>
+                            </div>
 
                             <!-- Prompt Video Flow AI / Veo / Seedance -->
                             <div class="pt-4 border-t border-brand-border space-y-2">
@@ -4898,6 +5130,81 @@ ${styleBlock}`;
                                 <textarea id="flowPromptBox" readonly
                                     class="w-full bg-black/50 border border-brand-border rounded-xl p-3.5 text-xs font-mono ${isSdClip ? 'text-amber-200' : 'text-emerald-200'} resize-none h-28 focus:outline-none">${escapeHtmlAttr(flowPromptVal)}</textarea>
                             </div>
+
+                            ${isSdClip && activeClip.videoUrl ? (() => {
+                    const parts = Array.isArray(activeClip.slicedParts) && activeClip.slicedParts.length === 4 ? activeClip.slicedParts : null;
+                    const partLabels = [
+                        { title: 'Video 1 (0–10 Detik)', sub: 'Baris 1 • Panel 1–3', badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' },
+                        { title: 'Video 2 (10–20 Detik)', sub: 'Baris 2 • Panel 4–6', badge: 'bg-sky-500/20 text-sky-300 border-sky-500/30' },
+                        { title: 'Video 3 (20–30 Detik)', sub: 'Baris 3 • Panel 7–9', badge: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
+                        { title: 'Video 4 (30–40 Detik)', sub: 'Baris 4 • Panel 10–12', badge: 'bg-amber-500/20 text-amber-300 border-amber-500/30' }
+                    ];
+                    return `
+                                <div class="pt-4 border-t border-brand-border space-y-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div>
+                                            <h4 class="text-xs font-bold text-pink-400 uppercase tracking-wider flex items-center gap-1.5">
+                                                <i data-lucide="scissors" class="w-4 h-4"></i> Auto-Potong 4 Bagian (4 × 10 Detik — Anti-Ulang Adegan!)
+                                            </h4>
+                                            <p class="text-[11px] text-zinc-400 mt-0.5">Upload gambar potongan masing-masing baris + salin prompt 10 detiknya agar Video 2, 3, &amp; 4 tidak mengulang Video 1.</p>
+                                        </div>
+                                        <div class="flex items-center gap-1.5">
+                                            <button onclick="triggerAutoSliceClip(${activeIndex})"
+                                                class="text-[11px] bg-pink-600/20 hover:bg-pink-600/35 border border-pink-500/40 text-pink-300 px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1 transition-all">
+                                                <i data-lucide="scissors" class="w-3.5 h-3.5"></i> ${parts ? 'Potong Ulang' : 'Potong Jadi 4 Bagian'}
+                                            </button>
+                                            ${parts ? `
+                                            <button onclick="downloadAllSlicedParts(${activeIndex})"
+                                                class="text-[11px] bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1 transition-all">
+                                                <i data-lucide="download" class="w-3.5 h-3.5"></i> Unduh Semua (4)
+                                            </button>` : ''}
+                                        </div>
+                                    </div>
+                                    ${parts ? `
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                        ${parts.map((pUrl, pIdx) => {
+                        const pm = partLabels[pIdx];
+                        const pPrompt = buildSeedance10sPartPrompt(activeClip, pIdx, refs);
+                        const boxId = `seedancePartPrompt_${activeIndex}_${pIdx}`;
+                        return `
+                                            <div class="bg-black/45 border border-zinc-800 rounded-xl p-3 space-y-2.5">
+                                                <div class="flex items-center justify-between gap-2">
+                                                    <div>
+                                                        <span class="text-xs font-bold text-white">${pm.title}</span>
+                                                        <span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold border ${pm.badge}">${pm.sub}</span>
+                                                    </div>
+                                                    <button onclick="downloadSlicedPart(${activeIndex}, ${pIdx})"
+                                                        class="text-[10px] bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-2 py-1 rounded-lg font-bold flex items-center gap-1">
+                                                        <i data-lucide="download" class="w-3 h-3"></i> Unduh
+                                                    </button>
+                                                </div>
+                                                <div class="bg-black rounded-lg border border-zinc-800 overflow-hidden cursor-zoom-in"
+                                                    onclick="openImageLightbox('${pUrl}', 'Ep ${currentEpisodeId} Klip 0${activeClip.number} • ${pm.title}', 'Ep${currentEpisodeId}_Klip0${activeClip.number}_Video${pIdx + 1}.png')">
+                                                    <img src="${pUrl}" class="w-full h-28 object-contain" alt="${pm.title}" />
+                                                </div>
+                                                <div class="space-y-1">
+                                                    <div class="flex items-center justify-between">
+                                                        <span class="text-[10px] font-bold text-zinc-400 uppercase">Prompt 10 Detik (Bagian ${pIdx + 1})</span>
+                                                        <button onclick="if(copyTextToClipboard(document.getElementById('${boxId}').value)) showToast('Prompt ${pm.title} disalin!', 'success');"
+                                                            class="text-[10px] bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-300 px-2 py-0.5 rounded font-bold flex items-center gap-1">
+                                                            <i data-lucide="copy" class="w-3 h-3"></i> Salin Prompt
+                                                        </button>
+                                                    </div>
+                                                    <textarea id="${boxId}" readonly
+                                                        class="w-full bg-zinc-950/90 border border-zinc-800 rounded-lg p-2 text-[10px] font-mono text-amber-200/90 resize-none h-20 focus:outline-none">${escapeHtmlAttr(pPrompt)}</textarea>
+                                                </div>
+                                            </div>`;
+                    }).join('')}
+                                    </div>` : `
+                                    <div class="bg-zinc-950/70 border border-dashed border-pink-500/30 rounded-xl p-4 text-center">
+                                        <p class="text-xs text-zinc-300 mb-2">Storyboard ini belum dipotong menjadi 4 bagian terpisah.</p>
+                                        <button onclick="triggerAutoSliceClip(${activeIndex})"
+                                            class="px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-all">
+                                            <i data-lucide="scissors" class="w-3.5 h-3.5"></i> Potong Otomatis Jadi 4 Bagian (Video 1–4)
+                                        </button>
+                                    </div>`}
+                                </div>`;
+                })() : ''}
                         </div>
                     </div>
 
@@ -4966,9 +5273,9 @@ ${styleBlock}`;
                     ${clips.map((c, idx) => `
                         <button onclick="setActiveKanvasClip(${idx})"
                             class="shrink-0 w-32 h-16 rounded-xl border-2 px-3 flex flex-col items-start justify-center transition-all relative ${idx === activeIndex
-                            ? 'border-brand-primary bg-brand-primary/15'
-                            : 'border-zinc-800 bg-brand-bg hover:border-zinc-600'
-                        }">
+                        ? 'border-brand-primary bg-brand-primary/15'
+                        : 'border-zinc-800 bg-brand-bg hover:border-zinc-600'
+                    }">
                             <span class="text-xs font-bold ${idx === activeIndex ? 'text-white' : 'text-zinc-300'}">Klip 0${c.number}</span>
                             <span class="text-[10px] mt-0.5 ${c.videoUrl ? 'text-emerald-400 font-semibold' : 'text-zinc-500'}">
                                 ${c.videoUrl ? '✓ Gambar Siap' : `${c.duration || (isSeedanceActive() ? 40 : 8)}s`}
@@ -5111,11 +5418,12 @@ ${styleBlock}`;
         window.openKanvasEditModal = function (clipIndex) {
             const clip = window.pippitClips[clipIndex];
             if (!clip || !clip.videoUrl) return showToast('Generate gambar storyboard terlebih dahulu.', 'warning');
+            const isSdClip = clip.clipMode === 'seedance' || (clip.duration || 8) >= 30 || isSeedanceActive();
 
             openImageEditModalWithContext({
                 mode: 'kanvas',
                 clipIndex,
-                aspectRatio: '9:16',
+                aspectRatio: isSdClip ? '3:4' : '9:16',
                 imageUrl: clip.videoUrl,
                 title: `Edit Gambar Adegan: Klip 0${clip.number}`,
                 subtitle: 'Ubah bagian/panel tertentu atau ganti wajah tokoh memakai foto referensi yang diunggah.',
@@ -5227,6 +5535,10 @@ USER EDIT INSTRUCTION:
                     const clip = window.pippitClips[idx];
                     if (clip) {
                         clip.videoUrl = newImageUrl;
+                        const isSdClipEdit = clip.clipMode === 'seedance' || (clip.duration || 8) >= 30 || isSeedanceActive();
+                        if (isSdClipEdit) {
+                            clip.slicedParts = await sliceStoryboardInto4Parts(newImageUrl);
+                        }
                         await savePippitEpisodes();
                         renderKanvasPippit();
                     }

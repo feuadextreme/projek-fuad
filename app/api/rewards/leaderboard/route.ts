@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { db, sqlite } from '../../../db';
-import { weeklyWatchStats, users, rewardClaims, dailyWatchStats } from '../../../db/schema';
-import { eq, desc, and, gt, ne, notLike, or, like } from 'drizzle-orm';
+import { weeklyWatchStats, users, rewardClaims, dailyWatchStats, dramas } from '../../../db/schema';
+import { eq, desc, and, gt, ne, notLike, or, like, sql } from 'drizzle-orm';
 
 export const dynamic = 'force-dynamic';
 
@@ -307,11 +307,24 @@ export async function POST(request: Request) {
   try {
     ensureTables();
     const body = await request.json();
-    const { userId, action, watchSecondsToAdd } = body;
+    const { userId, action, watchSecondsToAdd, dramaId } = body;
 
     // Abaikan tracking untuk web_visitor sepenuhnya agar tidak memenuhi database
     if (userId === 'web_visitor') {
       return NextResponse.json({ success: true, message: 'Ignored' });
+    }
+
+    // Catat total durasi tonton per drama (berlaku untuk semua penonton: login maupun tamu)
+    if (action === 'watch' && dramaId && Number(watchSecondsToAdd) > 0) {
+      try {
+        const safeSecs = Math.min(120, Math.max(1, Math.round(Number(watchSecondsToAdd))));
+        await db
+          .update(dramas)
+          .set({ watchSeconds: sql`COALESCE(${dramas.watchSeconds}, 0) + ${safeSecs}` })
+          .where(eq(dramas.id, String(dramaId)));
+      } catch (e) {
+        console.error('Error incrementing drama watchSeconds:', e);
+      }
     }
 
     const isGuest = !userId || userId === 'guest_123' || userId === 'guest' || userId.startsWith('guest');

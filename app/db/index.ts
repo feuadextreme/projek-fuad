@@ -413,6 +413,8 @@ try { sqlite.exec(`ALTER TABLE users ADD COLUMN ai_expiry_date INTEGER`); } catc
 
 // Auto-migrate Creator Partners & Drama Ad Impressions
 try { sqlite.exec(`ALTER TABLE dramas ADD COLUMN partner_id TEXT`); } catch(e) {}
+try { sqlite.exec(`ALTER TABLE dramas ADD COLUMN watch_seconds INTEGER DEFAULT 0`); } catch(e) {}
+try { sqlite.exec(`ALTER TABLE movies ADD COLUMN watch_seconds INTEGER DEFAULT 0`); } catch(e) {}
 try { sqlite.exec(`ALTER TABLE creator_partners ADD COLUMN access_token TEXT`); } catch(e) {}
 try {
   sqlite.exec(`

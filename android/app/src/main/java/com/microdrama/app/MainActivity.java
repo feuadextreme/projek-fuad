@@ -1,10 +1,15 @@
 package com.microdrama.app;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
@@ -55,6 +60,7 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(CustomAdMobPlugin.class);
         super.onCreate(savedInstanceState);
+        applyDarkSystemBars();
         MobileAds.initialize(this, initializationStatus -> {});
         initPlayBilling();
         
@@ -68,6 +74,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onResume() {
         super.onResume();
+        applyDarkSystemBars();
         if (bridge != null && bridge.getWebView() != null) {
             bridge.getWebView().addJavascriptInterface(this, "Android");
             bridge.getWebView().addJavascriptInterface(this, "AndroidHost");
@@ -81,6 +88,29 @@ public class MainActivity extends BridgeActivity {
             billingClient.endConnection();
         }
         super.onDestroy();
+    }
+
+    // Kunci warna status bar atas & navigation bar bawah tetap hitam (#09090B) di semua HP (Light/Dark mode)
+    private void applyDarkSystemBars() {
+        try {
+            Window window = getWindow();
+            if (window == null) return;
+            int darkBg = Color.parseColor("#09090B");
+            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+            window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
+            window.setStatusBarColor(darkBg);
+            window.setNavigationBarColor(darkBg);
+            View decorView = window.getDecorView();
+            if (decorView != null) {
+                WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, decorView);
+                if (controller != null) {
+                    controller.setAppearanceLightStatusBars(false);
+                    controller.setAppearanceLightNavigationBars(false);
+                }
+            }
+        } catch (Exception ignored) {
+        }
     }
 
     // ---- GOOGLE PLAY BILLING v7 (VIP IN-APP PURCHASES) ----

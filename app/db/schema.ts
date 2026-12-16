@@ -52,6 +52,7 @@ export const dramas = sqliteTable('dramas', {
   totalEpisodes: integer('total_episodes').default(0),
   freeEpisodeCount: integer('free_episode_count').default(2),
   views: integer('views').default(0),
+  watchSeconds: integer('watch_seconds').default(0),
   status: text('status').default('DRAFT'), // DRAFT, PUBLISHED
   localization: text('localization').default('SUB INDO'), // SUB INDO, DUB INDO
   region: text('region').default('BARAT'),
@@ -276,6 +277,7 @@ export const movies = sqliteTable('movies', {
   releaseYear: integer('release_year'),
   totalEpisodes: integer('total_episodes').default(0),
   views: integer('views').default(0),
+  watchSeconds: integer('watch_seconds').default(0),
   status: text('status').default('DRAFT'), // DRAFT, PUBLISHED
   createdAt: integer('created_at', { mode: 'timestamp' }).$defaultFn(() => new Date()),
 });

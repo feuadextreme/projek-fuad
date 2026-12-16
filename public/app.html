@@ -5079,10 +5079,11 @@
             // KIRIM SISA WAKTU TONTON SEBELUM DITUTUP AGAR DURASI TIDAK HILANG / KEMBALI!
             if (window.unsyncedWatchSeconds && window.unsyncedWatchSeconds > 0) {
                 const currentUserId = (state.user && state.user.loggedIn && state.user.id) ? state.user.id : (typeof getUserId === 'function' ? getUserId() : 'guest_123');
+                const currentDramaId = (state.currentSelectedDrama && state.currentSelectedDrama.id) ? state.currentSelectedDrama.id : null;
                 fetch('/api/rewards/leaderboard', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ userId: currentUserId, action: 'watch', watchSecondsToAdd: window.unsyncedWatchSeconds }),
+                    body: JSON.stringify({ userId: currentUserId, action: 'watch', watchSecondsToAdd: window.unsyncedWatchSeconds, dramaId: currentDramaId }),
                     keepalive: true
                 }).catch(e => { });
                 window.unsyncedWatchSeconds = 0;
@@ -6665,10 +6666,12 @@
                     const secsToSend = window.unsyncedWatchSeconds;
                     window.unsyncedWatchSeconds = 0; // Reset early to prevent double sending
                     try {
+                        const currentDramaId = (state.currentSelectedDrama && state.currentSelectedDrama.id) ? state.currentSelectedDrama.id : null;
                         await apiFetch('/api/rewards/leaderboard', 'POST', {
                             userId: currentUserId,
                             action: 'watch',
-                            watchSecondsToAdd: secsToSend
+                            watchSecondsToAdd: secsToSend,
+                            dramaId: currentDramaId
                         });
                     } catch (e) {
                         // rollback if failed
