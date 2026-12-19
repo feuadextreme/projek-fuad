@@ -4767,7 +4767,7 @@
         });
 
         function checkMidRollAd() {
-            if (isAdPlaying) return;
+            if (isAdPlaying || (typeof isUserVipOrBypass === 'function' && isUserVipOrBypass())) return;
             showAdMobInterstitialAd(() => {
                 setTimeout(() => {
                     const playPromise = videoCanvas.play();
@@ -5069,20 +5069,30 @@
                 preloadNextEpisode(drama, parseInt(epNumber, 10) + 1);
             };
 
-            // Ad Logic (Benar-benar setelah menonton 3 episode penuh baru muncul iklan: Ep 1-3 lancar -> masuk Ep 4 Iklan 1 langsung -> Ep 4-6 lancar -> masuk Ep 7 Popup + Iklan 2 -> dst.)
+            // Ad Logic (Benar-benar 3 episode penuh baru muncul iklan, baik dari "Untuk Anda" maupun "Beranda": Ep 1-3 lancar -> masuk Ep 4 Iklan 1 langsung -> Ep 4-6 lancar -> masuk Ep 7 Popup + Iklan 2 -> dst.)
             const isLongOrMovie = drama.type === 'LONG_SERIES' || drama.type === 'MOVIE';
             const vipOrBypass = isUserVipOrBypass();
             const currentEpKey = `${drama.id}:${epNumber}`;
-            if (vipOrBypass) {
+
+            // Bersihkan sisa gate lama dari localStorage agar tidak pernah nyangkut di Episode 1/2
+            if (localStorage.getItem('mdtv_ad_gate_pending')) {
                 localStorage.removeItem('mdtv_ad_gate_pending');
+            }
+
+            if (vipOrBypass) {
+                window._adGatePending = null;
                 state.episodesWatchedCount = 0;
                 window._lastCountedEpKey = null;
-            } else if (state.playMode !== 'foryou' && !isLongOrMovie) {
-                const pendingGateVal = localStorage.getItem('mdtv_ad_gate_pending');
+            } else if (state.playMode === 'foryou') {
+                // Saat menonton Episode 1 di "Untuk Anda", catat sebagai episode pertama agar transisi ke Ep 2 terhitung 1, Ep 3 terhitung 2, Ep 4 baru iklan!
+                if (!window._lastCountedEpKey) {
+                    window._lastCountedEpKey = currentEpKey;
+                }
+            } else if (!isLongOrMovie) {
+                const pendingGateVal = window._adGatePending || null;
                 const hasPendingGate = Boolean(pendingGateVal);
 
                 // Hanya hitung +1 saat berpindah ke episode BERBEDA setelah minimal 1 episode sebelumnya sudah diputar
-                // (membuka Episode 1 pertama kali / keluar-masuk episode yang sama TIDAK dihitung sebagai 3 episode!)
                 if (!hasPendingGate && window._lastCountedEpKey && window._lastCountedEpKey !== currentEpKey) {
                     state.episodesWatchedCount++;
                 }
@@ -5095,7 +5105,7 @@
                         ? true
                         : (pendingGateVal === 'direct' ? false : (currentTriggerNum % 2 === 0));
 
-                    localStorage.setItem('mdtv_ad_gate_pending', shouldShowPopup ? 'popup' : 'direct');
+                    window._adGatePending = shouldShowPopup ? 'popup' : 'direct';
                     isPlaying = false;
                     initVideoPlayer(); // stop current background
                     document.getElementById('video-player-screen').classList.remove('hidden');
@@ -5103,7 +5113,7 @@
                     const runPreloadedAdAndResume = () => {
                         showAdMobAd(() => {
                             // Gate HANYA dibuka setelah iklan selesai ditonton, lalu lanjutkan TEPAT di epNumber!
-                            localStorage.removeItem('mdtv_ad_gate_pending');
+                            window._adGatePending = null;
                             localStorage.setItem('mdtv_ad_trigger_count', String(currentTriggerNum));
                             state.episodesWatchedCount = 0;
                             window._lastCountedEpKey = currentEpKey;
