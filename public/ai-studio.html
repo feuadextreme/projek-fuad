@@ -5442,6 +5442,8 @@ KETENTUAN PENTING:
   - "outfitChanged": boolean. Isi true HANYA JIKA karakter tersebut sudah ada di daftar sebelumnya DAN pada naskah episode ini BENAR-BENAR berganti pakaian/kostum yang berbeda.
 2. "locations": Pisahkan secara tegas antara **LUAR.** (eksterior / luar ruangan / halaman / jalan / taman / teras) dan **DALAM.** (interior / dalam ruangan).
   - DILARANG KERAS menyamakan atau menggabungkan area luar ruangan dan dalam ruangan menjadi satu lokasi!
+  - **WAJIB GUNAKAN ULANG LOKASI LAMA (ANTI-DUPLIKAT):** Jika tempat di episode ini SAMA dengan lokasi yang sudah ada di \`DAFTAR LOKASI MASTER PROYEK\` di atas (meskipun berbeda waktu Pagi/Siang/Sore/Malam atau sedikit beda redaksi di naskah), WAJIB pakai **NAMA PERSIS** dari daftar master tersebut — JANGAN buat lokasi baru!
+  - **TANPA WAKTU DI NAMA LOKASI:** JANGAN mencantumkan waktu (\`- PAGI\`, \`- SIANG\`, \`- SORE\`, \`- MALAM\`, \`- SUBUH\`, \`- DINI HARI\`) di nama lokasi agar tempat yang sama di waktu berbeda tidak dianggap lokasi baru!
 3. "assets": 3-6 properti/benda penting yang dipegang atau menjadi fokus visual adegan (bukan perabot standar atau kata dalam dialog).
 
 FORMAT JSON MURNI:
@@ -5556,18 +5558,47 @@ ${activeScript}`;
                 mergedAssets.sort((a, b) => (b.inCurrentEpisode ? 1 : 0) - (a.inCurrentEpisode ? 1 : 0));
                 pippitAssets.assets = mergedAssets;
 
+                const stripTimeSuffix = (s) => String(s || '')
+                    .replace(/\s*[-–—]\s*(?:pagi|siang|sore|malam|subuh|dini\s*hari|senja|petang|tengah\s*malam|fajar|day|night|morning|evening|afternoon|dawn|dusk)\b.*$/i, '')
+                    .replace(/\s*\((?:pagi|siang|sore|malam|subuh|dini\s*hari|senja|petang|tengah\s*malam)\)/gi, '')
+                    .trim();
+
+                const locStopWords = new Set(['ruang', 'ruangan', 'area', 'tempat', 'bagian', 'utama', 'besar', 'kecil', 'mewah', 'sederhana', 'di', 'dan', 'yang', 'milik', 'rumah']);
+                const getLocTokens = (coreStr) => String(coreStr || '')
+                    .toLowerCase()
+                    .replace(/[^a-z0-9\s]/g, ' ')
+                    .split(/\s+/)
+                    .filter(w => w.length >= 3 && !locStopWords.has(w));
+
                 const mergedLocs = oldLocs.map(o => ({ ...o, inCurrentEpisode: false }));
                 (parsed.locations || []).forEach(l => {
-                    const norm = normalisasiOtomatis(l.name);
+                    const cleanedInputName = stripTimeSuffix(l.name);
+                    const norm = normalisasiOtomatis(cleanedInputName);
                     const zone = norm ? norm.tipe : 'DALAM';
-                    const coreUpper = (norm ? norm.core : l.name).toUpperCase().trim();
+                    const coreUpper = stripTimeSuffix((norm ? norm.core : cleanedInputName)).toUpperCase().trim();
                     const finalName = `${zone}. ${coreUpper}`;
+                    const newCoreLower = coreUpper.toLowerCase();
+                    const newTokens = getLocTokens(newCoreLower);
 
                     const existing = mergedLocs.find(o => {
-                        const oParsed = parseLocationZoneAndCore(o.name);
+                        const oParsed = parseLocationZoneAndCore(stripTimeSuffix(o.name));
                         if (oParsed.zone !== zone) return false;
-                        const newCoreLower = coreUpper.toLowerCase();
-                        return oParsed.core === newCoreLower;
+                        const oCore = stripTimeSuffix(oParsed.core).toLowerCase();
+                        if (!oCore || !newCoreLower) return false;
+                        // 1. Persis sama setelah buang waktu (- PAGI / - MALAM)
+                        if (oCore === newCoreLower) return true;
+                        // 2. Salah satu mengandung yang lain (misal "kamar kendra" vs "kamar tidur kendra")
+                        if (oCore.length >= 5 && newCoreLower.length >= 5 && (oCore.includes(newCoreLower) || newCoreLower.includes(oCore))) return true;
+                        // 3. Kemiripan kata kunci lokasi >= 65% pada zona (DALAM/LUAR) yang sama
+                        const oTokens = getLocTokens(oCore);
+                        if (oTokens.length > 0 && newTokens.length > 0) {
+                            const oSet = new Set(oTokens);
+                            const overlap = newTokens.filter(t => oSet.has(t)).length;
+                            const ratio = overlap / Math.min(oTokens.length, newTokens.length);
+                            if (overlap >= 2 && ratio >= 0.65) return true;
+                            if (oTokens.length === 1 && newTokens.length === 1 && oTokens[0] === newTokens[0]) return true;
+                        }
+                        return false;
                     });
 
                     if (existing) {
