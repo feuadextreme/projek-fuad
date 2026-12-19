@@ -1197,18 +1197,61 @@
                                     class="w-8 h-8 rounded-full bg-zinc-900 flex items-center justify-center text-zinc-400 hover:text-white transition-colors">
                                     <i data-lucide="arrow-left" class="w-4 h-4"></i>
                                 </button>
-                                <h2 class="text-sm font-black text-white uppercase tracking-widest">AKTIVASI PAKET VIP
+                                <h2 id="wallet-header-title"
+                                    class="text-sm font-black text-white uppercase tracking-widest">AKTIVASI PAKET VIP
                                 </h2>
                             </div>
-                            <span
-                                class="text-[9px] font-bold text-yellow-400 bg-yellow-500/20 px-2 py-1 rounded-lg">BYPASS
-                                ADS</span>
+                            <span id="wallet-header-badge"
+                                class="text-[9px] font-bold text-yellow-400 bg-yellow-500/20 px-2 py-1 rounded-lg">AKUN
+                                GRATIS</span>
                         </div>
 
-                        <div class="px-5 space-y-8">
+                        <div class="px-5 space-y-6">
 
-                            <!-- VIP INFO BANNER -->
-                            <div class="bg-pink-500/10 border border-pink-500/30 rounded-xl p-4 flex items-start gap-3">
+                            <!-- VIP ACTIVE STATUS CARD (MUNCUL KHUSUS AKUN VIP AKTIF + COUNTDOWN REAL-TIME) -->
+                            <div id="vip-active-status-card"
+                                class="hidden relative overflow-hidden bg-gradient-to-br from-amber-500/20 via-yellow-500/10 to-emerald-500/15 border border-amber-400/50 rounded-2xl p-5 shadow-xl shadow-amber-500/10 space-y-4">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2.5">
+                                        <div
+                                            class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-black shadow-lg shadow-amber-500/30 shrink-0">
+                                            <i data-lucide="crown" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <span
+                                                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[9px] font-black uppercase tracking-wider">
+                                                ● AKUN VIP AKTIF
+                                            </span>
+                                            <h3 id="vip-active-plan-name" class="text-sm font-black text-white mt-0.5">
+                                                Paket VIP Aktif</h3>
+                                        </div>
+                                    </div>
+                                    <span
+                                        class="text-[10px] font-black text-amber-300 bg-amber-500/20 border border-amber-400/30 px-2.5 py-1 rounded-lg">BEBAS
+                                        IKLAN</span>
+                                </div>
+
+                                <div
+                                    class="bg-black/45 border border-amber-400/25 rounded-xl p-3.5 text-center space-y-1.5">
+                                    <p class="text-[10px] font-bold text-amber-200/80 uppercase tracking-widest">Sisa
+                                        Masa Aktif VIP</p>
+                                    <div id="vip-countdown-display"
+                                        class="text-lg sm:text-xl font-black text-amber-300 font-mono tracking-wider">
+                                        -- Hari : -- Jam : -- Mnt : -- Dtk
+                                    </div>
+                                    <p id="vip-expiry-date-text" class="text-[10px] text-zinc-400">Aktif sampai: -</p>
+                                </div>
+
+                                <p class="text-[11px] text-zinc-300 leading-relaxed">
+                                    Seluruh episode drama di akun Anda kini <strong class="text-emerald-300">100% bebas
+                                        iklan</strong>. Ingin memperpanjang masa aktif? Pilih paket di bawah — durasi
+                                    baru otomatis ditambahkan!
+                                </p>
+                            </div>
+
+                            <!-- VIP INFO BANNER (KHUSUS AKUN GRATISAN) -->
+                            <div id="vip-free-info-banner"
+                                class="bg-pink-500/10 border border-pink-500/30 rounded-xl p-4 flex items-start gap-3">
                                 <i data-lucide="crown" class="w-5 h-5 text-yellow-400 mt-0.5 shrink-0"></i>
                                 <div>
                                     <h4 class="text-xs font-bold text-yellow-400 mb-1">Keuntungan Member VIP</h4>
@@ -1755,8 +1798,10 @@
             <!-- PRE-AD VIP vs GRATIS CHOICE OVERLAY (SETIAP 3 EPISODE) -->
             <div id="pre-ad-choice-overlay"
                 class="hidden absolute inset-0 bg-black/85 backdrop-blur-md z-40 flex flex-col justify-center items-center p-5 text-center">
-                <div class="w-full max-w-sm bg-zinc-950/95 border border-pink-500/30 rounded-3xl p-6 shadow-2xl shadow-pink-500/10 relative">
-                    <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-600 to-fuchsia-600 flex items-center justify-center text-white shadow-lg shadow-pink-500/30 mb-3.5">
+                <div
+                    class="w-full max-w-sm bg-zinc-950/95 border border-pink-500/30 rounded-3xl p-6 shadow-2xl shadow-pink-500/10 relative">
+                    <div
+                        class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-600 to-fuchsia-600 flex items-center justify-center text-white shadow-lg shadow-pink-500/30 mb-3.5">
                         <i data-lucide="crown" class="w-7 h-7"></i>
                     </div>
 
@@ -1768,14 +1813,16 @@
                         Mau Nonton Bebas Iklan?
                     </h3>
                     <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
-                        Aktifkan <strong class="text-amber-300">VIP Murah</strong> tanpa gangguan iklan, atau lanjut gratis dengan menonton 1 iklan singkat.
+                        Aktifkan <strong class="text-amber-300">VIP Murah</strong> tanpa gangguan iklan, atau lanjut
+                        gratis dengan menonton 1 iklan singkat.
                     </p>
 
                     <!-- Opsi 1: Langganan VIP Murah (Tanpa Iklan) -->
                     <button type="button" onclick="choosePreAdVip()"
                         class="w-full mt-5 py-3.5 px-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-pink-600 to-fuchsia-600 text-white flex items-center justify-between text-left active:scale-[0.98] transition-all shadow-lg shadow-pink-600/25">
                         <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-amber-200 shrink-0">
+                            <div
+                                class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-amber-200 shrink-0">
                                 <i data-lucide="crown" class="w-5 h-5"></i>
                             </div>
                             <div>
@@ -1790,7 +1837,8 @@
                     <button type="button" onclick="choosePreAdWatchAd()"
                         class="w-full mt-3 py-3.5 px-3.5 rounded-2xl bg-zinc-900 border border-zinc-700 hover:border-pink-500/50 flex items-center justify-between text-left active:scale-[0.98] transition-all">
                         <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-xl bg-pink-500/15 flex items-center justify-center text-pink-400 shrink-0">
+                            <div
+                                class="w-9 h-9 rounded-xl bg-pink-500/15 flex items-center justify-center text-pink-400 shrink-0">
                                 <i data-lucide="play-circle" class="w-5 h-5"></i>
                             </div>
                             <div>
@@ -2386,6 +2434,8 @@
                         ...state.user,
                         id: userData.data.id || storedUserId,
                         isVip: userData.data.vipStatus === 'active',
+                        vipExpiryDate: userData.data.vipExpiryDate || null,
+                        vipPlanName: userData.data.vipPlanName || null,
                         loggedIn: storedUserId !== 'guest_123',
                         name: userData.data.name,
                         email: userData.data.email || state.user.email
@@ -2394,6 +2444,7 @@
                     if (state.user.isVip) {
                         updateUIVIPState();
                     }
+                    if (typeof renderVipStatusCard === 'function') renderVipStatusCard();
 
                     localStorage.setItem('mdtv_is_vip', state.user.isVip ? 'true' : 'false');
                     localStorage.setItem('mdtv_user', JSON.stringify(state.user));
@@ -4930,7 +4981,10 @@
                 showToast("Drama belum dipilih!");
                 return;
             }
-            const previousEpisode = state.currentPlayerEpisode;
+            epNumber = Number(epNumber) || 1;
+            const previousEpisode = state.currentPlayerEpisode !== null && state.currentPlayerEpisode !== undefined
+                ? Number(state.currentPlayerEpisode)
+                : null;
 
             updatePlayerUIMode(state.playMode === 'foryou', drama);
 
@@ -4954,7 +5008,7 @@
             updatePlayerMetaInfo(drama, epNumber, totalEps, state.playMode === 'foryou');
 
             const epData = (drama.episodes && drama.episodes.length > 0)
-                ? (drama.episodes.find(e => e.ep === epNumber) || drama.episodes[0])
+                ? (drama.episodes.find(e => Number(e.ep) === epNumber) || drama.episodes[0])
                 : null;
             if (!epData) {
                 showToast("Episode untuk drama ini belum tersedia.");
@@ -4985,6 +5039,10 @@
             const isLocked = isEpisodeLocked(drama.id, epNumber);
 
             const renderAndPlay = () => {
+                // Pastikan selalu melanjutkan TEPAT di epNumber (anti balik ke Episode 1 setelah iklan!)
+                state.currentPlayerEpisode = epNumber;
+                updatePlayerMetaInfo(drama, epNumber, totalEps, state.playMode === 'foryou');
+
                 // Show screen
                 document.getElementById('video-player-screen').classList.remove('hidden');
                 try { window.history.pushState({ view: 'player', ep: epNumber }, '', ''); } catch (e) { }
@@ -5008,34 +5066,50 @@
                 if (typeof renderAllEpisodeLists === 'function') renderAllEpisodeLists();
 
                 // PRELOAD NEXT EPISODE IN THE BACKGROUND
-                preloadNextEpisode(drama, parseInt(epNumber) + 1);
+                preloadNextEpisode(drama, parseInt(epNumber, 10) + 1);
             };
 
-            // Ad Logic (Show choice popup + preloaded ad every 3 episodes; 100% locked against back-button/restart bypass, 0 ads & 0 popup for VIP!)
+            // Ad Logic (Setiap 3 episode; SELANG-SELING: Iklan 1 langsung iklan, Iklan 2 muncul popup VIP vs Gratis, Iklan 3 langsung iklan, dst. 0 iklan & 0 popup untuk VIP!)
             const isLongOrMovie = drama.type === 'LONG_SERIES' || drama.type === 'MOVIE';
             const vipOrBypass = isUserVipOrBypass();
             if (vipOrBypass) {
                 localStorage.removeItem('mdtv_ad_gate_pending');
                 state.episodesWatchedCount = 0;
             } else if (state.playMode !== 'foryou' && !isLongOrMovie) {
-                const hasPendingGate = localStorage.getItem('mdtv_ad_gate_pending') === '1';
+                const pendingGateVal = localStorage.getItem('mdtv_ad_gate_pending');
+                const hasPendingGate = Boolean(pendingGateVal);
                 if (previousEpisode !== epNumber && !hasPendingGate) {
                     state.episodesWatchedCount++;
                 }
                 if (hasPendingGate || state.episodesWatchedCount >= 3) {
-                    localStorage.setItem('mdtv_ad_gate_pending', '1');
+                    const prevTriggerCount = parseInt(localStorage.getItem('mdtv_ad_trigger_count') || '0', 10) || 0;
+                    const currentTriggerNum = prevTriggerCount + 1;
+                    // Selang-seling: Ganjil (1, 3, 5...) = langsung iklan; Genap (2, 4, 6...) = muncul popup pilihan VIP vs Iklan
+                    const shouldShowPopup = pendingGateVal === 'popup'
+                        ? true
+                        : (pendingGateVal === 'direct' ? false : (currentTriggerNum % 2 === 0));
+
+                    localStorage.setItem('mdtv_ad_gate_pending', shouldShowPopup ? 'popup' : 'direct');
                     isPlaying = false;
                     initVideoPlayer(); // stop current background
                     document.getElementById('video-player-screen').classList.remove('hidden');
-                    openPreAdChoiceOverlay(epNumber, drama.title, () => {
+
+                    const runPreloadedAdAndResume = () => {
                         showAdMobAd(() => {
-                            // Gate HANYA dibuka setelah iklan selesai ditonton!
+                            // Gate HANYA dibuka setelah iklan selesai ditonton, lalu lanjutkan TEPAT di epNumber!
                             localStorage.removeItem('mdtv_ad_gate_pending');
+                            localStorage.setItem('mdtv_ad_trigger_count', String(currentTriggerNum));
                             state.episodesWatchedCount = 0;
                             isPlaying = true;
                             renderAndPlay();
                         });
-                    });
+                    };
+
+                    if (shouldShowPopup) {
+                        openPreAdChoiceOverlay(epNumber, drama.title, runPreloadedAdAndResume);
+                    } else {
+                        runPreloadedAdAndResume();
+                    }
                     return;
                 }
             }
@@ -5694,12 +5768,10 @@
                         AdMob.addListener('onRewardedVideoAdDismissed', () => {
                             adMobReady = false;
                             setTimeout(() => {
-                                if (window.rewardEarned) {
-                                    window.rewardEarned = false;
-                                    if (adMobCallback) adMobCallback();
-                                } else {
-                                    if (adMobCallback) adMobCallback();
-                                }
+                                const cb = adMobCallback;
+                                adMobCallback = null;
+                                window.rewardEarned = false;
+                                if (cb) cb();
                                 preloadAdMobAd(); // preload next
                             }, 500);
                         });
@@ -6853,6 +6925,98 @@
                 `;
             }).join('');
             updatePaymentTotal();
+            renderVipStatusCard();
+        }
+
+        let vipCountdownInterval = null;
+        function renderVipStatusCard() {
+            const activeCard = document.getElementById('vip-active-status-card');
+            const freeBanner = document.getElementById('vip-free-info-banner');
+            const headerTitle = document.getElementById('wallet-header-title');
+            const headerBadge = document.getElementById('wallet-header-badge');
+            const planNameEl = document.getElementById('vip-active-plan-name');
+            const countdownEl = document.getElementById('vip-countdown-display');
+            const expiryTextEl = document.getElementById('vip-expiry-date-text');
+            const buyBtn = document.getElementById('btn-buy');
+
+            if (vipCountdownInterval) {
+                clearInterval(vipCountdownInterval);
+                vipCountdownInterval = null;
+            }
+
+            const bypassUntil = parseInt(localStorage.getItem('mdtv_vip_bypass_until') || '0', 10);
+            const hasBypass = bypassUntil > Date.now();
+            const isVipActive = Boolean(state.user && (state.user.isVip || state.user.isVIP)) || hasBypass;
+
+            if (!isVipActive) {
+                if (activeCard) activeCard.classList.add('hidden');
+                if (freeBanner) freeBanner.classList.remove('hidden');
+                if (headerTitle) headerTitle.innerText = 'AKTIVASI PAKET VIP';
+                if (headerBadge) {
+                    headerBadge.innerText = 'AKUN GRATIS';
+                    headerBadge.className = 'text-[9px] font-bold text-zinc-300 bg-zinc-800 px-2.5 py-1 rounded-lg';
+                }
+                if (buyBtn && !buyBtn.disabled) {
+                    buyBtn.innerHTML = '<i data-lucide="shield-check" class="w-5 h-5"></i> AKTIFKAN VIP SEKARANG';
+                }
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+                return;
+            }
+
+            // Akun VIP Aktif!
+            if (activeCard) activeCard.classList.remove('hidden');
+            if (freeBanner) freeBanner.classList.add('hidden');
+            if (headerTitle) headerTitle.innerText = 'MEMBER VIP AKTIF';
+            if (headerBadge) {
+                headerBadge.innerText = '👑 VIP AKTIF';
+                headerBadge.className = 'text-[9px] font-black text-amber-300 bg-amber-500/20 border border-amber-400/40 px-2.5 py-1 rounded-lg';
+            }
+            if (buyBtn && !buyBtn.disabled) {
+                buyBtn.innerHTML = '<i data-lucide="crown" class="w-5 h-5"></i> PERPANJANG PAKET VIP';
+            }
+
+            const expiryMs = state.user?.vipExpiryDate
+                ? new Date(state.user.vipExpiryDate).getTime()
+                : (hasBypass ? bypassUntil : 0);
+
+            const resolvedPlanName = state.user?.vipPlanName
+                || localStorage.getItem('mdtv_vip_plan_name')
+                || (hasBypass && !state.user?.vipExpiryDate ? 'Bebas Iklan 24 Jam (Misi Harian)' : 'Paket Member VIP');
+
+            if (planNameEl) planNameEl.innerText = resolvedPlanName;
+
+            if (expiryMs > Date.now()) {
+                if (expiryTextEl) {
+                    const expDate = new Date(expiryMs);
+                    expiryTextEl.innerText = 'Aktif sampai: ' + expDate.toLocaleString('id-ID', {
+                        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                    }) + ' WIB';
+                }
+
+                const tickCountdown = () => {
+                    const diff = expiryMs - Date.now();
+                    if (diff <= 0) {
+                        if (countdownEl) countdownEl.innerText = 'Masa VIP Berakhir';
+                        if (vipCountdownInterval) clearInterval(vipCountdownInterval);
+                        return;
+                    }
+                    const days = Math.floor(diff / 86400000);
+                    const hours = Math.floor((diff % 86400000) / 3600000);
+                    const mins = Math.floor((diff % 3600000) / 60000);
+                    const secs = Math.floor((diff % 60000) / 1000);
+                    const pad = (n) => String(n).padStart(2, '0');
+                    if (countdownEl) {
+                        countdownEl.innerText = `${days} Hari : ${pad(hours)} Jam : ${pad(mins)} Mnt : ${pad(secs)} Dtk`;
+                    }
+                };
+                tickCountdown();
+                vipCountdownInterval = setInterval(tickCountdown, 1000);
+            } else {
+                if (countdownEl) countdownEl.innerText = 'VIP AKTIF (SEPUASNYA)';
+                if (expiryTextEl) expiryTextEl.innerText = 'Status: Aktif • Bebas Iklan Penuh';
+            }
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         function selectPackage(id) {
@@ -6970,13 +7134,19 @@
                 const data = await res.json();
                 if (data.success) {
                     state.user.isVip = true;
+                    if (data.vipExpiryDate) state.user.vipExpiryDate = data.vipExpiryDate;
+                    const boughtName = pendingPlayBillingPackage?.name || `VIP (${productId})`;
+                    state.user.vipPlanName = boughtName;
                     localStorage.setItem('mdtv_is_vip', 'true');
+                    localStorage.setItem('mdtv_vip_plan_name', boughtName);
+                    localStorage.removeItem('mdtv_ad_gate_pending');
                     if (typeof hideAdmobBanner === 'function') hideAdmobBanner();
                     updateUIVIPState();
+                    if (typeof renderVipStatusCard === 'function') renderVipStatusCard();
                     const badge = document.getElementById('profile-vip-badge');
                     if (badge) badge.classList.remove('hidden');
                     showToast("Pembayaran Google Play berhasil! Akun VIP aktif 👑");
-                    switchTab('profile');
+                    switchTab('wallet');
                 } else {
                     showToast(data.message || "Gagal mengaktifkan VIP di server.");
                 }
@@ -8812,9 +8982,9 @@
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({ dramaId: activeDramaId, episodeId: epNum, userId: uid, adType: adTypeNormalized })
-                        }).catch(() => {});
+                        }).catch(() => { });
                     }
-                } catch (e) {}
+                } catch (e) { }
             };
 
             // Heartbeat

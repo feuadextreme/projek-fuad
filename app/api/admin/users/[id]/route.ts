@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '../../../../db';
-import { users } from '../../../../db/schema';
-import { eq } from 'drizzle-orm';
+import { users, transactions, subscriptionPlans } from '../../../../db/schema';
+import { eq, desc } from 'drizzle-orm';
 
 export async function GET(
   request: NextRequest,
@@ -38,9 +38,37 @@ export async function GET(
       }
     }
 
+    let vipPlanName: string | null = null;
+    if (user.vipStatus === 'active') {
+      try {
+        const latestTx = await db
+          .select({
+            packageId: transactions.packageId,
+            planName: subscriptionPlans.name,
+            durationDays: subscriptionPlans.durationDays,
+          })
+          .from(transactions)
+          .leftJoin(subscriptionPlans, eq(transactions.packageId, subscriptionPlans.id))
+          .where(eq(transactions.userId, id))
+          .orderBy(desc(transactions.createdAt))
+          .limit(1)
+          .get();
+        if (latestTx?.planName) {
+          vipPlanName = latestTx.planName;
+        } else if (latestTx?.durationDays) {
+          vipPlanName = `VIP ${latestTx.durationDays} Hari`;
+        }
+      } catch (e) {
+        // Non-fatal fallback
+      }
+    }
+
     return NextResponse.json({ 
       message: "User details fetched",
-      data: user 
+      data: {
+        ...user,
+        vipPlanName,
+      }
     });
   } catch (error) {
     console.error(error);
