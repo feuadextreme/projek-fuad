@@ -1752,6 +1752,62 @@
                 </div>
             </div>
 
+            <!-- PRE-AD VIP vs GRATIS CHOICE OVERLAY (SETIAP 3 EPISODE) -->
+            <div id="pre-ad-choice-overlay"
+                class="hidden absolute inset-0 bg-black/85 backdrop-blur-md z-40 flex flex-col justify-center items-center p-5 text-center">
+                <div class="w-full max-w-sm bg-zinc-950/95 border border-pink-500/30 rounded-3xl p-6 shadow-2xl shadow-pink-500/10 relative">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-600 to-fuchsia-600 flex items-center justify-center text-white shadow-lg shadow-pink-500/30 mb-3.5">
+                        <i data-lucide="crown" class="w-7 h-7"></i>
+                    </div>
+
+                    <span id="pre-ad-ep-badge"
+                        class="inline-block px-3 py-1 rounded-full bg-pink-500/15 border border-pink-500/30 text-pink-300 text-[10px] font-extrabold uppercase tracking-wider mb-2">
+                        Lanjut Episode Berikutnya
+                    </span>
+                    <h3 id="pre-ad-choice-title" class="text-base font-extrabold text-white leading-snug">
+                        Mau Nonton Bebas Iklan?
+                    </h3>
+                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
+                        Aktifkan <strong class="text-amber-300">VIP Murah</strong> tanpa gangguan iklan, atau lanjut gratis dengan menonton 1 iklan singkat.
+                    </p>
+
+                    <!-- Opsi 1: Langganan VIP Murah (Tanpa Iklan) -->
+                    <button type="button" onclick="choosePreAdVip()"
+                        class="w-full mt-5 py-3.5 px-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-pink-600 to-fuchsia-600 text-white flex items-center justify-between text-left active:scale-[0.98] transition-all shadow-lg shadow-pink-600/25">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-amber-200 shrink-0">
+                                <i data-lucide="crown" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-extrabold text-white">Langganan VIP Murah</p>
+                                <p class="text-[10px] text-amber-100/90">Bebas iklan &amp; nonton sepuasnya</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-white/80 shrink-0"></i>
+                    </button>
+
+                    <!-- Opsi 2: Lanjut Gratis (Tonton Iklan yang Sudah Preload) -->
+                    <button type="button" onclick="choosePreAdWatchAd()"
+                        class="w-full mt-3 py-3.5 px-3.5 rounded-2xl bg-zinc-900 border border-zinc-700 hover:border-pink-500/50 flex items-center justify-between text-left active:scale-[0.98] transition-all">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-pink-500/15 flex items-center justify-center text-pink-400 shrink-0">
+                                <i data-lucide="play-circle" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-white">Lanjut Gratis (Tonton Iklan)</p>
+                                <p class="text-[10px] text-zinc-400">Langsung putar iklan &amp; buka 3 episode</p>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500 shrink-0"></i>
+                    </button>
+
+                    <button type="button" onclick="closePreAdChoiceOverlay(true)"
+                        class="mt-4 text-[11px] font-semibold text-zinc-500 hover:text-zinc-300 transition-colors">
+                        Kembali
+                    </button>
+                </div>
+            </div>
+
             <!-- AD PAYWALL SCREEN OVERLAY -->
             <div id="paywall-overlay"
                 class="hidden absolute inset-0 bg-black/90 backdrop-blur-md z-30 flex flex-col justify-center items-center p-6 text-center">
@@ -4946,6 +5002,8 @@
 
                 isPlaying = true;
                 document.getElementById('paywall-overlay').classList.add('hidden');
+                const preAdEl = document.getElementById('pre-ad-choice-overlay');
+                if (preAdEl) preAdEl.classList.add('hidden');
                 initVideoPlayer(epData.url, epData.subtitles);
                 if (typeof renderAllEpisodeLists === 'function') renderAllEpisodeLists();
 
@@ -4953,24 +5011,90 @@
                 preloadNextEpisode(drama, parseInt(epNumber) + 1);
             };
 
-            // Ad Logic (Show ad ON the 4th episode attempt, after watching 3)
+            // Ad Logic (Show choice popup + preloaded ad every 3 episodes; 100% locked against back-button/restart bypass, 0 ads & 0 popup for VIP!)
             const isLongOrMovie = drama.type === 'LONG_SERIES' || drama.type === 'MOVIE';
-            const isBypass = (parseInt(localStorage.getItem('mdtv_vip_bypass_until') || '0', 10) > Date.now());
-            if (!state.user.isVip && !isBypass && previousEpisode !== epNumber && state.playMode !== 'foryou' && !isLongOrMovie) {
-                state.episodesWatchedCount++;
-                if (state.episodesWatchedCount % 3 === 0) {
+            const vipOrBypass = isUserVipOrBypass();
+            if (vipOrBypass) {
+                localStorage.removeItem('mdtv_ad_gate_pending');
+                state.episodesWatchedCount = 0;
+            } else if (state.playMode !== 'foryou' && !isLongOrMovie) {
+                const hasPendingGate = localStorage.getItem('mdtv_ad_gate_pending') === '1';
+                if (previousEpisode !== epNumber && !hasPendingGate) {
+                    state.episodesWatchedCount++;
+                }
+                if (hasPendingGate || state.episodesWatchedCount >= 3) {
+                    localStorage.setItem('mdtv_ad_gate_pending', '1');
                     isPlaying = false;
                     initVideoPlayer(); // stop current background
                     document.getElementById('video-player-screen').classList.remove('hidden');
-                    showAdMobAd(() => {
-                        isPlaying = true;
-                        renderAndPlay();
+                    openPreAdChoiceOverlay(epNumber, drama.title, () => {
+                        showAdMobAd(() => {
+                            // Gate HANYA dibuka setelah iklan selesai ditonton!
+                            localStorage.removeItem('mdtv_ad_gate_pending');
+                            state.episodesWatchedCount = 0;
+                            isPlaying = true;
+                            renderAndPlay();
+                        });
                     });
                     return;
                 }
             }
 
             renderAndPlay();
+        }
+
+        function isUserVipOrBypass() {
+            const vipActive = Boolean(state.user && (state.user.isVip === true || state.user.isVIP === true));
+            const bypassActive = (parseInt(localStorage.getItem('mdtv_vip_bypass_until') || '0', 10) > Date.now());
+            return vipActive || bypassActive;
+        }
+
+        window._pendingPreAdCallback = null;
+        window._preAdWatchInProgress = false;
+
+        function openPreAdChoiceOverlay(epNumber, dramaTitle, onWatchAd) {
+            if (isUserVipOrBypass()) {
+                localStorage.removeItem('mdtv_ad_gate_pending');
+                return;
+            }
+            window._pendingPreAdCallback = onWatchAd;
+            window._preAdWatchInProgress = false;
+            const overlay = document.getElementById('pre-ad-choice-overlay');
+            const badge = document.getElementById('pre-ad-ep-badge');
+            const titleEl = document.getElementById('pre-ad-choice-title');
+            if (badge) badge.innerText = `Lanjut ke Episode ${epNumber}`;
+            if (titleEl) titleEl.innerText = dramaTitle ? `Lanjut Nonton "${dramaTitle}"?` : 'Mau Nonton Bebas Iklan?';
+            if (overlay) overlay.classList.remove('hidden');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function closePreAdChoiceOverlay(closePlayer = false) {
+            const overlay = document.getElementById('pre-ad-choice-overlay');
+            if (overlay) overlay.classList.add('hidden');
+            window._pendingPreAdCallback = null;
+            window._preAdWatchInProgress = false;
+            if (closePlayer && typeof closeVideoPlayer === 'function') {
+                closeVideoPlayer();
+            }
+        }
+
+        function choosePreAdVip() {
+            // Gate tetap terkunci sampai user benar-benar menjadi VIP (anti-akali batal checkout)
+            closePreAdChoiceOverlay(false);
+            if (typeof openVipModal === 'function') openVipModal();
+        }
+
+        function choosePreAdWatchAd() {
+            if (window._preAdWatchInProgress) return;
+            window._preAdWatchInProgress = true;
+            const cb = window._pendingPreAdCallback;
+            const overlay = document.getElementById('pre-ad-choice-overlay');
+            if (overlay) overlay.classList.add('hidden');
+            window._pendingPreAdCallback = null;
+            if (typeof cb === 'function') {
+                cb();
+            }
+            setTimeout(() => { window._preAdWatchInProgress = false; }, 1500);
         }
 
         function updatePlayerUIMode(isForyou, drama) {
@@ -5002,7 +5126,10 @@
             } else {
                 if (btnBack) btnBack.classList.remove('hidden');
                 if (epIndicator) epIndicator.classList.remove('hidden');
-                if (btnVip) btnVip.classList.remove('hidden');
+                if (btnVip) {
+                    if (isUserVipOrBypass()) btnVip.classList.add('hidden');
+                    else btnVip.classList.remove('hidden');
+                }
                 if (btnSearch) btnSearch.classList.add('hidden');
                 if (thumb) thumb.classList.add('hidden');
 
@@ -5090,6 +5217,9 @@
             }
 
             if (typeof closePlayerRewardModal === 'function') closePlayerRewardModal();
+            const preAdOverlayClose = document.getElementById('pre-ad-choice-overlay');
+            if (preAdOverlayClose) preAdOverlayClose.classList.add('hidden');
+            window._pendingPreAdCallback = null;
             const playerScreen = document.getElementById('video-player-screen');
             const wasOpen = playerScreen && !playerScreen.classList.contains('hidden');
 
@@ -5179,6 +5309,8 @@
         }
 
         function swipeEpisode(direction) {
+            const preAdEl = document.getElementById('pre-ad-choice-overlay');
+            if (preAdEl && !preAdEl.classList.contains('hidden')) return;
             const drama = state.currentSelectedDrama;
 
             const watchDuration = Date.now() - (window.viewStartTime || Date.now());
@@ -6051,7 +6183,8 @@
                 updateMissionAdUI();
                 if (count >= 3) {
                     localStorage.setItem('mdtv_vip_bypass_until', Date.now() + 86400000);
-                    if (state.user) state.user.isVIP = true;
+                    localStorage.removeItem('mdtv_ad_gate_pending');
+                    if (state.user) state.user.isVip = true;
                     showToast("🎉 Selamat! Misi Selesai! Kamu mendapatkan Bebas Iklan 24 Jam!");
                 } else {
                     showToast(`Iklan misi ${count}/3 berhasil ditonton! Tonton ${3 - count} iklan lagi untuk Bebas Iklan 24 Jam 🎉`);
