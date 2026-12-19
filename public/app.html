@@ -5069,22 +5069,28 @@
                 preloadNextEpisode(drama, parseInt(epNumber, 10) + 1);
             };
 
-            // Ad Logic (Setiap 3 episode; SELANG-SELING: Iklan 1 langsung iklan, Iklan 2 muncul popup VIP vs Gratis, Iklan 3 langsung iklan, dst. 0 iklan & 0 popup untuk VIP!)
+            // Ad Logic (Benar-benar setelah menonton 3 episode penuh baru muncul iklan: Ep 1-3 lancar -> masuk Ep 4 Iklan 1 langsung -> Ep 4-6 lancar -> masuk Ep 7 Popup + Iklan 2 -> dst.)
             const isLongOrMovie = drama.type === 'LONG_SERIES' || drama.type === 'MOVIE';
             const vipOrBypass = isUserVipOrBypass();
+            const currentEpKey = `${drama.id}:${epNumber}`;
             if (vipOrBypass) {
                 localStorage.removeItem('mdtv_ad_gate_pending');
                 state.episodesWatchedCount = 0;
+                window._lastCountedEpKey = null;
             } else if (state.playMode !== 'foryou' && !isLongOrMovie) {
                 const pendingGateVal = localStorage.getItem('mdtv_ad_gate_pending');
                 const hasPendingGate = Boolean(pendingGateVal);
-                if (previousEpisode !== epNumber && !hasPendingGate) {
+
+                // Hanya hitung +1 saat berpindah ke episode BERBEDA setelah minimal 1 episode sebelumnya sudah diputar
+                // (membuka Episode 1 pertama kali / keluar-masuk episode yang sama TIDAK dihitung sebagai 3 episode!)
+                if (!hasPendingGate && window._lastCountedEpKey && window._lastCountedEpKey !== currentEpKey) {
                     state.episodesWatchedCount++;
                 }
+
                 if (hasPendingGate || state.episodesWatchedCount >= 3) {
                     const prevTriggerCount = parseInt(localStorage.getItem('mdtv_ad_trigger_count') || '0', 10) || 0;
                     const currentTriggerNum = prevTriggerCount + 1;
-                    // Selang-seling: Ganjil (1, 3, 5...) = langsung iklan; Genap (2, 4, 6...) = muncul popup pilihan VIP vs Iklan
+                    // Selang-seling popup: Iklan ganjil (1, 3, 5...) = langsung iklan; Iklan genap (2, 4, 6...) = muncul popup pilihan VIP vs Iklan
                     const shouldShowPopup = pendingGateVal === 'popup'
                         ? true
                         : (pendingGateVal === 'direct' ? false : (currentTriggerNum % 2 === 0));
@@ -5100,6 +5106,7 @@
                             localStorage.removeItem('mdtv_ad_gate_pending');
                             localStorage.setItem('mdtv_ad_trigger_count', String(currentTriggerNum));
                             state.episodesWatchedCount = 0;
+                            window._lastCountedEpKey = currentEpKey;
                             isPlaying = true;
                             renderAndPlay();
                         });
@@ -5112,6 +5119,8 @@
                     }
                     return;
                 }
+
+                window._lastCountedEpKey = currentEpKey;
             }
 
             renderAndPlay();
