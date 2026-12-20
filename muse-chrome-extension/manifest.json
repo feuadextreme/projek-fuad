@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Fuad Drama AI → Muse AI Auto-Uploader",
+  "version": "1.0.0",
+  "description": "Kirim otomatis foto Karakter, Lokasi, Aset, 4 Potongan Storyboard + Prompt 40 Detik dari Fuad Drama AI Studio langsung ke chat Muse AI.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": ["bridge-studio.js"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.muse.ai/*"
+      ],
+      "js": ["muse-injector.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
