@@ -655,6 +655,14 @@ value="Istri Bercadar yang Dituduh Selingkuh Padahal Sedang Menyelamatkan Perusa
 <option value="Bodyguard Wanita Tangguh Pelindung Anak Konglomerat"></option>
 <option value="Tabib / Ahli Pengobatan Tradisional yang Diremehkan"></option>
 <option value="Wanita Biasa yang Tiba-Tiba Masuk ke Dunia Novel Drama"></option>
+<!-- Legenda Nusantara, Sinetron/FTV, Action Tembak & Ilmu Kanuragan -->
+<option value="Polwan Sniper Elite Pembongkar Kartel Narkoba"></option>
+<option value="Mantan Pembunuh Bayaran Wanita yang Ingin Hidup Normal"></option>
+<option value="Pendekar Wanita Pemilik Jurus Tenaga Dalam Warisan Gunung"></option>
+<option value="Putri Pewaris Pusaka Keris Sakti Kerajaan Nusantara"></option>
+<option value="Gadis Penjual Gorengan / Jamu FTV yang Ditabrak Bos Muda"></option>
+<option value="Anak Kandung yang Tertukar 20 Tahun Lalu di Rumah Sakit"></option>
+<option value="Pawang / Wanita Indigo Pembongkar Kutukan Desa Angker"></option>
 </datalist>
 </div>
 <div>
@@ -791,6 +799,14 @@ value="CEO Kaya yang Menyesal Menceraikan Istri Bercadar Tanpa Melihat Wajahnya"
 <option value="Pria Reinkarnasi yang Kembali 10 Tahun ke Masa Lalu untuk Menebus Dosa">
 </option>
 <option value="Agen Rahasia yang Menyamar Jadi Guru / Karyawan Biasa"></option>
+<!-- Legenda Nusantara, Sinetron/FTV, Action Tembak & Ilmu Kanuragan -->
+<option value="Kapten Pasukan Khusus Sniper Anti-Teror"></option>
+<option value="Jawara Silat Pemilik Ilmu Kanuragan & Ajian Pamungkas"></option>
+<option value="Mantan Pembunuh Bayaran Legendaris yang Turun Tangan Lagi"></option>
+<option value="Ksatria Pengembara Penjaga Pusaka Kerajaan Nusantara"></option>
+<option value="Supir Angkot / Tukang Parkir FTV yang Ternyata Pewaris Konglomerat"></option>
+<option value="Bos Kartel Kejam yang Jatuh Hati pada Polwan Penyamar"></option>
+<option value="Pawang Spiritual / Dukun Putih Pembasmi Santet & Pesugihan"></option>
 </datalist>
 </div>
 </div>
@@ -800,10 +816,10 @@ value="CEO Kaya yang Menyesal Menceraikan Istri Bercadar Tanpa Melihat Wajahnya"
 <div class="flex items-center justify-between mb-2">
 <label class="block text-[10px] font-bold text-brand-muted uppercase tracking-wider">Konflik
 Utama (Ketik / Pilih)</label>
-<button type="button" onclick="randomizeViralDramaPreset()"
+<button type="button" onclick="randomizeViralDramaPreset(this)"
 class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-pink-500/15 hover:bg-pink-500/25 border border-pink-500/35 text-pink-300 flex items-center gap-1 transition-all"
-title="Acak kombinasi Tokoh Wanita, Tokoh Pria, & Konflik Viral Indonesia">
-<i data-lucide="shuffle" class="w-3 h-3"></i> Acak Ide Viral
+title="Acak kombinasi Genre, Tokoh Wanita, Tokoh Pria & Konflik yang 100% nyambung menggunakan AI (Legenda, Horor, FTV/Sinetron, Action Tembak/Silat, Religi, CEO)">
+<i data-lucide="sparkles" class="w-3 h-3"></i> Acak Ide AI
 </button>
 </div>
 <input type="text" list="listKonflikUtama" id="konflikUtama"
@@ -1106,6 +1122,17 @@ value="Gadis Indigo Membantu Polisi Memecahkan Misteri Hilangnya Warga di Desa A
 <option
 value="Misteri Hilangnya Pewaris Utama di Malam Pesta Ulang Tahun Keluarga Konglomerat">
 </option>
+<!-- Action Tembak-Tembakan, Bela Diri, Ilmu Kanuragan, Legenda & FTV/Sinetron -->
+<option value="Baku Tembak Operasi Rahasia Membebaskan Sandera dari Markas Kartel Bersenjata"></option>
+<option value="Mantan Agen Sniper Dipaksa Turun Gunung Saat Keluarganya Diculik Sindikat Mafia"></option>
+<option value="Polwan Menyamar ke Sarang Gangster Malah Terjebak Baku Tembak dengan Mantan Rekannya"></option>
+<option value="Duel Pendekar Ilmu Kanuragan Memperebutkan Kitab Jurus Pamungkas Nusantara"></option>
+<option value="Pemuda Kampung Pemilik Tenaga Dalam Tersembunyi Membela Desa dari Gerombolan Jawara Jahat"></option>
+<option value="Kutukan Keris Pusaka Kerajaan Kuno Bangkit di Era Modern & Mengincar Pewaris Aslinya"></option>
+<option value="Legenda Penjaga Gunung Mistis yang Menagih Janji Leluhur pada Keturunan Ketujuh"></option>
+<option value="FTV Kampung: Gadis Penjual Seblak Ditabrak Mobil Bos Jakarta Lalu Terpaksa Pura-Pura Jadi Tunangannya"></option>
+<option value="Sinetron Klasik: Dua Bayi Tertukar di Rumah Sakit 20 Tahun Lalu Akhirnya Terbongkar Saat Dewasa"></option>
+<option value="Anak Angkat yang Diperlakukan Seperti Pembantu Ternyata Pewaris Sah Kerajaan Bisnis"></option>
 </datalist>
 </div>
 
@@ -1285,6 +1312,15 @@ class="text-sm font-bold text-emerald-100 group-hover:text-white btn-text tracki
 Generate Episode 1</span>
 </div>
 <i data-lucide="chevron-right" class="w-5 h-5 text-emerald-400/60 right-icon"></i>
+</button>
+<button id="btn-regenerate-episode" onclick="regenerateLastEpisode()"
+class="hidden w-full flex items-center justify-between p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/35 hover:border-amber-400 hover:bg-amber-500/20 transition-all group shadow-sm">
+<div class="flex items-center gap-3">
+<i data-lucide="refresh-cw" class="w-4 h-4 text-amber-400"></i>
+<span id="btn-regenerate-episode-text"
+class="text-xs font-bold text-amber-100 group-hover:text-white btn-text tracking-wide">Generate Ulang Episode Terakhir (Sesuai Outline &amp; Alur)</span>
+</div>
+<i data-lucide="rotate-ccw" class="w-4 h-4 text-amber-400/70 right-icon"></i>
 </button>
 <button id="btn-generate-trailer" onclick="openTrailerModal()"
 class="hidden w-full flex items-center justify-between p-4 rounded-xl bg-gradient-to-r from-fuchsia-600/20 via-pink-600/20 to-cyan-600/20 border border-fuchsia-500/45 hover:border-fuchsia-400 hover:from-fuchsia-600/30 hover:to-cyan-600/30 transition-all group shadow-md">
@@ -2851,7 +2887,7 @@ const speakerUpper = t.speaker.toUpperCase();
 return `[[[ DIALOGUE TURN #${turnNum}: ${speakerUpper} ]]]
 - ROLE TYPE: ACTIVE ON-SCREEN SPEAKER (${t.direction})
 - EXCLUSIVE LIP-SYNC MANDATE: ONLY ${speakerUpper} moves mouth and speaks aloud. Other characters DO NOT speak or open their mouths during this turn!
-- SPOKEN LINE: "${t.line}"
+- SPOKEN LINE: "${String(t.line || '').replace(/\(Cliffhanger\)\s*/gi, '').trim()}"
 [[[ END TURN #${turnNum} ]]]`;
 }).join('\n\n')
 : `(Execute the exact spoken Indonesian dialogue for ${am.range} in chronological order with exclusive lip-sync per speaker.)`;
@@ -3038,7 +3074,7 @@ const spk = t.speaker.toUpperCase();
 return `  [[[ DIALOGUE TURN #${turnNum}: ${spk} ]]]
   - ROLE: ACTIVE ON-SCREEN SPEAKER (${t.direction})
   - EXCLUSIVE LIP-SYNC: ONLY ${spk} moves mouth and speaks aloud. Other characters stay silent!
-  - SPOKEN LINE: "${t.line}"
+  - SPOKEN LINE: "${String(t.line || '').replace(/\(Cliffhanger\)\s*/gi, '').trim()}"
   [[[ END TURN #${turnNum} ]]]`;
 }).join('\n')
 : `  (Execute exact Indonesian dialogue for ${fmtMinSec(segStart)}–${fmtMinSec(segEnd)} following ${sbTags[idx]}.)`;
@@ -3120,6 +3156,400 @@ showToast(`Prompt 1 Episode Full (${totalClips} Klip • ${totalClips * 40}d) di
 }
 };
 
+// Pure-JS Zero-Dependency ZIP Builder (STORE method, 100% kompatibel Windows/Mac/Chrome/Upload Paket)
+function createZipBlob(entries) {
+const crcTable = new Uint32Array(256);
+for (let n = 0; n < 256; n++) {
+let c = n;
+for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+crcTable[n] = c >>> 0;
+}
+const crc32 = (u8) => {
+let c = 0xFFFFFFFF;
+for (let i = 0; i < u8.length; i++) c = crcTable[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+return (c ^ 0xFFFFFFFF) >>> 0;
+};
+const enc = new TextEncoder();
+const localParts = [];
+const centralParts = [];
+let offset = 0;
+
+entries.forEach((entry) => {
+const nameBytes = enc.encode(entry.name);
+const data = entry.bytes instanceof Uint8Array ? entry.bytes : new Uint8Array(entry.bytes);
+const crc = crc32(data);
+const size = data.length;
+
+const localHeader = new Uint8Array(30 + nameBytes.length);
+const lv = new DataView(localHeader.buffer);
+lv.setUint32(0, 0x04034b50, true);
+lv.setUint16(4, 20, true);
+lv.setUint16(6, 0x0800, true);
+lv.setUint16(8, 0, true);
+lv.setUint16(10, 0, true);
+lv.setUint16(12, 0x21, true);
+lv.setUint32(14, crc, true);
+lv.setUint32(18, size, true);
+lv.setUint32(22, size, true);
+lv.setUint16(26, nameBytes.length, true);
+lv.setUint16(28, 0, true);
+localHeader.set(nameBytes, 30);
+localParts.push(localHeader, data);
+
+const centralHeader = new Uint8Array(46 + nameBytes.length);
+const cv = new DataView(centralHeader.buffer);
+cv.setUint32(0, 0x02014b50, true);
+cv.setUint16(4, 20, true);
+cv.setUint16(6, 20, true);
+cv.setUint16(8, 0x0800, true);
+cv.setUint16(10, 0, true);
+cv.setUint16(12, 0, true);
+cv.setUint16(14, 0x21, true);
+cv.setUint32(16, crc, true);
+cv.setUint32(20, size, true);
+cv.setUint32(24, size, true);
+cv.setUint16(28, nameBytes.length, true);
+cv.setUint16(30, 0, true);
+cv.setUint16(32, 0, true);
+cv.setUint16(34, 0, true);
+cv.setUint16(36, 0, true);
+cv.setUint32(38, 0, true);
+cv.setUint32(42, offset, true);
+centralHeader.set(nameBytes, 46);
+centralParts.push(centralHeader);
+
+offset += localHeader.length + size;
+});
+
+const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+const eocd = new Uint8Array(22);
+const ev = new DataView(eocd.buffer);
+ev.setUint32(0, 0x06054b50, true);
+ev.setUint16(4, 0, true);
+ev.setUint16(6, 0, true);
+ev.setUint16(8, entries.length, true);
+ev.setUint16(10, entries.length, true);
+ev.setUint32(12, centralSize, true);
+ev.setUint32(16, offset, true);
+ev.setUint16(20, 0, true);
+
+return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+}
+
+function dataUrlToUint8Array(dataUrl) {
+const parts = String(dataUrl || '').split(',');
+const mimeMatch = parts[0].match(/:(.*?);/);
+const mime = mimeMatch ? mimeMatch[1] : 'image/png';
+const ext = /jpeg|jpg/i.test(mime) ? 'jpg' : (/webp/i.test(mime) ? 'webp' : 'png');
+const bstr = atob(parts[1] || '');
+const u8 = new Uint8Array(bstr.length);
+for (let i = 0; i < bstr.length; i++) u8[i] = bstr.charCodeAt(i);
+return { bytes: u8, ext };
+}
+
+function cleanZipAssetSlug(name) {
+return String(name || '')
+.trim()
+.replace(/^(?:DALAM|LUAR|INT|EXT)\.\s*/i, '')
+.replace(/[^a-zA-Z0-9\s]/g, ' ')
+.trim()
+.replace(/\s+/g, '_')
+.replace(/_+/g, '_');
+}
+
+// Unduh Paket .ZIP Lengkap 1 Klip (naskah.txt + Karakter + Lokasi + Aset + 4 Potongan Storyboard, nama file tanpa strip)
+window.downloadClipZipPackage = async function (clipIndex, btnEl) {
+const clip = window.pippitClips?.[clipIndex];
+if (!clip) return showToast('Klip tidak ditemukan.', 'error');
+
+const origHtml = btnEl ? btnEl.innerHTML : '';
+if (btnEl) {
+btnEl.disabled = true;
+btnEl.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> Membungkus .ZIP...`;
+if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+try {
+if (!clip.manualRefsLocked) {
+clip.selectedRefs = null;
+}
+if (typeof syncClipCharacterHeader === 'function' && clip.content) {
+clip.content = syncClipCharacterHeader(clip.content);
+}
+const refs = typeof detectClipReferences === 'function' ? detectClipReferences(clip) : { characters: [], locations: [], assets: [] };
+const epNum = currentEpisodeId || 1;
+const clipPad = String(clip.number || clipIndex + 1).padStart(2, '0');
+
+const entries = [];
+const seenNames = new Set();
+const addImgEntry = (baseNoExt, dataUrl) => {
+if (!dataUrl || !dataUrl.startsWith('data:')) return null;
+const { bytes, ext } = dataUrlToUint8Array(dataUrl);
+const fileName = `${baseNoExt}.${ext}`;
+if (seenNames.has(fileName)) return fileName;
+seenNames.add(fileName);
+entries.push({ name: fileName, bytes });
+return fileName;
+};
+
+// 1. Prompt Master Muse AI 40 Detik (bukan naskah mentah) dengan nama file referensi yang cocok 100% tanpa strip
+let musePromptText = buildMuseAI40sPrompt(clip, refs);
+musePromptText = musePromptText.replace(/([A-Za-z0-9_-]+)_character/g, (_, raw) => `${raw.replace(/-/g, '')}_character`);
+musePromptText = musePromptText.replace(/(Ep\d+_Klip\d+_Video\d+_)(\d+)-(\d+d)/g, '$1$2$3');
+entries.push({ name: 'prompt_muse_40d.txt', bytes: new TextEncoder().encode(musePromptText) });
+
+// 2. Foto Karakter aktif di klip ini
+(refs.characters || []).forEach(idx => {
+const c = pippitAssets?.characters?.[idx];
+if (c && c.imageUrl) {
+const slug = cleanZipAssetSlug(c.name) || `Karakter_${idx + 1}`;
+addImgEntry(`${slug}_character`, c.imageUrl);
+}
+});
+
+// 3. Foto Lokasi aktif di klip ini
+(refs.locations || []).forEach(idx => {
+const l = pippitAssets?.locations?.[idx];
+if (l && l.imageUrl) {
+const slug = cleanZipAssetSlug(l.name).slice(0, 36) || `Lokasi_${idx + 1}`;
+addImgEntry(`Lokasi_${slug}`, l.imageUrl);
+}
+});
+
+// 4. Foto Aset/Properti aktif di klip ini
+(refs.assets || []).forEach(idx => {
+const a = pippitAssets?.assets?.[idx];
+if (a && a.imageUrl) {
+const slug = cleanZipAssetSlug(a.name).slice(0, 36) || `Aset_${idx + 1}`;
+addImgEntry(`Aset_${slug}`, a.imageUrl);
+}
+});
+
+// 5. 4 Potongan Storyboard khusus klip ini (auto-slice fresh bila belum terpotong)
+let parts = (Array.isArray(clip.slicedParts) && clip.slicedParts.length === 4 && clip.slicedPartsSourceUrl === clip.videoUrl) ? clip.slicedParts : null;
+if (!parts && clip.videoUrl) {
+const sliced = await sliceStoryboardInto4Parts(clip.videoUrl);
+if (Array.isArray(sliced) && sliced.length === 4) {
+clip.slicedParts = sliced;
+clip.slicedPartsSourceUrl = clip.videoUrl;
+parts = sliced;
+if (typeof savePippitEpisodes === 'function') savePippitEpisodes();
+}
+}
+const rangesNoHyphen = ['010d', '1020d', '2030d', '3040d'];
+if (parts) {
+parts.forEach((pUrl, pIdx) => {
+addImgEntry(`Ep${epNum}_Klip${clipPad}_Video${pIdx + 1}_${rangesNoHyphen[pIdx]}`, pUrl);
+});
+} else if (clip.videoUrl) {
+addImgEntry(`Ep${epNum}_Klip${clipPad}_Storyboard`, clip.videoUrl);
+}
+
+const zipBlob = createZipBlob(entries);
+const zipFileName = `Paket_Ep${epNum}_Klip${clipPad}.zip`;
+const url = URL.createObjectURL(zipBlob);
+const a = document.createElement('a');
+a.href = url;
+a.download = zipFileName;
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(() => URL.revokeObjectURL(url), 4000);
+showToast(`📦 ${zipFileName} (${entries.length} file: prompt_muse_40d.txt + ${entries.length - 1} foto) berhasil diunduh!`, 'success');
+} catch (err) {
+console.error('downloadClipZipPackage error:', err);
+showToast('Gagal membuat file .ZIP: ' + (err.message || err), 'error');
+} finally {
+if (btnEl) {
+btnEl.disabled = false;
+btnEl.innerHTML = origHtml;
+if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+}
+};
+
+// Kirim Otomatis 1 Episode Full (Bertahap maks 10 foto per kirim: Karakter/Lokasi/Aset -> Potongan Storyboard -> Prompt Lengkap Episode)
+window.sendFullEpisodeToMuseExtension = async function (btnEl) {
+const clips = window.pippitClips || [];
+if (!clips.length) return showToast('Belum ada klip di episode ini.', 'error');
+
+const origHtml = btnEl ? btnEl.innerHTML : '';
+if (btnEl) {
+btnEl.disabled = true;
+btnEl.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> Menyiapkan 1 Episode...`;
+if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+try {
+const epNum = currentEpisodeId || 1;
+const BATCH_LIMIT = 10;
+
+// 1. Kumpulkan semua foto Karakter, Lokasi & Aset unik yang dipakai di episode ini
+const assetImgs = [];
+const seenAssetFiles = new Set();
+const addAssetImg = (fileName, dataUrl) => {
+if (!dataUrl || !dataUrl.startsWith('data:')) return;
+if (seenAssetFiles.has(fileName)) return;
+seenAssetFiles.add(fileName);
+assetImgs.push({ fileName, dataUrl });
+};
+
+// 2. Kumpulkan semua potongan foto storyboard (Klip 01 Video 1-4, Klip 02 Video 1-4, dst.)
+const storyboardImgs = [];
+
+for (let i = 0; i < clips.length; i++) {
+const c = clips[i];
+if (!c.manualRefsLocked) c.selectedRefs = null;
+const refs = typeof detectClipReferences === 'function' ? detectClipReferences(c) : { characters: [], locations: [], assets: [] };
+
+(refs.characters || []).forEach(idx => {
+const ch = pippitAssets?.characters?.[idx];
+if (ch && ch.imageUrl) {
+const fn = `${cleanZipAssetSlug(ch.name) || 'Karakter_' + (idx + 1)}_character.png`;
+addAssetImg(fn, ch.imageUrl);
+}
+});
+(refs.locations || []).forEach(idx => {
+const loc = pippitAssets?.locations?.[idx];
+if (loc && loc.imageUrl) {
+const fn = `Lokasi_${cleanZipAssetSlug(loc.name).slice(0, 36) || 'Lokasi_' + (idx + 1)}.png`;
+addAssetImg(fn, loc.imageUrl);
+}
+});
+(refs.assets || []).forEach(idx => {
+const as = pippitAssets?.assets?.[idx];
+if (as && as.imageUrl) {
+const fn = `Aset_${cleanZipAssetSlug(as.name).slice(0, 36) || 'Aset_' + (idx + 1)}.png`;
+addAssetImg(fn, as.imageUrl);
+}
+});
+
+let parts = (Array.isArray(c.slicedParts) && c.slicedParts.length === 4 && c.slicedPartsSourceUrl === c.videoUrl) ? c.slicedParts : null;
+if (!parts && c.videoUrl) {
+const sliced = await sliceStoryboardInto4Parts(c.videoUrl);
+if (Array.isArray(sliced) && sliced.length === 4) {
+c.slicedParts = sliced;
+c.slicedPartsSourceUrl = c.videoUrl;
+parts = sliced;
+}
+}
+const clipPad = String(c.number || i + 1).padStart(2, '0');
+const rangesNoHyphen = ['010d', '1020d', '2030d', '3040d'];
+if (parts) {
+parts.forEach((pUrl, pIdx) => {
+storyboardImgs.push({
+fileName: `Ep${epNum}_Klip${clipPad}_Video${pIdx + 1}_${rangesNoHyphen[pIdx]}.png`,
+dataUrl: pUrl
+});
+});
+} else if (c.videoUrl) {
+storyboardImgs.push({
+fileName: `Ep${epNum}_Klip${clipPad}_Storyboard.png`,
+dataUrl: c.videoUrl
+});
+}
+}
+if (typeof savePippitEpisodes === 'function') savePippitEpisodes();
+
+// Bagi jadi batch maks 10 foto (Karakter/Lokasi/Aset dulu -> Storyboard -> Prompt Lengkap Episode)
+const rawBatches = [];
+for (let i = 0; i < assetImgs.length; i += BATCH_LIMIT) {
+const slice = assetImgs.slice(i, i + BATCH_LIMIT);
+rawBatches.push({
+kind: 'assets',
+title: `Karakter, Lokasi & Aset (${slice.length} foto)`,
+images: slice
+});
+}
+for (let i = 0; i < storyboardImgs.length; i += BATCH_LIMIT) {
+const slice = storyboardImgs.slice(i, i + BATCH_LIMIT);
+rawBatches.push({
+kind: 'storyboard',
+title: `Potongan Storyboard (${slice.length} foto)`,
+images: slice
+});
+}
+
+const fullPromptBody = buildMuseAIFullEpisodePrompt();
+rawBatches.push({
+kind: 'prompt',
+title: `Prompt Lengkap 1 Episode Full (${clips.length} Klip)`,
+images: []
+});
+
+const totalSteps = rawBatches.length;
+const batches = rawBatches.map((b, idx) => {
+const stepNum = idx + 1;
+if (b.kind === 'assets') {
+return {
+title: b.title,
+images: b.images,
+prompt: `[TAHAP ${stepNum}/${totalSteps} — FOTO KARAKTER, LOKASI & ASET EPISODE ${epNum}]\nIni adalah foto referensi Karakter, Lokasi, dan Aset untuk Episode ${epNum}.\n⚠️ JANGAN GENERATE DULU YA karena masih akan mengirim foto potongan storyboard dan prompt lengkap videonya.`
+};
+}
+if (b.kind === 'storyboard') {
+return {
+title: b.title,
+images: b.images,
+prompt: `[TAHAP ${stepNum}/${totalSteps} — FOTO POTONGAN STORYBOARD EPISODE ${epNum}]\nIni adalah lanjutan foto potongan storyboard untuk Episode ${epNum}.\n⚠️ JANGAN GENERATE DULU YA karena masih akan mengirim sisa foto dan prompt lengkap videonya.`
+};
+}
+return {
+title: b.title,
+images: [],
+prompt: `${fullPromptBody}\n\n⚠️ CATATAN PENTING: Jangan generate dulu ya karena masih mau mengirim / mengecek kelengkapan videonya terlebih dahulu.`
+};
+});
+
+copyTextToClipboard(batches[batches.length - 1].prompt);
+const totalPhotos = assetImgs.length + storyboardImgs.length;
+const clipLabel = `Ep ${epNum} FULL (${clips.length} Klip • ${totalSteps} Tahap)`;
+
+const ack = await new Promise((resolve) => {
+let done = false;
+const onMsg = (ev) => {
+if (ev.data && ev.data.type === 'FUAD_SEND_TO_MUSE_ACK') {
+done = true;
+window.removeEventListener('message', onMsg);
+resolve(ev.data);
+}
+};
+window.addEventListener('message', onMsg);
+const msgBody = {
+type: 'FUAD_SEND_TO_MUSE',
+payload: { clipLabel, batches, prompt: batches[batches.length - 1].prompt, images: [] }
+};
+try {
+if (window.top && window.top !== window) window.top.postMessage(msgBody, '*');
+else window.postMessage(msgBody, '*');
+} catch (e) {
+window.postMessage(msgBody, '*');
+}
+setTimeout(() => {
+if (!done) {
+window.removeEventListener('message', onMsg);
+resolve(null);
+}
+}, 1200);
+});
+
+if (ack && ack.ok) {
+showToast(`🚀 1 Episode Full (${totalPhotos} foto + Prompt) siap dikirim otomatis dalam ${totalSteps} tahap ke Muse AI!`, 'success');
+} else {
+showToast('Ekstensi Chrome belum terdeteksi — pastikan ekstensi Fuad Muse sudah dipasang & tab di-refresh (F5). Prompt Full Episode sudah disalin ke clipboard!', 'warning');
+}
+} catch (err) {
+console.error('sendFullEpisodeToMuseExtension error:', err);
+showToast('Gagal menyiapkan kirim 1 episode: ' + (err.message || err), 'error');
+} finally {
+if (btnEl) {
+btnEl.disabled = false;
+btnEl.innerHTML = origHtml;
+if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+}
+};
+
 // Kirim otomatis 1 Klip (40d): Karakter + Lokasi + Aset + 4 Potongan Storyboard + Prompt 40d ke Ekstensi Chrome Muse AI!
 window.sendClipToMuseExtension = async function (clipIndex, btnEl) {
 const clip = window.pippitClips?.[clipIndex];
@@ -3133,6 +3563,10 @@ if (typeof lucide !== 'undefined') lucide.createIcons();
 }
 
 try {
+// Pastikan referensi karakter/lokasi/aset 100% milik klip ini saja (re-match ketat bila belum dikunci manual)
+if (!clip.manualRefsLocked) {
+clip.selectedRefs = null;
+}
 const refs = typeof detectClipReferences === 'function' ? detectClipReferences(clip) : { characters: [], locations: [], assets: [] };
 const images = [];
 const seenNames = new Set();
@@ -3152,7 +3586,7 @@ const fn = c.fileName || `${c.name.trim().replace(/[^a-zA-Z0-9_-]/g, '_')}_chara
 pushImg(fn, c.imageUrl);
 }
 });
-// 2. Foto Lokasi aktif di klip ini
+// 2. Foto Lokasi aktif di klip ini (tepat 1 lokasi aktif)
 (refs.locations || []).forEach(idx => {
 const l = pippitAssets?.locations?.[idx];
 if (l && l.imageUrl) {
@@ -3166,12 +3600,13 @@ if (a && a.imageUrl) {
 pushImg(`Aset_${a.name.trim().replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 40)}.png`, a.imageUrl);
 }
 });
-// 4. 4 Potongan Storyboard (potong otomatis jika belum dipotong!)
-let parts = Array.isArray(clip.slicedParts) && clip.slicedParts.length === 4 ? clip.slicedParts : null;
+// 4. 4 Potongan Storyboard KHUSUS dari clip.videoUrl milik klip ini (selalu potong ulang bila foto storyboard berubah!)
+let parts = (Array.isArray(clip.slicedParts) && clip.slicedParts.length === 4 && clip.slicedPartsSourceUrl === clip.videoUrl) ? clip.slicedParts : null;
 if (!parts && clip.videoUrl) {
 const sliced = await sliceStoryboardInto4Parts(clip.videoUrl);
 if (Array.isArray(sliced) && sliced.length === 4) {
 clip.slicedParts = sliced;
+clip.slicedPartsSourceUrl = clip.videoUrl;
 parts = sliced;
 if (typeof savePippitEpisodes === 'function') savePippitEpisodes();
 }
@@ -3253,6 +3688,7 @@ showToast('Gagal memotong gambar storyboard. Coba unggah/generate ulang.', 'erro
 return;
 }
 clip.slicedParts = parts;
+clip.slicedPartsSourceUrl = clip.videoUrl;
 await savePippitEpisodes();
 renderKanvasPippit();
 showToast('Berhasil! 4 gambar terpisah (Video 1–4) + 4 prompt 10 detik siap dipakai!', 'success');
@@ -3296,169 +3732,135 @@ let lastViewState = { view: 'main', step: 1 };
 let currentEditContext = null;
 
 const dramaGenresList = [
-'Romansa', 'CEO', 'Balas Dendam', 'Pelakor', 'Perselingkuhan',
+'Romansa', 'Sinetron/FTV Indonesia', 'CEO', 'Balas Dendam', 'Pelakor', 'Perselingkuhan',
 'Penderitaan (Angst)', 'Keluarga Kaya', 'Pernikahan Kontrak', 'Konflik Mertua',
 'Perebutan Harta', 'Anak Rahasia', 'Benci Jadi Cinta', 'Sahabat Jadi Cinta',
 'Cinta Beda Kasta', 'Cinta Beda Agama', 'Religi/Islami', 'Mafia/Gangster',
 'Anak Sekolah/Teen Fiction', 'Komedi Romantis', 'Medis/Dokter',
-'Industri Hiburan/Artis', 'Psikopat/Thriller', 'Horor/Misteri',
+'Industri Hiburan/Artis', 'Psikopat/Thriller', 'Horor/Misteri', 'Horor Mistis/Pesugihan',
+'Legenda Nusantara', 'Ilmu Kanuragan/Silat', 'Aksi Tembak-Tembakan', 'Aksi/Pertarungan',
 'Reinkarnasi/Isekai', 'Pertukaran Identitas', 'Identitas Tersembunyi', 'Menyamar Jadi Miskin',
 'Amnesia', 'Cinta Rahasia', 'Kawin Lari', 'Suami KDRT', 'Perjodohan',
-'Wuxia/Kerajaan Kuno', 'Xianxia/Dewa-Dewi', 'Aksi/Pertarungan', 'Sihir/Fantasi Epik',
+'Wuxia/Kerajaan Kuno', 'Xianxia/Dewa-Dewi', 'Sihir/Fantasi Epik',
 'Tragedi/Tearjerker', 'Menantu Terbuang', 'Bos Undercover', 'Supernatural/Vampir'
 ];
 const actionGenresList = [
-'Aksi/Militer', 'Sci-Fi/Alien', 'Bencana Alam/Disaster', 'Zombie/Survival',
-'Kriminal/Detektif', 'Monster/Kaiju', 'Supernatural/Vampir', 'Aksi/Pertarungan', 'Wuxia/Kerajaan Kuno'
+'Aksi Tembak-Tembakan', 'Aksi/Pertarungan', 'Ilmu Kanuragan/Silat', 'Aksi/Militer',
+'Kriminal/Detektif', 'Legenda Nusantara', 'Wuxia/Kerajaan Kuno', 'Sci-Fi/Alien',
+'Bencana Alam/Disaster', 'Zombie/Survival', 'Monster/Kaiju', 'Supernatural/Vampir'
 ];
 let selectedGenres = new Set(['Romansa', 'CEO', 'Balas Dendam', 'Pelakor']);
+let lastAiRandomBucketIdx = -1;
 
-function randomizeViralDramaPreset() {
-const getOpts = (listId) => Array.from(document.querySelectorAll(`#${listId} option`)).map(o => o.value).filter(Boolean);
-const pick = (arr) => arr.length ? arr[Math.floor(Math.random() * arr.length)] : '';
-
-const wanitaOpts = getOpts('listTokohWanita');
-const priaOpts = getOpts('listTokohPria');
-const konflikOpts = getOpts('listKonflikUtama');
-
-const konflik = pick(konflikOpts);
-
-// Tentukan tema utama dari konflik agar Tokoh Wanita, Tokoh Pria, & Genre 100% nyambung
-const themes = [
-{
-id: 'horor',
-test: /pesugihan|santet|kkn|arwah|indigo|gaib|angker|pelet|susuk|tumbal|ritual|terkutuk|misteri hilangnya/i,
-wFilter: /indigo|penari|perawat|tumbal|pusaka|horor|mistis|istri sah|menantu|pengantin/i,
-pFilter: /ruqyah|misteri|indigo|detektif|polisi|ustadz|suami|dokter/i,
-baseGenres: ['Horor/Misteri', 'Psikopat/Thriller']
-},
-{
-id: 'religi',
-test: /cadar|pesantren|santri|gus |ustadz|mualaf|wakaf|hijab|hijrah|tanpa pacaran|ta'aruf|taaruf|hafidz|hafidzah|qori|qoriah|marbot|masjid|tahajud|zakat|faraid|umroh|haji|syariah|syar'i|khitbah|akad|mukena|kurma|panti asuhan|yatim|riba|pengajian|ning |kyai/i,
-wFilter: /cadar|santri|ning |ustadzah|hijab|mualaf|ngaji|muslimah|hafidzah|qoriah|sholehah|syar'i|syariah|mukena|kurma|ta'aruf|khitbah|marbot|panti asuhan|pengusaha/i,
-pFilter: /gus |ustadz|muslim|santri|imam|preman tobat|religius|islami|sholeh|hafidz|qori|marbot|kyai|syariah|ta'aruf|umroh|mualaf|pengusaha|ceo/i,
-baseGenres: ['Religi/Islami', 'Romansa']
-},
-{
-id: 'komedi',
-test: /kampung|desa|seblak|kosan|ceroboh|salting|salah alamat|salah kirim|pacar sewaan|dosen killer|amnesia|benci jadi cinta|perjodohan|tanpa uang/i,
-wFilter: /desa|bebek|seblak|warung|sekretaris|guru|kurir|mahasiswi|sial|ojol|jamu|kasir|tomboy|salon|tiktok|kosan|bidan/i,
-pFilter: /kota manja|jakarta|dihukum|musuh|tetangga|chef|dokter|fotografer|pemuda desa|ojol|empang|barista|montir|bakso|polos|dosen killer/i,
-baseGenres: ['Komedi Romantis', 'Romansa']
-},
-{
-id: 'sekolah_artis',
-test: /beasiswa|bully|geng motor|sma|kampus|ospek|osis|glow up|taruhan cinta|aktor|artis|selebgram|hiburan|reuni/i,
-wFilter: /siswi|osis|kutu buku|pindahan|mahasiswi|sahabat|artis|manajer|korban bullying|tiktok/i,
-pFilter: /geng motor|osis|populer|senior|anak baru|sahabat|basket|mahasiswa|aktor|penyanyi|sutradara|youtuber/i,
-baseGenres: ['Romansa']
-},
-{
-id: 'reinkarnasi_anak',
-test: /reinkarnasi|terbangun kembali|koma|anak kembar|membawa anak|anak kecil|wasiat|cctv|korupsi|mencuri resep/i,
-wFilter: /reinkarnasi|ibu tunggal|janda|mantan istri|pewaris|arsitek|pengacara|hacker|wartawati|ceo wanita|istri/i,
-pFilter: /ceo|presiden direktur|duda|pengacara|detektif|jaksa|koma|reinkarnasi|konglomerat|bos besar/i,
-baseGenres: ['Balas Dendam', 'Romansa']
-},
-{
-id: 'undercover',
-test: /menyamar|identitas asli|ojol|pengemis|arisan|butik|mall|ditukar saat bayi|warisan konglomerat|mahar miliaran|dipecat|pengangguran|donatur/i,
-wFilter: /menyamar|pewaris|ceo wanita|dokter bedah|chef|desainer|perawat|art |cadar|penjual kue|menantu|pengacara/i,
-pFilter: /menyamar|menantu|ceo|miliarder|pewaris|bos besar|kakek|konglomerat|dokter bedah|ojol|tambang|mantan pacar/i,
-baseGenres: ['Identitas Tersembunyi', 'CEO', 'Keluarga Kaya']
-},
-{
-id: 'rumahtangga',
-test: /selingkuh|pelakor|mertua|menantu|cerai|dna|resepsi|kdrt|poligami|rujuk|ipar|pengantin|hamil|melahirkan/i,
-wFilter: /istri|menantu|janda|ibu tunggal|pengantin|pelakor|adik tiri|art |kakak perempuan/i,
-pFilter: /suami|menantu|ceo|bos besar|duda|pengacara|pengusaha|konglomerat|mantan pacar/i,
-baseGenres: ['Romansa', 'Balas Dendam']
-}
+async function randomizeViralDramaPreset(btnEl) {
+const buckets = [
+{ label: 'Sinetron / FTV Indonesia', fmt: 'panjang', hint: 'Drama FTV SCTV / Sinetron Indosiar viral khas Indonesia (misal gadis kampung/penjual makanan/anak tertukar/keluarga besar/romansa lucu menyentuh)' },
+{ label: 'Action Tembak-Tembakan', fmt: 'action_panjang', hint: 'Film aksi baku tembak modern Indonesia (polwan sniper, pasukan khusus, agen rahasia, kartel/mafia, penyelamatan sandera penuh ketegangan)' },
+{ label: 'Action Bela Diri & Ilmu Kanuragan', fmt: 'action_panjang', hint: 'Aksi pertarungan silat Nusantara & ilmu tenaga dalam/kanuragan (jawara, pendekar, kitab jurus rahasia, duel bela diri epik di era modern atau kolosal)' },
+{ label: 'Horor Mistis Indonesia', fmt: 'panjang', hint: 'Horor mistis khas Indonesia yang mencekam (pesugihan, santet, desa terkutuk, gadis indigo, rumah warisan angker, teror malam Jumat Kliwon)' },
+{ label: 'Legenda & Kerajaan Nusantara', fmt: 'panjang', hint: 'Legenda / kolosal Nusantara epik (keris pusaka sakti, pangeran menyamar, kutukan leluhur, penjaga gunung/pantai mistis, perebutan takhta)' },
+{ label: 'Religi / Islami', fmt: 'panjang', hint: 'Drama religi Islami modern yang menyentuh (pesantren, hijrah, mualaf, keteguhan iman menghadapi fitnah, kisah penuh hikmah)' },
+{ label: 'Drama Rumah Tangga & Balas Dendam', fmt: 'panjang', hint: 'Drama rumah tangga penuh emosi & balas dendam elegan (mertua, pelakor, istri/menantu bangkit jadi sukses, bongkar pengkhianatan)' },
+{ label: 'CEO, Identitas Tersembunyi & Romcom', fmt: 'panjang', hint: 'Romansa CEO menyamar jadi orang biasa / benci jadi cinta / nikah kontrak yang seru, segar, dan bikin baper' }
 ];
 
-const matchedTheme = themes.find(t => t.test.test(konflik));
-const matchingWanita = matchedTheme ? wanitaOpts.filter(o => matchedTheme.wFilter.test(o)) : [];
-const matchingPria = matchedTheme ? priaOpts.filter(o => matchedTheme.pFilter.test(o)) : [];
+let bIdx = Math.floor(Math.random() * buckets.length);
+if (bIdx === lastAiRandomBucketIdx) bIdx = (bIdx + 1) % buckets.length;
+lastAiRandomBucketIdx = bIdx;
+const chosenBucket = buckets[bIdx];
 
-const wanita = pick(matchingWanita.length ? matchingWanita : wanitaOpts);
-const pria = pick(matchingPria.length ? matchingPria : priaOpts);
+const origHtml = btnEl ? btnEl.innerHTML : '';
+if (btnEl) {
+btnEl.disabled = true;
+btnEl.innerHTML = `<i data-lucide="loader-2" class="w-3 h-3 animate-spin"></i> AI Meracik...`;
+if (typeof lucide !== 'undefined') lucide.createIcons();
+}
 
+const fmtEl = document.getElementById('formatKonten');
 const wEl = document.getElementById('tokohWanita');
 const pEl = document.getElementById('tokohPria');
 const kEl = document.getElementById('konflikUtama');
-if (wEl) wEl.value = wanita;
-if (pEl) pEl.value = pria;
-if (kEl) kEl.value = konflik;
 
-// Deteksi genre otomatis yang cocok dengan kombinasi Tokoh Wanita + Pria + Konflik
-const combined = `${wanita} ${pria} ${konflik}`.toLowerCase();
-const fmt = document.getElementById('formatKonten')?.value || 'panjang';
-const allowedList = fmt.startsWith('action') ? actionGenresList : dramaGenresList;
-const allowedSet = new Set(allowedList);
+try {
+const allowedForBucket = chosenBucket.fmt.startsWith('action') ? actionGenresList : dramaGenresList;
+const aiPrompt = `Kamu adalah Showrunner / Produser Micro-Drama Indonesia kelas atas.
+Buat 1 konsep ide cerita SEGAR, VIRAL, dan 100% SALING NYAMBUNG khusus untuk kategori: "${chosenBucket.label}" (${chosenBucket.hint}).
 
-const genreRules = [
-{ genre: 'Horor/Misteri', re: /horor|mistis|pesugihan|santet|kkn|arwah|indigo|gaib|angker|pelet|susuk|tumbal|ritual|terkutuk|misteri/ },
-{ genre: 'Religi/Islami', re: /cadar|pesantren|santri|gus |ustadz|ustadzah|mualaf|wakaf|hijab|hijrah|ngaji|muslim|imam|ruqyah|sholeh|sholehah|ta'aruf|taaruf|hafidz|hafidzah|qori|qoriah|marbot|masjid|tahajud|zakat|faraid|umroh|haji|syariah|syar'i|khitbah|akad|mukena|kurma|panti asuhan|yatim|riba|pengajian|ning |kyai/ },
-{ genre: 'Pelakor', re: /pelakor|orang ketiga|simpanan/ },
-{ genre: 'Perselingkuhan', re: /selingkuh|pengkhianatan|poligami|pelakor/ },
-{ genre: 'Konflik Mertua', re: /mertua|ipar/ },
-{ genre: 'Menantu Terbuang', re: /menantu/ },
-{ genre: 'Suami KDRT', re: /kdrt/ },
-{ genre: 'Pernikahan Kontrak', re: /kontrak|pura-pura|sewaan/ },
-{ genre: 'Perjodohan', re: /jodoh|perjodohan/ },
-{ genre: 'Anak Rahasia', re: /anak kembar|membawa anak|ayah kandung|hamil|anak kecil/ },
-{ genre: 'Reinkarnasi/Isekai', re: /reinkarnasi|reborn|terbangun kembali|dunia novel/ },
-{ genre: 'Amnesia', re: /amnesia|hilang ingatan/ },
-{ genre: 'Identitas Tersembunyi', re: /identitas|diam-diam|ternyata|menyamar|rahasia/ },
-{ genre: 'Menyamar Jadi Miskin', re: /menyamar|pengemis|ojol|satpam|ob |magang|tanpa uang|sederhana/ },
-{ genre: 'Bos Undercover', re: /menyamar.*(bos|ceo|miliarder|pewaris|konglomerat)|(bos|ceo|miliarder|pewaris|konglomerat).*menyamar|ob |magang|satpam/ },
-{ genre: 'Pertukaran Identitas', re: /ditukar|identitas baru|palsu/ },
-{ genre: 'CEO', re: /ceo|presiden direktur|bos besar|direktur|saham|perusahaan/ },
-{ genre: 'Keluarga Kaya', re: /konglomerat|miliarder|pewaris|kaya raya|orang kaya|juragan|mahar miliaran|mall|hotel/ },
-{ genre: 'Perebutan Harta', re: /warisan|harta|wasiat|saham|kursi ceo|penggelapan/ },
-{ genre: 'Balas Dendam', re: /balas dendam|bangkit|dibongkar|menyesal|menghancurkan|tamparan|koma|diusir|difitnah/ },
-{ genre: 'Komedi Romantis', re: /komedi|lucu|salting|ceroboh|blunder|kampung|desa|seblak|kosan|alergi|manja|baper|salah alamat|salah kirim|pacar sewaan/ },
-{ genre: 'Benci Jadi Cinta', re: /benci|musuh|ribut|galak|sombong|killer|kalah telak/ },
-{ genre: 'Sahabat Jadi Cinta', re: /sahabat masa kecil|sahabat/ },
-{ genre: 'Cinta Beda Kasta', re: /beda kasta|miskin|art |pembantu|ojol|pengemis|honorer|kampung/ },
-{ genre: 'Medis/Dokter', re: /dokter|rumah sakit|perawat|bedah|bidan|psikolog|tabib/ },
-{ genre: 'Anak Sekolah/Teen Fiction', re: /sma|sekolah|kampus|osis|ospek|siswi|mahasiswi|mahasiswa|geng motor|beasiswa|bully|bullying|dosen/ },
-{ genre: 'Industri Hiburan/Artis', re: /artis|aktor|selebgram|penyanyi|idol|sutradara|youtuber|tiktok|hiburan/ },
-{ genre: 'Mafia/Gangster', re: /mafia|geng|sindikat|preman/ },
-{ genre: 'Wuxia/Kerajaan Kuno', re: /kerajaan|pangeran|putri mahkota|kaisar|pendekar|silat/ },
-{ genre: 'Aksi/Pertarungan', re: /sniper|agen rahasia|bodyguard|tentara|jenderal|bela diri|polwan|polisi/ },
-{ genre: 'Psikopat/Thriller', re: /korupsi|pembunuhan|cctv|sabotase|jebak|skandal|kriminal|detektif|tumbal/ },
-{ genre: 'Penderitaan (Angst)', re: /kelaparan|melahirkan|diusir|ditinggal|korban|fitnah|koma/ },
-{ genre: 'Kriminal/Detektif', re: /polisi|detektif|pembunuhan|korupsi|sindikat|kriminal|jaksa/ },
-{ genre: 'Aksi/Militer', re: /tentara|jenderal|sniper|agen rahasia|bodyguard/ }
-];
+ATURAN WAJIB:
+- Tokoh Wanita, Tokoh Pria, Konflik Utama, dan 2–4 Genre WAJIB 100% selaras satu dunia cerita (jangan mencampur genre yang tidak nyambung!).
+- Genre WAJIB dipilih HANYA dari daftar persis ini: ${allowedForBucket.join(', ')}.
+- Tulis dalam Bahasa Indonesia yang keren, ringkas, menarik, dan siap viral (tanpa nama artis sungguhan).
 
-const pickedGenres = [];
-const addGenre = (g) => {
-if (allowedSet.has(g) && !pickedGenres.includes(g)) pickedGenres.push(g);
-};
+Kembalikan JSON MURNI tanpa markdown:
+{
+  "genres": ["Genre 1", "Genre 2", "Genre 3"],
+  "tokohWanita": "Deskripsi singkat peran tokoh wanita (5-12 kata)",
+  "tokohPria": "Deskripsi singkat peran tokoh pria (5-12 kata)",
+  "konflik": "1 kalimat konflik utama yang tajam, spesifik, dan bikin penasaran (12-26 kata)"
+}`;
 
-genreRules.forEach(rule => {
-if (rule.re.test(combined)) addGenre(rule.genre);
+let raw = await callGeminiText([{ role: 'user', parts: [{ text: aiPrompt }] }], {
+temperature: 0.95,
+responseMimeType: 'application/json'
 });
+raw = raw.replace(/```json/gi, '').replace(/```/g, '').trim();
+const parsed = JSON.parse(raw);
 
-if (matchedTheme && Array.isArray(matchedTheme.baseGenres)) {
-matchedTheme.baseGenres.forEach(addGenre);
+if (parsed && parsed.tokohWanita && parsed.tokohPria && parsed.konflik) {
+if (fmtEl) {
+fmtEl.value = chosenBucket.fmt;
+if (typeof updateFormatUI === 'function') updateFormatUI(false);
 }
+if (wEl) wEl.value = String(parsed.tokohWanita).trim();
+if (pEl) pEl.value = String(parsed.tokohPria).trim();
+if (kEl) kEl.value = String(parsed.konflik).trim();
 
-// Pastikan minimal ada 2-5 genre aktif yang rapi
-if (pickedGenres.length < 2) {
-addGenre(fmt.startsWith('action') ? 'Aksi/Pertarungan' : 'Romansa');
-addGenre(fmt.startsWith('action') ? 'Kriminal/Detektif' : 'Balas Dendam');
+const allowedSet = new Set(allowedForBucket);
+const validGenres = (Array.isArray(parsed.genres) ? parsed.genres : []).filter(g => allowedSet.has(g)).slice(0, 4);
+if (validGenres.length >= 1) {
+selectedGenres = new Set(validGenres);
+} else {
+selectedGenres = new Set(allowedForBucket.slice(0, 2));
 }
-const finalGenres = pickedGenres.slice(0, 5);
-
-selectedGenres = new Set(finalGenres);
 if (typeof renderGenres === 'function') renderGenres();
 if (typeof saveCurrentProject === 'function') saveCurrentProject();
-
 if (typeof showToast === 'function') {
-showToast(`Ide viral acak siap! Genre otomatis: ${finalGenres.join(', ')}`, 'success');
+showToast(`✨ Ide AI [${chosenBucket.label}] siap! Genre: ${Array.from(selectedGenres).join(', ')}`, 'success');
+}
+return;
+}
+} catch (err) {
+console.warn('AI Randomizer fallback to curated local presets:', err);
+} finally {
+if (btnEl) {
+btnEl.disabled = false;
+btnEl.innerHTML = origHtml;
+if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+}
+
+// Fallback lokal terkurasi jika AI sedang sibuk/offline (tetap 100% selaras per tema)
+const curatedFallbacks = [
+{ fmt: 'action_panjang', genres: ['Aksi Tembak-Tembakan', 'Kriminal/Detektif', 'Aksi/Militer'], w: 'Polwan Sniper Elite Pembongkar Kartel Narkoba', p: 'Kapten Pasukan Khusus Sniper Anti-Teror', k: 'Baku Tembak Operasi Rahasia Membebaskan Sandera dari Markas Kartel Bersenjata' },
+{ fmt: 'action_panjang', genres: ['Ilmu Kanuragan/Silat', 'Aksi/Pertarungan', 'Legenda Nusantara'], w: 'Pendekar Wanita Pemilik Jurus Tenaga Dalam Warisan Gunung', p: 'Jawara Silat Pemilik Ilmu Kanuragan & Ajian Pamungkas', k: 'Duel Pendekar Ilmu Kanuragan Memperebutkan Kitab Jurus Pamungkas Nusantara' },
+{ fmt: 'panjang', genres: ['Horor Mistis/Pesugihan', 'Horor/Misteri', 'Psikopat/Thriller'], w: 'Pawang / Wanita Indigo Pembongkar Kutukan Desa Angker', p: 'Jurnalis Misteri yang Menyelidiki Desa Terkutuk', k: 'Menantu Baru Menyadari Keluarga Suaminya Melakukan Pesugihan & Mengincarnya Jadi Tumbal' },
+{ fmt: 'panjang', genres: ['Legenda Nusantara', 'Wuxia/Kerajaan Kuno', 'Romansa'], w: 'Putri Pewaris Pusaka Keris Sakti Kerajaan Nusantara', p: 'Ksatria Pengembara Penjaga Pusaka Kerajaan Nusantara', k: 'Kutukan Keris Pusaka Kerajaan Kuno Bangkit di Era Modern & Mengincar Pewaris Aslinya' },
+{ fmt: 'panjang', genres: ['Sinetron/FTV Indonesia', 'Komedi Romantis', 'Benci Jadi Cinta'], w: 'Gadis Penjual Gorengan / Jamu FTV yang Ditabrak Bos Muda', p: 'Eksekutif Muda Jakarta yang Alergi Debu & Ayam', k: 'FTV Kampung: Gadis Penjual Seblak Ditabrak Mobil Bos Jakarta Lalu Terpaksa Pura-Pura Jadi Tunangannya' },
+{ fmt: 'panjang', genres: ['Religi/Islami', 'Romansa', 'Balas Dendam'], w: 'Mualaf Cantik yang Diusir Keluarganya', p: 'Gus Muda Tampan Pewaris Pesantren', k: 'Mualaf Cantik Diusir Keluarga Kaya Raya Lalu Ditolong Keluarga Sederhana di Kampung' }
+];
+const fb = curatedFallbacks[Math.floor(Math.random() * curatedFallbacks.length)];
+if (fmtEl) {
+fmtEl.value = fb.fmt;
+if (typeof updateFormatUI === 'function') updateFormatUI(false);
+}
+if (wEl) wEl.value = fb.w;
+if (pEl) pEl.value = fb.p;
+if (kEl) kEl.value = fb.k;
+selectedGenres = new Set(fb.genres);
+if (typeof renderGenres === 'function') renderGenres();
+if (typeof saveCurrentProject === 'function') saveCurrentProject();
+if (typeof showToast === 'function') {
+showToast(`✨ Ide acak siap! Genre: ${fb.genres.join(', ')}`, 'success');
 }
 }
 
@@ -4238,15 +4640,14 @@ const numMatch = chunk.match(/\[SCENE\s*(\d+)\]/i);
 const sNum = numMatch ? numMatch[1] : (sIdx + 1);
 const locMatch = chunk.match(/LOKASI\s*:\s*([^\n]+)/i);
 const actionMatch = chunk.match(/\[ACTION\]\s*:\s*([^\n]+)/i);
-const dialogueLines = chunk
+const locStr = locMatch ? locMatch[1].trim() : '';
+const actStr = actionMatch ? actionMatch[1].trim().slice(0, 320) : '';
+const allDlg = chunk
 .split('\n')
 .map(l => l.trim())
-.filter(l => l && !l.startsWith('[') && !/^(?:\*\*)?(?:DALAM|LUAR|LOKASI|KARAKTER|ASET)\b/i.test(l) && !l.startsWith('(') && !/^[A-Z0-9\s._-]{2,35}$/.test(l))
-.slice(0, 2)
-.join(' / ');
-const locStr = locMatch ? locMatch[1].trim() : '';
-const actStr = actionMatch ? actionMatch[1].trim().slice(0, 140) : '';
-const dlgStr = dialogueLines ? `Dialog: "${dialogueLines.slice(0, 160)}"` : '';
+.filter(l => l && !l.startsWith('[') && !/^(?:\*\*)?(?:DALAM|LUAR|LOKASI|KARAKTER|ASET)\b/i.test(l) && !l.startsWith('(') && !/^[A-Z0-9\s._-]{2,35}$/.test(l));
+const pickedDlg = allDlg.length <= 3 ? allDlg : [allDlg[0], '...', allDlg[allDlg.length - 2], allDlg[allDlg.length - 1]];
+const dlgStr = pickedDlg.length > 0 ? `Dialog kunci: "${pickedDlg.join(' / ').slice(0, 260)}"` : '';
 return `  * S${sNum}${locStr ? ` (${locStr})` : ''}: ${actStr}${actStr && dlgStr ? ' | ' : ''}${dlgStr}`;
 });
 const lastScene = extractLastSceneBlock(epText);
@@ -4472,11 +4873,13 @@ function updateActionButtons() {
 const btn2 = document.getElementById('btn-stage-2');
 const btn3 = document.getElementById('btn-stage-3');
 const btnNext = document.getElementById('btn-next-episode');
+const btnRegen = document.getElementById('btn-regenerate-episode');
 const len = chatHistory.length;
 
 if (btn2) btn2.classList.add('hidden');
 if (btn3) btn3.classList.add('hidden');
 if (btnNext) btnNext.classList.add('hidden');
+if (btnRegen) btnRegen.classList.add('hidden');
 
 if (len >= 2 && btn2) {
 btn2.classList.remove('hidden');
@@ -4519,6 +4922,14 @@ if (btnNextText) {
 btnNextText.innerText = isSeedanceActive()
 ? `Lanjut Generate Episode ${epToGenerate} (Seedance 40d)`
 : `Lanjut Generate Episode ${epToGenerate}`;
+}
+}
+const lastEpDone = Math.floor((len - 6) / 2);
+if (lastEpDone >= 1 && btnRegen) {
+btnRegen.classList.remove('hidden');
+const btnRegenText = document.getElementById('btn-regenerate-episode-text');
+if (btnRegenText) {
+btnRegenText.innerText = `🔄 Generate Ulang Episode ${lastEpDone} (Perbaiki Alur & Sesuaikan Outline)`;
 }
 }
 }
@@ -4993,7 +5404,103 @@ return scriptOnly
 .trim();
 }
 
-async function executeActionAI(type) {
+function sanitizeEpisodeScriptOutput(rawText) {
+if (!rawText) return rawText;
+let out = String(rawText)
+.replace(/\(Cliffhanger\)\s*/gi, '')
+.replace(/\[VISUALPROMPT\]\s*:/gi, '[VISUAL PROMPT]:')
+.replace(/\(Giliran\s*1\s*[—–-]\s*\d+[—–-]\d+d\s*:/gi, '(Giliran 1 — 0–10d:')
+.replace(/\(Giliran\s*2\s*[—–-]\s*\d+[—–-]\d+d\s*:/gi, '(Giliran 2 — 0–10d:')
+.replace(/\(Giliran\s*3\s*[—–-]\s*\d+[—–-]\d+d\s*:/gi, '(Giliran 3 — 10–20d:')
+.replace(/\(Giliran\s*4\s*[—–-]\s*\d+[—–-]\d+d\s*:/gi, '(Giliran 4 — 10–20d:')
+.replace(/\(Giliran\s*5\s*[—–-]\s*\d+[—–-]\d+d\s*:/gi, '(Giliran 5 — 20–30d:')
+.replace(/\(Giliran\s*6\s*[—–-]\s*\d+[—–-]\d+d\s*:/gi, '(Giliran 6 — 20–30d:')
+.replace(/\(Giliran\s*7\s*[—–-]\s*\d+[—–-]\d+d\s*:/gi, '(Giliran 7 — 30–40d:')
+.replace(/\(Giliran\s*8\s*[—–-]\s*\d+[—–-]\d+d\s*:/gi, '(Giliran 8 — 30–40d:');
+return out.trim();
+}
+
+async function polishEpisodeScriptWithShowrunner(draftScript, ctx) {
+if (!draftScript || draftScript.length < 200) return sanitizeEpisodeScriptOutput(draftScript);
+const { epNum, outlineText, ledgerText, masterLibText, isSeedance } = ctx || {};
+const qaPrompt = `Anda adalah HEAD SHOWRUNNER & SCRIPT DOCTOR kelas Netflix/DramaBox Indonesia.
+Tugas Anda: AUDIT & POLES draf naskah **Episode ${epNum}** di bawah ini agar mencapai kualitas **10/10 SEMPURNA** (nol plot hole, nol amnesia karakter, dialog lisan 100% hidup & tajam, format teknis sempurna).
+
+CHECKLIST AUDIT WAJIB 10/10 (PERBAIKI SEMUA YANG MELENCENG):
+1. ANTI-AMNESIA & PENGETAHUAN KARAKTER: Cocokkan dengan REKAM JEJAK EPISODE SEBELUMNYA & OUTLINE!
+   - DILARANG tokoh memanggil nama asli atau mengetahui rahasia tokoh lain SEBELUM episode tempat ia mengetahuinya!
+   - DILARANG tokoh kaget lagi ("kamu masih hidup?!", "bukti apa ini?!") atas pertemuan, identitas, atau bukti yang SUDAH terungkap di episode sebelumnya!
+   - DILARANG mengulang adegan/konfrontasi/dialog akhir episode sebelumnya — langsung maju ke akibat & langkah baru!
+2. LOGIKA WAKTU & ANCAMAN (CHEKHOV'S GUN): Jangan biarkan tokoh menjanjikan aksi "malam ini/besok pagi" kalau di Outline baru terjadi beberapa episode kemudian — sesuaikan kalimatnya agar logis secara kronologis.
+3. 100% KALIMAT LISAN (0 NARASI DI BARIS DIALOG):
+   - HAPUS semua label "(Cliffhanger)"!
+   - Pastikan SEMUA baris ucapan (terutama Giliran 8!) adalah **kalimat lisan langsung yang benar-benar diucapkan aktor** (boleh dialog, gumaman, bisikan, doa, atau telepon). DILARANG KERAS menulis narasi orang ketiga ("Kinanti menatap kursi kosong...", "Mobil mewah melesat...") atau deskripsi dalam kurung di baris ucapan!
+4. DIALOG 10/10 NATURAL & SUBTEKS TAJAM:
+   - Perhalus dialog yang kaku/klise/typo jadi Bahasa Indonesia percakapan sehari-hari yang emosional, tajam, dan enak didengar (ritme tektokan kuat, 7–14 kata per giliran agar pas lip-sync).
+   - Kunci konsistensi panggilan keluarga & sapaan (*Ayah/Papa*, *aku/kamu*, *gue/lo*) agar tidak plin-plan.
+5. KEBENARAN TEKNIS & HEADER:
+   - ${isSeedance ? 'Kunci penanda waktu 8 giliran persis: Giliran 1–2 = 0–10d, Giliran 3–4 = 10–20d, Giliran 5–6 = 20–30d, Giliran 7–8 = 30–40d.' : 'Jaga pacing 8–10 detik per scene tetap rapat & dramatis.'}
+   - Pastikan nama LOKASI persis sama dengan Master Library (tanpa typo) dan SEMUA pembicara tercantum di baris KARAKTER:.
+   - PERTAHANKAN jumlah scene, struktur [START SCRIPT] ... [END SCRIPT], [AUDIO CUE], [VISUAL PROMPT], dan [ACTION] secara lengkap!
+
+${outlineText ? outlineText : ''}
+${ledgerText ? ledgerText.slice(-5500) : ''}
+${masterLibText ? masterLibText : ''}
+
+DRAF NASKAH EPISODE ${epNum} UNTUK DIPOLES MENJADI 10/10:
+"""
+${draftScript}
+"""
+
+KELUARKAN LANGSUNG NASKAH FINAL EPISODE ${epNum} YANG SUDAH DIPOLES SEMPURNA 10/10 (mulai dari [START SCRIPT] sampai [END SCRIPT], tanpa kata pengantar atau komentar audit!):`;
+
+try {
+const polished = await callGeminiText([{ role: 'user', parts: [{ text: qaPrompt }] }], {
+temperature: 0.35,
+maxOutputTokens: 8192
+});
+const cleaned = sanitizeEpisodeScriptOutput(polished);
+if (cleaned && cleaned.includes('[START SCRIPT]') && cleaned.length >= draftScript.length * 0.72) {
+return cleaned;
+}
+} catch (err) {
+console.warn('Showrunner Script Doctor pass skipped:', err);
+}
+return sanitizeEpisodeScriptOutput(draftScript);
+}
+
+window.regenerateLastEpisode = async function () {
+const lastEpDone = Math.floor((chatHistory.length - 6) / 2);
+if (lastEpDone < 1) {
+showToast('Belum ada episode yang digenerate untuk diulang.', 'warning');
+return;
+}
+const note = window.prompt(
+`Generate ulang Episode ${lastEpDone} agar 100% sesuai Outline & Alur?\n\n(Opsional) Ketik catatan perbaikan bila ada, atau langsung klik OK:`,
+''
+);
+if (note === null) return;
+
+// Hapus 2 pesan terakhir (user + model) dari Episode terakhir di chatHistory
+chatHistory.splice(-2, 2);
+currentEpisode = Math.max(0, lastEpDone - 1);
+
+// Hapus blok DOM Episode terakhir dari tampilan output
+const outputDiv = document.getElementById('aiContentOutput');
+if (outputDiv) {
+const epBlocks = outputDiv.querySelectorAll('.episode-script-block');
+if (epBlocks.length > 0) {
+epBlocks[epBlocks.length - 1].remove();
+}
+}
+
+updateActionButtons();
+await saveCurrentProject();
+showToast(`🔄 Mengulang generate Episode ${lastEpDone} agar lebih sesuai Outline & Alur...`, 'info');
+await executeActionAI('next_episode', (note || '').trim());
+};
+
+async function executeActionAI(type, revisionNote = '') {
 if (chatHistory.length === 0) {
 showToast('Buat cerita Tahap 1 terlebih dahulu.', 'warning');
 return;
@@ -5145,21 +5652,22 @@ ADEGAN & DIALOG TERAKHIR EPISODE ${currentEpisode - 1} (TITIK SAMBUNG WAJIB):
 """
 ${lastSceneFull}
 """
-ATURAN KONTINUITAS SUTRADARA (WAJIB DIPATUHI 100%):
+ATURAN KONTINUITAS SUTRADARA & ANTI-AMNESIA (WAJIB DIPATUHI 100%):
 - [SCENE 1] Episode ${currentEpisode} WAJIB menyambung langsung secara logis dari detik/reaksi, posisi fisik, pakaian, lokasi, dan kalimat terakhir pada Episode ${currentEpisode - 1} (kecuali Outline Episode ${currentEpisode} secara eksplisit meminta lompatan waktu, dan tetap harus dijelaskan secara natural di awal adegan).
-- DILARANG mengulang percakapan, ancaman, atau pengungkapan rahasia yang SUDAH terjadi di Episode 1–${currentEpisode - 1}.
-- Pertahankan 100% konsistensi fakta: siapa sudah tahu rahasia apa, status hubungan terkini, cedera/barang bukti, dan gaya bicara masing-masing tokoh.
-- Setiap adegan harus terasa seperti sutradara profesional yang menjaga kesinambungan (story continuity) lintas episode & setia pada genre ${genreStrActive}.
-- ATURAN BAHASA DIALOG REAL-LIFE (WAJIB): Semua dialog WAJIB memakai bahasa percakapan sehari-hari orang Indonesia yang natural & hidup (pakai *gak/nggak, udah, aja, sih, kok, deh, nih, tuh, banget, gimana, aduh, lho*). DILARANG KERAS memakai bahasa baku kaku/KBBI/terjemahan seperti *"buang hajat"*, *"jalur pejalan kaki"*, *"hewan peliharaan"*, *"saya tidak dapat"*, *"sungguh keterlaluan sekali"*.
-- ATURAN LOGIKA ALUR & KEWAJARAN (ANTI-LONCAT & ANTI-ANEH): (1) Setiap perpindahan lokasi/waktu antar klip WAJIB punya jembatan transisi logis di kalimat/aksi pembuka — DILARANG tabrakan fakta antar klip (misal truk mogok di hutan tiba-tiba udah di gapura); (2) DILARANG tokoh sok tahu informasi/asal kota/rahasia tokoh lain yang belum pernah disebut; (3) Kunci konsistensi panggilan (*aku/kamu*, *saya/Mas*, atau *gue/lo*) agar tidak plin-plan dalam satu percakapan; (4) Setiap 10 detik wajib ada eskalasi aksi/fakta baru (jangan mengulang ancaman yang sama berkali-kali), dan pemicu konflik harus masuk akal secara real-life!
+- ANTI-AMNESIA & ANTI-BONGKAR ULANG RAHASIA (SUPER KRITIS): Sebelum menulis 1 baris pun, cek REKAM JEJAK EPISODE 1–${currentEpisode - 1} di atas! Jika seorang tokoh SUDAH mengetahui identitas/rahasia tokoh lain, atau SUDAH pernah bertemu tatap muka di episode sebelumnya, DILARANG KERAS membuat tokoh itu kaget lagi seolah belum tahu atau membongkar ulang rahasia yang sama! Semua reaksi & dialog harus mencerminkan fakta yang SUDAH mereka ketahui!
+- ANTI-REPLAY CLIFFHANGER: DILARANG mengulang/menyalin ulang percakapan, ancaman, atau momen pengungkapan dari akhir Episode ${currentEpisode - 1}! Langsung lanjutkan ke akibat, keputusan, atau langkah baru sesudahnya.
+- ATURAN DIALOG LISAN 100% (ANTI-AKSI DALAM KURUNG): Setiap baris dialog WAJIB berupa kalimat lisan yang benar-benar diucapkan (boleh dialog 2 arah, telepon, doa, gumaman pelan, atau berbisik ke diri sendiri). DILARANG KERAS mengisi baris ucapan dialog dengan narasi aksi dalam kurung seperti "(Terdiam kaku...)" atau "(Menangis histeris...)" karena AI video akan membacakannya dengan suara! Taruh deskripsi ekspresi/aksi HANYA di baris "(Giliran X — ...)" di atasnya.
+- ATURAN BAHASA DIALOG REAL-LIFE (WAJIB): Semua dialog WAJIB memakai bahasa percakapan sehari-hari orang Indonesia yang natural & hidup (pakai *gak/nggak, udah, aja, sih, kok, deh, nih, tuh, banget, gimana, aduh, lho*). DILARANG KERAS memakai bahasa baku kaku/KBBI/terjemahan atau kata aneh/typo.
+- ATURAN LOGIKA ALUR, PANGGILAN & TIMESTAMP KETAT: (1) Setiap perpindahan lokasi/waktu antar klip WAJIB punya jembatan transisi logis & LOKASI harus akurat (jangan tertukar kamar/ruangan milik tokoh lain); (2) Kunci konsistensi panggilan keluarga & sapaan dari Episode 1 sampai tamat (jika sejak awal panggil *Ayah*, tetap *Ayah* — jangan berubah jadi *Papa*; kunci *aku/kamu* atau *saya/Mas* agar tidak plin-plan); (3) Untuk Mode Seedance 40d, penanda waktu 8 giliran WAJIB persis: Giliran 1–2 = \`0–10d\`, Giliran 3–4 = \`10–20d\`, Giliran 5–6 = \`20–30d\`, Giliran 7–8 = \`30–40d\` (jangan pernah salah ketik seperti \`20–20d\` atau \`30–30d\`); (4) Setiap 10 detik wajib ada eskalasi aksi/fakta baru!
 ${blueprintActive.antiClicheText}`;
 } else {
 prevEpContinuityBlock = `
 ATURAN SUTRADARA EPISODE 1:
 - Buka langsung dengan visual hook kuat yang autentik dengan genre ${genreStrActive}.
 - Perkenalkan konflik pemicu secara organik lewat aksi & dialog hidup (Show, Don't Tell), bukan narasi eksposisi kaku.
-- ATURAN BAHASA DIALOG REAL-LIFE (WAJIB): Semua dialog WAJIB memakai bahasa percakapan sehari-hari orang Indonesia yang natural & hidup (pakai *gak/nggak, udah, aja, sih, kok, deh, nih, tuh, banget, gimana, aduh, lho*). DILARANG KERAS memakai bahasa baku kaku/KBBI/terjemahan seperti *"buang hajat"*, *"jalur pejalan kaki"*, *"hewan peliharaan"*, *"saya tidak dapat"*, *"sungguh keterlaluan sekali"*.
-- ATURAN LOGIKA ALUR & KEWAJARAN (ANTI-LONCAT & ANTI-ANEH): (1) Setiap perpindahan lokasi/waktu antar klip WAJIB punya jembatan transisi logis di kalimat/aksi pembuka — DILARANG tabrakan fakta antar klip (misal truk mogok di hutan tiba-tiba udah di gapura); (2) DILARANG tokoh sok tahu informasi/asal kota/rahasia tokoh lain yang belum pernah disebut; (3) Kunci konsistensi panggilan (*aku/kamu*, *saya/Mas*, atau *gue/lo*) agar tidak plin-plan dalam satu percakapan; (4) Setiap 10 detik wajib ada eskalasi aksi/fakta baru (jangan mengulang ancaman yang sama berkali-kali), dan pemicu konflik harus masuk akal secara real-life!
+- ATURAN DIALOG LISAN 100% (ANTI-AKSI DALAM KURUNG): Setiap baris dialog WAJIB berupa kalimat lisan yang benar-benar diucapkan (boleh dialog 2 arah, telepon, doa, gumaman pelan, atau berbisik ke diri sendiri). DILARANG KERAS mengisi baris ucapan dialog dengan narasi aksi dalam kurung seperti "(Terdiam kaku...)" atau "(Menangis histeris...)" karena AI video akan membacakannya dengan suara! Taruh deskripsi ekspresi/aksi HANYA di baris "(Giliran X — ...)" di atasnya.
+- ATURAN BAHASA DIALOG REAL-LIFE (WAJIB): Semua dialog WAJIB memakai bahasa percakapan sehari-hari orang Indonesia yang natural & hidup (pakai *gak/nggak, udah, aja, sih, kok, deh, nih, tuh, banget, gimana, aduh, lho*). DILARANG KERAS memakai bahasa baku kaku/KBBI/terjemahan atau kata aneh/typo.
+- ATURAN LOGIKA ALUR, PANGGILAN & TIMESTAMP KETAT: (1) Setiap perpindahan lokasi/waktu antar klip WAJIB punya jembatan transisi logis & LOKASI harus akurat (jangan tertukar kamar/ruangan milik tokoh lain); (2) DILARANG tokoh sok tahu informasi/rahasia tokoh lain yang belum pernah disebut; (3) Kunci konsistensi panggilan keluarga & sapaan (*Ayah/Papa*, *aku/kamu*, *saya/Mas*, atau *gue/lo*) agar tidak plin-plan; (4) Untuk Mode Seedance 40d, penanda waktu 8 giliran WAJIB persis: Giliran 1–2 = \`0–10d\`, Giliran 3–4 = \`10–20d\`, Giliran 5–6 = \`20–30d\`, Giliran 7–8 = \`30–40d\`; (5) Setiap 10 detik wajib ada eskalasi aksi/fakta baru!
 ${blueprintActive.antiClicheText}`;
 }
 
@@ -5175,13 +5683,16 @@ masterLibraryBlock = `\nMASTER LIBRARY PROYEK (WAJIB GUNAKAN NAMA PERSIS INI JIK
 }
 
 const sdDirective = isSeedanceActive() ? getSeedanceScriptDirective(currentEpisode, genreStyle) : '';
+const revisionDirective = revisionNote
+? `\nCATATAN REVISI KHUSUS DARI PENGGUNA UNTUK EPISODE ${currentEpisode} (WAJIB DIPATUHI 100%):\n"${revisionNote}"\n`
+: '';
 
 promptText = isSeedanceActive()
 ? `Tulis NASKAH SKENARIO PROFESIONAL LENGKAP untuk **Episode ${currentEpisode}** dalam **MODE SEEDANCE / DOLA AI (40 DETIK / KLIP — 8 GILIRAN DIALOG)** dengan membaca outline khusus Episode ${currentEpisode} dari Tahap 3 serta menyambung alur & dialog episode-episode sebelumnya.
 ${episodeOutlineBlock}
 ${prevEpContinuityBlock}
 ${masterLibraryBlock}
-${sdDirective}
+${sdDirective}${revisionDirective}
 
 FORMAT WAJIB (FOUNTAIN-READY — DURASI 40 DETIK PER KLIP DENGAN 8 PENANDA GILIRAN DETIK):
 [START SCRIPT]
@@ -5224,7 +5735,7 @@ Dialog menjelang klimaks klip.
 
 NAMA KARAKTER 2
 (Giliran 8 — 30–40d: Kalimat penutup tajam / ancaman / kait ke klip berikutnya)
-Dialog penutup yang menggantung untuk klip selanjutnya.
+Dialog penutup lisan yang menggantung untuk klip selanjutnya (WAJIB kalimat ucapan langsung, DILARANG menulis label "(Cliffhanger)" atau narasi orang ketiga!).
 
 [SCENE 2] (DURASI: 40 DETIK)
 ... lanjutkan sampai [SCENE 4]–[SCENE 6] (masing-masing 40 detik dengan 8 giliran dialog berpenanda waktu) ditutup cliffhanger menggantung ke episode berikutnya!
@@ -5232,7 +5743,7 @@ Dialog penutup yang menggantung untuk klip selanjutnya.
 : `Tulis NASKAH SKENARIO PROFESIONAL LENGKAP untuk **Episode ${currentEpisode}** dengan membaca outline khusus Episode ${currentEpisode} dari Tahap 3 serta menyambung alur & dialog episode-episode sebelumnya (tanpa menyusun outline baru).
 ${episodeOutlineBlock}
 ${prevEpContinuityBlock}
-${masterLibraryBlock}
+${masterLibraryBlock}${revisionDirective}
 
 STANDAR PENYUTRADARAAN DRACIN / SHORT DRAMA PROFESIONAL (WAJIB DIPATUHI):
 1. STRUKTUR DRAMATIK & RANTAI KONTINUITAS ANTAR KLIP ([SCENE 1] -> [SCENE 2] -> ... -> [SCENE 15]):
@@ -5345,7 +5856,18 @@ accumulatedParts.push(batchText.trim());
 resultText = accumulatedParts.join('\n\n');
 } else if (type === 'next_episode') {
 const compactHistory = buildCompactEpisodeHistory(chatHistory.slice(0, -1), promptText);
-resultText = await callGeminiText(compactHistory, { temperature: 0.65, maxOutputTokens: 8192 });
+const draftScript = await callGeminiText(compactHistory, { temperature: 0.65, maxOutputTokens: 8192 });
+const statusElQa = document.querySelector(`#${loadingId} .loading-status-text`);
+if (statusElQa) {
+statusElQa.textContent = `Showrunner Script Doctor sedang memoles Episode ${currentEpisode} jadi 10/10 (cek logika, anti-amnesia & dialog lisan)...`;
+}
+resultText = await polishEpisodeScriptWithShowrunner(draftScript, {
+epNum: currentEpisode,
+outlineText: episodeOutlineBlock,
+ledgerText: crossEpisodeSummaryBlock,
+masterLibText: masterLibraryBlock,
+isSeedance: isSeedanceActive()
+});
 } else {
 resultText = await callGeminiText(chatHistory, { temperature: 0.72, maxOutputTokens: 8192 });
 }
@@ -5361,7 +5883,7 @@ const sendBtnId = 'send-sb-' + Date.now();
 const epNumSnap = currentEpisode;
 
 outputDiv.innerHTML += `
-                        <div class="mt-8 pt-6 border-t border-brand-border/60">
+                        <div class="episode-script-block mt-8 pt-6 border-t border-brand-border/60">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                                 <span class="bg-emerald-500/15 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/30">${escapeHtmlAttr(title)}</span>
                                 <div class="flex items-center gap-2">
@@ -5393,7 +5915,7 @@ btnSend.onclick = () => sendEpisodeToStoryboard(epNumSnap, resultText);
 }, 50);
 } else {
 outputDiv.innerHTML += `
-                        <div class="mt-8 pt-6 border-t border-brand-border/60">
+                        <div class="episode-script-block mt-8 pt-6 border-t border-brand-border/60">
                             <span class="bg-brand-primary/15 text-blue-400 text-xs font-bold px-3 py-1 rounded-full inline-block mb-4 border border-brand-primary/30">${escapeHtmlAttr(title)}</span>
                             ${marked.parse(resultText)}
                         </div>`;
@@ -5673,7 +6195,7 @@ let m;
 while ((m = charHeaderRegex.exec(scriptText)) !== null) {
 const rawLine = m[1].replace(/[*_\[\]]/g, '').trim();
 rawLine.split(/[,;&/]+/).forEach(part => {
-const clean = part.replace(/\(.*?\)/g, '').trim();
+const clean = part.replace(/@[A-Za-z0-9_.-]+/g, '').replace(/\(.*?\)/g, '').trim();
 if (clean && clean !== '-' && clean.length >= 2 && clean.length <= 40) {
 found.add(clean);
 }
@@ -5681,20 +6203,67 @@ found.add(clean);
 }
 
 const lines = scriptText.split(/\r?\n/);
-const ignoreHeaders = /^(START SCRIPT|END SCRIPT|SCENE|DALAM|LUAR|INT|EXT|LOKASI|KARAKTER|ASET|AUDIO CUE|VISUAL PROMPT|ACTION|BGM|SFX|CUT TO|FADE|EPISODE|JUDUL)/i;
+const ignoreHeaders = /^(START SCRIPT|END SCRIPT|SCENE|DALAM|LUAR|INT|EXT|LOKASI|KARAKTER|ASET|AUDIO CUE|VISUAL PROMPT|ACTION|BGM|SFX|CUT TO|FADE|EPISODE|JUDUL|@Ep\d+)/i;
 for (let i = 0; i < lines.length; i++) {
-const line = lines[i].replace(/[*_]/g, '').trim();
-if (!line || line.length < 2 || line.length > 35) continue;
-if (ignoreHeaders.test(line)) continue;
-if (/^[A-Z][A-Z\s.'-]{1,32}$/.test(line) && !/[.:!?]$/.test(line)) {
+const rawTrim = lines[i].replace(/[*_]/g, '').trim();
+if (!rawTrim || ignoreHeaders.test(rawTrim)) continue;
+const cleanLine = rawTrim.replace(/@[A-Za-z0-9_.-]+/g, '').trim();
+if (!cleanLine || cleanLine.length < 2 || cleanLine.length > 40) continue;
+if (/[.!?:]$/.test(cleanLine) || cleanLine.startsWith('[') || cleanLine.startsWith('(')) continue;
+
 const nextLine = (lines[i + 1] || '').trim();
-if (nextLine && !nextLine.startsWith('[')) {
-const titleCase = line.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+const isAllCapsSpeaker = /^[A-Z][A-Z\s.'-]{1,36}$/.test(cleanLine) && nextLine && !nextLine.startsWith('[');
+const isTitleCaseWithDirection = /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9\s.'-]{1,36}$/.test(cleanLine) && /^\(/.test(nextLine);
+
+if (isAllCapsSpeaker || isTitleCaseWithDirection) {
+const titleCase = cleanLine.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
 found.add(titleCase);
 }
 }
-}
 return found;
+}
+
+function syncClipCharacterHeader(clipContent) {
+if (!clipContent || !/KARAKTER\s*:/i.test(clipContent)) return clipContent;
+const lines = clipContent.split(/\r?\n/);
+const ignoreHeaders = /^(START SCRIPT|END SCRIPT|SCENE|DALAM|LUAR|INT|EXT|LOKASI|KARAKTER|ASET|AUDIO CUE|VISUAL PROMPT|ACTION|BGM|SFX|CUT TO|FADE|EPISODE|JUDUL|@Ep\d+)/i;
+const dialogueSpeakers = [];
+for (let i = 0; i < lines.length; i++) {
+const rawTrim = lines[i].replace(/[*_]/g, '').trim();
+if (!rawTrim || ignoreHeaders.test(rawTrim)) continue;
+const cleanLine = rawTrim.replace(/@[A-Za-z0-9_.-]+/g, '').trim();
+if (!cleanLine || cleanLine.length < 2 || cleanLine.length > 40) continue;
+if (/[.!?:]$/.test(cleanLine) || cleanLine.startsWith('[') || cleanLine.startsWith('(')) continue;
+const nextLine = (lines[i + 1] || '').trim();
+const isAllCaps = /^[A-Z][A-Z\s.'-]{1,36}$/.test(cleanLine) && nextLine && !nextLine.startsWith('[');
+const isTitleWithDir = /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9\s.'-]{1,36}$/.test(cleanLine) && /^\(/.test(nextLine);
+if (isAllCaps || isTitleWithDir) {
+const normalized = isAllCaps ? cleanLine.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()) : cleanLine;
+if (!dialogueSpeakers.some(s => s.toLowerCase() === normalized.toLowerCase())) {
+dialogueSpeakers.push(normalized);
+}
+}
+}
+if (dialogueSpeakers.length === 0) return clipContent;
+
+return clipContent.replace(/^(\s*\*{0,2}KARAKTER\s*:\s*\*{0,2})([^\n]+)$/im, (full, prefix, existingRaw) => {
+const existingList = existingRaw
+.replace(/[*_\[\]]/g, '')
+.split(/[,;&/]+/)
+.map(s => s.replace(/@[A-Za-z0-9_.-]+/g, '').trim())
+.filter(s => s && s !== '-');
+dialogueSpeakers.forEach(spk => {
+const spkLow = spk.toLowerCase();
+const alreadyPresent = existingList.some(ex => {
+const exLow = ex.toLowerCase();
+return exLow === spkLow || exLow.includes(spkLow) || spkLow.includes(exLow);
+});
+if (!alreadyPresent) {
+existingList.push(spk);
+}
+});
+return `${prefix}${existingList.join(', ')}`;
+});
 }
 
 const RELATIONAL_ROLE_WORDS = new Set(['ibu', 'ayah', 'bapak', 'mama', 'papa', 'nenek', 'kakek', 'adik', 'kakak', 'abang', 'om', 'tante', 'paman', 'bibi', 'mertua', 'menantu', 'suami', 'istri', 'anak', 'pak', 'bu', 'tuan', 'nyonya', 'nona', 'dokter', 'asisten', 'pengacara', 'satpam', 'sopir', 'pelayan']);
@@ -5857,7 +6426,7 @@ inCurrentEpisode: true
 }
 });
 
-mergedChars.sort((a, b) => (b.inCurrentEpisode ? 1 : 0) - (a.inCurrentEpisode ? 1 : 0));
+// Pertahankan urutan index asli agar selectedRefs klip/episode lama TIDAK bergeser ke karakter lain!
 pippitAssets.characters = mergedChars;
 
 const mergedAssets = oldAssets.map(o => ({ ...o, inCurrentEpisode: false }));
@@ -5875,7 +6444,7 @@ inCurrentEpisode: true
 });
 }
 });
-mergedAssets.sort((a, b) => (b.inCurrentEpisode ? 1 : 0) - (a.inCurrentEpisode ? 1 : 0));
+// Pertahankan urutan index asli agar selectedRefs klip/episode lama TIDAK bergeser ke aset lain!
 pippitAssets.assets = mergedAssets;
 
 const stripTimeSuffix = (s) => String(s || '')
@@ -5933,7 +6502,7 @@ inCurrentEpisode: true
 });
 }
 });
-mergedLocs.sort((a, b) => (b.inCurrentEpisode ? 1 : 0) - (a.inCurrentEpisode ? 1 : 0));
+// Pertahankan urutan index asli agar selectedRefs klip/episode lama TIDAK bergeser ke lokasi lain!
 pippitAssets.locations = mergedLocs;
 pippitAssets.rawContent = rawInput;
 
@@ -6495,6 +7064,9 @@ return re.test(String(haystackLower || ''));
 }
 
 function detectClipReferences(clip) {
+if (clip && clip.content) {
+clip.content = syncClipCharacterHeader(clip.content);
+}
 if (clip.selectedRefs) return clip.selectedRefs;
 const content = clip.content || '';
 const nonDialogueText = stripDialogueLinesForEntityMatching(content);
@@ -6511,6 +7083,7 @@ const assetHeaderLower = (assetLineMatch ? assetLineMatch[1] : '').toLowerCase()
 
 const sceneSpeakers = Array.from(extractSpeakerNamesFromScript(content)).map(s => s.toLowerCase());
 
+const hasCharHeader = Boolean(charHeaderLower && charHeaderLower.replace(/[-\s]/g, '').length > 0);
 const matchedChars = [];
 (pippitAssets.characters || []).forEach((item, idx) => {
 const fullName = (item.name || '').toLowerCase().trim();
@@ -6526,7 +7099,8 @@ if (spk === fullName) return true;
 if (isDistinctRelationalCharacter(spk, fullName)) return false;
 return hasExactWordMatch(spk, fullName) || hasExactWordMatch(fullName, spk);
 });
-const inActionOrVisual = hasExactWordMatch(nonDialogueLower, fullName);
+// Jika baris KARAKTER: tersedia di klip, JANGAN tarik karakter acak dari [ACTION]/[VISUAL PROMPT] yang hanya disebut sepintas!
+const inActionOrVisual = !hasCharHeader && hasExactWordMatch(nonDialogueLower, fullName);
 
 if (inCharHeader || isActualSpeaker || inActionOrVisual) {
 matchedChars.push(idx);
@@ -6576,14 +7150,17 @@ bestLocIdx = 0;
 
 const matchedLocs = bestLocIdx >= 0 ? [bestLocIdx] : [];
 
+const hasAssetHeader = Boolean(assetLineMatch && assetLineMatch[1] && assetLineMatch[1].trim() !== '-' && !/^(tidak ada|none|kosong)$/i.test(assetLineMatch[1].trim()));
 const matchedAssets = [];
+if (!assetLineMatch || hasAssetHeader) {
 (pippitAssets.assets || []).forEach((item, idx) => {
 const name = (item.name || '').toLowerCase().trim();
 if (!name || name.length < 3) return;
-if (hasExactWordMatch(assetHeaderLower, name) || hasExactWordMatch(nonDialogueLower, name)) {
+if (hasAssetHeader ? hasExactWordMatch(assetHeaderLower, name) : hasExactWordMatch(nonDialogueLower, name)) {
 matchedAssets.push(idx);
 }
 });
+}
 
 const detected = {
 characters: matchedChars,
@@ -6612,7 +7189,10 @@ ${locs.map((l, i) => `[${i}] ${l.name} ${l.imageUrl ? '(Punya Foto)' : ''}`).joi
 ASET / PROPERTI:
 ${assets.map((a, i) => `[${i}] ${a.name} ${a.imageUrl ? '(Punya Foto)' : ''}`).join('\n') || '(Kosong)'}`;
 
-const clipsSummary = clipsList.map((c, idx) => `--- KLIP INDEX ${idx} (Klip 0${c.number}) ---\n${c.content.slice(0, 800)}`).join('\n\n');
+const clipsSummary = clipsList.map((c, idx) => {
+if (c && c.content) c.content = syncClipCharacterHeader(c.content);
+return `--- KLIP INDEX ${idx} (Klip 0${c.number}) ---\n${c.content.slice(0, 3500)}`;
+}).join('\n\n');
 
 const prompt = `Anda adalah Continuity Director yang sangat teliti dan tidak pernah menebak sembarangan.
 Tugas Anda: Untuk SETIAP klip di bawah ini, pilih index Karakter, Lokasi, dan Aset dari MASTER LIBRARY yang BENAR-BENAR MUNCUL SECARA VISUAL di dalam adegan klip tersebut.
@@ -6663,6 +7243,25 @@ return hasExactWordMatch(charHeaderLower, cName) ||
 (!isRel && firstWord.length >= 3 && !GENERIC_LOC_STOPWORDS.has(firstWord) && hasExactWordMatch(charHeaderLower, firstWord)) ||
 sceneSpeakers.some(spk => spk === cName || (!isDistinctRelationalCharacter(spk, cName) && hasExactWordMatch(spk, cName))) ||
 hasExactWordMatch(nonDialogueLower, cName);
+});
+
+// WAJIB: pastikan SEMUA karakter yang benar-benar berbicara di dialog / tercantum di KARAKTER: selalu ikut tercentang!
+chars.forEach((cItem, cIdx) => {
+if (validChars.includes(cIdx)) return;
+const cName = (cItem?.name || '').toLowerCase().trim();
+if (!cName) return;
+const firstWord = cName.split(/\s+/)[0];
+const isRel = RELATIONAL_ROLE_WORDS.has(firstWord);
+const inHeader = hasExactWordMatch(charHeaderLower, cName) ||
+(!isRel && firstWord.length >= 3 && !GENERIC_LOC_STOPWORDS.has(firstWord) && hasExactWordMatch(charHeaderLower, firstWord));
+const isSpeaker = sceneSpeakers.some(spk => {
+if (spk === cName) return true;
+if (isDistinctRelationalCharacter(spk, cName)) return false;
+return hasExactWordMatch(spk, cName) || hasExactWordMatch(cName, spk);
+});
+if (inHeader || isSpeaker) {
+validChars.push(cIdx);
+}
 });
 
 let validLocs = (Array.isArray(m.locations) ? m.locations : [])
@@ -6719,6 +7318,7 @@ if (typeof lucide !== 'undefined') lucide.createIcons();
 }
 try {
 clip.selectedRefs = null;
+clip.manualRefsLocked = false;
 await autoMatchAllClipsReferencesWithAI([clip]);
 await savePippitEpisodes();
 renderKanvasPippit();
@@ -6796,6 +7396,7 @@ refs[cat].splice(pos, 1);
 refs[cat].push(idx);
 }
 clip.selectedRefs = refs;
+clip.manualRefsLocked = true;
 await savePippitEpisodes();
 renderKanvasPippit();
 };
@@ -6876,7 +7477,7 @@ if (!silent) showToast('Gagal menganalisis foto storyboard: ' + err.message, 'er
 }
 };
 
-async function planSequentialStoryboardBeats(clip, prevInfo, isSdClip) {
+async function planSequentialStoryboardBeats(clip, prevInfo, isSdClip, charSlotAssignments = []) {
 const targetPanelsHint = isSdClip
 ? 'EXACTLY 12 sequential micro-action panels arranged in 4 equal rows of 3 panels: Row 1 (Panels 1-3) = Video 1 (0-10s), Row 2 (Panels 4-6) = Video 2 (10-20s), Row 3 (Panels 7-9) = Video 3 (20-30s), Row 4 (Panels 10-12) = Video 4 (30-40s)'
 : '6 to 9 sequential micro-action panels';
@@ -6884,26 +7485,40 @@ const prevStateText = (prevInfo && prevInfo.clip?.videoUrl)
 ? `PREVIOUS CLIP (${prevInfo.label}) FINAL PANEL STATE:\n"${prevInfo.clip.continuityNote || 'Continue directly from the last panel of the attached previous storyboard image.'}"\nCRITICAL: Panel 1 of this new storyboard MUST start seamlessly from the EXACT ending pose, left/right screen positions, clothing, and action of the FINAL PANEL of ${prevInfo.label}!`
 : `This is the opening clip. Establish clear left/right screen positions for each character in Panel 1 and keep those exact left/right spatial positions consistent across every subsequent panel.`;
 
+const isCrowdedCast = Array.isArray(charSlotAssignments) && charSlotAssignments.length >= 3;
+const castSlotTableText = (Array.isArray(charSlotAssignments) && charSlotAssignments.length > 0)
+? `\nFIXED CAST IMAGE-ID & STAGE-SLOT MAP (180-DEGREE RULE — NEVER SWAP POSITIONS OR OUTFITS):\n${charSlotAssignments.map(c => `- ${c.name} [${c.imgTag}] -> LOCKED SCREEN POSITION: ${c.slot}`).join('\n')}`
+: '';
+
+const crowdedCastRules = isCrowdedCast
+? `\n4. ANTI-CROWDING & ANTI-SWAP RULE (CRITICAL FOR 3+ CHARACTERS / SAME-GENDER CAST):
+   - NEVER cram all ${charSlotAssignments.length} characters into every single tiny panel!
+   - Use Wide Establishing/Group Shot ONLY on 2–3 key panels (e.g. Panel 1 and Panel 12). On all other dialogue/action/close-up panels, frame ONLY the 1 to 3 active characters speaking or acting in that exact beat so their faces and outfits stay huge, sharp, and unmistakable!
+   - In EVERY panel's "action" text, ALWAYS write each character's exact [IMAGE #X] tag AND their locked screen side (e.g. "On LEFT, Aryan [IMAGE #3] confronts Preman Pasar [IMAGE #4] on RIGHT — ONLY IMAGE #3 and IMAGE #4 in frame").
+   - STRICT 180-DEGREE CAMERA RULE: NEVER cross the 180-degree axis! A character locked on LEFT/MID-LEFT must ALWAYS face right and stay on the left side relative to characters locked on MID-RIGHT/FAR-RIGHT across ALL panels!`
+: `\n4. In EVERY panel's "action" text, ALWAYS mention each visible character with their exact [IMAGE #X] tag and locked screen side (LEFT vs RIGHT) so outfits and positions never swap.`;
+
 const beatPrompt = `You are a master Film Storyboard Director. Break down this scene script into a detailed, step-by-step chronological sequence of ${targetPanelsHint}.
 
 ${prevStateText}
+${castSlotTableText}
 
 STRICT SEQUENTIAL & SPATIAL CONSISTENCY RULES:
 1. Break physical movements into clear consecutive micro-steps so every 10-second row has 3 clear visual beats (Start -> Action/Dialogue -> Reaction/Transition), flowing seamlessly from Panel 1 to Panel ${isSdClip ? '12' : 'N'} without EVER repeating an earlier action.
-2. LOCK LEFT/RIGHT SCREEN POSITIONS: Keep each character on the exact same side of the frame (left vs right) and in the exact same room layout across ALL panels unless a panel explicitly shows them walking across the room.
-3. Every single panel must flow smoothly in chronological order from Panel 1 to Panel ${isSdClip ? '12' : 'N'} so an AI video generator (Seedance / Flow) can animate each row as a distinct 10-second video clip.
+2. LOCK LEFT/RIGHT SCREEN POSITIONS (180-DEGREE RULE): Keep each character strictly in their LOCKED SCREEN POSITION above and in the exact same room layout across ALL panels — NEVER flip left/right!
+3. Every single panel must flow smoothly in chronological order from Panel 1 to Panel ${isSdClip ? '12' : 'N'} so an AI video generator (Seedance / Flow) can animate each row as a distinct 10-second video clip.${crowdedCastRules}
 
 SCENE SCRIPT:
 """
-${clip.content.slice(0, 2600)}
+${clip.content.slice(0, 3200)}
 """
 
 Return PURE JSON without markdown:
 {
   "panelCount": ${isSdClip ? 12 : 8},
-  "spatialLockSummary": "1 sentence locking left/right positions and room layout across all panels",
+  "spatialLockSummary": "1 sentence locking exact left-to-right stage positions with [IMAGE #X] tags and room layout across all panels",
   "panels": [
-    {"panel": 1, "shotType": "Medium Shot", "action": "Exact step-by-step visual description of Panel 1..."}
+    {"panel": 1, "shotType": "Medium Two-Shot", "visibleImages": ["IMAGE #1", "IMAGE #2"], "action": "Exact step-by-step visual description of Panel 1 with [IMAGE #X] tags and left/right sides..."}
   ]
 }`;
 
@@ -6945,33 +7560,78 @@ if (typeof lucide !== 'undefined') lucide.createIcons();
 try {
 const refs = detectClipReferences(clip);
 const referenceImages = [];
-let refContextText = '';
+let refBindingBlocks = '';
 const lockedCharNames = [];
+const charSlotAssignments = [];
+const strictWardrobe = clip.strictAssetWardrobe !== false;
 
-(refs.characters || []).forEach(idx => {
-const c = pippitAssets.characters[idx];
-if (c) {
-refContextText += `- CHARACTER "${c.name}": ${c.desc}\n`;
+const activeCharObjects = (refs.characters || [])
+.map(idx => pippitAssets.characters[idx])
+.filter(Boolean);
+const getFixedStageSlot = (posIdx, total) => {
+if (total <= 1) return 'CENTER';
+if (total === 2) return posIdx === 0 ? 'LEFT SIDE' : 'RIGHT SIDE';
+if (total === 3) return ['FAR-LEFT', 'CENTER', 'FAR-RIGHT'][posIdx] || 'BACKGROUND';
+if (total === 4) return ['FAR-LEFT', 'MID-LEFT', 'MID-RIGHT', 'FAR-RIGHT'][posIdx] || 'BACKGROUND';
+return ['FAR-LEFT', 'MID-LEFT', 'CENTER', 'MID-RIGHT', 'FAR-RIGHT'][posIdx] || 'BACKGROUND-EDGE';
+};
+
+activeCharObjects.forEach((c, cOrderIdx) => {
+const fixedSlot = getFixedStageSlot(cOrderIdx, activeCharObjects.length);
 if (c.imageUrl) {
 lockedCharNames.push(c.name);
-referenceImages.push({ label: `MASTER CHARACTER REFERENCE SHEET (LOCK FACE & OUTFIT 100%): ${c.name}`, dataUrl: c.imageUrl });
-}
+const imgNum = referenceImages.length + 1;
+const imgTag = `IMAGE #${imgNum}`;
+charSlotAssignments.push({ name: c.name, imgNum, imgTag, slot: fixedSlot });
+referenceImages.push({
+label: `${imgTag} — MASTER CHARACTER REFERENCE (${c.name} | LOCKED STAGE SLOT: ${fixedSlot}): LOCK EXACT FACE, HAIR/HIJAB, OUTER & INNER OUTFIT, LOWER-BODY & ACCESSORIES 100%`,
+dataUrl: c.imageUrl
+});
+refBindingBlocks += `
+[[[ CHARACTER "${c.name}" -> STRICTLY BOUND TO ${imgTag} | LOCKED POSITION: ${fixedSlot} ]]]
+- EXACT FACE & IDENTITY CLONE: Copy 100% of "${c.name}"'s exact face, eyes, nose, lips, skin tone, age, and body build from ${imgTag}.
+- EXACT FULL-BODY OUTFIT & HAIR/HIJAB LOCK (ZERO DRIFT): Copy ALL clothing layers (outer jacket/suit/gamis/shirt, inner top/collar, pants/skirt/dress, hijab/hairstyle/headwear, shoes, glasses/accessories) 100% IDENTICALLY from ${imgTag}. Do NOT recolor, simplify, invent, or alter ANY clothing item!
+- LOCKED STAGE SLOT (${fixedSlot}) & ANTI-SWAPPING RULE: Always keep "${c.name}" on the ${fixedSlot} side (180-degree rule — NEVER flip left/right!). Even when 3+ characters or multiple same-gender characters appear together, NEVER swap "${c.name}"'s face, outfit, hijab, hair, or accessories with any other character, and NEVER duplicate "${c.name}" into two people!
+${strictWardrobe ? '' : `- Optional Role Context: ${c.desc}\n`}`;
+} else {
+charSlotAssignments.push({ name: c.name, imgNum: 0, imgTag: 'NO IMAGE', slot: fixedSlot });
+refBindingBlocks += `- CHARACTER "${c.name}" (LOCKED POSITION: ${fixedSlot}, no image attached yet): ${c.desc}\n`;
 }
 });
 
 (refs.locations || []).forEach(idx => {
 const l = pippitAssets.locations[idx];
-if (l) {
-refContextText += `- LOCATION "${l.name}": ${l.desc}\n`;
-if (l.imageUrl) referenceImages.push({ label: `MASTER LOCATION REFERENCE: ${l.name}`, dataUrl: l.imageUrl });
+if (!l) return;
+if (l.imageUrl) {
+const imgNum = referenceImages.length + 1;
+referenceImages.push({
+label: `IMAGE #${imgNum} — MASTER LOCATION REFERENCE (${l.name}): LOCK EXACT ROOM ARCHITECTURE, WALLS, FURNITURE & LIGHTING 100%`,
+dataUrl: l.imageUrl
+});
+refBindingBlocks += `
+[[[ LOCATION "${l.name}" -> STRICTLY BOUND TO ATTACHED IMAGE #${imgNum} ]]]
+- EXACT ENVIRONMENT REPLICATION: Replicate the exact room/exterior architecture, wall colors, floor, doors/windows, furniture placement, and lighting mood from IMAGE #${imgNum} across EVERY panel. Do NOT change the background into a different room!
+`;
+} else {
+refBindingBlocks += `- LOCATION "${l.name}" (no image attached yet): ${l.desc}\n`;
 }
 });
 
 (refs.assets || []).forEach(idx => {
 const a = pippitAssets.assets[idx];
-if (a) {
-refContextText += `- PROP/ASSET "${a.name}": ${a.desc}\n`;
-if (a.imageUrl) referenceImages.push({ label: `MASTER PROP/ASSET REFERENCE: ${a.name}`, dataUrl: a.imageUrl });
+if (!a) return;
+if (a.imageUrl) {
+const imgNum = referenceImages.length + 1;
+referenceImages.push({
+label: `IMAGE #${imgNum} — MASTER PROP/ASSET REFERENCE (${a.name}): LOCK EXACT SHAPE, COLOR & MATERIAL 100%`,
+dataUrl: a.imageUrl
+});
+refBindingBlocks += `
+[[[ PROP/ASSET "${a.name}" -> STRICTLY BOUND TO ATTACHED IMAGE #${imgNum} ]]]
+- EXACT PROP REPLICATION: Whenever "${a.name}" appears in any panel, render its exact shape, color, size, and texture from IMAGE #${imgNum}.
+`;
+} else {
+refBindingBlocks += `- PROP/ASSET "${a.name}" (no image attached yet): ${a.desc}\n`;
 }
 });
 
@@ -7004,62 +7664,88 @@ EPISODE / SCENE TRANSITION CONTINUITY NOTE:
 }
 }
 
-const beatPlan = await planSequentialStoryboardBeats(clip, useLock ? prevInfo : null, isSdClip);
+const beatPlan = await planSequentialStoryboardBeats(clip, useLock ? prevInfo : null, isSdClip, charSlotAssignments);
 const panelCount = isSdClip ? 12 : (beatPlan?.panels?.length || 7);
 clip.panelCount = panelCount;
 clip.beatPanels = Array.isArray(beatPlan?.panels) ? beatPlan.panels : null;
 
 const sequentialPanelListText = beatPlan?.panels
-? beatPlan.panels.slice(0, panelCount).map(p => `- Panel ${p.panel} [${p.shotType || 'Cinematic Shot'}]: ${p.action}`).join('\n')
+? beatPlan.panels.slice(0, panelCount).map(p => {
+const visTag = Array.isArray(p.visibleImages) && p.visibleImages.length > 0
+? ` [ONLY VISIBLE: ${p.visibleImages.join(', ')}]`
+: '';
+return `- Panel ${p.panel} [${p.shotType || 'Cinematic Shot'}]${visTag}: ${p.action}`;
+}).join('\n')
 : (isSdClip
 ? `- Panel 1 [Row 1 / 0-10s]: Opening reaction & initial posture continuing directly from previous beat\n- Panel 2 [Row 1 / 0-10s]: Character speaks opening dialogue & starts physical movement\n- Panel 3 [Row 1 / 0-10s]: Immediate counter-reaction closing first 10s beat\n- Panel 4 [Row 2 / 10-20s]: Camera shifts angle, dialogue escalation begins\n- Panel 5 [Row 2 / 10-20s]: Close-up intense micro-expression & gesture\n- Panel 6 [Row 2 / 10-20s]: Other character responds with sharper stance\n- Panel 7 [Row 3 / 20-30s]: Confrontation intensifies, stepping closer / revealing key prop\n- Panel 8 [Row 3 / 20-30s]: Emotional shock / power shift close-up\n- Panel 9 [Row 3 / 20-30s]: Tense two-shot holding the dramatic turn\n- Panel 10 [Row 4 / 30-40s]: Climax line delivery with strong body language\n- Panel 11 [Row 4 / 30-40s]: Final emotional reaction / decisive action\n- Panel 12 [Row 4 / 30-40s]: Dramatic cliffhanger ending pose leading into next clip`
 : `- Panel 1: Opening posture & immediate action\n- Panel 2: Step-by-step physical movement progression\n- Panel 3: Wide two-shot locking left/right character positions\n- Panel 4: Close-up emotional expression\n- Panel 5: Reaction & counter-action\n- Panel 6: Final beat pose leading into next clip`);
 
-const strictWardrobe = clip.strictAssetWardrobe !== false;
 const cleanedScriptForStoryboard = strictWardrobe
-? clip.content.replace(/^\[VISUAL PROMPT\]:.*$/gim, '[VISUAL PROMPT]: Strictly follow the exact character identity, art style, clothing color, and props from the attached MASTER REFERENCE IMAGES.').trim()
+? clip.content
+.replace(/^\[VISUAL PROMPT\]:.*$/gim, '[VISUAL PROMPT]: Strictly follow the exact character faces, outfits, location, and props from the attached MASTER REFERENCE IMAGES only.')
+.replace(/semi-realistic\s+illustrated\/hand-drawn\s+style/gi, 'reference image')
+.trim()
 : clip.content.trim();
 
 const strictAssetRule = strictWardrobe && lockedCharNames.length > 0
-? `ABSOLUTE CHARACTER IDENTITY, POSITION & WARDROBE LOCK (CRITICAL — ZERO EXCEPTIONS):
-- For ${lockedCharNames.join(', ')}, the attached MASTER CHARACTER REFERENCE SHEET image is the 100% ABSOLUTE SOURCE OF TRUTH for BOTH their EXACT FACE/CHARACTER DESIGN (features, expression, hair/hijab) AND their EXACT CLOTHING/OUTFIT COLOR & STYLE!
-- Every single panel (from Panel 1 to Panel ${panelCount}) MUST clearly depict the EXACT SAME CHARACTER from the Master Character Reference Sheet, keeping their LEFT/RIGHT screen positions, room architecture, and props 100% consistent without random changes!
-- IF ANY TEXT in the scene script mentions a different outfit or clothing color than what the character is wearing in their attached MASTER CHARACTER REFERENCE SHEET, IGNORE THE SCRIPT'S CLOTHING DESCRIPTION AND STRICTLY DRAW THE EXACT OUTFIT SHOWN IN THE MASTER CHARACTER REFERENCE SHEET!`
-: `Keep character identity, left/right screen positions, and room details 100% consistent across every single panel from Panel 1 to Panel ${panelCount}.`;
+? `ABSOLUTE MULTI-CHARACTER IDENTITY, FULL-BODY OUTFIT & LOCATION LOCK (HIGHEST PRIORITY — ZERO EXCEPTIONS):
+- The attached MASTER REFERENCE IMAGES (IMAGE #1, IMAGE #2, etc.) are the 100% ABSOLUTE VISUAL SOURCE OF TRUTH for ${lockedCharNames.join(', ')}, the location, and all props!
+- Every single panel (from Panel 1 to Panel ${panelCount}) MUST show the EXACT SAME PERSON'S FACE, HAIR/HIJAB, AND FULL-BODY OUTFIT (outerwear + inner shirt + pants/skirt/gamis + shoes + accessories) copied pixel-for-pixel from each character's bound IMAGE # above — even in wide shots, side angles, close-ups, or crowded multi-character frames!
+- ZERO OUTFIT SWAPPING & ZERO RANDOM CLOTHING CHANGES: NEVER mix outfits, hijab colors, glasses, or hairstyles between characters, and NEVER invent new clothes!
+- IF ANY TEXT in the scene script mentions a different outfit or clothing color than what appears in the character's bound MASTER REFERENCE IMAGE, IGNORE THE SCRIPT'S CLOTHING TEXT AND STRICTLY COPY THE EXACT OUTFIT FROM THE ATTACHED REFERENCE IMAGE!`
+: `Keep every character's exact face, outfit, left/right screen positions, and room details 100% consistent across every single panel from Panel 1 to Panel ${panelCount}.`;
 
 const targetAspect = isSdClip ? '3:4' : '9:16';
 const gridLayoutRule = isSdClip
-? `STRICT UNIFORM 4-ROW × 3-COLUMN GRID (12 EQUAL PANELS — ZERO OUTER MARGINS FOR CLEAN AUTO-SLICING):
-- Canvas ratio is 3:4 (wider & sharper so all 12 panels are large, crisp, and crystal clear).
-- Divide the ENTIRE image edge-to-edge into EXACTLY 4 EQUAL HORIZONTAL ROWS (each row = 25% height) and 3 EQUAL COLUMNS per row (12 equal square panels total), separated ONLY by thin uniform solid black grid lines (no big white outer border, no title banner at top/bottom!).
+? `STRICT UNIFORM 4-ROW × 3-COLUMN GRID (12 EQUAL FRAMES — ZERO OUTER MARGINS FOR CLEAN AUTO-SLICING):
+- Canvas ratio is 3:4 (wider & sharper so all 12 frames are large, crisp, and crystal clear).
+- Divide the ENTIRE image edge-to-edge into EXACTLY 4 EQUAL HORIZONTAL ROWS (each row = 25% height) and 3 EQUAL COLUMNS per row (12 equal square frames total), separated ONLY by thin uniform solid black grid lines (no big white outer border, no title banner at top/bottom!).
 - Row 1 (top 25%): Panels 1, 2, 3 (Video 1: 0-10s).
 - Row 2 (25%-50%): Panels 4, 5, 6 (Video 2: 10-20s).
 - Row 3 (50%-75%): Panels 7, 8, 9 (Video 3: 20-30s).
 - Row 4 (bottom 25%): Panels 10, 11, 12 (Video 4: 30-40s).
-- Place small crisp white numbers "1" through "12" in the top-left corner of each panel, NO speech bubbles, NO subtitle text.`
-: `- Arrange ${panelCount} rectangular panels cleanly in sequential order (rows of 2 panels top-to-bottom) separated by thin solid black borders, with small crisp white numbers "1", "2", ..., "${panelCount}" in the corner of each panel, NO speech bubbles, NO subtitle text.`;
+- Place small crisp white numbers "1" through "12" in the top-left corner of each frame, NO speech bubbles, NO subtitle text.`
+: `- Arrange ${panelCount} rectangular frames cleanly in sequential order (rows of 2 frames top-to-bottom) separated by thin solid black borders, with small crisp white numbers "1", "2", ..., "${panelCount}" in the corner of each frame, NO speech bubbles, NO subtitle text.`;
 
-const styleBlock = (isSdClip && !isReal)
+const isSemiRealisticMode = isSdClip && !isReal;
+const styleHeader = isSemiRealisticMode
+? `Create a ${targetAspect} ${panelCount}-PANEL SEQUENTIAL SEMI-REALISTIC STORYBOARD COLLAGE (reading strictly left-to-right, top-to-bottom from Panel 1 to Panel ${panelCount}) for a 40-second Seedance / Dola AI drama clip (4 rows = 4 x 10s sub-videos).`
+: `Create a 100% PHOTOREALISTIC LIVE-ACTION CINEMA FILM CONTACT SHEET (${targetAspect}, ${panelCount} REAL CAMERA PHOTO FRAMES reading strictly left-to-right, top-to-bottom from Frame 1 to Frame ${panelCount}) for a live-action Indonesian cinema drama film.
+MANDATORY REAL-LIFE PHOTOGRAPHY LOCK: Every single frame MUST be a 100% real-life live-action 35mm movie camera photograph of real human Indonesian actors (real skin pores, real hair strands, natural fabric texture, real camera lighting & depth of field). STRICTLY FORBIDDEN: NO illustration, NO digital painting, NO semi-realistic art, NO comic/storyboard drawing, NO sketch, NO 3D CGI render, NO anime, NO cartoon!`;
+
+const styleBlock = isSemiRealisticMode
 ? `STYLE (SEEDANCE / DOLA AI 12-PANEL 3:4 SEQUENTIAL SEMI-REALISTIC STORYBOARD — NEAR REAL-LIFE):
 - 3:4 high-clarity 12-PANEL (4 rows × 3 columns) SEQUENTIAL STORYBOARD COLLAGE rendered in a POLISHED SEMI-REALISTIC DIGITAL PAINTING / NEAR-REALISTIC CONCEPT ILLUSTRATION style (very close to real-life photography in proportions, lighting, depth, and facial realism, with subtle painterly finish so it passes Dola AI image upload checks—NOT a rough pencil/ink sketch, NOT a flat cartoon, NOT anime).
-- Keep the setting/background, lighting, and left/right character positions identical across all 12 panels, with thin black grid borders and small white sequential numbers "1" through "12" in the corner of each panel, NO speech bubbles, NO subtitle text.`
-: `STYLE: Natural cinematic live-action film stills, crisp realistic skin texture, authentic lighting, consistent color grading and identical left/right spatial positions across all ${panelCount} panels, clean thin black borders with small white numbers "1" through "${panelCount}", NO speech bubbles, NO subtitle text.`;
+- Keep the setting/background, lighting, exact outfits, and left/right character positions identical across all 12 panels, with thin black grid borders and small white sequential numbers "1" through "12" in the corner of each panel, NO speech bubbles, NO subtitle text.`
+: `MANDATORY FINAL STYLE CHECK (100% REAL LIVE-ACTION PHOTOGRAPHY — NOT A DRAWING):
+- Every single one of the ${panelCount} frames MUST look like an authentic raw 35mm live-action cinema film still photographed with real actors on a real physical film set (realistic skin texture, natural lighting, real fabrics, real optical lens depth-of-field).
+- ZERO ILLUSTRATION / ZERO CARTOON / ZERO 3D CGI / ZERO SEMI-REALISTIC PAINTING! Even though this is a multi-frame grid, DO NOT draw it like a comic or illustrated storyboard — render pure live-action camera photography!
+- Keep exact character faces, exact outfits/hijabs/hair from their bound IMAGE #, exact room background from the Location IMAGE #, consistent color grading, thin black grid borders, small white numbers "1" through "${panelCount}", NO speech bubbles, NO subtitle text.`;
 
-const storyboardPrompt = `Create a ${targetAspect} ${panelCount}-PANEL SEQUENTIAL STORYBOARD COLLAGE (reading strictly left-to-right, top-to-bottom from Panel 1 to Panel ${panelCount}) for ${isSdClip ? 'a 40-second Seedance / Dola AI drama clip (4 rows = 4 x 10s sub-videos)' : 'a realistic Indonesian drama film'}.
+const stageSlotSummaryBlock = charSlotAssignments.length > 0
+? `FIXED STAGE-SLOT & 180-DEGREE POSITION MAP (ZERO POSITION OR OUTFIT SWAPPING ACROSS ALL ${panelCount} FRAMES):
+${charSlotAssignments.map(c => `- ${c.slot}: ${c.name} (${c.imgTag})`).join('\n')}
+- 180-DEGREE CAMERA LOCK: NEVER mirror or flip the camera axis! Characters on FAR-LEFT / MID-LEFT MUST stay to the left of characters on MID-RIGHT / FAR-RIGHT in EVERY frame!
+${charSlotAssignments.length >= 3 ? '- MULTI-CHARACTER / SAME-GENDER ANTI-MIXUP RULE: Because this scene has 3+ characters, keep each character 100% visually distinct by strictly copying ONLY their own bound IMAGE # face, hair/hijab, and outfit color/pattern. Follow each frame\'s [ONLY VISIBLE: ...] list so close-up/medium frames stay crisp with 1–3 clear characters instead of crowding everyone together!' : ''}`
+: '';
+
+const storyboardPrompt = `${styleHeader}
 
 ${gridLayoutRule}
-- Spatial Lock: ${beatPlan?.spatialLockSummary || 'Keep each character on the exact same left/right side of the frame and keep the background room layout identical across every panel.'}
+- Spatial Lock: ${beatPlan?.spatialLockSummary || 'Keep each character on the exact same left/right side of the frame and keep the background room layout identical across every frame.'}
+
+${stageSlotSummaryBlock}
 
 ${strictAssetRule}
 
-ATTACHED REFERENCE ASSETS TO COMPOSITE TOGETHER:
-${refContextText || '- Follow exact character and setting descriptions from the script.'}
+STRICT ATTACHED IMAGE-TO-SUBJECT BINDING (FOLLOW EVERY IMAGE # EXACTLY):
+${refBindingBlocks || '- Follow exact character and setting descriptions from the script.'}
 ${continuityPromptBlock}
 
-EXACT STEP-BY-STEP CHRONOLOGICAL PANEL SEQUENCE (PANEL 1 TO PANEL ${panelCount}):
+EXACT STEP-BY-STEP CHRONOLOGICAL FRAME SEQUENCE (FRAME 1 TO FRAME ${panelCount}):
 ${sequentialPanelListText}
 
-FULL SCENE SCRIPT CONTEXT:
+FULL SCENE SCRIPT CONTEXT (FOR ACTIONS, EXPRESSIONS & BLOCKING ONLY — DO NOT OVERRIDE ATTACHED REFERENCE OUTFITS):
 """
 ${cleanedScriptForStoryboard}
 """
@@ -7075,8 +7761,10 @@ clip.videoUrl = imageUrl;
 clip.superPrompt = storyboardPrompt;
 if (isSdClip) {
 clip.slicedParts = await sliceStoryboardInto4Parts(imageUrl);
+clip.slicedPartsSourceUrl = imageUrl;
 } else {
 clip.slicedParts = null;
+clip.slicedPartsSourceUrl = '';
 }
 await savePippitEpisodes();
 renderKanvasPippit();
@@ -7098,6 +7786,8 @@ reader.onload = async (e) => {
 const clip = window.pippitClips[clipIndex];
 if (!clip) return;
 clip.videoUrl = e.target.result;
+clip.slicedParts = null;
+clip.slicedPartsSourceUrl = '';
 await savePippitEpisodes();
 renderKanvasPippit();
 showToast('Gambar storyboard diunggah! Menganalisis untuk Flow / Seedance...', 'success');
@@ -7346,6 +8036,16 @@ class="text-[11px] bg-purple-500/15 hover:bg-purple-500/25 border border-purple-
                                             class="text-[11px] bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white px-3 py-1.5 rounded-lg font-extrabold flex items-center gap-1.5 shadow-lg shadow-cyan-500/25 transition-all"
                                             title="Kirim otomatis semua foto Karakter, Lokasi, Aset, 4 Potongan Storyboard + Prompt 40d klip ini ke Muse AI lewat Ekstensi Chrome">
                                             <i data-lucide="rocket" class="w-3.5 h-3.5"></i> Kirim Otomatis ke Muse AI (Klip Ini)
+                                        </button>
+                                        <button onclick="sendFullEpisodeToMuseExtension(this)"
+                                            class="text-[11px] bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:from-fuchsia-500 hover:to-indigo-500 text-white px-3 py-1.5 rounded-lg font-extrabold flex items-center gap-1.5 shadow-lg shadow-fuchsia-500/25 transition-all"
+                                            title="Kirim bertahap 1 Episode Full ke Muse AI (maks 10 foto per kirim: Karakter/Aset dulu -> Potongan Storyboard -> Prompt Full Episode)">
+                                            <i data-lucide="send" class="w-3.5 h-3.5"></i> Kirim 1 Episode Full (Bertahap)
+                                        </button>
+                                        <button onclick="downloadClipZipPackage(${activeIndex}, this)"
+                                            class="text-[11px] bg-emerald-600/25 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 px-3 py-1.5 rounded-lg font-extrabold flex items-center gap-1.5 transition-all"
+                                            title="Unduh 1 file .ZIP berisi prompt_muse_40d.txt (Prompt Muse AI 40 detik) + foto Karakter, Lokasi, Aset & 4 Potongan Storyboard klip ini">
+                                            <i data-lucide="archive" class="w-3.5 h-3.5"></i> Unduh Paket .ZIP (Klip Ini)
                                         </button>
                                         <button onclick="window.switchMuseAIPromptTab('clip', ${activeIndex}); if(copyTextToClipboard(document.getElementById('museAIPromptBox').value)) showToast('Prompt Muse AI Klip Ini (40d) disalin!', 'success');"
                                             class="text-[11px] bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-cyan-300 px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1.5 transition-all">
@@ -7732,11 +8432,17 @@ KEEP the exact original composition, camera angle, and main structure. Only modi
 USER EDIT INSTRUCTION:
 "${instruction}"`;
 } else {
-editPrompt = `EDIT the attached 9:16 5-panel storyboard collage strictly following the user's instruction below${hasCustomRef ? ' using the UPLOADED TARGET FACE / SUBJECT REFERENCE IMAGE' : ''}.
+const editClip = window.pippitClips?.[currentEditContext.clipIndex];
+const isSdEdit = editClip && (editClip.clipMode === 'seedance' || (editClip.duration || 8) >= 30 || isSeedanceActive());
+const isRealEdit = isSeedancePhotorealistic() || !isSdEdit;
+const editPanelCount = editClip?.panelCount || (isSdEdit ? 12 : 7);
+const editGridDesc = isSdEdit ? '3:4 12-panel (4 rows × 3 columns)' : `9:16 ${editPanelCount}-panel`;
+editPrompt = `EDIT the attached ${editGridDesc} ${isRealEdit ? '100% photorealistic live-action film contact sheet' : 'semi-realistic storyboard grid'} strictly following the user's instruction below${hasCustomRef ? ' using the UPLOADED TARGET FACE / SUBJECT REFERENCE IMAGE' : ''}.
 CRITICAL PRESERVATION RULES:
-- KEEP the EXACT SAME 5-panel grid layout, black borders, panel numbers (1–5), room colors, and positions unless explicitly asked to change them.
-- ${hasCustomRef ? 'Ensure the target character face matches the UPLOADED TARGET FACE REFERENCE IMAGE consistently across every panel where they appear.' : 'Keep character faces unchanged.'}
-- ONLY apply the exact modification requested by the user seamlessly and photorealistically.
+- KEEP the EXACT SAME ${editGridDesc} grid layout, thin black borders, panel numbers (1–${editPanelCount}), room architecture, and character positions unless explicitly asked to change them.
+- ${hasCustomRef ? 'Ensure the target character face & outfit match the UPLOADED TARGET REFERENCE IMAGE consistently across every panel where they appear.' : 'Keep all other character faces, hairstyles/hijabs, and outfits 100% unchanged.'}
+- ${isRealEdit ? 'STRICT 100% PHOTOREALISTIC LIVE-ACTION PHOTOGRAPHY ONLY: Real human actors, real skin texture, real camera lighting — NO illustration, NO cartoon, NO anime, NO digital painting!' : 'Keep the exact same polished semi-realistic art style.'}
+- ONLY apply the exact modification requested by the user seamlessly.
 
 USER EDIT INSTRUCTION:
 "${instruction}"`;
@@ -7777,6 +8483,7 @@ clip.videoUrl = newImageUrl;
 const isSdClipEdit = clip.clipMode === 'seedance' || (clip.duration || 8) >= 30 || isSeedanceActive();
 if (isSdClipEdit) {
 clip.slicedParts = await sliceStoryboardInto4Parts(newImageUrl);
+clip.slicedPartsSourceUrl = newImageUrl;
 }
 await savePippitEpisodes();
 renderKanvasPippit();

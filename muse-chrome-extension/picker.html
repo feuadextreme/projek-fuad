@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilih Akun Muse AI — Fuad Drama AI</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: #050b14;
+      color: #f8fafc;
+      min-width: 410px;
+      padding: 14px;
+    }
+    .header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 12px; padding-bottom: 10px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .logo {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #06b6d4, #2563eb);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; flex-shrink: 0;
+    }
+    .header h1 { font-size: 14px; font-weight: 800; color: #fff; }
+    .header p { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+
+    .job-card {
+      background: #0f172a;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
+    }
+    .job-badge {
+      display: inline-block; font-size: 10px; font-weight: 800;
+      text-transform: uppercase; color: #22d3ee;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 5px;
+    }
+    .job-title { font-size: 13px; font-weight: 700; color: #fff; }
+    .job-meta { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+
+    .btn-primary {
+      width: 100%; padding: 10px 14px; border: none; border-radius: 10px;
+      background: linear-gradient(90deg, #06b6d4, #2563eb);
+      color: #fff; font-size: 12px; font-weight: 800;
+      cursor: pointer; margin-bottom: 12px; transition: opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.04em; color: #94a3b8;
+    }
+    .summary-pill {
+      font-size: 10px; font-weight: 700; color: #cbd5e1;
+      background: #0f172a; border: 1px solid #1e293b;
+      padding: 2px 8px; border-radius: 999px;
+    }
+
+    .account-list {
+      display: flex; flex-direction: column; gap: 8px;
+      margin-bottom: 12px; max-height: 250px; overflow-y: auto;
+    }
+    .account-item {
+      background: #0f172a; border: 1px solid #1e293b;
+      border-radius: 10px; padding: 9px 10px;
+      transition: border-color 0.15s;
+    }
+    .account-item.active-now {
+      border-color: #22d3ee;
+      background: rgba(6, 182, 212, 0.08);
+    }
+    .account-item.cooldown {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.05);
+    }
+    .acc-top {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .acc-num {
+      min-width: 26px; height: 24px; border-radius: 7px;
+      background: #1e293b; color: #38bdf8;
+      font-size: 11px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; padding: 0 5px;
+    }
+    .account-item.cooldown .acc-num {
+      background: rgba(245, 158, 11, 0.2); color: #fbbf24;
+    }
+    .acc-info { flex: 1; min-width: 0; }
+    .acc-email {
+      font-size: 12px; font-weight: 700; color: #f1f5f9;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .acc-status-row {
+      display: flex; align-items: center; gap: 6px; margin-top: 3px; flex-wrap: wrap;
+    }
+    .badge-ready {
+      font-size: 10px; font-weight: 800; color: #34d399;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 1px 6px; border-radius: 6px;
+    }
+    .badge-active {
+      font-size: 10px; font-weight: 800; color: #38bdf8;
+      background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 1px 6px; border-radius: 6px;
+    }
+    .badge-cooldown {
+      font-size: 10px; font-weight: 800; color: #fbbf24;
+      background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 1px 6px; border-radius: 6px;
+    }
+    .acc-pass-row {
+      display: flex; align-items: center; gap: 6px;
+      margin-top: 7px; padding-top: 7px;
+      border-top: 1px solid rgba(30, 41, 59, 0.8);
+      flex-wrap: wrap;
+    }
+    .pass-text {
+      font-family: ui-monospace, monospace; font-size: 11px; color: #94a3b8;
+      flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .btn-mini {
+      padding: 4px 7px; border-radius: 6px; border: 1px solid #334155;
+      background: #1e293b; color: #cbd5e1;
+      font-size: 10px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+    .btn-mini:hover { background: #334155; color: #fff; }
+    .btn-use {
+      padding: 5px 9px; border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.18); color: #34d399;
+      font-size: 11px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+    }
+    .btn-use:hover { background: #10b981; color: #022c22; }
+    .btn-check {
+      padding: 5px 7px; border-radius: 8px; border: 1px solid rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.12); color: #fbbf24;
+      font-size: 11px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+    }
+    .btn-check:hover { background: #f59e0b; color: #1c1917; }
+    .btn-del {
+      padding: 4px 7px; border-radius: 7px; border: none;
+      background: transparent; color: #64748b;
+      font-size: 14px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+    .btn-del:hover { color: #f87171; background: rgba(239, 68, 68, 0.12); }
+
+    .add-box {
+      background: #0f172a; border: 1px solid #1e293b;
+      border-radius: 12px; padding: 10px;
+    }
+    .add-grid {
+      display: grid; grid-template-columns: 74px 1fr; gap: 7px; margin-bottom: 7px;
+    }
+    input[type="number"], input[type="email"], input[type="password"], input[type="text"] {
+      width: 100%; padding: 7px 9px; border-radius: 8px;
+      border: 1px solid #334155; background: #020617; color: #fff;
+      font-size: 12px; outline: none;
+    }
+    input:focus { border-color: #38bdf8; }
+    .btn-add {
+      width: 100%; margin-top: 7px; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid #334155; background: #1e293b; color: #e2e8f0;
+      font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .btn-add:hover { background: #334155; color: #fff; }
+
+    .backup-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
+      margin-top: 9px;
+    }
+    .btn-backup {
+      padding: 8px 10px; border-radius: 8px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.12); color: #34d399;
+      font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .btn-backup:hover { background: rgba(16, 185, 129, 0.24); color: #6ee7b7; }
+    .btn-restore {
+      padding: 8px 10px; border-radius: 8px;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      background: rgba(59, 130, 246, 0.12); color: #60a5fa;
+      font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .btn-restore:hover { background: rgba(59, 130, 246, 0.24); color: #93c5fd; }
+
+    .empty-msg {
+      font-size: 11px; color: #64748b; text-align: center;
+      padding: 14px; border: 1px dashed #1e293b; border-radius: 10px;
+    }
+    .toast {
+      margin-top: 7px; font-size: 11px; font-weight: 700;
+      color: #34d399; text-align: center; min-height: 15px;
+    }
+    .tip {
+      margin-top: 6px; font-size: 10px; color: #94a3b8; line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🚀</div>
+    <div>
+      <h1>Fuad Drama AI → Muse AI</h1>
+      <p>Manajer Akun Muse (Urutan + Ceklis Otomatis + Hitung Mundur 7 Hari)</p>
+    </div>
+  </div>
+
+  <div id="jobCard" class="job-card">
+    <div class="job-badge" id="jobBadge">Menunggu Paket Klip</div>
+    <div class="job-title" id="jobTitle">Belum ada klip antre</div>
+    <div class="job-meta" id="jobMeta">Klik tombol "Kirim Otomatis ke Muse AI" di AI Studio terlebih dahulu.</div>
+  </div>
+
+  <button id="btnDirectMuse" class="btn-primary">⚡ Langsung Buka Muse AI (Pakai Akun yang Sedang Login)</button>
+
+  <div class="section-head">
+    <span class="section-title">Daftar Akun Muse</span>
+    <span id="summaryPill" class="summary-pill">Siap: 0 • Cooldown: 0</span>
+  </div>
+  <div id="accountList" class="account-list"></div>
+
+  <div class="add-box">
+    <div class="section-title" style="margin-bottom:7px;">+ Tambah Akun Muse Baru</div>
+    <div class="add-grid">
+      <input type="number" id="inputOrder" min="1" placeholder="No." title="Nomor Urutan" />
+      <input type="email" id="inputEmail" placeholder="Email / Gmail akun Muse..." />
+    </div>
+    <input type="text" id="inputPassword" placeholder="Password / catatan login (opsional, tersimpan lokal)" />
+    <button id="btnAddAccount" class="btn-add">+ Simpan ke Daftar Akun</button>
+  </div>
+
+  <div class="backup-row">
+    <button id="btnBackupAccounts" class="btn-backup" title="Simpan semua akun, password & timer 7 hari ke file .json di laptop agar tidak hilang walau ekstensi terhapus">💾 Backup Akun (.json)</button>
+    <button id="btnRestoreAccounts" class="btn-restore" title="Muat kembali daftar akun dari file backup .json">📂 Pulihkan File (.json)</button>
+    <input type="file" id="inputRestoreFile" accept=".json,application/json" style="display:none;" />
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <div class="tip">
+    💡 <b>Anti Hilang:</b> Klik <b>Backup Akun (.json)</b> setiap kali menambah akun baru. Jika ekstensi terhapus atau ganti PC, tinggal klik <b>Pulihkan File (.json)</b> — semua urutan, email, password &amp; sisa waktu 7 hari langsung kembali!
+  </div>
+
+  <script src="picker.js"></script>
+</body>
+</html>
