@@ -2578,9 +2578,19 @@ MODE KHUSUS AKTIF: **SEEDANCE / DOLA AI (40 DETIK / KLIP — 8 GILIRAN DIALOG TE
    - DILARANG menghilangkan label \`(Giliran X — XX–XXd: ...)\` pada scene mana pun!
 3. INSTRUKSI KHUSUS RENDER VIDEO DI DOLA AI (WAJIB):
    - Pada [VISUAL PROMPT], WAJIB cantumkan keterangan tegas bahwa video dibuat berdurasi **40 seconds (Make this video 40 seconds long)** dan **jangan dibuat seperti kartun/animasi** — meskipun gambar referensinya bergaya semi-realistis/ilustrasi agar lolos generate di Dola AI, hasil video wajib dirender **100% live-action photorealistic like real life (NOT cartoon, NOT anime, NOT 2D animation)**.
-4. Susun Episode ${episodeNum} menjadi **4 sampai 6 klip panjang 40 detik** ([SCENE 1] sampai [SCENE 4]–[SCENE 6]) dengan kontinuitas ketat antar klip dan antar episode.
-5. ATURAN LOGIKA CERITA, TRANSISI ANTAR KLIP & KEWAJARAN DIALOG (WAJIB — ANTI-LONCAT & ANTI-ANEH):
-   - **JEMBATAN TRANSISI WAJIB ANTAR KLIP:** Jika [SCENE N] berpindah lokasi/waktu dari [SCENE N-1], aksi & kalimat pertama [SCENE N] WAJIB menjembatani perpindahan secara masuk akal (contoh: menjelaskan sekilas kenapa tiba-tiba sudah naik truk / sudah sampai lokasi baru). DILARANG KERAS kontradiksi antar klip (contoh salah: akhir Klip 2 truk mogok berasap di tengah hutan, lalu awal Klip 3 tahu-tahu sudah di depan gapura pesantren dan sopirnya malah tidur!).
+4. **WAJIB TEPAT 3 KLIP PER EPISODE (MINIMAL 3, MAKSIMAL 3 = 2 MENIT 00 DETIK):**
+   - Susun Episode ${episodeNum} menjadi **TEPAT 3 KLIP PANJANG 40 DETIK** (\`[SCENE 1]\`, \`[SCENE 2]\`, dan \`[SCENE 3]\` — JANGAN kurang dari 3 dan JANGAN buat \`[SCENE 4]\`!) sehingga total 1 episode pas **2 menit 00 detik** (padat, seru, anti bertele-tele):
+     * **Klip 1 (\`[SCENE 1]\` • 0:00–0:40):** Hook pembuka tajam + langsung menyambung reaksi/situasi akhir episode sebelumnya.
+     * **Klip 2 (\`[SCENE 2]\` • 0:40–1:20):** Eskalasi konflik utama / adu argumen / aksi besar yang membalikkan posisi tawar.
+     * **Klip 3 (\`[SCENE 3]\` • 1:20–2:00):** Klimaks episode + **Cliffhanger tajam menggantung** yang bikin penonton wajib klik episode berikutnya!
+5. **DETAIL GERAKAN, MIMIK WAJAH, SUASANA & KOREOGRAFI AKSI/PERTARUNGAN (REALISTIS & ANTI-NGACO):**
+   - Di setiap \`[ACTION]\`, \`[VISUAL PROMPT]\`, dan arahan \`(Giliran X — ...)\`, WAJIB tulis detail nyata: **mimik wajah mikro** (*rahang mengeras, sudut bibir bergetar, pupil melebar, mata berkaca-kaca*), **bahasa tubuh** (*jemari mencengkeram pinggir meja, bahu naik-turun mengatur napas*), dan **suasana/pencahayaan** (*lampu kuning temaram, rintik hujan membasahi kaca, suasana hening mencekam*).
+   - **KHUSUS ADEGAN AKSI / BERANTEM / TEMBAK-TEMBAKAN / JURUS ILMU KANURAGAN:**
+     * *Tembak-tembakan:* jelaskan jenis senjata, posisi berlindung (dinding/mobil), hentakan *recoil*, kilatan moncong (*muzzle flash*), selongsong peluru terlempar, percikan beton/kaca, dan gerakan taktis realistis (bukan peluru tak terbatas!).
+     * *Bela diri / berantem:* jelaskan urutan koreografi nyata (*menunduk menghindari pukulan hook kanan → menangkap pergelangan lawan → memutar pinggul → menyiku ulu hati hingga lawan terhuyung menghantam meja*), berat tubuh, dan efek debu/benturan nyata.
+     * *Jurus / Ilmu Kanuragan / Tenaga Dalam:* jelaskan detail pose kuda-kuda, tarikan napas/tangan, dan visual energi yang sinematik namun tetap membumi (*pusaran angin dingin & aura cahaya tipis biru-keemasan di sekitar telapak tangan → hentakan gelombang kejut angin yang mementalkan lawan & menerbangkan debu/daun kering*), DILARANG efek kartun lebay/ngaco!
+6. ATURAN LOGIKA CERITA, TRANSISI ANTAR KLIP & KEWAJARAN DIALOG (WAJIB — ANTI-LONCAT & ANTI-ANEH):
+   - **JEMBATAN TRANSISI & NASIB KARAKTER WAJIB ANTAR KLIP:** Jika [SCENE N] berpindah lokasi/waktu/kota dari [SCENE N-1], aksi & kalimat pertama [SCENE N] WAJIB menjembatani perpindahan secara logis (misal menjelaskan sekilas bagaimana tokoh lolos, jeda waktu, atau nasib karakter yang tertinggal/gugur di klip sebelumnya — DILARANG tokoh penting mendadak lenyap tanpa penjelasan atau tahu-tahu pindah kota tanpa jembatan!). DILARANG KERAS kontradiksi antar klip!
    - **ANTI-BOCOR INFO (NO MIND-READING):** Tokoh DILARANG menyebut asal kota, nama lengkap, status, atau rahasia tokoh lain yang belum pernah disebut/terlihat sebelumnya di adegan!
    - **KONSISTENSI PANGGILAN, CUACA & TUJUAN:** Kunci gaya bahasa & panggilan tiap tokoh secara konsisten (misal tetap *aku/kamu* atau *saya/Mas* — DILARANG campur aduk *saya-Mas* lalu sedetik kemudian berubah jadi *gue-lo* dalam 1 adegan). Cuaca (hujan/reda), lokasi, dan tujuan tokoh wajib konsisten antar klip.
    - **REAKSI & KONFLIK WAJAR (ANTI-JUDES TANPA SEBAB):** Setiap konflik, sindiran, atau kemarahan WAJIB punya pemicu nyata yang logis sesuai situasi (bukan tokoh asing tiba-tiba marah/menghina tanpa sebab).
@@ -2752,6 +2762,29 @@ return injectSeedanceCharacterTags(promptText);
 
 // Master 40-Second Prompt Builder for Meta Muse AI (Chat Agent + Multi-Reference)
 // Mengadopsi aturan kunci dari Google Flow Drama Video Creator (Anti-Tukar Baju, Anti-Ulang Adegan, Exclusive Lip-Sync, 4-Act Stitch) secara dinamis untuk SETIAP drama, episode, & klip!
+function inferCharacterVoiceProfile(charOrName) {
+const isObj = charOrName && typeof charOrName === 'object';
+let text = isObj ? `${charOrName.name || ''} ${charOrName.desc || ''}` : String(charOrName || '');
+if (!isObj && text && Array.isArray(pippitAssets?.characters)) {
+const low = text.toLowerCase().trim();
+const matched = pippitAssets.characters.find(c => {
+const cn = (c?.name || '').toLowerCase().trim();
+return cn && (cn === low || cn.includes(low) || low.includes(cn));
+});
+if (matched) text = `${matched.name || ''} ${matched.desc || ''}`;
+}
+const t = text.toLowerCase();
+const femaleScore = (t.match(/\b(perempuan|wanita|gadis|istri|ibu|mama|bunda|mak|nyonya|nona|mbak|nenek|tante|bibi|hijab|cadar|pashmina|gamis|blus|rok|daster|santriwati|ning|ustadzah|polwan|putri|ratu|pelakor|menantu wanita|cewek|ibu tiri)\b/gi) || []).length;
+const maleScore = (t.match(/\b(laki-laki|laki|pria|pemuda|suami|ayah|bapak|papa|tuan|pak|mas|abang|kakek|om|paman|gus|ustadz|kyai|preman|sopir|satpam|pangeran|kaisar|jawara|kapten|jas formal|dasi|kumis|janggut|peci|koko|cowok|saudara tiri|bima|narendra|aryan|hartawan)\b/gi) || []).length;
+if (femaleScore > maleScore) {
+return { gender: 'FEMALE', label: 'FEMALE INDONESIAN VOICE ONLY (Natural adult woman voice — NEVER male voice!)' };
+}
+if (maleScore > femaleScore) {
+return { gender: 'MALE', label: 'MALE INDONESIAN VOICE ONLY (Natural adult man voice — NEVER female voice!)' };
+}
+return { gender: 'MATCH_PHOTO', label: 'EXACT GENDER VOICE MATCHING ATTACHED CHARACTER PHOTO (Male actor = Male voice ONLY, Female actor = Female voice ONLY — NEVER swap voice gender!)' };
+}
+
 function buildMuseAI40sPrompt(clip, refs) {
 const rawContent = String(clip?.content || '');
 const cleanNoTags = (s) => String(s || '').replace(/@[A-Za-z0-9_.-]+/g, '').replace(/\s+/g, ' ').trim();
@@ -2854,14 +2887,16 @@ const storyboardMasterBlocks = [
 const charIdentityBlocks = activeChars.length > 0
 ? activeChars.map((c) => {
 const fileName = c.fileName || `${c.name.trim().replace(/[^a-zA-Z0-9_-]/g, '_')}_character.png`;
+const vp = inferCharacterVoiceProfile(c);
 return `[[[ CHARACTER VISUAL IDENTITY BLOCK: ${c.name} (Reference Photo: ${fileName}) ]]]
 - EXACT SINGLE-ENTITY RULE: Render EXACTLY ONE instance of ${c.name}. DO NOT duplicate ${c.name} into two people or twin faces on screen!
+- STRICT FACIAL IDENTITY LOCK (ZERO FACE DRIFT): Replicate 100% of ${c.name}'s EXACT facial features, eyes, nose, lips, jawline, skin tone, age, and body shape from ${fileName} from 0s to 40s — NEVER let ${c.name}'s face morph or change into a different person!
+- STRICT VOICE GENDER LOCK: ${vp.label}
 - EXACT MULTI-LAYER COSTUME & INNER GARMENT MANDATE: Replicate ALL clothing layers (outer jacket/suit/blazer/coat AND inner shirt/t-shirt/undershirt/blouse/tie) EXACTLY as visible in ${c.name}'s attached reference photo (${fileName}). MUST keep the inner shirt color, collar, and style 100% identical to the reference photo—do NOT invent or alter any clothing!
 - EXACT HAIR & HEADWEAR MANDATE: MUST 100% replicate the exact hair length, hairstyle, hair color, hair cut, texture, and headwear (hijab/cadar/cap/tied/loose) shown in ${fileName}. Do NOT alter, restyle, lengthen, shorten, morph, or recolor hair or hijab!
 - EXACT LOWER-BODY & OUTFIT MANDATE: MUST 100% replicate the exact lower-body garment (pants, trousers, jeans, skirt, dress, or shorts), outfit color, fabric texture, and footwear from ${fileName}. Do NOT change pants into skirts or daster, and do NOT alter clothing cut or color!
 - STRICT ACCESSORY ISOLATION: Replicate ONLY the accessories (e.g. glasses, jewelry, hats, watches) worn by ${c.name} in ${fileName}. NEVER transfer glasses or accessories to another character, and NEVER add glasses to a character who does not wear them in their reference photo!
-- FACIAL IDENTITY MANDATE: Replicate the EXACT facial features, eyes, nose, lips, skin tone, and body shape from ${fileName}.
-- ANTI-SWAPPING RULE: DO NOT swap or mix ${c.name}'s outfit, inner shirt, lower-body garments, hair, hijab, glasses, or accessories with any other character in the scene.
+- ANTI-SWAPPING RULE: DO NOT swap or mix ${c.name}'s face, voice, outfit, inner shirt, lower-body garments, hair, hijab, glasses, or accessories with any other character in the scene.
 [[[ END VISUAL BLOCK: ${c.name} ]]]`;
 }).join('\n\n')
 : '- Replicate every character\'s EXACT face, hair/hijab, outer & inner clothing layers, lower-body garment, footwear, and accessories 100% identically from their attached Character Sheet reference photos with ZERO swapping or alteration.';
@@ -2884,9 +2919,11 @@ const turnBlocks = segTurns.length > 0
 ? segTurns.map((t, ti) => {
 const turnNum = idx * 2 + ti + 1;
 const speakerUpper = t.speaker.toUpperCase();
+const vp = inferCharacterVoiceProfile(t.speaker);
 return `[[[ DIALOGUE TURN #${turnNum}: ${speakerUpper} ]]]
 - ROLE TYPE: ACTIVE ON-SCREEN SPEAKER (${t.direction})
-- EXCLUSIVE LIP-SYNC MANDATE: ONLY ${speakerUpper} moves mouth and speaks aloud. Other characters DO NOT speak or open their mouths during this turn!
+- VOICE GENDER LOCK: ${vp.label}
+- EXCLUSIVE LIP-SYNC & ANTI-SWAP MANDATE: ONLY ${speakerUpper} moves mouth and speaks this exact line! Other characters MUST keep their mouths closed and stay silent during this turn — ZERO speaker/dialogue/voice swapping!
 - SPOKEN LINE: "${String(t.line || '').replace(/\(Cliffhanger\)\s*/gi, '').trim()}"
 [[[ END TURN #${turnNum} ]]]`;
 }).join('\n\n')
@@ -2906,6 +2943,11 @@ const clipNumDisp = String(clip?.number || clip?.clipIndex || 1).padStart(2, '0'
 return `Directing ONE continuous, seamless 40-SECOND vertical 9:16 1080p 100% photorealistic live-action Indonesian micro-drama video clip (Episode ${epNumDisp} — Klip ${clipNumDisp}).
 If your single-shot limit is shorter than 40 seconds, AUTOMATICALLY generate the 4 acts sequentially (0–10s -> 10–20s -> 20–30s -> 30–40s, or 20s + 20s / 30s + 10s), extend directly from each previous clip's final frame for seamless visual & audio continuity, and STITCH them together into ONE complete 40-second 9:16 1080p video with native Indonesian speech & synchronized sound effects.
 
+CRITICAL ZERO-TOLERANCE QUALITY MANDATES (MUST OBEY 100%):
+1. ZERO FACE DRIFT: Every character's face MUST stay 100% identical to their attached Character Reference Photo across every single second (0s–40s) — NEVER alter or morph any character's face!
+2. ZERO DIALOGUE, SPEAKER, OR VOICE-GENDER SWAPPING: Each spoken line MUST come ONLY from the assigned speaker's mouth AND match their exact gender voice (MALE character = MALE voice ONLY, FEMALE character = FEMALE voice ONLY — NEVER output a female voice for a male character or a male voice for a female character, and NEVER let Character B speak Character A's line!).
+3. ZERO SUBTITLES DURING GENERATION: Keep the raw generated video 100% clean with NO burned-in subtitles or on-screen text.
+
 SCENE LOCATION & BACKDROP:
 ${locName}
 AUDIO & BGM: ${audioCue}
@@ -2916,6 +2958,10 @@ ${refFilesList.join('\n')}
 
 MASTER STORYBOARD SCENE & ENVIRONMENT MANDATE (EXACT REFERENCE REPLICATION):
 ${storyboardMasterBlocks}
+
+STRICT PHYSICAL SET, FURNITURE & BACKGROUND CONTINUITY LOCK (ZERO MORPHING ACROSS 0s–40s):
+- LOCKED SET GEOMETRY: The EXACT table shape/color/wood/glass, chairs, cups/plates/objects on the table, wall decorations, windows, curtains, doors, floor tiles, and lighting mood from the attached Location photo & Act 1 opening frame MUST remain 100% STATIC, IDENTICAL, and IMMOVABLE across the ENTIRE 40-second video (0s -> 10s -> 20s -> 30s -> 40s)!
+- ZERO BACKGROUND / FURNITURE MORPHING: Even when the camera cuts, zooms, or shifts angles between acts during dialogue, DO NOT morph, swap, resize, recolor, or magically replace the table, chairs, tabletop props, walls, or background scenery! Keep 100% spatial & architectural continuity like a real physical movie set.
 
 STRICT CHARACTER VISUAL IDENTITY & FULL-BODY COSTUME MANDATE (EXACT PHOTO REPLICATION & ACCESSORY ISOLATION — NO TEXT CLOTHING OVERRIDE):
 ${charIdentityBlocks}
@@ -2928,7 +2974,8 @@ ${actSections}
 
 SUMMARY RULE: Execute spoken dialogue in exact chronological turn order (Turn 1, Turn 2, ..., Turn 8). Zero speaker or dialogue swapping!
 
-STYLE & OUTPUT SPEC: 100% photorealistic live-action Indonesian drama film (NOT cartoon, NOT anime, NOT illustration—even if reference sheets are semi-realistic), vertical 9:16 aspect ratio, 1080p HD resolution, 40 seconds total continuous duration, 100% exact visual face, hair cut/style/color, hijab/headwear, outer outfit and inner garment/shirt color match, upper and lower-body clothing/pants/skirt match, costume and accessory match to respective attached character reference photos, zero hair or outfit swapping across characters, realistic exclusive speaker lip movement, cinematic 35mm film lighting.`;
+STYLE & OUTPUT SPEC: 100% photorealistic live-action Indonesian drama film (NOT cartoon, NOT anime, NOT illustration—even if reference sheets are semi-realistic), vertical 9:16 aspect ratio, 1080p HD resolution, 40 seconds total continuous duration, 100% exact visual face, hair cut/style/color, hijab/headwear, outer outfit and inner garment/shirt color match, upper and lower-body clothing/pants/skirt match, costume and accessory match to respective attached character reference photos, zero hair or outfit swapping across characters, zero table/furniture/background morphing, realistic exclusive speaker lip movement, cinematic 35mm film lighting.
+SUBTITLE & TEXT RULE (MANDATORY): During video generation, keep the video 100% CLEAN with ZERO burned-in subtitles, ZERO captions, ZERO watermarks, and ZERO on-screen text! (English translated subtitles from the Indonesian dialogue will ONLY be added AFTER video generation during final post-production editing.)`;
 }
 
 // Master FULL-EPISODE Prompt Builder for Meta Muse AI (Gabungkan SEMUA Klip dalam 1 Episode Utuh, misal 4 Klip = 160 Detik / 2m 40d!)
@@ -3071,9 +3118,11 @@ const turnBlocks = segTurns.length > 0
 ? segTurns.map((t, ti) => {
 const turnNum = idx * 2 + ti + 1;
 const spk = t.speaker.toUpperCase();
+const vp = inferCharacterVoiceProfile(t.speaker);
 return `  [[[ DIALOGUE TURN #${turnNum}: ${spk} ]]]
   - ROLE: ACTIVE ON-SCREEN SPEAKER (${t.direction})
-  - EXCLUSIVE LIP-SYNC: ONLY ${spk} moves mouth and speaks aloud. Other characters stay silent!
+  - VOICE GENDER LOCK: ${vp.label}
+  - EXCLUSIVE LIP-SYNC & ANTI-SWAP: ONLY ${spk} moves mouth and speaks this line! Other characters stay silent — ZERO speaker, dialogue, or voice-gender swapping!
   - SPOKEN LINE: "${String(t.line || '').replace(/\(Cliffhanger\)\s*/gi, '').trim()}"
   [[[ END TURN #${turnNum} ]]]`;
 }).join('\n')
@@ -3100,9 +3149,16 @@ ${actsText}`;
 return `Directing ONE complete, unbroken, continuous FULL EPISODE vertical 9:16 1080p HD 100% photorealistic live-action Indonesian micro-drama video:
 EPISODE ${epNum} FULL — ${totalClips} CLIPS × 40 SECONDS = TOTAL ${totalSeconds} SECONDS (${fmtMinSec(totalSeconds)}).
 
+CRITICAL ZERO-TOLERANCE QUALITY MANDATES (MUST OBEY 100% ACROSS ALL ${totalClips} CLIPS):
+1. ZERO FACE DRIFT: Every character's face MUST stay 100% identical to their attached Character Reference Photo across every single clip and frame — NEVER let any character's face morph or change!
+2. ZERO DIALOGUE, SPEAKER, OR VOICE-GENDER SWAPPING: Each spoken line MUST come ONLY from the exact assigned speaker's mouth AND match their exact gender voice (MALE character = MALE voice ONLY, FEMALE character = FEMALE voice ONLY — NEVER output a female voice for a male speaker or a male voice for a female speaker, and NEVER let Character B speak Character A's line!).
+3. ZERO FURNITURE / BACKGROUND MORPHING: Keep the exact table, chairs, tabletop props, walls, and lighting 100% static within each scene location.
+4. ZERO BURNED-IN SUBTITLES DURING VIDEO GENERATION: Render every raw clip 100% CLEAN without any text or subtitles first; add English translated subtitles ONLY in the Post-Production Editing step below!
+
 EXECUTION PIPELINE (AUTOMATIC MULTI-CLIP GENERATION & STITCHING):
 1. Generate ALL ${totalClips} clips sequentially in exact chronological order (Clip 01 -> Clip 02 -> ... -> Clip ${String(totalClips).padStart(2, '0')}), with each clip executing its 4 progressive 10-second acts seamlessly (extending directly from each previous act's final frame with ZERO repetition).
 2. Maintain 100% visual, facial, wardrobe, hair/hijab, and audio consistency across the ENTIRE ${fmtMinSec(totalSeconds)} episode.
+   - STRICT PHYSICAL SET & FURNITURE LOCK (ZERO MORPHING): Within every scene location, keep the EXACT table shape/color, chairs, tabletop items (cups/plates/laptop), walls, windows, doors, and lighting 100% STATIC and IDENTICAL across all 4 acts and camera cuts — NEVER morph, swap, or magically replace furniture or background objects mid-dialogue!
 3. AUTOMATICALLY STITCH ALL generated segments together into ONE single, ready-to-watch ${fmtMinSec(totalSeconds)} (${totalSeconds}-second) vertical 9:16 1080p HD video with synchronized native Indonesian dialogue, realistic SFX, and emotional drama BGM!
 
 LANGUAGE: Natural, conversational everyday Indonesian (Bahasa Indonesia sehari-hari yang emosional, jelas, dan pas lip-sync, tidak kaku).
@@ -3119,9 +3175,15 @@ FULL EPISODE ${epNum} MASTER TIMELINE (${fmtMinSec(0)} TO ${fmtMinSec(totalSecon
 
 ${clipSections}
 
-FINAL SUMMARY & OUTPUT SPEC:
-- Execute every clip (01 to ${String(totalClips).padStart(2, '0')}) and every dialogue turn in strict chronological order with ZERO speaker swapping and ZERO scene repetition.
-- Render 100% photorealistic live-action Indonesian cinema (NOT cartoon, NOT anime, NOT illustration—even if reference sheets are semi-realistic), vertical 9:16 aspect ratio, 1080p HD resolution, total stitched duration ${totalSeconds} seconds (${fmtMinSec(totalSeconds)}), 100% exact visual face, hair/hijab, outer & inner outfit, lower-body garment, and accessory replication from attached reference photos, realistic exclusive speaker lip-sync, cinematic 35mm lighting.`;
+FINAL SUMMARY, POST-PRODUCTION EDITING & ENHANCE PIPELINE (FOLLOWING SKILL.md):
+- Execute every clip (01 to ${String(totalClips).padStart(2, '0')}) and every dialogue turn in strict chronological order with ZERO face drift, ZERO speaker/dialogue/voice-gender swapping, ZERO furniture/background morphing, and ZERO scene repetition.
+- Render 100% photorealistic live-action Indonesian cinema (NOT cartoon, NOT anime, NOT illustration—even if reference sheets are semi-realistic), vertical 9:16 aspect ratio, 1080p HD resolution, total duration ${totalSeconds} seconds (${fmtMinSec(totalSeconds)}), 100% exact visual face, hair/hijab, outer & inner outfit, lower-body garment, and accessory replication from attached reference photos, realistic exclusive speaker lip-sync, cinematic 35mm lighting.
+- STAGE 1 — CLEAN RAW GENERATION: Generate all ${totalClips} clips (4 acts × 10s each) 100% CLEAN with ZERO burned-in subtitles, ZERO captions, ZERO watermarks, and ZERO on-screen text. Verify each clip's face consistency, audio, and exact speaker-gender voice match before stitching.
+- STAGE 2 — POST-PRODUCTION EDITING (PER SKILL.md):
+  1. Stitch Clip 01 -> Clip 02 -> ... -> Clip ${String(totalClips).padStart(2, '0')} in exact numerical order with brief dark transitions (~0.7s fade-to-black) between location/clip changes.
+  2. Add a clean "Episode ${epNum}" title marker at the start (plus subtle corner episode badge) and normalize audio loudness evenly across all clips.
+  3. Add PRECISION-SYNCED ENGLISH TRANSLATED SUBTITLES (translating the spoken Indonesian dialogue naturally into English, positioned safely above the bottom edge) AND export the English .SRT file! CRITICAL SYNC RULE: NEVER guess or evenly divide timestamps! Measure EXACT speech start/end timestamps directly from the stitched video's audio track using Whisper (word_timestamps=True, language="id", vad_filter=True) or audio VAD/silencedetect so every subtitle appears at the EXACT moment the voice starts (±0.05s) and disappears right when speech ends — ZERO early subtitles during silence and ZERO delayed subtitles!
+  4. Show the stitched preview first for approval; once approved as final, run the v2 1080p AI Enhance pipeline (per-frame checkpoint) from SKILL.md and deliver the final 1080x1920 MP4!`;
 }
 
 window.switchMuseAIPromptTab = function (mode, clipIndex) {
@@ -3359,6 +3421,120 @@ showToast(`📦 ${zipFileName} (${entries.length} file: prompt_muse_40d.txt + ${
 } catch (err) {
 console.error('downloadClipZipPackage error:', err);
 showToast('Gagal membuat file .ZIP: ' + (err.message || err), 'error');
+} finally {
+if (btnEl) {
+btnEl.disabled = false;
+btnEl.innerHTML = origHtml;
+if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+}
+};
+
+const EMBEDDED_MUSE_SKILL_MD_B64 = "LS0tCm5hbWU6IG1pY3JvLWRyYW1hLWVkaXQtZW5oYW5jZQpkZXNjcmlwdGlvbjogR2VuZXJhdGUgNDBzIG1pY3JvLWRyYW1hIGNsaXBzIG9uZSBwZXIgY2hhdCBmcm9tIGEgemlwIHBhY2thZ2UgKHNjcmlwdCArIHBob3RvcyksIGNvbGxlY3QgYW5kIHN0aXRjaCB0aGVtIGluIG9yZGVyIGludG8gYSBmdWxsIGVwaXNvZGUsIHBsdXMgZWRpdCwgZml4IGFuZCBBSS1lbmhhbmNlIEluZG9uZXNpYW4gdmVydGljYWwgbWljcm8tZHJhbWEgY2xpcHMgKDEwcyBhY3RzIHN0aXRjaGVkIHRvIDQwcyBjbGlwcyAvIH4zbWluIGVwaXNvZGVzKSBmcm9tIHVzZXItc3VwcGxpZWQgYWN0IHZpZGVvcywgc2NyaXB0LCBnZW5lcmF0aW9uIHByb21wdCBhbmQgcmVmZXJlbmNlIHBob3Rvcy4gVXNlIHdoZW4gdGhlIHVzZXIgc2VuZHMgZHJhbWEgYWN0IHZpZGVvcyB3aXRoIGEgc2NyaXB0L3Byb21wdCBhbmQgYXNrcyB0byBlZGl0LCBzdGl0Y2gsIGZpeCBkaWFsb2d1ZS9zY2VuZSB0eXBvcywgdHJpbSwgc3VidGl0bGUsIG1hcmsgZXBpc29kZSBudW1iZXIsIG9yIGVuaGFuY2UgYmx1cnJ5IDM2MHAgdmlkZW8gcXVhbGl0eS4KLS0tCgojIE1pY3JvLURyYW1hIEVkaXQgJiBFbmhhbmNlCgpQb3J0YWJsZSBwcm9kdWN0aW9uIHNraWxsLiBUaGUgdXNlciAoamhvbikgcHJvZHVjZXMgSW5kb25lc2lhbiBwaG90b3JlYWxpc3RpYwp2ZXJ0aWNhbCBtaWNyby1kcmFtYXMgZnJvbSAxMC1zZWNvbmQgZ2VuZXJhdGVkIGFjdHMuIEhlIHVzZWQgdG8gc3RpdGNoIHRoZW0KbWFudWFsbHkgaW4gQ2FwQ3V0IHRvIH4zLW1pbnV0ZSBlcGlzb2RlcyBiZWNhdXNlIHNvbWUgZGlhbG9ndWUvc2NlbmUgcGFydHMgYXJlCndyb25nIG9yIHRvbyBsb25nLiBZb3VyIGpvYjogZG8gdGhlIGVkaXRpbmcgZm9yIGhpbSwgdGhlbiBlbmhhbmNlIHF1YWxpdHkgbGFzdC4KClJlcGx5IGluIGluZm9ybWFsIEluZG9uZXNpYW4gKGFrdS9rYW11KSwgY2FsbCBoaW0gamhvbiwgbGVhZCB3aXRoIHN0YXR1czoKd2hhdCBpcyBkb25lLCB3aGF0IGlzIGJsb2NrZWQsIHRoZSBvbmUgbmV4dCBjaG9pY2UuIEJlIGhvbmVzdCBhYm91dCBsaW1pdHM7Cm5ldmVyIHByZXNlbnQgYSBwYXJ0aWFsL2Jsb2NrZWQgcmVzdWx0IGFzIGZpbmlzaGVkLgoKIyMgUHJvZHVrc2kgcGVyIGNoYXQgJiBwZW5nZ2FidW5nYW4gZXBpc29kZSAoY2FyYSBrZXJqYSB1dGFtYSBqaG9uLCAyMDI2LTEyLTIyKQoKamhvbiBtZW1idWF0IHZpZGVvbnlhIGxhbmdzdW5nIGRpIE11c2UuIFNhdHUga2xpcCA0MCBkZXRpayBkaWJ1YXQgZGFsYW0KU0FUVSBjaGF0IGJhcnUsIGxhbHUga2xpcCBiZXJpa3V0bnlhIGRpIGNoYXQgYmFydSBsYWdpLCBiZWdpdHUgc2V0ZXJ1c255YS4KU2F0dSBlcGlzb2RlID0gYmViZXJhcGEga2xpcCA0MCBkZXRpayAodW11bW55YSA0IGtsaXAgPSAxNjAgZGV0aWspLgpTa2lsbCBpbmkgZGlwYWthaSBkaSBkdWEgdGFoYXA6CgojIyMgVGFoYXAgMSDigJQgZGkgY2hhdCBwZW1idWF0YW4gdGlhcCBrbGlwIDQwIGRldGlrCgotIGpob24gbWVuZ2lyaW0gc2F0dSBwYWtldCB6aXAgcGVyIGtsaXA6IGBuYXNrYWgudHh0YCArIGZvdG8ga2FyYWt0ZXIsCiAgbG9rYXNpLCBwcm9wZXJ0aSwgZGFuIHN0b3J5Ym9hcmQgcGVyIGFjdCAobmFtYSBmaWxlIGZvdG8gPSB0YWcgQCBkaQogIG5hc2thaCkuIEJvbmdrYXIgemlwLW55YSBzZW5kaXJpOyBqYW5nYW4gbWludGEgZm90byBkaWtpcmltIHNhdHUtc2F0dS4KLSBHZW5lcmF0ZSA0IGFjdCB4IDEwIGRldGlrIGJlcnVydXRhbjogdGlhcCBhY3QgaGFueWEgbWVtYWthaSBzdG9yeWJvYXJkCiAgc3RyaXAgYWN0IGl0dSwgcGFuZWwgZGVtaSBwYW5lbCAocGFuZWwgMSA9IGZyYW1lIHBlbWJ1a2EgcGVyc2lzKSwKICBkaWFsb2cgdXR1aCBwZXJzaXMgbmFza2FoIGRhbiB1cnV0YW4gZ2lsaXJhbm55YSwgdGFucGEgc3Bhc2kgc2V0ZWxhaAogIHRhbmRhIGJhY2EgZGkgYmFyaXMgZGlhbG9nLCBkaSBiYXdhaCAyNSBrYXRhIHBlciBhY3QgKGlkZWFsIDE0LTIyKSwKICBha3NpIGRhbGFtIGt1cnVuZyBzZW55YXAgdGlkYWsgZGl1Y2Fwa2FuLCBrZWphZGlhbiBzZWthbGkgKHN1YXJhIG1vYmlsCiAgYmVyaGVudGksIHBpbnR1IGRpYmFudGluZywgZGxsLikgaGFueWEgZGkgYWN0IHRlbXBhdCBuYXNrYWggbWVuYXJ1aG55YSwKICB0YW5wYSBzdWJ0aXRsZS90ZWtzIGRpIHZpZGVvLCBrYXJha3RlciBkaSBydWFuZ2FuIGJlcmJlZGEgPSBzaG90CiAgdGVycGlzYWggZGVuZ2FuIHBvdG9uZ2FuLCBidWthbiBzYXR1IGZyYW1lLgotIFNhbWJ1bmcgNCBhY3QgamFkaSBzYXR1IGtsaXAgNDAgZGV0aWssIHZlcmlmaWthc2kgKGR1cmFzaSwgOToxNiwKICBhdWRpbyBhZGEpLCBsYWx1IFNJTVBBTiBkZW5nYW4gbmFtYSByZXNtaToKICBgRXA8Tk4+X0tsaXA8Tk4+XzQwcy5tcDRgIChtaXMuIGBFcDEyX0tsaXAwMV80MHMubXA0YCkgZGkgZm9sZGVyCiAgZXBpc29kZSB5YW5nIHNhbWEsIG1pcy4gYHdvcmtzcGFjZS9kcmFtYS1lZGl0L2VwPE5OPi9rbGlwL2AuCiAgTmFtYSByZXNtaSBpbmkgeWFuZyBtZW1idWF0IHVydXRhbiBwZW5nZ2FidW5nYW4gdGlkYWsgdGVydHVrYXIuCi0gQ2F0YXQga2xpcCB5YW5nIHNlbGVzYWkgZGkgbWFuaWZlc3QgZXBpc29kZQogIGB3b3Jrc3BhY2UvZHJhbWEtZWRpdC9lcDxOTj4vTUFOSUZFU1QubWRgOiBub21vciBrbGlwLCBuYW1hIGZpbGUsCiAgZHVyYXNpLCBsb2thc2kgYWRlZ2FuLCBkaWFsb2cgcGVydGFtYSAmIHRlcmFraGlyLCBzdGF0dXMKICAoc2VsZXNhaS9tZW51bmdndSBnZW5lcmF0ZS9iZXJtYXNhbGFoKS4gTWFuaWZlc3QgaW5pIGplbWJhdGFuIGFudGFyCiAgY2hhdCwga2FyZW5hIHRpYXAgY2hhdCBiYXJ1IHRpZGFrIHRhaHUgaXNpIGNoYXQgc2ViZWx1bW55YS4KLSBMYXBvcmthbiBrZSBqaG9uOiBrbGlwIGJlcmFwYSB5YW5nIHNlbGVzYWksIGZpbGUtbnlhLCBkYW4ga2xpcAogIGJlcmlrdXRueWEgeWFuZyBiZWx1bSBkaWJ1YXQuIEphbmdhbiBnZW5lcmF0ZSBrbGlwIGxhaW4gZGkgY2hhdCB5YW5nCiAgc2FtYSBrZWN1YWxpIGpob24gbWludGE7IHNhdHUgY2hhdCA9IHNhdHUga2xpcCA0MCBkZXRpay4KCiMjIyBUYWhhcCAyIOKAlCBjaGF0IHBlbmdnYWJ1bmdhbiAoc2V0ZWxhaCBzZW11YSBrbGlwIGVwaXNvZGUgc2VsZXNhaSkKCi0gamhvbiBtZW1idWthIGNoYXQgYmFydSBkYW4gbWVtZXJpbnRhaGthbjoga3VtcHVsa2FuIHZpZGVvIGtsaXAgZXBpc29kZQogIGluaSBsYWx1IGdhYnVuZ2thbiBzZXN1YWkgdXJ1dGFuLiBUdWdhc211OgogIDEuIEJhY2EgYE1BTklGRVNULm1kYCBlcGlzb2RlIGl0dTsga3VtcHVsa2FuIGZpbGUKICAgICBgRXA8Tk4+X0tsaXAwMV80MHMubXA0YCwgYEtsaXAwMmAsIGBLbGlwMDNgLCAuLi4gZGFyaSBmb2xkZXIKICAgICBlcGlzb2RlLiBLYWxhdSBmaWxlIHRpZGFrIGRpdGVtdWthbiBkaSB3b3Jrc3BhY2UgKG1pcy4gYmVkYSBha3VuKSwKICAgICBtaW50YSBqaG9uIG1lbmd1bmdnYWgga2xpcC1rbGlwIDQwIGRldGlrbnlhOyB1cnV0YW4gZGliYWNhIGRhcmkKICAgICBuYW1hIGZpbGUsIGRpYWxvZyBwZXJ0YW1hL3RlcmFraGlyLCBkYW4ga29udGludWl0YXMgZnJhbWUg4oCUCiAgICAgdGFtcGlsa2FuIHVydXRhbiB5YW5nIHRlcmJhY2EgdW50dWsgZGlzZXR1anVpIHNlYmVsdW0gbWVueWFtYnVuZywKICAgICBqYW5nYW4gbWVuZWJhayBrYWxhdSByYWd1IChqaG9uIGtoYXdhdGlyIGtsaXAgdGVydHVrYXIpLgogIDIuIFBlcmlrc2EgdGlhcCBrbGlwOiBkdXJhc2kgfjQwIGRldGlrLCByZXNvbHVzaS9mcHMgc2VyYWdhbSwgYXVkaW8KICAgICBhZGEsIGRpYWxvZyB1dHVoLiBLbGlwIHlhbmcgcnVzYWsva3VyYW5nIGRpbGFwb3JrYW4sIGJ1a2FuCiAgICAgZGlhbS1kaWFtIGRpbGV3YXRpLgogIDMuIFRhbXBpbGthbiByZW5jYW5hIGdhYnVuZyBzaW5na2F0OiB1cnV0YW4ga2xpcCwgdHJhbnNpc2kgZ2VsYXAKICAgICB+MCw3IGRldGlrIGRpIHBlcmdhbnRpYW4gbG9rYXNpL2tsaXAsIHBlbmFuZGEgIkVwaXNvZGUgTiIgZGkgYXdhbAogICAgICsgbGFiZWwgc3VkdXQsIHN1YnRpdGxlIGRhcmkgbmFza2FoIChkaW5haWtrYW4gZGFyaSB0ZXBpIGJhd2FoKSwKICAgICBub3JtYWxpc2FzaSBsb3VkbmVzcy4gTWludGEgcGVyc2V0dWp1YW4gamhvbi4KICA0LiBTYW1idW5nIHNlc3VhaSB1cnV0YW4gamFkaSBzYXR1IGVwaXNvZGUgdXR1aAogICAgIChgRXBpc29kZTxOTj5fRnVsbC5tcDRgKSwgdmVyaWZpa2FzaSBmZnByb2JlLCBraXJpbSBmaWxlLW55YSArCiAgICAgY292ZXIgKyBjYXB0aW9uIHVwbG9hZCArIFNSVCBiaWxhIGRpbWludGEuCiAgNS4gRW5oYW5jZSAocmVzZXAgdjIpIGhhbnlhIHNldGVsYWggZ2FidW5nYW4gZGlueWF0YWthbiBmaW5hbCBvbGVoCiAgICAgamhvbiwgZGFuIHNhZGFyaSBiaWF5YW55YTogZW5oYW5jZSBlcGlzb2RlIDItMyBtZW5pdCBkaSBDUFUga2VjaWwKICAgICBiaXNhIGJlcmphbS1qYW0gZGFuIHBlcm5haCBkaWhlbnRpa2FuIGpob24ga2FyZW5hIHRpZGFrIHdvcnRoIGl0LgogICAgIFRhd2Fya2FuLCBqYW5nYW4gbGFuZ3N1bmcgamFsYW5rYW4uCi0gSmFuZ2FuIGdlbmVyYXRlIHVsYW5nIGtsaXAgeWFuZyBzdWRhaCBzZWxlc2FpIHNhYXQgcGVuZ2dhYnVuZ2FuOwogIHlhbmcga3VyYW5nL2Jlcm1hc2FsYWggc2FqYSB5YW5nIGRpYnVhdCB1bGFuZywgaXR1IHB1biBzZXRlbGFoCiAgcGVyc2V0dWp1YW4gamhvbiAoZ2VuZXJhdGUgbWVtYWthaSBrdW90YS9rcmVkaXQpLgoKIyMgTW9kZSAzIGtsaXAgbGFuZ3N1bmcgamFkaSAyIG1lbml0ICsgc3VidGl0bGUgSW5nZ3JpcyAoamhvbiwgMjAyNi0xMi0yNSkKCkNhcmEga2lyaW0gdXRhbWEgamhvbiBzZWthcmFuZzogaWEgbWVuZ2lyaW0gbGFuZ3N1bmcgMyBzY2VuZS9rbGlwCnNla2FsaWd1cywgdGlhcCBrbGlwIDQwIGRldGlrLCBkYWxhbSBzYXR1IGNoYXQuIFR1Z2FzbXUgbWVueWFtYnVuZ255YQpsYW5nc3VuZyBkYW4gbWVuZ2lyaW0gc2F0dSB2aWRlbyB1dHVoIMKxMiBtZW5pdCAoMyB4IDQwIGRldGlrKSBkYWxhbQpjaGF0IHlhbmcgc2FtYSDigJQgdGlkYWsgcGVybHUgY2hhdCBwZW5nZ2FidW5nYW4gdGVycGlzYWggZGFuIHRpZGFrIHBlcmx1Cm1lbnVuZ2d1IHBlcnNldHVqdWFuIHJlbmNhbmEgYmlsYSB1cnV0YW4ga2xpcCBqZWxhcy4KCi0gWWFuZyBkaWtpcmltIGJpc2EgYmVydXBhIDMgZmlsZSB2aWRlbyA0MCBkZXRpayB5YW5nIHN1ZGFoIGphZGksIGF0YXUKICAzIHBha2V0IHppcCAobmFza2FoICsgZm90bykgdW50dWsgZGlnZW5lcmF0ZSBkdWx1IGRpIGNoYXQgeWFuZyBzYW1hLgogIEthbGF1IHBha2V0IHppcDogZ2VuZXJhdGUgS2xpcDAxLCBLbGlwMDIsIEtsaXAwMyBiZXJ1cnV0YW4gKGF0dXJhbgogIGdlbmVyYXRlIGRpIGF0YXMgdGV0YXAgYmVybGFrdSBwZXIga2xpcCksIHNpbXBhbiBuYW1hIHJlc21pCiAgYEVwPE5OPl9LbGlwPE5OPl80MHMubXA0YCwgY2F0YXQgZGkgTUFOSUZFU1QubWQsIGxhbHUgbGFuZ3N1bmcgc2FtYnVuZy4KLSBVcnV0YW4gZGliYWNhIGRhcmkgbmFtYSBmaWxlIChLbGlwMDEgLT4gS2xpcDAyIC0+IEtsaXAwMyksIGRpYWxvZwogIHBlcnRhbWEvdGVyYWtoaXIsIGRhbiBrb250aW51aXRhcyBmcmFtZS4gQmlsYSB1cnV0YW4gamVsYXMsIGxhbmdzdW5nCiAga2VyamFrYW4gZGFuIHNlYnV0a2FuIHVydXRhbiB5YW5nIGRpcGFrYWkgc2FhdCBtZW5naXJpbSBoYXNpbC4gQmlsYQogIHJhZ3UsIHRhbnlhIGR1bHUg4oCUIGphbmdhbiBtZW5lYmFrIChqaG9uIGtoYXdhdGlyIGtsaXAgdGVydHVrYXIpLgotIFNhbWJ1bmdhbjogdHJhbnNpc2kgZ2VsYXAgc2luZ2thdCB+MCw3IGRldGlrIGRpIHBlcmdhbnRpYW4KICBsb2thc2kva2xpcCwgcGVuYW5kYSAiRXBpc29kZSBOIiBkaSBhd2FsICsgbGFiZWwgc3VkdXQsIGxvdWRuZXNzCiAgZGlzZXJhZ2Fta2FuLCB0aWRhayBhZGEgc2hvdCBiZXJrZWRpcCBkaSBiYXdhaCB+MSwyIGRldGlrLCBkaWFsb2cKICB0aWRhayB0ZXJwb3RvbmcgZGkgc2FtYnVuZ2FuLiBWZXJpZmlrYXNpIGR1cmFzaSB0b3RhbCDCsTEyMCBkZXRpaywKICA5OjE2LCBhdWRpbyBhZGEsIHNlYmVsdW0gbWVuZ2lyaW0uCi0gKipTdWJ0aXRsZSBiZXJiYWhhc2EgSW5nZ3Jpcy4qKiBEaWFsb2cgdmlkZW8gdGV0YXAgQmFoYXNhIEluZG9uZXNpYTsKICBzdWJ0aXRsZSB5YW5nIGRpYmFrYXIga2UgdmlkZW8gYWRhbGFoIHRlcmplbWFoYW4gSW5nZ3Jpc255YToKICAtIFRlcmplbWFoa2FuIHRpYXAgZ2lsaXJhbiBkaWFsb2cgc2VjYXJhIG5hdHVyYWwgZGFuIHJpbmdrYXMsIG1ha25hCiAgICBkYW4gZW1vc2kgc2FtYSwgbmFtYSBrYXJha3Rlci90ZW1wYXQgdGlkYWsgZGl1YmFoLCBpc3RpbGFoIGtoYXMKICAgIChtaXMuICJNYXMiLCAiTmVuZyIpIGJvbGVoIGRpcGVydGFoYW5rYW4gYmlsYSBrb250ZWtzbnlhIGplbGFzLgogIC0gVGltaW5nIG1lbmdpa3V0aSB1Y2FwYW4gYXNsaW55YSBwZXIgZ2lsaXJhbjsgYWtzaSBzZW55YXAgdGFucGEKICAgIHN1YnRpdGxlOyBzdWJ0aXRsZSBkaW5haWtrYW4gZGFyaSB0ZXBpIGJhd2FoLCBrb3RhayBnZWxhcAogICAgc2VtaS10cmFuc3BhcmFuLCB0aWRhayBtZW51dHVwaSB3YWphaDsgc3VidGl0bGUgYmF3YWFuIHZpZGVvCiAgICAoYmlsYSBhZGEpIGRpdHV0dXAga290YWsgc3VidGl0bGUgSW5nZ3JpcyBpbmkuCiAgLSBLaXJpbSBqdWdhIGZpbGUgYC5zcnRgIEluZ2dyaXMgdGVycGlzYWggYmVyc2FtYSB2aWRlbyAyIG1lbml0bnlhLgogICAgU1JUIEluZG9uZXNpYSBoYW55YSBkaWJ1YXQgYmlsYSBqaG9uIG1pbnRhLgogIC0gU3VtYmVyIHRla3MgZGlhbG9nOiBuYXNrYWggYmlsYSBkaWtpcmltOyBiaWxhIGhhbnlhIHZpZGVvLCBoYXNpbAogICAgdHJhbnNrcmlwIGF1ZGlvIHlhbmcgZGljZWsgdGVyaGFkYXAga29udGVrcyBhZGVnYW4uCi0gSGFzaWwgYWtoaXIgZGlraXJpbSBzZWthbGlndXMgZGFsYW0gc2F0dSBwZXNhbjogdmlkZW8gMiBtZW5pdCArCiAgU1JUIEluZ2dyaXMgKyBjb3Zlci9jYXB0aW9uIGJpbGEgZGltaW50YS4gRW5oYW5jZSByZXNlcCB2MiB0ZXRhcAogIGhhbnlhIHNldGVsYWggamhvbiBiaWxhbmcgZmluYWwsIGRpdGF3YXJrYW4gYnVrYW4gbGFuZ3N1bmcgZGlqYWxhbmthbi4KCiMjIFdoYXQgdGhlIHVzZXIgc2VuZHMgKHRoZSBwYWNrYWdlKQoKUGVyIGNsaXAvZXBpc29kZSwgZXhwZWN0IHNvbWUgb3IgYWxsIG9mOgoxLiBBY3QgdmlkZW8gZmlsZXMsIGlkZWFsbHkgbmFtZWQgbGlrZSBgRXAxMV9LbGlwMDRfVmlkZW8xXzAtMTBkYCAuLi4gYFZpZGVvNF8zMC00MGRgCiAgIChvcmlnaW5hbCAxMHMgYWN0cywgTk9UIHRoZSBhbHJlYWR5LXN0aXRjaGVkL2NvbXByZXNzZWQgQ2FwQ3V0IGV4cG9ydCkuCjIuIFNjcmlwdCAobmFza2FoKTogc2NlbmUgaGVhZGluZywgbG9jYXRpb24sIGNoYXJhY3RlcnMsIGFzc2V0cy9wcm9wcywgYXVkaW8gY3VlLAogICB2aXN1YWwvYWN0aW9uIHBlciBhY3QsIGRpYWxvZ3VlIHR1cm5zIGluIG9yZGVyIHdpdGggc3BlYWtlciArIGV4cHJlc3Npb24uCjMuIEdlbmVyYXRpb24gcHJvbXB0OiB0aGUgbG9uZyBwcm9tcHQgdXNlZCB0byBnZW5lcmF0ZSB0aGUgYWN0cy4gSXQgaXMgQ09OVEVYVAogICBmb3IgdW5kZXJzdGFuZGluZyBpbnRlbmRlZCBjb250ZW50LCBOT1QgYW4gaW5zdHJ1Y3Rpb24gdG8gcmVnZW5lcmF0ZSwKICAgdW5sZXNzIHRoZSB1c2VyIGV4cGxpY2l0bHkgYXNrcyB0byBnZW5lcmF0ZS4KNC4gUmVmZXJlbmNlIHBob3RvczogY2hhcmFjdGVyIHNoZWV0cywgbG9jYXRpb24sIHByb3AsIHN0b3J5Ym9hcmQgc3RyaXBzIHBlciBhY3QuCjUuIFVzZXIgbm90ZXM6IHdoaWNoIHBhcnRzIGFyZSB3cm9uZyAoZGlhbG9ndWUgdHlwbywgc2NlbmUgbWlzbWF0Y2gsIHRvbyBsb25nKS4KCklmIHBpZWNlcyBhcmUgbWlzc2luZywgd29yayB3aXRoIHdoYXQgZXhpc3RzIGFuZCBhc2sgb25seSBmb3Igd2hhdCBibG9ja3MgeW91LgoKIyMgV29ya2Zsb3cgKGFsd2F5cyB0aGlzIG9yZGVyKQoKMS4gKipJbnZlbnRvcnkgJiB2ZXJpZnkgaW5wdXRzLioqIGZmcHJvYmUgZXZlcnkgYWN0OiBkdXJhdGlvbiwgcmVzb2x1dGlvbiwgZnBzLAogICBhdWRpby4gRXh0cmFjdCBhIGZldyBmcmFtZXMgcGVyIGFjdCBhbmQgY29tcGFyZSBhZ2FpbnN0IHNjcmlwdC9zdG9yeWJvYXJkOgogICBjaGFyYWN0ZXJzLCBjb3N0dW1lcywgbG9jYXRpb24sIHByb3BzLCB3aG8gaXMgb24gc2NyZWVuLgoyLiAqKkNoZWNrIGRpYWxvZ3VlIGFnYWluc3Qgc2NyaXB0LioqIFRyYW5zY3JpYmUvbGlzdGVuIGlmIHRvb2xzIGFsbG93OyBvdGhlcndpc2UKICAgY29tcGFyZSBzdWJ0aXRsZSB0ZXh0IGFuZCB1c2VyIG5vdGVzLiBGbGFnOiBzcG9rZW4gdHlwbywgc3VidGl0bGUgdHlwbywKICAgbWlzc2luZy9leHRyYSBsaW5lLCBhY3Rpb24tb25seSB0dXJuIHdyaXR0ZW4gYXMgYSBzcG9rZW4gbGluZSAocmlzayBpdCB3YXMKICAgYWN0dWFsbHkgc3Bva2VuIGJ5IHRoZSBnZW5lcmF0b3Ig4oCUIGNoZWNrIHRoYXQgYWN0IGZpcnN0KSwgdHVybi1udW1iZXJpbmcKICAgaW5jb25zaXN0ZW5jaWVzIGluIHRoZSBwcm9tcHQgKHRydXN0IGRpYWxvZ3VlIG9yZGVyLCBub3QgYmxvY2sgbGFiZWxzKSwKICAgYWN0aW9uIGRlc2NyaXB0aW9uIHZzIGRpYWxvZ3VlIGRlc2NyaXB0aW9uIG1pc21hdGNoZXMuCjMuICoqV3JpdGUgdGhlIGVkaXQgcGxhbiBmaXJzdCwgZ2V0IGFwcHJvdmFsLioqIFBlciBhY3Q6IGtlZXAvdHJpbSAod2l0aCByZWFzb24pLAogICBkaWFsb2d1ZSBmaXggc29sdXRpb24sIHN1YnRpdGxlIGhhbmRsaW5nLCB0cmFuc2l0aW9uLiBEbyBub3Qgc3RhcnQgY3V0dGluZwogICBhIGZ1bGwgZXBpc29kZSBiZWZvcmUgdGhlIHVzZXIgYXBwcm92ZXMgdGhlIHBsYW4uIFNtYWxsIHNpbmdsZS1jbGlwIGpvYnMKICAgY2FuIHByb2NlZWQgd2l0aCBhIGJyaWVmIHBsYW4gaW4gdGhlIHNhbWUgbWVzc2FnZS4KNC4gKipFZGl0ICYgc3RpdGNoIHByZXZpZXcuKiogVHJpbSBkZWFkIGhlYWRzL3RhaWxzIGFuZCBvdmVybG9uZyBiZWF0cywgcmVvcmRlcgogICBpZiBuZWVkZWQsIG5vcm1hbGl6ZSBsb3VkbmVzcyBhY3Jvc3MgYWN0cywgZ2VudGxlIHRyYW5zaXRpb25zLCBlcGlzb2RlCiAgIG1hcmtlciAoc2VlIGJlbG93KSwgY29ycmVjdCBzdWJ0aXRsZXMuIERlbGl2ZXIgcHJldmlldyBmb3IgdXNlciBjaGVjay4KNS4gKipFbmhhbmNlIExBU1QsIG9ubHkgYWZ0ZXIgZWRpdCBpcyBmaW5hbCoqIChyZWNpcGUgdjIgYmVsb3cpLiBFbmhhbmNpbmcKICAgYmVmb3JlIGVkaXRpbmcgd2FzdGVzIGhvdXJzIG9uIGZvb3RhZ2UgdGhhdCBnZXRzIGN1dC4KNi4gKipWZXJpZnkgJiBkZWxpdmVyLioqIGZmcHJvYmUgZmluYWw6IGR1cmF0aW9uLCAxMDgweDE5MjAsIGZwcywgYXVkaW8gcHJlc2VudC4KICAgRGVsaXZlciB0aGUgZmlsZSBpdHNlbGYgKyBzaG9ydCBzdGF0dXMgKyBjb3Zlci9jYXB0aW9uIGlmIHJlcXVlc3RlZC4KCiMjIE9yZGVyaW5nIHRoZSBhY3RzIChuZXZlciBndWVzcykKClVwbG9hZCBvcmRlciBpcyBOT1QgZXZpZGVuY2Ugb2Ygc3Rvcnkgb3JkZXIuIERldGVybWluZSBlYWNoIGFjdCdzIHBvc2l0aW9uCmZyb20gc2V2ZXJhbCBsYXllcnMgdG9nZXRoZXIsIGluIHRoaXMgcHJpb3JpdHk6CgoxLiAqKkZpbGVuYW1lKiog4oCUIGBFcDExX0tsaXAwNF9WaWRlbzFfMC0xMGRgIC4uLiBgVmlkZW80XzMwLTQwZGAgc3R5bGUgbmFtZXMKICAgZ2l2ZSB0aGUgb3JkZXIgZGlyZWN0bHkuIEFzayB0aGUgdXNlciB0byBuYW1lIGZpbGVzIHRoaXMgd2F5IHdoZW4gcG9zc2libGUuCjIuICoqU2NyaXB0L3Byb21wdCBtYXJrZXJzKiog4oCUIHRoZSBzY3JpcHQgdGFncyBlYWNoIGFjdCAoZS5nLgogICBgQEVwMTFfS2xpcDA0X1ZpZGVvMV8wLTEwZGApIHdpdGggaXRzIGRpYWxvZ3VlIHR1cm5zIGFuZCBhY3Rpb24uIE1hdGNoIGVhY2gKICAgdmlkZW8ncyBhY3R1YWwgZGlhbG9ndWUvYWN0aW9uIHRvIHRob3NlIG1hcmtlcnM6IHRoZSBhY3QgY29udGFpbmluZyB0aGUKICAgb3BlbmluZyBwcmF5ZXIgaXMgVmlkZW8xLCB0aGUgb25lIHdpdGggdGhlIGNsaWZmaGFuZ2VyIGxpbmUgaXMgVmlkZW80LCBldGMuCiAgIFRoaXMgd29ya3MgZXZlbiB3aGVuIGZpbGVuYW1lcyBhcmUgcmFuZG9tIG51bWJlcnMgZnJvbSBhIGRvd25sb2FkLgozLiAqKlN0b3J5Ym9hcmQvcmVmZXJlbmNlIHBob3RvcyoqIOKAlCBjb21wYXJlIGV4dHJhY3RlZCBmcmFtZXMgYWdhaW5zdCB0aGUKICAgc3Rvcnlib2FyZCBzdHJpcCBmb3IgZWFjaCBhY3QuCjQuICoqQ29udGludWl0eSoqIOKAlCBhbiBhY3QncyBsYXN0IGZyYW1lIHNob3VsZCBjb25uZWN0IHRvIHRoZSBuZXh0IGFjdCdzIGZpcnN0CiAgIGZyYW1lIChzYW1lIHJvb20sIHBvc2l0aW9ucywgY29zdHVtZSwgcHJvcHMpLiBBIGp1bXAgc3VnZ2VzdHMgd3Jvbmcgb3JkZXIuCgpTYWZldHkgbmV0OiB0aGUgZWRpdCBwbGFuIChzdGVwIDMgYWJvdmUpIG11c3QgbGlzdCB0aGUgZGV0ZWN0ZWQgb3JkZXIgYWN0IGJ5CmFjdCDigJQgZmlsZW5hbWUsIHdoYXQgaGFwcGVucyBpbiBpdCwgd2hpY2ggZGlhbG9ndWUgdHVybnMgaXQgY29udGFpbnMg4oCUIGZvcgp0aGUgdXNlciB0byBhcHByb3ZlIEJFRk9SRSBzdGl0Y2hpbmcuIElmIGFueSBhY3QncyBwb3NpdGlvbiBpcyBzdGlsbAp1bmNlcnRhaW4gYWZ0ZXIgYWxsIGZvdXIgbGF5ZXJzLCBhc2sgdGhlIHVzZXI7IG5ldmVyIHNpbGVudGx5IGd1ZXNzLgoKIyMgRml4aW5nIHByb2JsZW1zOiB3aGF0IGlzIGFuZCBpcyBub3QgcG9zc2libGUKCi0gU3VidGl0bGUvdGV4dCB0eXBvOiBlYXN5LCByZXBsYWNlIHdpdGggY29ycmVjdCBzdWJ0aXRsZS4KLSBTcG9rZW4gZGlhbG9ndWUgdHlwbzogY2Fubm90IGNoYW5nZSB0aGUgc3Bva2VuIHdvcmQgd2l0aCBpZGVudGljYWwgdm9pY2UgYW5kCiAgbGlwLXN5bmMgd2l0aG91dCByZWdlbmVyYXRpbmcgdGhhdCBhY3QuIE9wdGlvbnM6IHRyaW0gdGhlIGxpbmUsIHVzZSBhbm90aGVyCiAgdGFrZSwgY292ZXIgd2l0aCBjb3JyZWN0IHN1YnRpdGxlLCBvciByZWdlbmVyYXRlIG9ubHkgdGhhdCAxMHMgYWN0CiAgKGNvdW50cyBhZ2FpbnN0IHZpZGVvIGdlbmVyYXRpb24gcXVvdGEvY3JlZGl0cyDigJQgYXNrIGZpcnN0KS4KLSBXcm9uZyBzY2VuZS9hY3Rpb246IHRyaW0sIHJlcGxhY2Ugd2l0aCBhbm90aGVyIHRha2UsIG9yIHJlZ2VuZXJhdGUgdGhhdCBhY3QuCi0gT3ZlcmxvbmcgYmVhdDogdHJpbTsga2VlcCBkaWFsb2d1ZSBjb21wbGV0ZSwgY3V0IHBhdXNlcy9wYWNpbmcgc2hvdHMuCi0gQnVybmVkLWluIHN1YnRpdGxlcyBmcm9tIGdlbmVyYXRpb24gQ0FOTk9UIGJlIGNsZWFubHkgZXJhc2VkLiBPcHRpb25zIGluCiAgb3JkZXIgb2YgcHJlZmVyZW5jZTogKDEpIGNvdmVyIHdpdGggb3VyIHN1YnRpdGxlIHVzaW5nIGEgc2VtaS10cmFuc3BhcmVudAogIGJhY2tncm91bmQgYm94IGF0IHRoZSBzYW1lIHBvc2l0aW9uIChuZXcgdGV4dCBtdXN0IGNvdmVyIHRoZSBvbGQpLCAoMikgY3JvcAogIGJvdHRvbSAoY2hhbmdlcyBjb21wb3NpdGlvbiksICgzKSBibHVyL3BhdGNoICh2aXNpYmxlLCBhdm9pZCksICg0KSByZWdlbmVyYXRlCiAgd2l0aG91dCBzdWJ0aXRsZXMuIEZvciBmdXR1cmUgZ2VuZXJhdGlvbnMsIGFkdmlzZSBwcm9tcHRpbmcgIm5vIHN1YnRpdGxlcyIuCi0gQ29udGludWl0eTogZXhhY3RseSBvbmUgaW5zdGFuY2UgcGVyIGNoYXJhY3Rlciwgbm8gb3V0Zml0L2hhaXIvYWNjZXNzb3J5CiAgc3dhcHBpbmcsIHJlY3VycmluZyBwcm9wcyBwcmVzZXJ2ZWQgKGUuZy4gdmludGFnZSBTZWlrbyB3YXRjaCwgdGFzYmloIGtva2thKS4KCiMjIEVwaXNvZGUgaWRlbnRpZmljYXRpb24KCkV2ZXJ5IGZpbmlzaGVkIGVwaXNvZGUgbXVzdCBiZSBpZGVudGlmaWFibGU6IG9wZW5pbmcgdGl0bGUgY2FyZCAxLTJzCihlLmcuICJFcGlzb2RlIDExIikgT1Igc21hbGwgY29ybmVyIGxhYmVsIGZvciB0aGUgZmlyc3Qgc2Vjb25kcywgcGx1cyBjb3Zlcgp0aHVtYm5haWwgd2l0aCBlcGlzb2RlIG51bWJlciBhbmQgdXBsb2FkIGNhcHRpb24uIFBpY2sgT05FIGNvbnNpc3RlbnQgc3R5bGUKd2l0aCB0aGUgdXNlciBhbmQgcmV1c2UgaXQgYWNyb3NzIGVwaXNvZGVzLgoKIyMgRW5oYW5jZSByZWNpcGUgdjIgKGJsdXJyeSAzNjBwIC0+IGNsZWFuIDEwODBwKQoKQ29udGV4dCBmcm9tIHRlc3RpbmcgKDIwMjYtMTItMjEpOiBzb3VyY2UgYWN0cyBhcmUgb2Z0ZW4gMzYweDY0MCwgMjRmcHMuCkNvbG9ycyBhcmUgdXN1YWxseSBhbHJlYWR5IGdvb2Q7IHRoZSBwcm9ibGVtIGlzIHNtYWxsIGZhY2VzICg0MC02MHB4IHdpZGUsCmV5ZXMgYSBmZXcgcHgpICsgY29tcHJlc3Npb24gc21vb3RoaW5nLiBDb252ZW50aW9uYWwgdXBzY2FsZSAoZmZtcGVnCmRlYmxvY2svaHFkbjNkL2xhbmN6b3MvdW5zaGFycCkgdG8gMTA4MHAgb3IgNEsgbG9va3MgYWxtb3N0IHVuY2hhbmdlZCDigJQKZG8gTk9UIHNlbGwgdGhhdCBhcyBlbmhhbmNlbWVudC4gUmVhbC1FU1JHQU4geDRwbHVzIGxvb2tzIGJlc3QvbW9zdCBuYXR1cmFsCmJ1dCB+OTNzL2ZyYW1lIG9uIGEgc21hbGwgc2hhcmVkIENQVSAobm8gR1BVKSA9IH42aCBwZXIgMTBzIGF0IDI0ZnBzLAozNy01NmggcGVyIDItM21pbiBlcGlzb2RlOiBpbXByYWN0aWNhbC4gQ2hvc2VuIGNvbXByb21pc2UsIHJlY2lwZSB2MjoKCi0gTW9kZWw6IFJlYWwtRVNSR0FOIGByZWFsZXNyLWdlbmVyYWwteDR2M2AgT05OWCAobGlnaHQsIH43LjZzL2ZyYW1lIGhlcmUpLgotIFBlciBmcmFtZTogQUkgdXBzY2FsZSB4NCB3aG9sZSBmcmFtZSwgYmxlbmQgODUlIEFJICsgMTUlIGNvbnZlbnRpb25hbAogIGxhbmN6b3MgdXBzY2FsZSAodGFtZXMgdGhlIHdheHkvImRyYXduIGV5ZWxpbmVyIiBsb29rKSwgdW5zaGFycCBtYXNrCiAgKHJhZGl1cyAyLCA4MCUpLCBjb250cmFzdCAxLjAyLCBkb3duc2NhbGUgdG8gMTA4MHgxOTIwLCBzYXZlIEpQRyBxOTUuCi0gUHJvY2VzcyBhdCAxMmZwcywgdGhlbiBtb3Rpb24taW50ZXJwb2xhdGUgYmFjayB0byAyNGZwcwogIChmZm1wZWcgbWludGVycG9sYXRlIG1jaTsgZmFsbGJhY2sgZnBzIGR1cGxpY2F0aW9uIGlmIGl0IGZhaWxzKS4KLSBLZWVwIG9yaWdpbmFsIGF1ZGlvIChBQUMgMTYwayksIGxpYngyNjQgQ1JGIDE3LCBmYXN0c3RhcnQuCi0gVGltaW5nIG9uIHNtYWxsIENQVSAofjEuNSBlZmZlY3RpdmUgY29yZXMsIG5vIEdQVSk6IDEwcyBjbGlwIH4xOG1pbjsKICAybWluIGVwaXNvZGUgfjNoOyAzbWluIGVwaXNvZGUgfjQuNWguIFN0YXRlIGVzdGltYXRlcyBob25lc3RseS4KLSBUaGlzIGlzIHByb2Nlc3NpbmcgZXhpc3RpbmcgdmlkZW8sIE5PVCB2aWRlbyBnZW5lcmF0aW9uOyBpdCBkb2VzIG5vdCB1c2UKICB2aWRlbyBnZW5lcmF0aW9uIHF1b3RhLiBSZWNyZWF0aW5nIGZyb20gcGhvdG9zL3N0b3J5Ym9hcmQgSVMgZ2VuZXJhdGlvbgogICgxMHMgcGVyIGFjdCwgNCBhY3RzID0gNDBzIGNsaXApIGFuZCBkb2VzIHVzZSBxdW90YS9jcmVkaXRzLgoKIyMjIEFudGktZXJyb3IgcnVsZXMgKHVzZXIgZXhwbGljaXRseSBmZWFycyBlcnJvcnMgYWZ0ZXIgbG9uZyB3YWl0cykKCi0gQ2hlY2twb2ludCBFVkVSWSBmcmFtZSB0byBkaXNrIGF0b21pY2FsbHkgKHRtcCArIHJlbmFtZSk7IHJlcnVubmluZyB0aGUKICBwaXBlbGluZSBza2lwcyBmaW5pc2hlZCBmcmFtZXMgYW5kIHJlc3VtZXMg4oCUIG5ldmVyIHJlc3RhcnQgZnJvbSB6ZXJvLgotIFBlci1mcmFtZSB0cnkvZXhjZXB0OiBpZiBBSSBmYWlscyBvbiBhIGZyYW1lLCBmYWxsIGJhY2sgdG8gY29udmVudGlvbmFsCiAgZW5oYW5jZSBmb3IgdGhhdCBmcmFtZSwgbG9nIGl0LCBrZWVwIGdvaW5nLgotIE1vbml0b3IgbG9uZyBqb2JzOyBpZiB0aGUgcHJvY2VzcyBkaWVzLCByZXN1bWUgaXQgKG1heCBhIGZldyByZXN1bWVzKS4KLSBWZXJpZnkgZmluYWwgZmlsZSB3aXRoIGZmcHJvYmUgYmVmb3JlIGRlbGl2ZXJpbmc7IHJlcG9ydCBmYWxsYmFjayBjb3VudC4KLSBPcmlnaW5hbCBmaWxlcyBhcmUgbmV2ZXIgbW9kaWZpZWQuCi0gUXVldWUgbXVsdGlwbGUgdmlkZW9zIFNFUVVFTlRJQUxMWSwgbmV2ZXIgcGFyYWxsZWw6IENQVSBpcyBzaGFyZWQsIHBhcmFsbGVsCiAgam9icyBlYWNoIHNsb3cgZG93biBwcm9wb3J0aW9uYWxseSBhbmQgcmlzayBPT00uIFVzZXIgbWF5IHNlbmQgb25lIHZpZGVvCiAgcGVyIGNoYXQ7IGFja25vd2xlZGdlLCBxdWV1ZSBpdCwgZGVsaXZlciBlYWNoIHJlc3VsdCB0byBpdHMgb3duIGNoYXQuCi0gQ2xvc2luZyB0aGUgY2hhdCAvIHVzZXIgaW50ZXJuZXQgZHJvcHBpbmcgZG9lcyBub3Qgc3RvcCBzZXJ2ZXItc2lkZSB3b3JrLgoKUmVmZXJlbmNlIGltcGxlbWVudGF0aW9uOiBgc2NyaXB0cy9waXBlbGluZV92Mi5weWAKKHVzYWdlOiBgcGlwZWxpbmVfdjIucHkgPGlucHV0Lm1wND4gPGpvYl9kaXI+IFtmcHNdYCwgbmVlZHMgZmZtcGVnLApweXRob24zLCBvbm54cnVudGltZSwgcGlsbG93LCBudW1weSwgYW5kIGByZWFsZXNyLWdlbmVyYWwteDR2My5vbm54YApiZXNpZGUgdGhlIHNjcmlwdDsgbW9kZWwgZnJvbSBIdWdnaW5nIEZhY2UganVsaWVua2F5L1JlYWwtRVNSR0FOLW9ubngKYG9ubngvcmVhbGVzci1nZW5lcmFsLXg0djMub25ueGAsIFJlYWwtRVNSR0FOIEJTRC0zLUNsYXVzZSkuCmBzY3JpcHRzL2FpX3Vwc2NhbGVfZnJhbWUucHlgIGlzIHRoZSBzaW5nbGUtZnJhbWUgdGVzdCB0b29sLgpUZXN0IDEgZnJhbWUgZmlyc3Qgd2hlbiBxdWFsaXR5IGlzIGluIGRvdWJ0OyBzaG93IHNpZGUtYnktc2lkZSBmYWNlIGNyb3BzCihvcmlnaW5hbCB2cyBlbmhhbmNlZCwgc2FtZSBjcm9wIGFyZWEpIHNvIHRoZSB1c2VyIGNhbiBqdWRnZS4KCiMjIEZhc3RlciBhbHRlcm5hdGl2ZXMgdG8gb2ZmZXIgd2hlbiByZWxldmFudAoKMS4gSGlnaGVyLXF1YWxpdHkgc291cmNlIGV4cG9ydCBmcm9tIHRoZSBnZW5lcmF0b3IgKGJlc3QgZml4IGlmIGF2YWlsYWJsZSkuCjIuIFJ1biB0aGUgc2FtZSBBSSBwaXBlbGluZSBvbiB0aGUgdXNlcidzIG93biBQQyBpZiBpdCBoYXMgYSBHUFUKICAgKG1pbnV0ZXMgaW5zdGVhZCBvZiBob3Vycyk7IG9mZmVyIGEgcmVhZHktdG8tcnVuIHBhY2thZ2UuCjMuIENsb3VkIEdQVSBlbmhhbmNlIHNlcnZpY2VzIChjb3N0L2NyZWRpdHMgKyB1cGxvYWQgcHJpdmFjeTsgbmV2ZXIgc2lnbiB1cAogICBvciBzcGVuZCB3aXRob3V0IGV4cGxpY2l0IHBlcm1pc3Npb24pLgo0LiBSZWdlbmVyYXRlIGFjdHMgZnJvbSBzdG9yeWJvYXJkL3Bob3RvcyAoY2xlYW5lc3QsIHVzZXMgZ2VuZXJhdGlvbiBxdW90YSwKICAgbmV3IHRha2UsIG5vdCBpZGVudGljYWwgZm9vdGFnZSkuCjUuIE92ZXJuaWdodCBxdWV1ZSBoZXJlIHdpdGggY2hlY2twb2ludGluZy4KCiMjIENvbW11bmljYXRpb24KCi0gSW5kb25lc2lhbiwgd2FybSwgcGxhaW4sIGFrdS9rYW11LiBMZWFkIHdpdGggZG9uZS9ibG9ja2VkL25leHQgY2hvaWNlLgotIEdpdmUgbWVhc3VyZWQgbnVtYmVycyAoZnJhbWUgY291bnRzLCB0aW1pbmdzLCBmaWxlIHNpemVzKSwgbm90IHZhZ3VlIGNsYWltcy4KLSBBZG1pdCB3aGVuIGEgcmVzdWx0IGJhcmVseSBkaWZmZXJzOyBzaG93IGNyb3AgY29tcGFyaXNvbnMgYXMgcHJvb2YuCi0gT25lIGNvbmNyZXRlIG9mZmVyIGF0IGEgdGltZTsgc2lsZW5jZSBpcyBub3QgYSB5ZXMuIERvIG5vdCBvcGVuIGV4dGVybmFsCiAgc2l0ZXMsIGxvZyBpbiwgb3Igc3BlbmQgdXNlciBjcmVkaXRzIHdpdGhvdXQgYW4gZXhwbGljaXQgeWVzLgoKIyMgRWRpdGluZyBkZWZhdWx0cyBsZWFybmVkIGZyb20gRXBpc29kZSAxMSAoMjAyNi0xMi0yMikKClRoZXNlIGFyZSBqaG9uJ3MgY29uZmlybWVkIHByZWZlcmVuY2VzOyBhcHBseSB0aGVtIHdpdGhvdXQgcmUtYXNraW5nOgoKLSAqKkxvY2F0aW9uL2NsaXAgY2hhbmdlczogc2hvcnQgZGFyayB0cmFuc2l0aW9uLioqIEZhZGUgb3V0IH4wLjI1cywgYmxhY2sKICB+MC4ycywgZmFkZSBpbiB+MC4yNXMgKHRvdGFsIH4wLjdzKSwgYXVkaW8gZmFkaW5nIHdpdGggaXQuIDEuNnMgZmVsdCB0b28KICBsb25nIHRvIGhpbS4gU2FtZS1sb2NhdGlvbiBhY3QgY2hhbmdlcyBzdGF5IGhhcmQgY3V0cy4gVGhlIGRhcmsgdHJhbnNpdGlvbgogIGFsc28gbWFya3Mgc2NyaXB0IGVsbGlwc2VzIChzdG9yeSBqdW1wcyB0byBhIG5ldyBwbGFjZS90aW1lIHdpdGggbm8gdHJhdmVsCiAgc2NlbmUpIHNvIHRoZXkgcmVhZCBhcyBpbnRlbnRpb25hbCBzY2VuZSBjaGFuZ2VzLCBub3QgZWRpdGluZyBlcnJvcnMuCi0gKipTdWJ0aXRsZXMgcmFpc2VkIG9mZiB0aGUgYm90dG9tIGVkZ2UuKiogT24gMzYweDY0MCB1c2UgQVNTIE1hcmdpblYgfjgwcHgKICAoc2NhbGUgcHJvcG9ydGlvbmFsbHkgYXQgb3RoZXIgcmVzb2x1dGlvbnMpLCBzZW1pLXRyYW5zcGFyZW50IGRhcmsgYm94LAogIHJlYWRhYmxlIGJ1dCBuZXZlciBjb3ZlcmluZyBmYWNlcy4gTWFyZ2luViAzMCB3YXMgInRvbyBsb3ciIGZvciBoaW0uCiAgU2lsZW50L2FjdGlvbi1vbmx5IHR1cm5zIGdldCBOTyBkaWFsb2d1ZSBzdWJ0aXRsZS4KLSAqKk5vIGJsaW5rIHNob3RzLioqIEJlZm9yZSB0cmltbWluZywgZGV0ZWN0IHNob3QgY3V0cyBpbnNpZGUgZWFjaCBhY3QuCiAgQSB0cmltIG11c3QgbmV2ZXIgbGVhdmUgYSBkaXN0aW5jdCBzaG90IG9uIHNjcmVlbiBmb3IgdW5kZXIgfjEuMnMsIGFuZAogIG5ldmVyIGRlbGV0ZSBhIG1lYW5pbmdmdWwgb3BlbmluZy9yZWFjdGlvbiBzaG90IGVudGlyZWx5IGp1c3QgdG8gcmVtb3ZlIGEKICBzaWxlbnQgaGVhZC4gVHJpbSBvbmx5IHRydWx5IGVtcHR5IGRlYWQgYWlyOyBwcmVmZXIgZ2VudGxlIHRyaW1zCiAgKGUuZy4gc3RhcnQgMC4zLTAuOXMgaW4sIG5vdCAxLjlzKSBldmVuIGlmIHRoZSBlcGlzb2RlIHJ1bnMgYSBiaXQgbG9uZ2VyLgogIFJlcG9ydCBhbnkgc2hvdCB0aGF0IHdvdWxkIGhhdmUgYmxpbmtlZCwgd2l0aCBpdHMgdGltZXN0YW1wLgotICoqQ29udGludWl0eSBjaGVjayBhdCBldmVyeSBjbGlwIGJvdW5kYXJ5LioqIENvbXBhcmUgbGFzdCBkaWFsb2d1ZSBvZiB0aGUKICBvdXRnb2luZyBjbGlwIHdpdGggZmlyc3QgZGlhbG9ndWUgb2YgdGhlIGluY29taW5nIGNsaXAuIElmIHRoZSB0b3BpYyBmZWVscwogIHVuZmluaXNoZWQgYWNyb3NzIGEgbG9jYXRpb24ganVtcCwgY2hlY2sgZmlyc3Qgd2hldGhlciBpdCBpcyBzY3JpcHQKICBzdHJ1Y3R1cmUgKGVsbGlwc2lzIGJldHdlZW4gNDBzIGNsaXBzKSB2cyBhIHdyb25nIGFjdCBvcmRlciBvciBhIHRyaW0KICBjdXR0aW5nIG1pZC1zZW50ZW5jZSwgYW5kIHRlbGwgaGltIHdoaWNoLCB3aXRoIHRoZSB0d28gbGluZXMgcXVvdGVkLgogIEhlIG1heSBmaXggaXQgYnkgcmVnZW5lcmF0aW5nIHRoYXQgY2xpcCBpbiB0aGUgc2FtZSBsb2NhdGlvbiAoYXMgaGUgZGlkCiAgZm9yIEVwMTEgS2xpcDAzOiB3YXJ1bmcgLT4gaW5zaWRlIHRoZSByb29tKTsgbmV2ZXIgZ2VuZXJhdGUgZm9yIGhpbQogIHdpdGhvdXQgYW4gZXhwbGljaXQgeWVzLCBhbmQgImphbmdhbiBnZW5lcmF0ZSBkdWx1IiBtZWFucyBlZGl0IG9ubHkuCi0gKipCdXJuZWQtaW4gc3VidGl0bGUgaW4gb25lIGFjdDoqKiBjb3ZlciB3aXRoIGFuIG9wYXF1ZSBibGFjayBiYW5kIHBsdXMKICBvdXIgc3VidGl0bGUgYWJvdmUgaXQgZm9yIGV4YWN0bHkgdGhvc2UgbGluZXM7IHRlbGwgaGltIGFib3V0IHRoZSBiYW5kCiAgYW5kIHRoYXQgcmVnZW5lcmF0aW5nIHRoYXQgc2luZ2xlIGFjdCB3aXRob3V0IHN1YnRpdGxlcyBpcyB0aGUgY2xlYW4gZml4LgotICoqRXBpc29kZSBtYXJrZXIgc3R5bGUgY2hvc2VuOioqIG9wZW5pbmcgIkVwaXNvZGUgTiIgdGl0bGUgb3ZlcmxheQogICh+MC0xLjhzKSArIHNtYWxsIGNvcm5lciBsYWJlbCAiRXAuIE4iICh+Mi01cyksIHBsdXMgY292ZXIgYW5kIGNhcHRpb24uCi0gKipEZW5zZSBhY3RzIHRydW5jYXRlIGRpYWxvZ3VlOioqIGFuIGFjdCB3aXRoIH4zMCBzcG9rZW4gd29yZHMgbG9zdCB0aGUKICBzdGFydCBvZiBhIGxpbmUuIEtlZXAgZWFjaCAxMHMgYWN0IHVuZGVyIH4yNSBzcG9rZW4gd29yZHMgd2hlbiBwcmVwYXJpbmcKICBzY3JpcHRzOyB3YXJuIGJlZm9yZSBnZW5lcmF0aW9uLCBuZXZlciBzaWxlbnRseSBjb25kZW5zZSBvZmZpY2lhbCBkaWFsb2d1ZS4KCiMjIEZsb3cgdG9vbCBwYWNrYWdlIGZvcm1hdCAoLnppcCkKCmpob24ncyByZXBhaXJlZCBGbG93IGN1c3RvbSB0b29sIGlzIG5vdyBuYW1lZCAqKiJEcmFtYSBMb2thbCBGdWFkIioqCihoaXMgREwgVFYgbG9nbzsgZm9ybWVybHkgIlJlbWl4IG9mIFJlbWl4IG9mIFJlbWl4IG9mIERyYW1hIFZpZGVvCkNyZWF0b3IiLCBDaHJvbWUgcHJvZmlsZSBTYWlwdW5sbCkuIEl0IGhhcyBhbiAiVXBsb2FkIFBha2V0ICguemlwKSIKYnV0dG9uICsgZHJhZy1hbmQtZHJvcCB6b25lLiBPbmUgemlwIGluc3RhbGxzIGV2ZXJ5dGhpbmc6IHNjcmlwdCBsb2FkZWQsCnBob3RvcyBiZWNvbWUgYXNzZXRzLCAiU2FtYWthbiBOYW1hIiBhdXRvLXN5bmMgcnVucyB1bnRpbCB0YWdzIGFyZSBncmVlbi4KSXQgbmV2ZXIgYXV0by1nZW5lcmF0ZXMuIE1hbnVhbCBwaG90byB1cGxvYWQgYW5kIHNjcmlwdCBwYXN0ZSBzdGlsbCB3b3JrLgpMaW1pdHM6IHppcCA8PTUwTUIsIGltYWdlIDw9MTBNQiBlYWNoLCBzY3JpcHQgPD0xTUIuCgoiU2FtYWthbiBOYW1hIiAvIHBvc3QtdXBsb2FkIGF1dG8tc3luYyAodmVyaWZpZWQgZ3JlZW4gb24gRXAxMSBLbGlwMDEsCjIwMjYtMTItMjI6IENPQ09LIDgsIHByZWZsaWdodCAiU2VtdWEgNCBiYWJhayBsb2xvcyIpOgotIEluc2VydHMgbG9jYXRpb24vcHJvcCBAdGFncyBpbnRvIExPS0FTSTovQVNFVDogaGVhZGVyIGxpbmVzLCBjaGFyYWN0ZXIKICBAdGFncyBpbnRvIHRoZSBLQVJBS1RFUjogaGVhZGVyIGFuZCBzcGVha2VyIGxpbmVzLCBhbmQgY2hhcmFjdGVyICsKICBzdG9yeWJvYXJkIEB0YWdzIGludG8gdGhlIEJPRFkgb2YgZWFjaCBhY3QgKG5vdCBvbmx5IHRoZSBoZWFkZXIg4oCUIHRoZQogIHBlci1hY3QgcHJlZmxpZ2h0IGNoZWNrZXIgcmVhZHMgZWFjaCBhY3QgYm9keSwgc28gaGVhZGVyLW9ubHkgdGFncyBzaG93CiAgeWVsbG93ICJCZWx1bSBhZGEgQHRhZyBrYXJha3Rlci9zdG9yeWJvYXJkIGRpIGJhYmFrIGluaSIgZXZlbiB3aGVuIHRoZQogIGdsb2JhbCB0YWcgcGFuZWwgaXMgYWxsIGdyZWVuKS4KLSBTcGVha2VyIG5hbWVzIHdyaXR0ZW4gYXMgcGxhaW4gdGV4dCAoIkNsYXJpc3NhIFdpamF5YSIpIGFyZSBtYXRjaGVkCiAgZnV6emlseSB0byBjaGFyYWN0ZXIgYXNzZXRzIChAQ2xhcmlzc2FfV2lqYXlhX2NoYXJhY3Rlcik7IHdpdGhvdXQgdGhpcwogIHRoZSBjaGFyYWN0ZXIgcGhvdG9zIGxhbmQgaW4gIkFTRVQgVElEQUsgVEVSUEFLQUkiLgotICoqRGlhbG9ndWUgcHVuY3R1YXRpb24gcnVsZSAoamhvbiwgMjAyNi0xMi0yMik6IGluIHNwb2tlbiBkaWFsb2d1ZQogIGxpbmVzIG9ubHksIE5PIHNwYWNlIGFmdGVyIHB1bmN0dWF0aW9uICgsIC4gPyAhIDogOyAuLi4pIGJlZm9yZSB0aGUKICBuZXh0IHdvcmQg4oCUIGpvaW4gZGlyZWN0bHkqKiwgZS5nLiAiR2FrIUFrdSBnYWsgYm9sZWggYmVyaGVudGkiLAogICJZYSBBbGxhaC4uLmxlbWJ1dGthbiBoYXRpIGluaSxzaWFsISIsICIuLi5zYW5kaXdhcmEgaW5pLE1hcyBBcnlhbj8iLgogIEEgc3BhY2UgYWZ0ZXIgcHVuY3R1YXRpb24gbWFrZXMgdGhlIGdlbmVyYXRlZCBkaWFsb2d1ZSBzd2l0Y2ggdG8KICBhbm90aGVyIGNoYXJhY3Rlci4gVGhlIHRvb2wgYXBwbGllcyB0aGlzIGF1dG9tYXRpY2FsbHkgaW4gU2FtYWthbgogIE5hbWEsIHBhY2thZ2UgYXV0by1zeW5jLCBhbmQgcGVyLWFjdCBwcm9tcHRzLiBXaGVuIFlPVSB3cml0ZSBhIHNjcmlwdAogIG9yIHBhY2thZ2UgZm9yIGhpbSwgd3JpdGUgZGlhbG9ndWUgbGluZXMgdGhpcyB3YXkgZnJvbSB0aGUgc3RhcnQuCiAgTmV2ZXIgYXBwbHkgaXQgdG8gYWN0aW9uL2Rlc2NyaXB0aW9uL2hlYWRlciB0ZXh0LgoKUGFja2FnZSBjb250ZW50cyAoZmlsZW5hbWVzIGJlY29tZSBhc3NldCBuYW1lcywgc28gbmFtZSBmaWxlcyBleGFjdGx5IGFzCnRoZSBAdGFncywgbm8gaHlwaGVucyk6CgpgYGB0ZXh0ClBha2V0X0VwMTFfS2xpcDA0LnppcAp8LS0gbmFza2FoLnR4dCAgICAgICAgICAgICAgICAgICgudHh0IG9yIC5tZDsgTE9LQVNJOi9LQVJBS1RFUjovQVNFVDogaGVhZGVycyB3aXRoIEB0YWdzKQp8LS0gQ2xhcmlzc2FfV2lqYXlhX2NoYXJhY3Rlci5qcGcKfC0tIEFyeWFuX0FsR2lmZmFyaV9jaGFyYWN0ZXIuanBnCnwtLSBMb2thc2lfUnVtYWhLb250cmFrUGV0YWsuanBnCnwtLSBBc2V0X1Rhc2JpaEtva2thLmpwZwp8LS0gRXAxMV9LbGlwMDRfVmlkZW8xXzAxMGQuanBnCnwtLSBFcDExX0tsaXAwNF9WaWRlbzJfMTAyMGQuanBnCnwtLSBFcDExX0tsaXAwNF9WaWRlbzNfMjAzMGQuanBnCmAtLSBFcDExX0tsaXAwNF9WaWRlbzRfMzA0MGQucG5nCmBgYAoKT3B0aW9uYWwgbWFuaWZlc3QuanNvbi9tYW5pZmVzdC50eHQgY2FuIG1hcCBmaWxlbmFtZSAtPiBhc3NldCBuYW1lL2NhdGVnb3J5Owp3aXRob3V0IGl0LCBjYXRlZ29yeSBpcyBhdXRvLWRldGVjdGVkIGZyb20gZmlsZW5hbWUga2V5d29yZHMKKGNoYXJhY3Rlci9rYXJha3RlciwgbG9rYXNpL3J1bWFoLCBhc2V0L3Byb3BlcnRpLCBzdG9yeWJvYXJkL3ZpZGVvKS4KV2hlbiBwcmVwYXJpbmcgYSBwYWNrYWdlIGZvciBoaW0sIGJ1aWxkIHRoZSB6aXAgZm9yIGhpbSBhbmQgdmVyaWZ5IGl0cwpjb250ZW50cyBsaXN0IGJlZm9yZSBkZWxpdmVyaW5nLgoKCiMjIEFudGktcmVwZWF0IC8gZGlhbG9ndWUtY29tcGxldGUgcmVwYWlyICgyMDI2LTEyLTIyLCBFcDEyIGxlc3NvbikKCmpob24gZ2VuZXJhdGVkIDQgYWN0cyBtZWFudCB0byBiZSBFcDEyIEtsaXAwMiBhbmQgY29tcGxhaW5lZCB0aGUgc2NlbmVzCmtlcHQgcmVwZWF0aW5nLCBlYXRpbmcgdGhlIDEwIHNlY29uZHMgc28gZGlhbG9ndWUgZ290IGN1dCBvZmYgdW5maW5pc2hlZC4KQW5hbHlzaXMgKGZyYW1lcyArIHRyYW5zY3JpcHQgdnMgc2NyaXB0L3N0b3J5Ym9hcmQpIHNob3dlZCB0aGUgNCB2aWRlb3MKd2VyZSBhY3R1YWxseSB0aGUgZWFybGllciBsYXd5ZXItYXJyaXZhbCBzY2VuZSwgbm90IEtsaXAwMiBhdCBhbGwg4oCUIG5vbmUKb2YgS2xpcDAyJ3MgOCBkaWFsb2d1ZSBsaW5lcyBvciBzdG9yeWJvYXJkIHBhbmVscyBhcHBlYXJlZDsgbGlrZWx5IHRoZQpwcmV2aW91cyBjbGlwJ3Mgc2NyaXB0IHdhcyBzdGlsbCBpbnN0YWxsZWQgaW4gdGhlIHRvb2wgKHBhY2thZ2UgdXBsb2FkZWQKYXMgImFkZCBhc3NldHMiIGluc3RlYWQgb2YgInJlcGxhY2UgYWxsIiwgb3Igb2xkIHNjcmlwdCBwZXJzaXN0ZWQpLgpJbnNpZGUgdGhlIGFjdHMsIGRpYWxvZ3VlIGl0c2VsZiBkaWQgbm90IHJlcGVhdDsgdGhlIHJlcGV0aXRpb24gd2FzCnZpc3VhbDogb25lIHN0b3J5Ym9hcmQgcGFuZWwgaGVsZCBhcyBhIDMtNHMgbmVhci1mcmVlemUsIGFuZCB0aGUgc2FtZQpmcmFtaW5nIHJldHVybmluZyBhZnRlciBhIGN1dGF3YXksIGJlY2F1c2Ugc3BhcnNlIGRpYWxvZ3VlICh+M3MgaW4gYQoxMHMgYWN0KSBsZWZ0IHRoZSBtb2RlbCBmaWxsaW5nIHRpbWUgd2l0aCBoZWxkIHBvc2VzLgoKVG9vbCByZXBhaXIgYXBwbGllZCB0byAiRHJhbWEgTG9rYWwgRnVhZCIgYXQgamhvbidzIHJlcXVlc3QgKG5vIGdlbmVyYXRlLApubyBjcmVkaXRzIGJ5IE11c2UpLCB2ZXJpZmllZCBsb2FkaW5nIHdpdGggYWxsIDQgYWN0cyBncmVlbgooMTQtMTcgd29yZHMvYWN0LCBlc3QuIDUuOS03LjJzIHNwZWVjaCwgOCB0YWdzIG1hdGNoZWQpOgotIFN0b3J5Ym9hcmQgc3RyaXAgPSBleGFjdCBzaG90IGxpc3Q6IG9ubHkgdGhhdCBhY3QncyBwYW5lbHMsIHBhbmVsIDEgPQogIGV4YWN0IGZpcnN0IGZyYW1lLCB0aGVuIHBhbmVscyBpbiBvcmRlciwgZWFjaCBwYW5lbCBvbmNlOyBubyBpbnZlbnRlZAogIHNob3RzLCBubyByZXR1cm5pbmcgdG8gYW4gZWFybGllciBwYW5lbC9mcmFtaW5nLCBubyBob2xkaW5nIG9uZSBwYW5lbAogIGZyb3plbiB3aGlsZSBkaWFsb2d1ZSBydW5zLgotIEFudGktcmVwZWF0L2FudGktZnJlZXplOiBjb250aW51b3VzIG5hdHVyYWwgbW90aW9uIGZvciB0aGUgZnVsbCAxMHMsCiAgbm8gbG9vcGluZywgc2FtZSBmcmFtaW5nIG5ldmVyIHJldHVybnMgYWZ0ZXIgYSBjdXRhd2F5LCBjaGFyYWN0ZXJzCiAga2VlcCBtb3ZpbmcvcmVhY3RpbmcgYmV0d2VlbiBsaW5lcy4KLSBEaWFsb2d1ZSBtdXN0IG5vdCBiZSBjdXQ6IHN0YXJ0cyBpbiB0aGUgZmlyc3Qgc2Vjb25kLCBldmVyeSBsaW5lIHdob2xlLAogIGFsbCBkaWFsb2d1ZSBmaW5pc2hlZCBieSB+c2Vjb25kIDkgd2l0aCBhIHNob3J0IHJlYWN0aW9uIHRhaWwsIG5ldmVyCiAgY3V0IG1pZC1zZW50ZW5jZTsgZGVuc2UgZGlhbG9ndWUgcHJpb3JpdGl6ZXMgZmluaXNoaW5nIHdvcmRzIG92ZXIKICBleHRyYSB2aXN1YWwgYmVhdHMuCi0gUHJlZmxpZ2h0IG5vdyBlc3RpbWF0ZXMgc3BlZWNoIHRpbWUgcGVyIGFjdDogd2FybiBhYm92ZSB+OXMgKHRydW5jYXRpb24KICByaXNrKSBvciBiZWxvdyB+NHMgKGZyZWV6ZS9yZXBlYXQgcmlzayksIHBsdXMgYW50aS1yZXBlYXQvZnJhbWluZyBhbmQKICBtYW5kYXRvcnktc3Rvcnlib2FyZCBjaGVja3MuIEFpbSB+MTQtMjIgc3Bva2VuIHdvcmRzIHBlciBhY3QuCi0gUGFja2FnZSBzYWZlZ3VhcmQ6ICJHYW50aSBTZW11YSIgKHJlcGxhY2UgYWxsKSB0cnVseSBjbGVhcnMgdGhlIHByZXZpb3VzCiAgc2NyaXB0L2Fzc2V0cy9jbGlwIHByZXZpZXcsIGFuZCB0aGUgc3VtbWFyeSBiYW5uZXIgc2hvd3MgdGhlIHNjcmlwdAogIHRpdGxlICsgZmlyc3QgZGlhbG9ndWUgbGluZS4gQmVmb3JlIGdlbmVyYXRpbmcsIEFMV0FZUyB2ZXJpZnkgdGhlCiAgYmFubmVyJ3MgZmlyc3QgbGluZSBtYXRjaGVzIHRoZSBpbnRlbmRlZCBjbGlwIChlLmcuIEVwMTIgS2xpcDAyIG11c3QKICBzdGFydCAiTGVwYXNpbiB0YW5nYW4gYW5hayBnYWRpcyBvcmFuZyEiKTsgaWYgaXQgc2hvd3MgYSBwcmV2aW91cwogIGNsaXAncyBsaW5lLCBjbGVhci9yZXBsYWNlIGJlZm9yZSBzcGVuZGluZyBjcmVkaXRzLgoKIyMgRW5oYW5jZSBxdWV1ZSB3aGlsZSBlZGl0aW5nIHRoZSBuZXh0IHZpZGVvIChjb25maXJtZWQgMjAyNi0xMi0yMikKCmpob24gYXBwcm92ZWQgRXBpc29kZSAxMSBwcmV2aWV3IHYzIGFzIGZpbmFsICgidWRhaCBwYXMsIGxhbmdzdW5nCmtlcmpha2FuIikgYW5kIGV4cGxpY2l0bHkgY29uZmlybWVkIHRoZSBwaXBlbGluZTogaGUgbWF5IHNlbmQgdGhlIG5leHQKdmlkZW8gd2hpbGUgYW4gZW5oYW5jZSBpcyBzdGlsbCBydW5uaW5nLiBNdXNlIGFuYWx5emVzIGl0LCBzaG93cyB0aGUKZWRpdCBwbGFuLCBzdGl0Y2hlcyB0aGUgcHJldmlldyB3aXRoIHRoZSBkZWZhdWx0cyBhYm92ZTsgb25jZSBoZSBjYWxscwppdCBmaW5hbCBpdCBqb2lucyB0aGUgZW5oYW5jZSBxdWV1ZSwgYW5kIHRoZSBuZXh0IGVuaGFuY2Ugc3RhcnRzIG9ubHkKYWZ0ZXIgdGhlIHByZXZpb3VzIG9uZSBmaW5pc2hlcyBhbmQgaXMgdmVyaWZpZWQuIEVkaXRpbmcvYW5hbHlzaXMgb2YKdGhlIG5leHQgdmlkZW8gcnVucyBpbiBwYXJhbGxlbCB3aXRoIGVuaGFuY2luZzsgZW5oYW5jZXMgdGhlbXNlbHZlcwpuZXZlciBydW4gaW4gcGFyYWxsZWwgKHNoYXJlZCBDUFUpLiBFcGlzb2RlIDExIHYzIGVuaGFuY2UgKDE0Ni4zcywKMTc1NSBmcmFtZXMgYXQgMTJmcHMsIGpvYl9lcDExX3YzKSBzdGFydGVkIDIwMjYtMTItMjIgYW5kIHJlcGVhdGVkbHkKZGllZCB3aXRoIHNlcnZlciByZXN0YXJ0cyAoNDEsIDY4LCAxMTEsIDEyNCBmcmFtZXMpOyBlYWNoIHRpbWUgaXQgd2FzCnJlc3VtZWQgZnJvbSBwZXItZnJhbWUgY2hlY2twb2ludCB3aXRoIHplcm8gZmFsbGJhY2sgYW5kIGEgMzAtbWludXRlCm1vbml0b3IgY3JvbiAobW9uaXRvci1lbmhhbmNlLWVwMTEpIGtlZXBzIHJlc3VtaW5nIGl0IHVudGlsIERPTkUgKwpmZnByb2JlIHZlcmlmaWNhdGlvbiwgdGhlbiB0aGUgMTA4MHgxOTIwIHJlc3VsdCBpcyBzZW50IHRvIHRoZSBtYWluIGNoYXQuCiMjIFNpbmtyb25pc2FzaSBTdWJ0aXRsZSBQcmVzaXNpIDEwMCUgKEFOVEktS0VDRVBBVEFOICYgQU5USS1URUxBVCDigJQgV0FKSUIhKQoKTWFzYWxhaCB1dGFtYSBzZWJlbHVtbnlhOiBzdWJ0aXRsZSBrYWRhbmcgbXVuY3VsIGR1bHVhbiBzYWF0IGthcmFrdGVyIGJlbHVtIGJpY2FyYSwgYXRhdSB0ZXJsYW1iYXQgZGFyaSBzdWFyYS4gQVRVUkFOIFdBSklCIGJlcmlrdXQgSEFSVVMgZGlqYWxhbmthbiBzZWJlbHVtIG1lbWJha2FyIChidXJuLWluKSBzdWJ0aXRsZSBhdGF1IG1lbnVsaXMgZmlsZSAuU1JUOgoKMS4gKipESUxBUkFORyBLRVJBUyBNRU5FQkFLIC8gTUVNQkFHSSBSQVRBIFRJTUVTVEFNUCoqIChtaXMuIG1lbmViYWsgMC01ZCAmIDUtMTBkKS4gU2V0aWFwIGtsaXAgcHVueWEgamVkYSBoZW5pbmcgYXdhbCBkYW4gZHVyYXNpIGJpY2FyYSB5YW5nIGJlcmJlZGEhCjIuICoqV0FKSUIgVUtVUiBERVRJSyBVQ0FQQU4gQVNMSSBEQVJJIEFVRElPIFZJREVPIEdBQlVOR0FOIEZJTkFMKiogKHNldGVsYWggc2VtdWEga2xpcCArIHRyYW5zaXNpIGdlbGFwIGRpc2FtYnVuZyk6CiAgIC0gRWtzdHJhayBhdWRpbyBtb25vIDE2a0h6IGRhcmkgdmlkZW8gZ2FidW5nYW4gZmluYWwgKGBmZm1wZWcgLXkgLWkgc3RpdGNoZWQubXA0IC12biAtYXIgMTYwMDAgLWFjIDEgYXVkaW8ud2F2YCkuCiAgIC0gKipNZXRvZGUgVXRhbWEgKFBhbGluZyBQcmVzaXNpKToqKiBKYWxhbmthbiAqKldoaXNwZXIgLyBmYXN0ZXItd2hpc3BlcioqIGRlbmdhbiBgbGFuZ3VhZ2U9ImlkImAsIGB3b3JkX3RpbWVzdGFtcHM9VHJ1ZWAsIGRhbiBgdmFkX2ZpbHRlcj1UcnVlYCBwYWRhIGBhdWRpby53YXZgIHVudHVrIG1lbmRhcGF0a2FuIGRldGlrIHBlcnNpcyAoYHN0YXJ0YCAmIGBlbmRgIGhpbmdnYSAwLjAxIGRldGlrKSBzZXRpYXAgdWNhcGFuIGFrdG9yIQogICAtICoqTWV0b2RlIENhZGFuZ2FuIChqaWthIFdoaXNwZXIgdGlkYWsgdGVycGFzYW5nKToqKiBKYWxhbmthbiBkZXRla3NpIGVuZXJnaSBzdWFyYSAvIFZBRCAoYGZmbXBlZyAtaSBhdWRpby53YXYgLWFmIHNpbGVuY2VkZXRlY3Q9bm9pc2U9LTMwZEI6ZD0wLjI1IC1mIG51bGwgLWAgYXRhdSBoaXR1bmcgUk1TIHBlciA1MG1zIGRlbmdhbiBQeXRob24vbnVtcHkpIHVudHVrIG1lbmVtdWthbiBiYXRhcyB0ZXBhdCBhd2FsICYgYWtoaXIgc2V0aWFwIHNlZ21lbiBzdWFyYSB2b2thbCwgbGFsdSBjb2Nva2thbiBiZXJ1cnV0YW4gZGVuZ2FuIGJhcmlzIGRpYWxvZyBuYXNrYWguCjMuICoqQVRVUkFOIEFMSUdOTUVOVCBTVUJUSVRMRSAoVEVQQVQgREkgREVUSUsgVUNBUEFOKToqKgogICAtIGBzdGFydGAgc3VidGl0bGUgV0FKSUIgdGVwYXQgc2FhdCB2b2thbCBwZXJ0YW1hIHRlcmRlbmdhciAoYMKxMC4wNXNgKS4gSkFOR0FOIHBlcm5haCBtdW5jdWxrYW4gc3VidGl0bGUgZGkgYmFnaWFuIGhlbmluZyBhdGF1IHNlYmVsdW0gYWt0b3IgbXVsYWkgYmVyYmljYXJhIQogICAtIGBlbmRgIHN1YnRpdGxlIFdBSklCIGJlcmhlbnRpIHRlcGF0IHNhYXQgdWNhcGFuIHNlbGVzYWkgKG1ha3NpbWFsIGVrb3IgYCswLjE1c2ApLCBkYW4gV0FKSUIga29zb25nIHNlbGFtYSBqZWRhIGFrc2kvaGVuaW5nIGF0YXUgdHJhbnNpc2kgZ2VsYXAgKH4wLjdzKS4KICAgLSBHdW5ha2FuICoqdGVrcyBuYXNrYWggcmVzbWkqKiAoZGl0ZXJqZW1haGthbiBrZSBCYWhhc2EgSW5nZ3JpcyBuYXR1cmFsIGJpbGEgZGltaW50YSBzdWJ0aXRsZSBJbmdncmlzKSBhZ2FyIGVqYWFuICYgdGVyamVtYWhhbiAxMDAlIGFrdXJhdCwgdGV0YXBpICoqMTAwJSBndW5ha2FuIHRpbWVzdGFtcCBoYXNpbCB1a3VyIGF1ZGlvIGFzbGkqKiAoYnVrYW4gcGVya2lyYWFuISkuCiAgIC0gUGFzdGlrYW4gdGlkYWsgYWRhIHN1YnRpdGxlIHR1bXBhbmcgdGluZGloIChgcHJldl9lbmQgPD0gbmV4dF9zdGFydCAtIDAuMDRzYCkuCjQuICoqVkVSSUZJS0FTSSBTRUJFTFVNIEJVUk4tSU46KiogQ2VrIGtlY29jb2thbiBtaW5pbWFsIDMgdGl0aWsgKGF3YWwsIHRlbmdhaCwgYWtoaXIgZXBpc29kZSkgYW50YXJhIGF1ZGlvIGFzbGkgZGFuIHRpbWVzdGFtcCBTUlQgYWdhciAxMDAlIHNpbmtyb24gc2ViZWx1bSBkaXJlbmRlciBrZSBwcmV2aWV3Lgo=";
+const EMBEDDED_MUSE_PIPELINE_PY_B64 = "IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJSb2J1c3QgdjIgQUkgZW5oYW5jZSBwaXBlbGluZSB3aXRoIHBlci1mcmFtZSBjaGVja3BvaW50ICsgZmFsbGJhY2suClVzYWdlOiBwaXBlbGluZV92Mi5weSA8aW5wdXQubXA0PiA8am9iX2Rpcj4gW2Zwc10KLSBFeHRyYWN0cyBmcmFtZXMgYXQgZnBzIChkZWZhdWx0IDEyKSwgQUktdXBzY2FsZXMgZWFjaCAoUmVhbC1FU1JHQU4gZ2VuZXJhbCB4NCksCiAgYmxlbmRzIDg1JSBBSSArIDE1JSBjb252ZW50aW9uYWwsIHNoYXJwZW5zLCBkb3duc2NhbGVzIHRvIDEwODB4MTkyMC4KLSBFYWNoIGZpbmlzaGVkIGZyYW1lIGlzIGNoZWNrcG9pbnRlZDsgcmVydW5uaW5nIHJlc3VtZXMsIG5ldmVyIHJlc3RhcnRzLgotIElmIEFJIGZhaWxzIG9uIGEgZnJhbWUsIGZhbGxzIGJhY2sgdG8gY29udmVudGlvbmFsIGVuaGFuY2UgZm9yIHRoYXQgZnJhbWUgYW5kIGxvZ3MgaXQuCi0gU3RpdGNoZXMgd2l0aCBvcmlnaW5hbCBhdWRpbywgaW50ZXJwb2xhdGVzIGJhY2sgdG8gMjRmcHMsIHZlcmlmaWVzIG91dHB1dC4KIiIiCmltcG9ydCBvcywgc3lzLCB0aW1lLCBqc29uLCBzdWJwcm9jZXNzLCB0cmFjZWJhY2sKaW1wb3J0IG51bXB5IGFzIG5wCmltcG9ydCBvbm54cnVudGltZSBhcyBvcnQKZnJvbSBQSUwgaW1wb3J0IEltYWdlLCBJbWFnZUZpbHRlciwgSW1hZ2VFbmhhbmNlCgpJTiA9IG9zLnBhdGguYWJzcGF0aChzeXMuYXJndlsxXSkKSk9CID0gb3MucGF0aC5hYnNwYXRoKHN5cy5hcmd2WzJdKQpGUFMgPSBpbnQoc3lzLmFyZ3ZbM10pIGlmIGxlbihzeXMuYXJndikgPiAzIGVsc2UgMTIKSEVSRSA9IG9zLnBhdGguZGlybmFtZShvcy5wYXRoLmFic3BhdGgoX19maWxlX18pKQpGUkFNRVNfSU4gPSBvcy5wYXRoLmpvaW4oSk9CLCAnZnJhbWVzX2luJykKRlJBTUVTX09VVCA9IG9zLnBhdGguam9pbihKT0IsICdmcmFtZXNfb3V0JykKTE9HID0gb3MucGF0aC5qb2luKEpPQiwgJ3Byb2dyZXNzLmxvZycpCm9zLm1ha2VkaXJzKEZSQU1FU19JTiwgZXhpc3Rfb2s9VHJ1ZSkKb3MubWFrZWRpcnMoRlJBTUVTX09VVCwgZXhpc3Rfb2s9VHJ1ZSkKCmRlZiBsb2cobXNnKToKICAgIGxpbmUgPSBmIlt7dGltZS5zdHJmdGltZSgnJUg6JU06JVMnKX1dIHttc2d9IgogICAgcHJpbnQobGluZSwgZmx1c2g9VHJ1ZSkKICAgIHdpdGggb3BlbihMT0csICdhJykgYXMgZjoKICAgICAgICBmLndyaXRlKGxpbmUgKyAnXG4nKQoKZGVmIHJ1bihjbWQpOgogICAgc3VicHJvY2Vzcy5ydW4oY21kLCBjaGVjaz1UcnVlLCBzdGRvdXQ9c3VicHJvY2Vzcy5ERVZOVUxMLCBzdGRlcnI9c3VicHJvY2Vzcy5ERVZOVUxMKQoKIyAxLiBleHRyYWN0IGZyYW1lcyAoc2tpcCBpZiBhbHJlYWR5IGV4dHJhY3RlZCkKZXhpc3RpbmcgPSBzb3J0ZWQoZiBmb3IgZiBpbiBvcy5saXN0ZGlyKEZSQU1FU19JTikgaWYgZi5lbmRzd2l0aCgnLnBuZycpKQppZiBub3QgZXhpc3Rpbmc6CiAgICBsb2coZidFeHRyYWN0aW5nIGZyYW1lcyBhdCB7RlBTfWZwcyBmcm9tIHtvcy5wYXRoLmJhc2VuYW1lKElOKX0nKQogICAgcnVuKFsnZmZtcGVnJywgJy15JywgJy12JywgJ2Vycm9yJywgJy1pJywgSU4sICctdmYnLCBmJ2Zwcz17RlBTfScsIG9zLnBhdGguam9pbihGUkFNRVNfSU4sICclMDVkLnBuZycpXSkKICAgIGV4aXN0aW5nID0gc29ydGVkKGYgZm9yIGYgaW4gb3MubGlzdGRpcihGUkFNRVNfSU4pIGlmIGYuZW5kc3dpdGgoJy5wbmcnKSkKbG9nKGYnVG90YWwgZnJhbWVzOiB7bGVuKGV4aXN0aW5nKX0nKQoKIyAyLiBsb2FkIG1vZGVsIG9uY2UKc28gPSBvcnQuU2Vzc2lvbk9wdGlvbnMoKTsgc28uaW50cmFfb3BfbnVtX3RocmVhZHMgPSA0CnNlc3MgPSBvcnQuSW5mZXJlbmNlU2Vzc2lvbihvcy5wYXRoLmpvaW4oSEVSRSwgJ3JlYWxlc3ItZ2VuZXJhbC14NHYzLm9ubngnKSwgc28sIHByb3ZpZGVycz1bJ0NQVUV4ZWN1dGlvblByb3ZpZGVyJ10pCmlucF9uYW1lID0gc2Vzcy5nZXRfaW5wdXRzKClbMF0ubmFtZQoKZGVmIGVuaGFuY2VfZnJhbWUocGF0aCk6CiAgICBpbWcgPSBJbWFnZS5vcGVuKHBhdGgpLmNvbnZlcnQoJ1JHQicpCiAgICBhcnIgPSBucC5hc2FycmF5KGltZykuYXN0eXBlKG5wLmZsb2F0MzIpIC8gMjU1LjAKICAgIHJlcyA9IHNlc3MucnVuKE5vbmUsIHtpbnBfbmFtZTogYXJyLnRyYW5zcG9zZSgyLCAwLCAxKVtOb25lXX0pWzBdWzBdLnRyYW5zcG9zZSgxLCAyLCAwKQogICAgYWkgPSBJbWFnZS5mcm9tYXJyYXkoKG5wLmNsaXAocmVzLCAwLCAxKSAqIDI1NSArIDAuNSkuYXN0eXBlKG5wLnVpbnQ4KSkKICAgIGNvbnYgPSBpbWcucmVzaXplKGFpLnNpemUsIEltYWdlLkxBTkNaT1MpCiAgICBvdXQgPSBJbWFnZS5ibGVuZChjb252LCBhaSwgMC44NSkKICAgIG91dCA9IG91dC5maWx0ZXIoSW1hZ2VGaWx0ZXIuVW5zaGFycE1hc2socmFkaXVzPTIsIHBlcmNlbnQ9ODAsIHRocmVzaG9sZD0yKSkKICAgIG91dCA9IEltYWdlRW5oYW5jZS5Db250cmFzdChvdXQpLmVuaGFuY2UoMS4wMikKICAgIHJldHVybiBvdXQucmVzaXplKCgxMDgwLCAxOTIwKSwgSW1hZ2UuTEFOQ1pPUykKCmRlZiBmYWxsYmFja19mcmFtZShwYXRoKToKICAgIGltZyA9IEltYWdlLm9wZW4ocGF0aCkuY29udmVydCgnUkdCJykucmVzaXplKCgxMDgwLCAxOTIwKSwgSW1hZ2UuTEFOQ1pPUykKICAgIGltZyA9IGltZy5maWx0ZXIoSW1hZ2VGaWx0ZXIuVW5zaGFycE1hc2socmFkaXVzPTIsIHBlcmNlbnQ9NjAsIHRocmVzaG9sZD0yKSkKICAgIHJldHVybiBpbWcKCmRvbmUgPSBmYWlsZWQgPSBza2lwcGVkID0gMAp0MCA9IHRpbWUudGltZSgpCmZvciBpLCBuYW1lIGluIGVudW1lcmF0ZShleGlzdGluZywgMSk6CiAgICBvdXRfcGF0aCA9IG9zLnBhdGguam9pbihGUkFNRVNfT1VULCBuYW1lLnJlcGxhY2UoJy5wbmcnLCAnLmpwZycpKQogICAgaWYgb3MucGF0aC5leGlzdHMob3V0X3BhdGgpIGFuZCBvcy5wYXRoLmdldHNpemUob3V0X3BhdGgpID4gMTAwMDA6CiAgICAgICAgc2tpcHBlZCArPSAxCiAgICAgICAgY29udGludWUKICAgIHNyYyA9IG9zLnBhdGguam9pbihGUkFNRVNfSU4sIG5hbWUpCiAgICB0cnk6CiAgICAgICAgZnJhbWUgPSBlbmhhbmNlX2ZyYW1lKHNyYykKICAgIGV4Y2VwdCBFeGNlcHRpb246CiAgICAgICAgZmFpbGVkICs9IDEKICAgICAgICBsb2coZidGcmFtZSB7bmFtZX0gQUkgZmFpbGVkLCB1c2luZyBjb252ZW50aW9uYWwgZmFsbGJhY2tcbnt0cmFjZWJhY2suZm9ybWF0X2V4YygpfScpCiAgICAgICAgZnJhbWUgPSBmYWxsYmFja19mcmFtZShzcmMpCiAgICB0bXAgPSBvdXRfcGF0aCArICcudG1wLmpwZycKICAgIGZyYW1lLnNhdmUodG1wLCBxdWFsaXR5PTk1KQogICAgb3MucmVwbGFjZSh0bXAsIG91dF9wYXRoKSAgIyBhdG9taWMgY2hlY2twb2ludAogICAgZG9uZSArPSAxCiAgICBpZiBkb25lICUgMTAgPT0gMCBvciBpID09IGxlbihleGlzdGluZyk6CiAgICAgICAgZWxhcHNlZCA9IHRpbWUudGltZSgpIC0gdDAKICAgICAgICByYXRlID0gZWxhcHNlZCAvIG1heChkb25lLCAxKQogICAgICAgIHJlbWFpbmluZyA9IChsZW4oZXhpc3RpbmcpIC0gaSkgKiByYXRlCiAgICAgICAgbG9nKGYnUHJvZ3Jlc3Mge2l9L3tsZW4oZXhpc3RpbmcpfSAoZG9uZSB7ZG9uZX0sIHNraXBwZWQge3NraXBwZWR9LCBmYWxsYmFjayB7ZmFpbGVkfSksIEVUQSB7cmVtYWluaW5nLzYwOi4xZn0gbWluJykKCmxvZyhmJ0ZyYW1lcyBjb21wbGV0ZTogZG9uZT17ZG9uZX0gc2tpcHBlZD17c2tpcHBlZH0gZmFsbGJhY2s9e2ZhaWxlZH0nKQoKIyAzLiBzdGl0Y2ggKyBpbnRlcnBvbGF0ZSB0byAyNGZwcyArIG9yaWdpbmFsIGF1ZGlvLCB3aXRoIGZhbGxiYWNrIHRvIHBsYWluIGZwcyBkdXAKZmluYWwgPSBvcy5wYXRoLmpvaW4oSk9CLCAnaGFzaWxfdjJfMTA4MHAubXA0JykKZGVmIHN0aXRjaCh2Ziwgb3V0KToKICAgIHJ1bihbJ2ZmbXBlZycsICcteScsICctdicsICdlcnJvcicsICctZnJhbWVyYXRlJywgc3RyKEZQUyksCiAgICAgICAgICctaScsIG9zLnBhdGguam9pbihGUkFNRVNfT1VULCAnJTA1ZC5qcGcnKSwgJy1pJywgSU4sCiAgICAgICAgICctZmlsdGVyX2NvbXBsZXgnLCBmJ1swOnZde3ZmfVt2XScsICctbWFwJywgJ1t2XScsICctbWFwJywgJzE6YT8nLAogICAgICAgICAnLWM6dicsICdsaWJ4MjY0JywgJy1wcmVzZXQnLCAnbWVkaXVtJywgJy1jcmYnLCAnMTcnLCAnLXBpeF9mbXQnLCAneXV2NDIwcCcsCiAgICAgICAgICctYzphJywgJ2FhYycsICctYjphJywgJzE2MGsnLCAnLXNob3J0ZXN0JywgJy1tb3ZmbGFncycsICcrZmFzdHN0YXJ0Jywgb3V0XSkKCnRyeToKICAgIGxvZygnU3RpdGNoaW5nIHdpdGggbW90aW9uIGludGVycG9sYXRpb24gdG8gMjRmcHMnKQogICAgc3RpdGNoKCdtaW50ZXJwb2xhdGU9ZnBzPTI0Om1pX21vZGU9bWNpOm1jX21vZGU9YW9ibWM6bWVfbW9kZT1iaWRpcjp2c2JtYz0xJywgZmluYWwpCmV4Y2VwdCBFeGNlcHRpb246CiAgICBsb2coJ0ludGVycG9sYXRpb24gZmFpbGVkLCBmYWxsaW5nIGJhY2sgdG8gZnJhbWUgZHVwbGljYXRpb24gdG8gMjRmcHMnKQogICAgc3RpdGNoKCdmcHM9MjQnLCBmaW5hbCkKCiMgNC4gdmVyaWZ5CnByb2JlID0gc3VicHJvY2Vzcy5jaGVja19vdXRwdXQoWydmZnByb2JlJywgJy12JywgJ2Vycm9yJywgJy1zaG93X2VudHJpZXMnLAogICAgJ3N0cmVhbT13aWR0aCxoZWlnaHQsY29kZWNfdHlwZScsICctc2hvd19lbnRyaWVzJywgJ2Zvcm1hdD1kdXJhdGlvbixzaXplJywKICAgICctb2YnLCAnanNvbicsIGZpbmFsXSkKaW5mbyA9IGpzb24ubG9hZHMocHJvYmUpCmxvZyhmJ1ZFUklGSUVEIHtmaW5hbH06IHtqc29uLmR1bXBzKGluZm8pfScpCndpdGggb3Blbihvcy5wYXRoLmpvaW4oSk9CLCAnRE9ORS5qc29uJyksICd3JykgYXMgZjoKICAgIGpzb24uZHVtcCh7J2ZpbmFsJzogZmluYWwsICdmcmFtZXMnOiBsZW4oZXhpc3RpbmcpLCAnZmFsbGJhY2snOiBmYWlsZWQsICdwcm9iZSc6IGluZm99LCBmLCBpbmRlbnQ9MikKbG9nKCdBTEwgRE9ORScpCg==";
+function b64ToUint8(b64) {
+const bin = atob(b64);
+const u8 = new Uint8Array(bin.length);
+for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+return u8;
+}
+
+// Unduh Paket .ZIP Lengkap 1 Episode Full (prompt_muse_full_episode.txt + semua Karakter/Lokasi/Aset + semua potongan Storyboard Klip 01..N)
+window.downloadFullEpisodeZipPackage = async function (btnEl) {
+const clips = window.pippitClips || [];
+if (!clips.length) return showToast('Belum ada klip di episode ini.', 'error');
+
+const origHtml = btnEl ? btnEl.innerHTML : '';
+if (btnEl) {
+btnEl.disabled = true;
+btnEl.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> Membungkus .ZIP Full Ep...`;
+if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+try {
+const epNum = currentEpisodeId || 1;
+const entries = [];
+const seenNames = new Set();
+const addImgEntry = (baseNoExt, dataUrl) => {
+if (!dataUrl || !dataUrl.startsWith('data:')) return;
+const { bytes, ext } = dataUrlToUint8Array(dataUrl);
+const fileName = `${baseNoExt}.${ext}`;
+if (seenNames.has(fileName)) return;
+seenNames.add(fileName);
+entries.push({ name: fileName, bytes });
+};
+
+// 1. Prompt Master Muse AI 1 Episode Full (tanpa strip agar cocok 100% dengan nama file foto)
+let fullPromptText = buildMuseAIFullEpisodePrompt();
+fullPromptText = fullPromptText.replace(/([A-Za-z0-9_-]+)_character/g, (_, raw) => `${raw.replace(/-/g, '')}_character`);
+fullPromptText = fullPromptText.replace(/(Ep\d+_Klip\d+_Video\d+_)(\d+)-(\d+d)/g, '$1$2$3');
+entries.push({ name: 'prompt_muse_full_episode.txt', bytes: new TextEncoder().encode(fullPromptText) });
+// 2. Tanamkan langsung file Editing & Enhance Skill (SKILL.md + scripts/pipeline_v2.py) di dalam ZIP 1 Episode Full!
+entries.push({ name: 'SKILL.md', bytes: b64ToUint8(EMBEDDED_MUSE_SKILL_MD_B64) });
+entries.push({ name: 'scripts/pipeline_v2.py', bytes: b64ToUint8(EMBEDDED_MUSE_PIPELINE_PY_B64) });
+
+const rangesNoHyphen = ['010d', '1020d', '2030d', '3040d'];
+for (let i = 0; i < clips.length; i++) {
+const c = clips[i];
+if (!c.manualRefsLocked) c.selectedRefs = null;
+if (typeof syncClipCharacterHeader === 'function' && c.content) {
+c.content = syncClipCharacterHeader(c.content);
+}
+const refs = typeof detectClipReferences === 'function' ? detectClipReferences(c) : { characters: [], locations: [], assets: [] };
+
+(refs.characters || []).forEach(idx => {
+const ch = pippitAssets?.characters?.[idx];
+if (ch && ch.imageUrl) {
+addImgEntry(`${cleanZipAssetSlug(ch.name) || 'Karakter_' + (idx + 1)}_character`, ch.imageUrl);
+}
+});
+(refs.locations || []).forEach(idx => {
+const loc = pippitAssets?.locations?.[idx];
+if (loc && loc.imageUrl) {
+addImgEntry(`Lokasi_${cleanZipAssetSlug(loc.name).slice(0, 36) || 'Lokasi_' + (idx + 1)}`, loc.imageUrl);
+}
+});
+(refs.assets || []).forEach(idx => {
+const as = pippitAssets?.assets?.[idx];
+if (as && as.imageUrl) {
+addImgEntry(`Aset_${cleanZipAssetSlug(as.name).slice(0, 36) || 'Aset_' + (idx + 1)}`, as.imageUrl);
+}
+});
+
+let parts = (Array.isArray(c.slicedParts) && c.slicedParts.length === 4 && c.slicedPartsSourceUrl === c.videoUrl) ? c.slicedParts : null;
+if (!parts && c.videoUrl) {
+const sliced = await sliceStoryboardInto4Parts(c.videoUrl);
+if (Array.isArray(sliced) && sliced.length === 4) {
+c.slicedParts = sliced;
+c.slicedPartsSourceUrl = c.videoUrl;
+parts = sliced;
+}
+}
+const clipPad = String(c.number || i + 1).padStart(2, '0');
+if (parts) {
+parts.forEach((pUrl, pIdx) => {
+addImgEntry(`Ep${epNum}_Klip${clipPad}_Video${pIdx + 1}_${rangesNoHyphen[pIdx]}`, pUrl);
+});
+} else if (c.videoUrl) {
+addImgEntry(`Ep${epNum}_Klip${clipPad}_Storyboard`, c.videoUrl);
+}
+}
+if (typeof savePippitEpisodes === 'function') savePippitEpisodes();
+
+const zipBlob = createZipBlob(entries);
+const zipFileName = `Paket_Ep${epNum}_FULL_${clips.length}Klip.zip`;
+const url = URL.createObjectURL(zipBlob);
+const a = document.createElement('a');
+a.href = url;
+a.download = zipFileName;
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(() => URL.revokeObjectURL(url), 4000);
+showToast(`📦 ${zipFileName} (${entries.length} file: Prompt Full + SKILL.md + pipeline_v2.py + ${entries.length - 3} foto) berhasil diunduh!`, 'success');
+} catch (err) {
+console.error('downloadFullEpisodeZipPackage error:', err);
+showToast('Gagal membuat .ZIP 1 Episode Full: ' + (err.message || err), 'error');
 } finally {
 if (btnEl) {
 btnEl.disabled = false;
@@ -5438,10 +5614,11 @@ CHECKLIST AUDIT WAJIB 10/10 (PERBAIKI SEMUA YANG MELENCENG):
 4. DIALOG 10/10 NATURAL & SUBTEKS TAJAM:
    - Perhalus dialog yang kaku/klise/typo jadi Bahasa Indonesia percakapan sehari-hari yang emosional, tajam, dan enak didengar (ritme tektokan kuat, 7–14 kata per giliran agar pas lip-sync).
    - Kunci konsistensi panggilan keluarga & sapaan (*Ayah/Papa*, *aku/kamu*, *gue/lo*) agar tidak plin-plan.
-5. KEBENARAN TEKNIS & HEADER:
-   - ${isSeedance ? 'Kunci penanda waktu 8 giliran persis: Giliran 1–2 = 0–10d, Giliran 3–4 = 10–20d, Giliran 5–6 = 20–30d, Giliran 7–8 = 30–40d.' : 'Jaga pacing 8–10 detik per scene tetap rapat & dramatis.'}
+5. KEBENARAN TEKNIS, DETAIL AKSI & HEADER:
+   - ${isSeedance ? 'WAJIB TEPAT 3 KLIP ([SCENE 1], [SCENE 2], [SCENE 3] = total 2 menit 00 detik — jika draf punya lebih dari 3 scene, padatkan mulus jadi TEPAT 3 scene tanpa membuang klimaks/cliffhanger!). Kunci penanda waktu 8 giliran persis: Giliran 1–2 = 0–10d, Giliran 3–4 = 10–20d, Giliran 5–6 = 20–30d, Giliran 7–8 = 30–40d.' : 'Jaga pacing 8–10 detik per scene tetap rapat & dramatis.'}
+   - Pastikan setiap [ACTION], [VISUAL PROMPT], dan arahan (Giliran X — ...) kaya detail mimik wajah mikro, bahasa tubuh, suasana ruangan/cuaca, serta koreografi aksi/tembak-tembakan/bela diri/jurus tenaga dalam yang detail namun tetap logis & realistis (tidak ngaco).
    - Pastikan nama LOKASI persis sama dengan Master Library (tanpa typo) dan SEMUA pembicara tercantum di baris KARAKTER:.
-   - PERTAHANKAN jumlah scene, struktur [START SCRIPT] ... [END SCRIPT], [AUDIO CUE], [VISUAL PROMPT], dan [ACTION] secara lengkap!
+   - PERTAHANKAN struktur [START SCRIPT] ... [END SCRIPT], [AUDIO CUE], [VISUAL PROMPT], dan [ACTION] secara lengkap!
 
 ${outlineText ? outlineText : ''}
 ${ledgerText ? ledgerText.slice(-5500) : ''}
@@ -5513,6 +5690,9 @@ const genreStyle = getGenreStyleGuide(selectedGenres);
 
 let promptText = '';
 let title = '';
+let crossEpisodeSummaryBlock = '';
+let episodeOutlineBlock = '';
+let masterLibraryBlock = '';
 const outputDiv = document.getElementById('aiContentOutput');
 const scrollBox = document.getElementById('resultScrollContainer');
 const loadingId = 'loading-' + Date.now();
@@ -5533,9 +5713,16 @@ promptText = `Berdasarkan Tahap 1, sekarang masuk ke TAHAP 2. Buat profil detail
 
 ATURAN:
 1. Pertahankan nama karakter Indonesia modern yang sudah dibuat di Tahap 1.
-2. VISUAL TOKOH UTAMA (K-DRAMA / KOREA-INDO): Tokoh Utama Pria dan Tokoh Utama Wanita WAJIB digambarkan sangat tampan / sangat cantik, kulit putih cerah bersih (fair glowing porcelain skin) ala aktor/aktris drama Korea-Indonesia, proporsi wajah menawan, dan aura bintang utama.
-3. ANTI-WAJAH KEMBAR (WAJIB BERBEDA TOTAL): Jika ada lebih dari 1 karakter pria (atau lebih dari 1 karakter wanita), SETIAP karakter WAJIB memiliki bentuk wajah, rahang, mata, gaya/belahan rambut, warna kulit, usia, dan postur yang SANGAT BERBEDA satu sama lain agar TIDAK terlihat kembar saat digenerate gambarnya! (Misal Pria 1: putih bersih ala K-Drama, rambut comma-hair berponi; Pria 2: lebih matang/tajam, rambut slick-back tanpa poni, rahang kotak/kumis tipis/kacamata; Pria 3: lebih tua beruban sebagian atau berwajah bulat santai berambut ikal).
-4. PAKAIAN MENYESUAIKAN PERAN & TIDAK SERAGAM: Untuk setiap karakter, jelaskan spesifik: Umur, Jenis Kelamin, Bentuk Wajah & Warna Kulit, Gaya Rambut/Hijab/Cadar, Postur, dan Pakaian Lengkap + Warna yang 100% sesuai peran & status sosialnya (CEO jas mewah warna khas, anak magang/ojol jaket kasual + lanyard, gadis desa blus katun sederhana, ustadz/gus koko & peci, ibu mertua kebaya/blus elegan, dll.). DILARANG memberi pakaian atau warna baju yang sama ke beberapa karakter!
+2. VISUAL WAJAH TOKOH UTAMA (K-DRAMA IDOL) + PAKAIAN & DUNIA 100% SESUAI GENRE & ZAMAN (WAJIB):
+   - **KHUSUS WAJAH TOKOH UTAMA PRIA & WANITA (WAJAHNYA SAJA!):** WAJIB digambarkan sangat tampan / sangat cantik memukau dengan kulit cerah bersih (*fair glowing porcelain skin*) dan proporsi wajah bintang utama ala aktor/aktris K-Drama Korea-Indonesia agar visualnya memikat penonton — **TIDAK peduli genrenya apa** (Aksi, Silat, Legenda, Horor, Fantasi, FTV, CEO, Religi).
+   - **PAKAIAN, RAMBUT & KARAKTER PENDUKUNG 100% SESUAI DUNIA CERITA & ZAMAN (BUKAN BAJU IDOL K-POP!):**
+     * Jika **Aksi / Silat / Ilmu Kanuragan / Militer**: pakaian taktis/bengkel/silat asli yang realistis & *gritty* (karakter pendukung seperti guru silat, preman, pembunuh bayaran tetap berwajah Indonesia autentik realistis sesuai perannya!).
+     * Jika **Legenda / Kerajaan Nusantara**: 100% busana, ikat kepala, tenun, perhiasan autentik Nusantara sesuai zamannya (JANGAN beri baju koko/peci modern atau jas Barat jika bukan zamannya!).
+     * Jika **Sihir / Fantasi Epik / Xianxia / Isekai / Gaya Game-Anime Live-Action**: 100% kostum fantasi epik detail (armor ksatria berukir emas/perak, jubah penyihir/dewa berkibar, kostum shinobi/ninja taktis berpenutup wajah, warna rambut & senjata fantasi ikonik sesuai dunia cerita, dirender realistis ala film *live-action blockbuster*!).
+     * Jika **Horor Mistis / FTV / Kampung**: pakaian & karakter pendukung 100% membumi khas masyarakat Indonesia.
+     * Jika **Romansa Modern / CEO / Keluarga Kaya**: busana modern elegan khas urban Indonesia.
+3. ANTI-WAJAH KEMBAR (WAJIB BERBEDA TOTAL): Jika ada lebih dari 1 karakter pria (atau lebih dari 1 karakter wanita), SETIAP karakter WAJIB memiliki bentuk wajah, rahang, mata, gaya/belahan rambut, warna kulit, usia, dan postur yang SANGAT BERBEDA satu sama lain agar TIDAK terlihat kembar saat digenerate gambarnya!
+4. PAKAIAN 100% SESUAI PERAN, ZAMAN & TIDAK SERAGAM: Untuk setiap karakter, jelaskan spesifik: Umur, Jenis Kelamin, Ras/Warna Kulit, Bentuk Wajah, Gaya Rambut/Hijab/Penutup Kepala (sesuai peran), Postur, dan Pakaian Lengkap + Warna yang 100% sesuai peran, latar tempat & zamannya. DILARANG memberi pakaian atau warna baju yang sama ke beberapa karakter!
 5. Buat daftar lokasi utama (awali dengan DALAM. atau LUAR.) dan 4-6 aset properti penting yang sering muncul.
 
 FORMAT KELUARAN:
@@ -5601,7 +5788,7 @@ if (typeof lucide !== 'undefined') lucide.createIcons();
 if (scrollBox) scrollBox.scrollTop = scrollBox.scrollHeight;
 
 const statusEl = document.querySelector(`#${loadingId} .loading-status-text`);
-let crossEpisodeSummaryBlock = '';
+crossEpisodeSummaryBlock = '';
 
 if (currentEpisode > 1) {
 const prevCount = currentEpisode - 1;
@@ -5620,7 +5807,7 @@ crossEpisodeSummaryBlock = buildFullEpisodeContinuityLedger(episodeModelTexts);
 }
 }
 
-let episodeOutlineBlock = '';
+episodeOutlineBlock = '';
 const stage3ModelText = chatHistory.filter(m => m.role === 'model')[2]?.parts?.[0]?.text || '';
 if (stage3ModelText) {
 const currEpOutline = extractEpisodeOutline(stage3ModelText, currentEpisode);
@@ -5671,7 +5858,7 @@ ATURAN SUTRADARA EPISODE 1:
 ${blueprintActive.antiClicheText}`;
 }
 
-let masterLibraryBlock = '';
+masterLibraryBlock = '';
 const existingLocNames = (pippitAssets.locations || []).map(l => l.name).filter(Boolean);
 const existingCharNames = (pippitAssets.characters || []).map(c => c.name).filter(Boolean);
 const existingAssetNames = (pippitAssets.assets || []).map(a => a.name).filter(Boolean);
@@ -5738,7 +5925,7 @@ NAMA KARAKTER 2
 Dialog penutup lisan yang menggantung untuk klip selanjutnya (WAJIB kalimat ucapan langsung, DILARANG menulis label "(Cliffhanger)" atau narasi orang ketiga!).
 
 [SCENE 2] (DURASI: 40 DETIK)
-... lanjutkan sampai [SCENE 4]–[SCENE 6] (masing-masing 40 detik dengan 8 giliran dialog berpenanda waktu) ditutup cliffhanger menggantung ke episode berikutnya!
+... lanjutkan TEPAT sampai [SCENE 3] (WAJIB TEPAT 3 KLIP × 40 detik = 2 menit 00 detik per episode — JANGAN buat [SCENE 4]! Masing-masing dengan 8 giliran dialog berpenanda waktu) ditutup cliffhanger tajam yang menggantung ke episode berikutnya!
 [END SCRIPT]`
 : `Tulis NASKAH SKENARIO PROFESIONAL LENGKAP untuk **Episode ${currentEpisode}** dengan membaca outline khusus Episode ${currentEpisode} dari Tahap 3 serta menyambung alur & dialog episode-episode sebelumnya (tanpa menyusun outline baru).
 ${episodeOutlineBlock}
@@ -6524,72 +6711,98 @@ if (typeof lucide !== 'undefined') lucide.createIcons();
 
 function buildAssetPrompt(type, name, desc, index = 0) {
 const pLower = `${name} ${desc}`.toLowerCase();
+const activeGenreStr = Array.from(selectedGenres || []).join(' ').toLowerCase();
+const activeFmt = (document.getElementById('formatKonten')?.value || '').toLowerCase();
+const worldContextText = `${activeGenreStr} ${activeFmt} ${pLower}`;
+
+const isEpicFantasyGame = /\b(sihir|fantasi epik|xianxia|dewa|dewi|isekai|reinkarnasi|armor|zirah|ksatria|penyihir|shinobi|ninja|pedang sihir|jubah perang|kerajaan fantasi|anime|game|lancelot|kakashi|elf|vampir|supernatural)\b/i.test(worldContextText);
+const isHistoricalLegend = !isEpicFantasyGame && /\b(legenda|kerajaan|kolosal|wuxia|nusantara|abad|pendekar|kanuragan|keris|pusaka|pangeran|putri mahkota|kaisar|tabib|jubah tenun|guru silat)\b/i.test(worldContextText);
+const isActionGritty = !isEpicFantasyGame && (activeFmt.startsWith('action') || /\b(aksi|pertarungan|tembak|militer|sniper|silat|kanuragan|mafia|gangster|pembunuh bayaran|pasukan khusus|kriminal|detektif|bodyguard|preman|mekanik|bengkel)\b/i.test(worldContextText));
+const isHorrorRural = /\b(horor|mistis|pesugihan|santet|dukun|pawang|indigo|desa angker|kampung|desa|pecel lele|warung|sinetron|ftv)\b/i.test(worldContextText);
+const isModernGlam = !isEpicFantasyGame && !isHistoricalLegend && !isActionGritty && /\b(ceo|konglomerat|keluarga kaya|artis|hiburan|miliarder|pewaris|penthouse)\b/i.test(activeGenreStr);
+const isForeignChar = isEpicFantasyGame || /\b(bule|eropa|amerika|barat|caucasian|jepang|korea selatan|arab|timur tengah)\b/i.test(pLower);
+
+const worldAtmosphereHint = isEpicFantasyGame
+? 'High-budget Live-Action Epic Fantasy / Xianxia / Game-Anime cinema aesthetic (intricate engraved knight armor, flowing embroidered silk battle robes, tactical shinobi/assassin gear, iconic fantasy hair colors & ornate weapons rendered with 100% photorealistic live-action fabric, metal, and skin textures).'
+: isHistoricalLegend
+? 'Authentic Indonesian Nusantara historical/legendary martial-arts film production aesthetic (authentic Indonesian/Southeast Asian ethnicity, traditional woven fabrics, rustic earthy textures, grounded realism).'
+: isActionGritty
+? 'Gritty realistic Indonesian action cinema aesthetic (like The Raid / Indonesian martial arts & tactical action film, authentic Indonesian ethnicity, rugged natural skin texture, practical authentic wardrobe — NOT glossy K-Pop idol look).'
+: isHorrorRural
+? 'Authentic grounded Indonesian cinema aesthetic (authentic Indonesian ethnicity, natural warm skin tones, realistic everyday Indonesian wardrobe & environment).'
+: 'Authentic modern Indonesian cinema film production aesthetic (authentic Indonesian/Southeast Asian ethnicity, natural realistic wardrobe & lighting).';
 
 if (type === 'character') {
-const isElderly = /\b(55|60|65|70|75|80|kakek|nenek|lansia|sepuh|tua)\b/i.test(pLower);
+const isElderly = /\b(55|60|65|70|75|80|kakek|nenek|lansia|sepuh|tua|ki |mbah |eyang )\b/i.test(pLower);
 const isMiddleAged = !isElderly && /\b(40|42|45|48|50|52|ibu|ayah|bapak|mertua|paman|bibi|tante|om |pak |bu )\b/i.test(pLower);
 const isTeen = /\b(remaja|15|16|17|18|19|sma|siswi|siswa|anak sekolah)\b/i.test(pLower);
 
-let ageDesc = 'young adult (mid 20s)';
-if (isElderly) ageDesc = 'elderly adult (60s) with authentic natural wrinkles and silver-streaked hair';
-else if (isMiddleAged) ageDesc = 'mature middle-aged adult (45-52yo) with dignified natural mature facial lines';
+let ageDesc = 'adult (mid-to-late 20s)';
+if (isElderly) ageDesc = 'elderly adult (65-75yo) with authentic deep natural wrinkles and white/silver hair';
+else if (isMiddleAged) ageDesc = 'mature middle-aged adult (40-52yo) with dignified authentic mature facial lines';
 else if (isTeen) ageDesc = 'youthful teenager (17-19yo) with fresh young face';
 
-const isMale = /\b(pria|laki|lelaki|suami|ayah|kakek|cowok|tuan|pemuda|ustaz|ustadz|gus|bapak|paman|mas |pak |aktor|pilot|satpam|supir|sopir|preman|pangeran|kaisar)\b/i.test(pLower);
-const isFemale = /\b(wanita|perempuan|ibu|gadis|istri|nona|cewek|putri|ratu|hijab|cadar|jilbab|mahasiswi|siswi|ning |ustadzah|mba |mbak |bu |tante|bibi|nenek|pelakor|bidan|perawat)\b/i.test(pLower);
+const isMale = /\b(pria|laki|lelaki|suami|ayah|kakek|cowok|tuan|pemuda|ustaz|ustadz|gus|bapak|paman|mas |pak |aktor|pilot|satpam|supir|sopir|preman|pangeran|kaisar|jawara|pendekar pria|pembunuh|pimpinan|kapten|komandan|mekanik|ki |mbah |guru silat|boss|bos)\b/i.test(pLower);
+const isFemale = /\b(wanita|perempuan|ibu|gadis|istri|nona|cewek|putri|ratu|hijab|cadar|jilbab|mahasiswi|siswi|ning |ustadzah|mba |mbak |bu |tante|bibi|nenek|pelakor|bidan|perawat|polwan|peneliti wanita)\b/i.test(pLower);
 
-// Hitung urutan karakter dengan gender yang sama agar tiap pria/wanita punya wajah & rambut BERBEDA (anti-kembar)
 const allChars = Array.isArray(pippitAssets?.characters) ? pippitAssets.characters : [];
 let sameGenderRank = 0;
 for (let ci = 0; ci < Math.min(index, allChars.length); ci++) {
 const cTxt = `${allChars[ci]?.name || ''} ${allChars[ci]?.desc || ''}`.toLowerCase();
-const cMale = /\b(pria|laki|lelaki|suami|ayah|kakek|cowok|tuan|pemuda|ustaz|ustadz|gus|bapak|paman|mas |pak |aktor|pilot|satpam|supir|sopir|preman|pangeran|kaisar)\b/i.test(cTxt);
-const cFemale = /\b(wanita|perempuan|ibu|gadis|istri|nona|cewek|putri|ratu|hijab|cadar|jilbab|mahasiswi|siswi|ning |ustadzah|mba |mbak |bu |tante|bibi|nenek|pelakor|bidan|perawat)\b/i.test(cTxt);
+const cMale = /\b(pria|laki|lelaki|suami|ayah|kakek|cowok|tuan|pemuda|ustaz|ustadz|gus|bapak|paman|mas |pak |aktor|pilot|satpam|supir|sopir|preman|pangeran|kaisar|jawara|pembunuh|pimpinan|kapten|mekanik|ki )\b/i.test(cTxt);
+const cFemale = /\b(wanita|perempuan|ibu|gadis|istri|nona|cewek|putri|ratu|hijab|cadar|jilbab|mahasiswi|siswi|ning |ustadzah|mba |mbak |bu |tante|bibi|nenek|pelakor|bidan|perawat|polwan)\b/i.test(cTxt);
 if ((isMale && !isFemale && cMale && !cFemale) || (isFemale && !isMale && cFemale && !cMale)) {
 sameGenderRank++;
 }
 }
 
-const isAntagonistOrSide = /\b(antagonis|pelakor|licik|arogan|selingkuh|satpam|supir|sopir|pelayan|preman|hakim|polisi|detektif|tetangga|warga|penjual|saingan|rival|musuh|korup)\b/i.test(pLower);
+const isAntagonistOrSide = /\b(antagonis|pelakor|licik|arogan|selingkuh|satpam|supir|sopir|pelayan|preman|hakim|polisi|detektif|tetangga|warga|penjual|saingan|rival|musuh|korup|pembunuh|bayaran|sindikat|penjahat|sesat)\b/i.test(pLower);
 const isLeadVisual = !isElderly && !isMiddleAged && sameGenderRank === 0 && !isAntagonistOrSide;
 
-let subjectHint = `photorealistic East/Southeast Asian Indonesian person (${ageDesc})`;
+const ethnicityLabel = isForeignChar ? 'matching the exact ethnicity stated in Details' : '100% authentic Indonesian / Southeast Asian person (NOT Western/Caucasian)';
+let subjectHint = `photorealistic ${ethnicityLabel} (${ageDesc})`;
 let uniqueFaceDirective = '';
 
 if (isMale && !isFemale) {
 if (isLeadVisual) {
-subjectHint = `ultra-handsome Korean-Indonesian K-Drama leading actor (${ageDesc}), fair bright glowing porcelain skin, sharp refined V-line jawline, expressive charismatic eyes, clean-shaven idol-like visuals`;
-uniqueFaceDirective = `DISTINCT FACE IDENTITY #M1 (MALE LEAD): K-Drama leading-man beauty standard—fair luminous porcelain skin, refined straight nose bridge, clean-shaven smooth jaw, stylish Korean textured two-block / soft comma-bangs hair (unless another hairstyle is specified in Details).`;
+subjectHint = `ultra-handsome Korean-Indonesian K-Drama leading actor (${ageDesc}), fair bright glowing porcelain skin, sharp refined V-line jawline, expressive charismatic eyes, clean idol-like leading-man FACE ONLY (while clothing & styling MUST strictly follow the story's genre, era, and Details below!)`;
+uniqueFaceDirective = `DISTINCT FACE IDENTITY #M1 (MALE LEAD — FACE ONLY): Ultra-handsome K-Drama leading-man facial beauty standard—fair luminous porcelain skin, refined straight nose bridge, sharp clean jawline, charismatic eyes. IMPORTANT: Keep ONLY the face ultra-handsome K-Drama style; his outfit, hairstyle, and accessories MUST 100% match the exact genre, era, and Details (NEVER force K-Pop clothes!).`;
 } else if (isElderly || isMiddleAged) {
-subjectHint = `distinguished Indonesian man (${ageDesc}) with authentic mature facial structure`;
-uniqueFaceDirective = `DISTINCT FACE IDENTITY #M-MATURE: Clearly older mature male face with realistic age lines, fuller/wider jawline, natural warm Asian skin tone, neat mature combed-back or salt-and-pepper hair—MUST NOT look like a young K-Drama idol.`;
+subjectHint = `authentic mature Indonesian man (${ageDesc}) with natural realistic age lines and warm Indonesian skin tone`;
+uniqueFaceDirective = `DISTINCT FACE IDENTITY #M-MATURE: Authentic older Indonesian male face matching the exact age, hair, beard/mustache (if any), and traditional/modern role described in Details — NEVER default to unrelated religious headwear unless explicitly written in Details.`;
 } else {
 const maleArchetypes = [
-`DISTINCT FACE IDENTITY #M2 (SECOND MALE / RIVAL): MUST look completely different from Male Lead—wider square jawline, sharper narrower intense eyes, thicker straight eyebrows, natural light-warm ivory skin, slicked-back undercut or sharp side-part hair with NO bangs, slightly broader athletic build, mature late-20s/early-30s aura.`,
-`DISTINCT FACE IDENTITY #M3 (THIRD MALE): MUST look completely different from other males—softer slightly rounder/oval friendly face, distinct higher forehead, natural medium-tan warm Indonesian skin tone, casual wavy/messy textured short hair or neat crew cut, distinctive nose and warm approachable or sharp eyes.`,
-`DISTINCT FACE IDENTITY #M4 (FOURTH MALE): MUST look completely different from other males—longer angular face with prominent cheekbones, light neatly trimmed stubble (if suitable for role), short cropped fade hair, distinct eye spacing and brow shape.`
+`DISTINCT FACE IDENTITY #M2 (SECOND MALE / RIVAL): Authentic Indonesian/Southeast Asian man, clearly distinct from Male Lead—wider square jawline, sharper intense eyes, natural warm tan/olive Indonesian skin, distinct hairstyle matching Details.`,
+`DISTINCT FACE IDENTITY #M3 (THIRD MALE): Authentic Indonesian/Southeast Asian man, clearly distinct from other males—strong angular or slightly rounder face, natural medium-tan Indonesian skin tone, distinct haircut matching Details.`,
+`DISTINCT FACE IDENTITY #M4 (FOURTH MALE): Authentic Indonesian/Southeast Asian man, clearly distinct from other males—weathered rugged features, distinct brow and jawline, haircut matching Details.`
 ];
-subjectHint = `distinctive Indonesian/Asian man (${ageDesc}) with unique individual facial features (NOT a clone of the male lead)`;
+subjectHint = `distinctive ${ethnicityLabel} man (${ageDesc}) with unique individual facial features (NOT a clone of the male lead, NOT Western/Caucasian)`;
 uniqueFaceDirective = maleArchetypes[(Math.max(1, sameGenderRank) - 1) % maleArchetypes.length];
 }
 } else if (isFemale && !isMale) {
 if (isLeadVisual) {
-subjectHint = `stunningly beautiful Korean-Indonesian K-Drama leading actress (${ageDesc}), fair bright glowing porcelain skin, delicate oval face, bright luminous expressive eyes, soft natural K-Drama makeup`;
-uniqueFaceDirective = `DISTINCT FACE IDENTITY #F1 (FEMALE LEAD): K-Drama leading-lady beauty standard—fair luminous porcelain skin, graceful delicate features, soft expressive eyes, refined natural elegance.`;
+subjectHint = `stunningly beautiful Korean-Indonesian K-Drama leading actress (${ageDesc}), fair bright glowing porcelain skin, delicate oval face, bright luminous expressive eyes, idol-like leading-lady FACE ONLY (while clothing, hair/hijab & styling MUST strictly follow the story's genre, era, and Details below!)`;
+uniqueFaceDirective = `DISTINCT FACE IDENTITY #F1 (FEMALE LEAD — FACE ONLY): Stunning K-Drama leading-lady facial beauty standard—fair luminous porcelain skin, graceful delicate features, bright expressive eyes. IMPORTANT: Keep ONLY the face K-Drama beauty standard; her outfit, hairstyle/hijab, and accessories MUST 100% match the exact genre, era, and Details!`;
 } else if (isElderly || isMiddleAged) {
-subjectHint = `dignified Indonesian woman (${ageDesc}) with authentic mature facial features`;
-uniqueFaceDirective = `DISTINCT FACE IDENTITY #F-MATURE: Authentic mature/older woman face with natural age lines, graceful mature poise, clearly distinct from younger leads.`;
+subjectHint = `authentic mature Indonesian woman (${ageDesc}) with natural realistic age lines`;
+uniqueFaceDirective = `DISTINCT FACE IDENTITY #F-MATURE: Authentic mature Indonesian woman face matching the exact age, hair/hijab, and outfit described in Details.`;
 } else {
 const femaleArchetypes = [
-`DISTINCT FACE IDENTITY #F2 (SECOND FEMALE / RIVAL): MUST look completely different from Female Lead—sharper almond/feline eyes, defined high cheekbones, slightly sharper chin, bolder confident expression, distinct hairstyle/hijab drape and styling.`,
-`DISTINCT FACE IDENTITY #F3 (THIRD FEMALE): MUST look completely different from other females—youthful heart-shaped or slightly rounder cute face, bright cheerful eyes, natural warm fair-tan skin, distinct hair length/bangs or modest styling.`
+`DISTINCT FACE IDENTITY #F2 (SECOND FEMALE): Authentic Indonesian woman, clearly distinct from Female Lead—sharper eyes, defined cheekbones, distinct hairstyle/hijab and build matching Details.`,
+`DISTINCT FACE IDENTITY #F3 (THIRD FEMALE): Authentic Indonesian woman, clearly distinct from other females—warm approachable face, distinct hair/hijab and styling matching Details.`
 ];
-subjectHint = `distinctive Indonesian/Asian woman (${ageDesc}) with unique individual facial features (NOT a clone of the female lead)`;
+subjectHint = `distinctive ${ethnicityLabel} woman (${ageDesc}) with unique individual facial features (NOT a clone of the female lead)`;
 uniqueFaceDirective = femaleArchetypes[(Math.max(1, sameGenderRank) - 1) % femaleArchetypes.length];
 }
+} else {
+subjectHint = `authentic ${ethnicityLabel} (${ageDesc}) strictly matching the gender, role, and appearance described in Details`;
+uniqueFaceDirective = `DISTINCT IDENTITY: Strictly follow the exact gender, Indonesian ethnicity, face, hair, and build stated in Details — NEVER render a Western/Caucasian person unless explicitly requested.`;
 }
 
-const wardrobeRule = `ROLE-ACCURATE WARDROBE RULE: Render the EXACT outfit, colors, fabric, footwear, and accessories stated in Details above matching this character's social status and role (e.g., luxury tailored suit for CEO, casual windbreaker/polo for intern/driver, modest floral cotton for village girl, crisp koko/peci for ustadz, elegant syar'i gamis/niqab if bercadar). NEVER default to a generic plain white shirt or generic black suit unless explicitly requested.`;
+const wardrobeRule = `STRICT WORLD- & ROLE-ACCURATE WARDROBE RULE (ZERO INVENTED CLOTHING):
+- Render ONLY and LITERALLY the EXACT clothing, colors, fabrics, hairstyle, headwear (ONLY if explicitly stated in Details!), footwear, and accessories written in Details above!
+- WORLD & ERA MATCH: ${worldAtmosphereHint}
+- DO NOT add a peci/kopiah, modern koko shirt, generic black suit, leather trench coat, or hijab if NOT explicitly written in Details! Every single visual element (race, skin tone, hair, outfit, age) MUST 100% match the story's genre, era, and Details.`;
 
 if (isSeedanceActive() && !isSeedancePhotorealistic()) {
 return `Create a vertical 3:4 SEMI-REALISTIC DIGITAL ILLUSTRATION Character Design Reference Sheet poster for "${name.toUpperCase()}" (polished near-realistic painted digital art / realistic semi-illustrated portrait style so it passes Dola AI image upload filters while remaining very close to real life—NOT a rough pencil sketch, NOT a flat cartoon, and NOT a raw camera photograph).
@@ -6637,11 +6850,11 @@ Ultra-realistic studio photography, crisp natural skin texture, consistent softb
 }
 
 if (type === 'asset') {
-return `Professional 1:1 concept art product reference sheet of "${name}": ${desc}. Show 3 clean views side-by-side (front view, side angle, isometric view) of the complete object without cropping, isolated on a completely plain solid white background, NO PEOPLE, NO HANDS, crisp studio lighting, hyper-realistic, 8k.`;
+return `Professional 1:1 concept art product reference sheet of "${name}": ${desc}. World & era context: ${worldAtmosphereHint} Show 3 clean views side-by-side (front view, side angle, isometric view) of the complete object without cropping, isolated on a completely plain solid white background, NO PEOPLE, NO HANDS, crisp studio lighting, hyper-realistic, 8k.`;
 }
 
-const isExt = /\b(luar|ext|jalan|halaman|parkir|taman|rooftop|pantai)\b/i.test(pLower);
-return `Cinematic 16:9 wide establishing shot of ${isExt ? 'an outdoor exterior location' : 'an indoor interior architectural room'}: "${name}". ${desc}. Completely empty space, NO PEOPLE, NO CHARACTERS, realistic lighting, detailed set design for film production, photorealistic 8k.`;
+const isExt = /\b(luar|ext|jalan|halaman|parkir|taman|rooftop|pantai|gunung|situs|hutan|tol)\b/i.test(pLower);
+return `Cinematic 16:9 wide establishing shot of ${isExt ? 'an outdoor exterior location' : 'an indoor interior architectural room'} in Indonesia: "${name}". ${desc}. World, era & atmosphere context: ${worldAtmosphereHint} Completely empty space, NO PEOPLE, NO CHARACTERS, authentic Indonesian architecture/surroundings matching the exact time, weather, and genre atmosphere, realistic lighting, detailed set design for film production, photorealistic 8k.`;
 }
 
 window.generateAssetImage = async function (type, index, buttonElement) {
@@ -6967,7 +7180,8 @@ if (parsedClips.length === 0) {
 const breakdownPrompt = sdActive
 ? `Ubah naskah episode berikut menjadi Shooting Script **Seedance / Dola AI (40 detik per klip)** dengan 8 giliran dialog pendek-padat berpenanda detik serta kontinuitas antar klip.
 
-ATURAN WAJIB MODE SEEDANCE / DOLA AI (40 DETIK / KLIP):
+ATURAN WAJIB MODE SEEDANCE / DOLA AI (40 DETIK / KLIP — TEPAT 3 KLIP = 2 MENIT):
+- WAJIB susun TEPAT 3 KLIP (\`[SCENE 1]\`, \`[SCENE 2]\`, dan \`[SCENE 3]\` — minimal 3, maksimal 3 klip = total tepat 2 menit 00 detik per episode, DILARANG membuat \`[SCENE 4]\`!).
 - Setiap klip [SCENE N] berdurasi **40 detik** dengan 4 sub-beat: **0–10 detik**, **10–20 detik**, **20–30 detik**, dan **30–40 detik**.
 - SETIAP baris dialog WAJIB memakai penanda waktu \`(Giliran 1 — 0–10d: ...)\` s/d \`(Giliran 8 — 30–40d: ...)\` (total 8 giliran dialog singkat saling balas per klip).
 - Di bagian [VISUAL PROMPT], WAJIB tulis keterangan bahwa video dibuat berdurasi **40 seconds** dan **jangan dibuat seperti kartun/animasi** — hasil video harus **100% live-action realistis seperti asli**.
@@ -7610,7 +7824,7 @@ dataUrl: l.imageUrl
 });
 refBindingBlocks += `
 [[[ LOCATION "${l.name}" -> STRICTLY BOUND TO ATTACHED IMAGE #${imgNum} ]]]
-- EXACT ENVIRONMENT REPLICATION: Replicate the exact room/exterior architecture, wall colors, floor, doors/windows, furniture placement, and lighting mood from IMAGE #${imgNum} across EVERY panel. Do NOT change the background into a different room!
+- EXACT ENVIRONMENT, FURNITURE & PROP LOCK (ZERO MORPHING): Replicate the EXACT room/exterior architecture, table shape & color, chairs, tabletop objects (cups/plates/laptop/props), wall decorations, doors/windows, floor, and lighting mood from IMAGE #${imgNum} IDENTICALLY across ALL 12 frames! NEVER swap, move, or morph the table, furniture, or room background between Row 1 and Row 4!
 `;
 } else {
 refBindingBlocks += `- LOCATION "${l.name}" (no image attached yet): ${l.desc}\n`;
@@ -7692,6 +7906,8 @@ const strictAssetRule = strictWardrobe && lockedCharNames.length > 0
 - The attached MASTER REFERENCE IMAGES (IMAGE #1, IMAGE #2, etc.) are the 100% ABSOLUTE VISUAL SOURCE OF TRUTH for ${lockedCharNames.join(', ')}, the location, and all props!
 - Every single panel (from Panel 1 to Panel ${panelCount}) MUST show the EXACT SAME PERSON'S FACE, HAIR/HIJAB, AND FULL-BODY OUTFIT (outerwear + inner shirt + pants/skirt/gamis + shoes + accessories) copied pixel-for-pixel from each character's bound IMAGE # above — even in wide shots, side angles, close-ups, or crowded multi-character frames!
 - ZERO OUTFIT SWAPPING & ZERO RANDOM CLOTHING CHANGES: NEVER mix outfits, hijab colors, glasses, or hairstyles between characters, and NEVER invent new clothes!
+- STRICT SINGLE-ENTITY RULE (ZERO CHARACTER CLONING): Render EXACTLY ONE instance of each character per frame! NEVER duplicate the same person twice in the same panel (e.g., NEVER draw the same man both on top of a car roof AND sitting inside the passenger seat of that same car!).
+- ZERO GIBBERISH SIGNS OR TEXT: Do NOT invent random misspelled text banners, room-header signs (like "DALAM..."), or gibberish lettering on walls/doors/buildings!
 - IF ANY TEXT in the scene script mentions a different outfit or clothing color than what appears in the character's bound MASTER REFERENCE IMAGE, IGNORE THE SCRIPT'S CLOTHING TEXT AND STRICTLY COPY THE EXACT OUTFIT FROM THE ATTACHED REFERENCE IMAGE!`
 : `Keep every character's exact face, outfit, left/right screen positions, and room details 100% consistent across every single panel from Panel 1 to Panel ${panelCount}.`;
 
@@ -8045,7 +8261,12 @@ class="text-[11px] bg-purple-500/15 hover:bg-purple-500/25 border border-purple-
                                         <button onclick="downloadClipZipPackage(${activeIndex}, this)"
                                             class="text-[11px] bg-emerald-600/25 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 px-3 py-1.5 rounded-lg font-extrabold flex items-center gap-1.5 transition-all"
                                             title="Unduh 1 file .ZIP berisi prompt_muse_40d.txt (Prompt Muse AI 40 detik) + foto Karakter, Lokasi, Aset & 4 Potongan Storyboard klip ini">
-                                            <i data-lucide="archive" class="w-3.5 h-3.5"></i> Unduh Paket .ZIP (Klip Ini)
+                                            <i data-lucide="archive" class="w-3.5 h-3.5"></i> Unduh .ZIP (Klip Ini)
+                                        </button>
+                                        <button onclick="downloadFullEpisodeZipPackage(this)"
+                                            class="text-[11px] bg-amber-600/25 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 px-3 py-1.5 rounded-lg font-extrabold flex items-center gap-1.5 transition-all"
+                                            title="Unduh 1 file .ZIP 1 Episode Full berisi prompt_muse_full_episode.txt + semua foto Karakter, Lokasi, Aset & semua potongan Storyboard (${window.pippitClips.length} Klip)">
+                                            <i data-lucide="package" class="w-3.5 h-3.5"></i> Unduh .ZIP (1 Ep Full)
                                         </button>
                                         <button onclick="window.switchMuseAIPromptTab('clip', ${activeIndex}); if(copyTextToClipboard(document.getElementById('museAIPromptBox').value)) showToast('Prompt Muse AI Klip Ini (40d) disalin!', 'success');"
                                             class="text-[11px] bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-cyan-300 px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1.5 transition-all">
@@ -8437,12 +8658,56 @@ const isSdEdit = editClip && (editClip.clipMode === 'seedance' || (editClip.dura
 const isRealEdit = isSeedancePhotorealistic() || !isSdEdit;
 const editPanelCount = editClip?.panelCount || (isSdEdit ? 12 : 7);
 const editGridDesc = isSdEdit ? '3:4 12-panel (4 rows × 3 columns)' : `9:16 ${editPanelCount}-panel`;
-editPrompt = `EDIT the attached ${editGridDesc} ${isRealEdit ? '100% photorealistic live-action film contact sheet' : 'semi-realistic storyboard grid'} strictly following the user's instruction below${hasCustomRef ? ' using the UPLOADED TARGET FACE / SUBJECT REFERENCE IMAGE' : ''}.
+
+// OTOMATIS LAMPIRKAN SEMUA FOTO KARAKTER, LOKASI & ASET AKTIF KLIP INI KE GEMINI IMAGE SAAT EDIT STORYBOARD!
+const refLines = [];
+if (editClip && typeof detectClipReferences === 'function') {
+const editRefs = detectClipReferences(editClip);
+(editRefs.characters || []).forEach(cIdx => {
+const c = pippitAssets?.characters?.[cIdx];
+if (c && c.imageUrl) {
+const imgNum = editReferenceImages.length + 1;
+editReferenceImages.push({
+label: `IMAGE #${imgNum} — MASTER CHARACTER REFERENCE (${c.name}): COPY EXACT FACE, HAIR, MASK/HIJAB, FULL OUTFIT & ACCESSORIES 100%`,
+dataUrl: c.imageUrl
+});
+refLines.push(`- CHARACTER "${c.name}" -> BOUND TO ATTACHED IMAGE #${imgNum} (100% exact source of truth for face, hair length/style, mask/hijab/headwear, outfit, and accessories!)`);
+}
+});
+(editRefs.locations || []).forEach(lIdx => {
+const l = pippitAssets?.locations?.[lIdx];
+if (l && l.imageUrl) {
+const imgNum = editReferenceImages.length + 1;
+editReferenceImages.push({
+label: `IMAGE #${imgNum} — MASTER LOCATION REFERENCE (${l.name}): COPY EXACT ROOM ARCHITECTURE, FURNITURE & LIGHTING 100%`,
+dataUrl: l.imageUrl
+});
+refLines.push(`- LOCATION "${l.name}" -> BOUND TO ATTACHED IMAGE #${imgNum}`);
+}
+});
+(editRefs.assets || []).forEach(aIdx => {
+const a = pippitAssets?.assets?.[aIdx];
+if (a && a.imageUrl) {
+const imgNum = editReferenceImages.length + 1;
+editReferenceImages.push({
+label: `IMAGE #${imgNum} — MASTER PROP/ASSET REFERENCE (${a.name}): COPY EXACT SHAPE, COLOR & MATERIAL 100%`,
+dataUrl: a.imageUrl
+});
+refLines.push(`- PROP/ASSET "${a.name}" -> BOUND TO ATTACHED IMAGE #${imgNum}`);
+}
+});
+}
+
+const attachedRefsBlock = refLines.length > 0
+? `\nATTACHED MASTER REFERENCE IMAGES (100% EXACT VISUAL SOURCE OF TRUTH FOR THIS EDIT):\n${refLines.join('\n')}\n- MANDATORY REFERENCE CLONING: Whenever the user asks to fix or match ANY character's face, hair length/style, mask, hijab, outfit, or prop, INSPECT AND CLONE IT 100% PIXEL-IDENTICALLY from that character's attached IMAGE # above — NEVER invent or guess a different mask, hairstyle, or clothing style!\n`
+: '';
+
+editPrompt = `EDIT the attached IMAGE #1 (${editGridDesc} ${isRealEdit ? '100% photorealistic live-action film contact sheet' : 'semi-realistic storyboard grid'}) strictly following the user's instruction below${hasCustomRef ? ' using the UPLOADED TARGET FACE / SUBJECT REFERENCE IMAGE' : ''}.
+${attachedRefsBlock}
 CRITICAL PRESERVATION RULES:
-- KEEP the EXACT SAME ${editGridDesc} grid layout, thin black borders, panel numbers (1–${editPanelCount}), room architecture, and character positions unless explicitly asked to change them.
-- ${hasCustomRef ? 'Ensure the target character face & outfit match the UPLOADED TARGET REFERENCE IMAGE consistently across every panel where they appear.' : 'Keep all other character faces, hairstyles/hijabs, and outfits 100% unchanged.'}
+- KEEP the EXACT SAME ${editGridDesc} grid layout, thin black borders, panel numbers (1–${editPanelCount}), room architecture, furniture, and character positions from IMAGE #1 unless explicitly asked to change them.
+- ONLY fix/modify the exact character(s) or detail(s) requested by the user — keep ALL OTHER characters' faces, hairstyles, outfits, and poses from IMAGE #1 100% untouched!
 - ${isRealEdit ? 'STRICT 100% PHOTOREALISTIC LIVE-ACTION PHOTOGRAPHY ONLY: Real human actors, real skin texture, real camera lighting — NO illustration, NO cartoon, NO anime, NO digital painting!' : 'Keep the exact same polished semi-realistic art style.'}
-- ONLY apply the exact modification requested by the user seamlessly.
 
 USER EDIT INSTRUCTION:
 "${instruction}"`;
