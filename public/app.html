@@ -3828,6 +3828,38 @@
         let currentGenres = [];
         let currentSort = '';
 
+        function getDramaUploadTime(d) {
+            if (!d) return 0;
+            const rawDate = d.createdAt || d.created_at;
+            let dateMs = 0;
+            if (rawDate) {
+                if (typeof rawDate === 'number') {
+                    dateMs = rawDate < 100000000000 ? rawDate * 1000 : rawDate;
+                } else {
+                    const parsed = Date.parse(rawDate);
+                    if (!isNaN(parsed)) dateMs = parsed;
+                }
+            }
+            const idNum = parseInt(String(d.id || '').replace(/\D/g, ''), 10) || 0;
+            return Math.max(dateMs, idNum);
+        }
+
+        function prioritizeNewestThenShuffle(list, topNewCount = 3) {
+            if (!Array.isArray(list) || list.length <= 1) return Array.isArray(list) ? [...list] : [];
+            const sortedDesc = [...list].sort((a, b) => getDramaUploadTime(b) - getDramaUploadTime(a));
+            const pinCount = Math.min(sortedDesc.length, topNewCount);
+            const pinnedNewest = sortedDesc.slice(0, pinCount);
+            const rest = sortedDesc.slice(pinCount);
+            // Fisher-Yates shuffle agar drama lama selalu tampil acak setiap buka aplikasi / ganti genre
+            for (let i = rest.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = rest[i];
+                rest[i] = rest[j];
+                rest[j] = tmp;
+            }
+            return [...pinnedNewest, ...rest];
+        }
+
         function sortDramas(type) {
             currentSort = type;
 
@@ -3850,11 +3882,7 @@
                 const sorted = [...dramas].sort((a, b) => (b.viewsThisMonth || b.views || 0) - (a.viewsThisMonth || a.views || 0));
                 renderDramasGrid(sorted);
             } else if (type === 'Terbaru') {
-                const sortedNewest = [...dramas].sort((a, b) => {
-                    const timeA = parseInt(a.id.replace(/\D/g, '')) || 0;
-                    const timeB = parseInt(b.id.replace(/\D/g, '')) || 0;
-                    return timeB - timeA;
-                });
+                const sortedNewest = [...dramas].sort((a, b) => getDramaUploadTime(b) - getDramaUploadTime(a));
                 renderDramasGrid(sortedNewest);
             }
         }
@@ -3890,16 +3918,16 @@
                 }
             });
 
-            // Filter dramas
+            // Filter dramas: prioritas drama terbaru di paling atas, sisanya acak setiap dibuka/dipilih
             if (currentGenres.length === 0) {
-                renderDramasGrid(dramas);
+                renderDramasGrid(prioritizeNewestThenShuffle(dramas));
             } else {
                 const filtered = dramas.filter(d => {
                     if (!d.genre) return false;
                     const dGenres = d.genre.toLowerCase();
                     return currentGenres.some(g => dGenres.includes(g.toLowerCase()));
                 });
-                renderDramasGrid(filtered);
+                renderDramasGrid(prioritizeNewestThenShuffle(filtered));
             }
         }
 
@@ -3973,21 +4001,16 @@
             });
 
             if (category === 'Semua') {
-                const shuffled = [...dramas].sort(() => Math.random() - 0.5);
-                renderDramasGrid(shuffled);
+                renderDramasGrid(prioritizeNewestThenShuffle(dramas));
             } else if (category === 'Trending') {
                 const sorted = [...dramas].sort((a, b) => (b.viewsThisMonth || b.views || 0) - (a.viewsThisMonth || a.views || 0));
                 renderDramasGrid(sorted);
             } else if (category === 'Terbaru') {
-                const sortedNewest = [...dramas].sort((a, b) => {
-                    const timeA = parseInt(a.id.replace(/\D/g, '')) || 0;
-                    const timeB = parseInt(b.id.replace(/\D/g, '')) || 0;
-                    return timeB - timeA;
-                });
+                const sortedNewest = [...dramas].sort((a, b) => getDramaUploadTime(b) - getDramaUploadTime(a));
                 renderDramasGrid(sortedNewest);
             } else {
                 const filtered = dramas.filter(d => d.genre && d.genre.toLowerCase() === category.toLowerCase());
-                renderDramasGrid(filtered);
+                renderDramasGrid(prioritizeNewestThenShuffle(filtered));
             }
         }
 
